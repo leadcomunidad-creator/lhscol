@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LHSCOL · Enlaces</title>
+<meta name="description" content="Todo LHSCOL en un solo lugar: próximos eventos, cómo llegar el domingo, El College, nuestras apps y más.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://lhscolweb.netlify.app/links/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LHSCOL">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://lhscolweb.netlify.app/links/">
+<meta property="og:title" content="LHSCOL · Un lugar para pertenecer">
+<meta property="og:description" content="Un lugar donde puedes pertenecer, incluso antes de creer.">
+<meta property="og:image" content="https://lhscolweb.netlify.app/assets/links/og-links.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de LHSCOL Comunidad">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0A0A0A;--gris1:#1a1a1a;--gris2:#2d2d2d;--gris3:#3D3D3D;--gris4:#6B6B68;--gris5:#A3A3A3;--crema:#EDE9DE;--dorado:#C8B273;--dorado-soft:#E0D3A9;--lima:#E1F242;--sala:#BEF243;--staff:#FF7A1A;--wa:#25D366;--yt:#FF0000}
+*{box-sizing:border-box}
+html{background:var(--negro)}
+body{margin:0;background:var(--negro);color:var(--crema);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block}
+.wrap{max-width:440px;margin:0 auto;padding:36px 16px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:32px}
+.serif{font-family:'Playfair Display',serif}
+.label{margin:0 4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dorado);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.btn:active,.tile:active,.row:active,.soc:active{transform:scale(.98)}
+section{display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--gris5)}
+.chev{flex:none}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+/* Encabezado */
+header{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+header .logo{width:96px;height:96px;object-fit:contain}
+header .lema{margin:0;font-size:24px;font-weight:400;line-height:1.25}
+header .lema em{color:var(--dorado)}
+.redes{display:flex;gap:12px;margin-top:6px}
+.soc{width:44px;height:44px;flex:none;display:block;text-decoration:none}
+.soc svg{display:block;width:44px;height:44px}
+
+/* Eventos */
+.destacado{position:relative;height:340px;border-radius:24px;overflow:hidden;background:var(--gris1)}
+.destacado>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.destacado .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,.78) 38%,rgba(10,10,10,.95) 70%)}
+.destacado .txt{position:absolute;left:0;right:0;bottom:0;padding:22px;display:flex;flex-direction:column;gap:10px}
+.destacado .kicker{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dorado-soft)}
+.destacado .wordmark{height:52px;width:auto;max-width:240px;object-fit:contain}
+.destacado .frase{margin:0;font-style:italic;font-size:19px;line-height:1.3;color:#fff}
+.destacado .dato{margin:0;font-size:13px;line-height:1.5;color:var(--gris5)}
+.blanca{display:flex;border-radius:20px;overflow:hidden;background:var(--gris1);border:1px solid var(--gris2);min-height:150px}
+.blanca>img{width:122px;flex:none;object-fit:cover;object-position:center 25%}
+.blanca .txt{flex:1;padding:14px 14px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.chip{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#B4101F;color:#fff;padding:4px 9px;border-radius:999px}
+.blanca h3{margin:0;font-size:24px;font-weight:600;line-height:1.1;color:#fff}
+.blanca h3 em{font-weight:400}
+.blanca p{margin:0;font-size:13px;line-height:1.4}
+.blanca .invita{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;font-weight:600;color:#FF6B78;text-decoration:none}
+
+/* Filas */
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;min-height:84px;border-radius:20px;background:var(--gris1);border:1px solid var(--gris2);text-decoration:none;color:var(--crema);transition:border-color .2s}
+.row:hover{border-color:var(--gris4)}
+.row .info{flex:1;display:flex;flex-direction:column;gap:3px}
+.row .info strong{font-size:17px;font-weight:600}
+.row .info span{font-size:13px;line-height:1.35;color:var(--gris5)}
+.row .info strong.serif{font-size:21px}
+.fecha{width:56px;height:56px;flex:none;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.fecha strong{font-size:22px;font-weight:600}
+.fecha span{font-size:11px;font-weight:600;letter-spacing:.1em}
+.ico56{width:56px;height:56px;flex:none;border-radius:14px}
+
+/* Primera vez */
+.primera{border-radius:24px;overflow:hidden;background:var(--gris1);border:1px solid var(--gris2);gap:0}
+.primera>img{width:100%;height:200px;object-fit:cover;object-position:center 60%}
+.primera .txt{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px}
+.primera h2{margin:0;font-size:26px;font-weight:600;color:#fff}
+.primera h2 em{font-weight:400;color:var(--lima)}
+.primera p{margin:0;font-size:15px;line-height:1.5}
+.datos{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--gris5)}
+.datos>*{display:flex;gap:8px;align-items:center}
+.datos a{color:var(--gris5);text-decoration:none;min-height:28px}
+.datos a u{color:var(--lima)}
+.primera .dos{margin-top:4px}
+
+/* Generosidad */
+.da{border-radius:24px;padding:22px 20px;background:var(--dorado);color:var(--negro);gap:14px}
+.da .kick{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.da h2{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+.da h2 em{font-weight:400}
+.da .btn{background:var(--negro);color:#fff;min-height:58px;font-size:17px;box-shadow:0 10px 24px rgba(10,10,10,.35)}
+
+/* College y apps */
+.tile{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--gris1);border:1px solid var(--gris2);text-decoration:none;color:var(--crema);transition:border-color .2s}
+.tile:hover{border-color:var(--gris4)}
+.tile img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.tile .cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dorado);font-weight:600}
+.tile strong{font-size:16px;font-weight:600;line-height:1.2}
+.tile .desc{font-size:13px;line-height:1.35;color:var(--gris5)}
+
+/* Escucha */
+.sala{background:var(--sala);border-color:var(--sala);color:var(--negro)}
+.sala:hover{border-color:var(--sala)}
+.sala .info span{color:var(--gris2)}
+.sala .ico56{background:var(--negro);display:flex;align-items:center;justify-content:center}
+.sala .ico56 img{width:34px;height:34px;object-fit:contain}
+.yt-row{background:var(--yt);border-color:var(--yt);color:#fff}
+.yt-row:hover{border-color:var(--yt)}
+.yt-row .info span{color:#fff}
+.yt-row .ico56{background:#fff;display:flex;align-items:center;justify-content:center}
+
+/* Haz parte */
+.staff{border-radius:24px;background:var(--staff);color:var(--negro);padding:22px 20px;gap:10px}
+.staff .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.staff h3{margin:0;font-size:34px;font-weight:600;line-height:1.05}
+.staff h3 em{font-weight:400}
+.staff p{margin:0;font-size:15px;line-height:1.45}
+.wa-row{border-color:var(--wa)}
+.wa-row:hover{border-color:var(--wa)}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:4px}
+footer p{margin:0;font-size:13px;color:var(--gris5)}
+footer .cor{color:var(--dorado)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/vision/logo-lhscol-dorado.png" alt="LHSCOL Comunidad" width="96" height="96">
+    <h1 class="lema serif">Un lugar donde puedes <em>pertenecer</em>, incluso antes de creer.</h1>
+    <nav class="redes" aria-label="Redes de LHSCOL">
+      <a class="soc" href="https://instagram.com/lhscol" aria-label="Instagram"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#FDF497"/><stop offset="0.05" stop-color="#FDF497"/><stop offset="0.45" stop-color="#FD5949"/><stop offset="0.6" stop-color="#D6249F"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs><rect width="44" height="44" rx="12" fill="url(#ig)"/><rect x="11" y="11" width="22" height="22" rx="6.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="22" r="5.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="28.4" cy="15.6" r="1.4" fill="#fff"/></svg></a>
+      <a class="soc" href="https://youtube.com/@lhscol" aria-label="YouTube"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#FF0000"/><path d="M18 15.5v13l11.5-6.5z" fill="#fff"/></svg></a>
+      <a class="soc" href="https://wa.me/573043229348" aria-label="WhatsApp"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#25D366"/><g transform="translate(10.2 10.2) scale(0.9833)"><use href="#wa-glyph" width="24" height="24"/></g></svg></a>
+      <a class="soc" href="/" aria-label="Página web de LHSCOL"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#C8B273"/><g transform="translate(11 11) scale(0.9167)" fill="none" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></g></svg></a>
+    </nav>
+  </header>
+
+  <!-- Cada evento se retira solo con data-expira (hora de Colombia). Si no queda ninguno, se oculta la sección. -->
+  <section id="eventos" aria-labelledby="t-eventos">
+    <h2 id="t-eventos" class="label">Próximos eventos</h2>
+
+    <article class="blanca" data-expira="2026-12-20T00:00:00-05:00">
+      <img src="/assets/vision/hero-vision.jpg" alt="La comunidad de LHSCOL celebrando en el escenario" style="object-position:30% center">
+      <div class="txt">
+        <span class="chip" style="background:var(--dorado);color:var(--negro)">Sáb 19 dic · 6:00 p. m.</span>
+        <img src="/assets/vision/wordmark-dorado.png" alt="Visión 2027" width="129" height="30" style="height:30px;width:auto;max-width:170px;margin:2px 0">
+        <p class="muted">Celebramos lo vivido. Descubrimos lo que viene. Inscripciones hasta el 15 de diciembre.</p>
+        <a class="invita" href="/vision" style="color:var(--dorado)">Inscríbete
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="blanca" data-expira="2026-12-13T00:00:00-05:00">
+      <img src="/assets/links/noche-blanca.jpg" alt="Músico con gorro navideño tocando guitarra">
+      <div class="txt">
+        <span class="chip">Sáb 12 dic · 7:00 p. m.</span>
+        <h3 class="serif">Noche <em>Blanca</em></h3>
+        <p class="muted">Musical · Mensaje · Oblea. Ven de blanco con un toque rojo.</p>
+        <a class="invita" href="https://wa.me/?text=Te%20invito%20a%20Noche%20Blanca%3A%20s%C3%A1bado%2012%20de%20diciembre%2C%207%3A00%20p.%20m.%2C%20Auditorio%20Fundaci%C3%B3n%20Batuta.%20Vamos%20de%20blanco%20con%20un%20toque%20rojo.%20https%3A%2F%2Flhscolweb.netlify.app">Invita a alguien
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <a class="row" href="/mesa" data-expira="2027-01-21T00:00:00-05:00" style="min-height:76px;padding:12px 16px 12px 12px">
+      <span class="fecha" style="background:#F0254F"><strong>20</strong><span>ENE</span></span>
+      <span class="info"><strong style="font-size:16px">Todos a la Mesa</strong><span>Miércoles · Aparta tu cupo</span></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B68" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <section class="primera" aria-labelledby="t-primera">
+    <img src="/assets/links/primera-vez.jpg" alt="Amigos de LHSCOL reunidos alrededor de una mesa al aire libre">
+    <div class="txt">
+      <h2 id="t-primera" class="serif">¿Es tu <em>primera vez?</em></h2>
+      <p>Ven como estás. Te guardamos un lugar.</p>
+      <div class="datos">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1F242" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cada domingo · 8:00 y 10:00 a. m.</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1F242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Auditorio Fundación Batuta, Manizales</span>
+        <a href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL%20Kids"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E1F242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>¿Vienes con niños? <u>LHSCOL Kids</u></span></a>
+      </div>
+      <div class="dos">
+        <a class="btn" href="https://maps.app.goo.gl/F54ZYgoF2qVF4XJS8" style="background:var(--lima);color:var(--negro);padding:0 12px">Cómo llegar</a>
+        <a class="btn" href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL" style="background:transparent;color:var(--crema);border:1px solid var(--gris4);padding:0 12px">Escríbenos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="da" aria-labelledby="t-da">
+    <div class="kick"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#0A0A0A"/></svg>Generosidad</div>
+    <h2 id="t-da" class="serif">Tu generosidad <em>hace esto posible</em></h2>
+    <a class="btn" href="https://checkout.wompi.co/l/VPOS_nEkNT7">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#C8B273"/></svg>
+      Dar en línea
+    </a>
+  </section>
+
+  <section aria-labelledby="t-college">
+    <h2 id="t-college" class="label">Conoce El College y nuestras apps</h2>
+    <a class="row" href="https://collegelhscol.netlify.app/" style="border-color:var(--gris3)">
+      <img class="ico56" src="/assets/links/app-college.png" alt="">
+      <span class="info"><strong class="serif">El College</strong><span>Todo lo que necesitas para ir más profundo.</span></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B68" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="dos">
+      <a class="tile" href="https://mayorquemirealidad.netlify.app/">
+        <img src="/assets/links/app-mrv.png" alt="">
+        <span class="cat">Temporada 2026</span>
+        <strong>Mayor que mi realidad</strong>
+        <span class="desc">Conoce todos los mensajes del año con material extra para ti</span>
+      </a>
+      <a class="tile" href="https://starsmsgapp.netlify.app/">
+        <img src="/assets/links/app-stars.png" alt="">
+        <span class="cat">Experiencia personal</span>
+        <strong>S.T.A.R.S.</strong>
+        <span class="desc">Tu experiencia con el Consejo de Dios para Conectar con Su Verdad</span>
+      </a>
+      <a class="tile" href="https://thewaylhscol.netlify.app/">
+        <img src="/assets/links/app-theway.png" alt="">
+        <span class="cat">Ruta</span>
+        <strong>THE WAY</strong>
+        <span class="desc">Una ruta de crecimiento interior para Disfrutar el camino con Jesús</span>
+      </a>
+      <a class="tile" href="https://bookclublhscol.netlify.app/">
+        <img src="/assets/links/app-bookclub.png" alt="">
+        <span class="cat">Biblioteca</span>
+        <strong>BOOKCLUB</strong>
+        <span class="desc">Una biblioteca de libros, resúmenes y cursos.</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-escucha">
+    <h2 id="t-escucha" class="label">Escucha y mira</h2>
+    <a class="row sala" href="https://youtube.com/@lhscol">
+      <span class="ico56"><img src="/assets/links/lasala-icono-lima.svg" alt=""></span>
+      <span class="info"><strong class="serif">La Sala</strong><span>Podcast · Conversaciones reales</span></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <a class="row yt-row" href="https://youtube.com/@lhscol">
+      <span class="ico56"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FF0000"/></svg></span>
+      <span class="info"><strong class="serif">La Casita en YouTube</strong><span>Mensajes de cada domingo</span></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <section aria-labelledby="t-parte">
+    <h2 id="t-parte" class="label">Haz parte</h2>
+    <div class="staff">
+      <span class="kick">Staff · Voluntarios</span>
+      <h3 class="serif">Mejor <em>juntos</em></h3>
+      <p>Haz parte del equipo. Hay un lugar para ti sirviendo.</p>
+      <a class="btn" href="https://wa.me/573043229348?text=Hola%2C%20quiero%20servir%20en%20el%20Staff%20de%20LHSCOL" style="background:var(--negro);color:#fff;margin-top:4px">Quiero servir</a>
+    </div>
+    <a class="row wa-row" href="https://chat.whatsapp.com/FGeHsw5jFNO4g5atVFOL8V">
+      <svg class="ico56" viewBox="0 0 52 52" aria-hidden="true"><use href="#wa-icon"/></svg>
+      <span class="info"><strong>Comunidad en WhatsApp</strong><span>Únete al grupo de LHSCOL</span></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B68" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2026 LHSCOL · Manizales, Colombia.</p>
+    <p>Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p>
+  </footer>
+</main>
+
+<!-- Ícono de WhatsApp (se usa dos veces) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa-glyph" viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 7.6c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8.9-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5z" fill="#fff"/></symbol>
+  <symbol id="wa-icon" viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#25D366"/><g transform="translate(12 12) scale(1.1667)"><use href="#wa-glyph" width="24" height="24"/></g></symbol>
+</svg>
+
+<script>
+// Retira los eventos vencidos y oculta "Próximos eventos" si ya no queda ninguno
+(function(){
+  var now = Date.now();
+  document.querySelectorAll('[data-expira]').forEach(function(el){
+    if (now >= new Date(el.dataset.expira).getTime()) el.remove();
+  });
+  var ev = document.getElementById('eventos');
+  if (ev && !ev.querySelector('article, a.row')) ev.remove();
+})();
+</script>
+</body>
+</html>
