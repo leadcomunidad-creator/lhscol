@@ -432,6 +432,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   function msgColor(g){
     return 'Hola ' + first(g.responsible) + ', tus boletas de *Visión 2027* ahora traen un color sugerido para el vestuario:\n\n' + ticketLines(g) + '\n' + COLOR_NOTE + ' ¡Te esperamos!';
   }
+  function msgVerif(g){ return 'Hola ' + first(g.responsible) + '. ¡Recibimos tu comprobante! Estamos verificando tu pago, si todo está en orden, estarás recibiendo tus boletas el día de mañana.'; }
   // Grupos que recibieron sus boletas antes de que existiera el color
   function needsColor(g){ return g.eff === 'aprobado' && !!g.sentAt && !g.colorAt; }
   function msgTickets(g){
@@ -559,6 +560,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
         '<div class="amt">' + money(g.expected) + '</div><div class="meta">' + people(g) + ' · enviado ' + ago(p.at) + '</div>' +
         '<ul>' + g.attendees.map(function(a){ return '<li>' + esc(a.firstName + ' ' + a.lastName) + (a.type === 'child' ? ' · niño, ' + a.age : '') + '</li>'; }).join('') + '</ul>' + w +
         '<div class="ctrl"><label class="meta">Recibido <input type="number" step="1000" min="0" value="' + g.expected + '" data-amt></label>' +
+        '<a class="b wa' + (g.verifAt ? ' done' : '') + '" data-act="verif" href="' + esc(wa(g.phone, msgVerif(g))) + '" target="_blank" rel="noopener">' + (g.verifAt ? 'Avisado ✓' : 'Avisar que estamos verificando') + '</a>' +
         '<button class="b okb" type="button" data-act="approve">Aprobar</button>' +
         '<button class="b" type="button" data-act="incomplete">Incompleto</button>' +
         '<button class="b red" type="button" data-act="reject">Rechazar</button></div></div></div>';
@@ -607,8 +609,8 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
         if (confirm('Listo. ¿Abrir WhatsApp para avisarle a ' + first(ng.responsible) + ' qué debe corregir?')) window.open(wa(ng.phone, msgFix(ng)), '_blank');
       });
     }
-    if (act === 'opensend' || act === 'remind' || act === 'hoy' || act === 'payask' || act === 'color') {
-      var flag = act === 'opensend' ? null : act === 'remind' ? 'remindedAt' : act === 'payask' ? 'payAskedAt' : act === 'color' ? 'colorAt' : 'hoyAt';
+    if (act === 'opensend' || act === 'remind' || act === 'hoy' || act === 'payask' || act === 'color' || act === 'verif') {
+      var flag = act === 'opensend' ? null : act === 'remind' ? 'remindedAt' : act === 'payask' ? 'payAskedAt' : act === 'color' ? 'colorAt' : act === 'verif' ? 'verifAt' : 'hoyAt';
       if (flag) setTimeout(function(){ var b = {groupId: g.id}; b[flag] = true; api('/admin/flags', {method:'POST', body: b}).then(reload); }, 300);
     }
     if (act === 'wnotify' || act === 'wremove') {
