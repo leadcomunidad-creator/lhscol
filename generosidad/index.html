@@ -7,42 +7,134 @@
 <meta name="description" content="Tu generosidad hace esto posible. Llave, cuenta Bancolombia y código QR.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+:root{--negro:#0A0A0A;--crema:#EDE9DE;--oro:#C8B273;--sombra:0 0 18px 3px rgba(0,0,0,.55)}
 *{box-sizing:border-box;margin:0}
-body{background:#0A0A0A;color:#fff;font:400 16px/1.5 'DM Sans',system-ui,sans-serif;padding:24px 16px 48px}
-main{max-width:420px;margin:0 auto;text-align:center}
-.logo{width:76px;height:auto}
-h1{font:400 2.1rem/1.15 'Playfair Display',serif;margin:14px 0 8px}
-h1 em{color:#C8B273}
-.sub{color:#cfcfca;margin-bottom:22px}
-.caja{background:#161616;border:1px solid rgba(200,178,115,.35);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
-.caja span{display:block;color:#cfcfca;font-size:15px}
-.caja b{display:block;font-size:1.7rem;letter-spacing:.03em;margin:4px 0 12px;user-select:all}
-.btn{display:block;width:100%;border:0;border-radius:10px;background:#C8B273;color:#0A0A0A;font:600 1rem 'DM Sans',sans-serif;padding:13px;cursor:pointer;text-decoration:none}
-.caja img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;margin:12px 0}
-.volver{display:inline-block;margin-top:14px;color:#C8B273}
+body{background:var(--negro);color:var(--crema);font:400 16px/1.45 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:440px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.top{display:block;width:60px;height:60px;margin:14px auto 10px}
+.hero{position:relative;height:250px}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero h1{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 4px;text-align:center;color:#fff;font:600 34px/1.1 'Playfair Display',serif;background:linear-gradient(180deg,rgba(10,10,10,0),#0A0A0A 82%)}
+.hero em{display:block;font-weight:400;color:var(--oro)}
+section{padding:22px 16px 0;display:flex;flex-direction:column;gap:14px}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);text-align:center}
+button{font-family:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.formas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.forma{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 12px;border-radius:18px;background:#161616;color:#fff;font-weight:700;font-size:15px;box-shadow:var(--sombra)}
+.forma svg{width:32px;height:32px}
+.forma[aria-pressed=true]{background:var(--oro);color:var(--negro)}
+.panel{border-radius:22px;background:var(--crema);color:var(--negro);text-align:center;padding:18px 16px}
+.panel small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:#5f4f1e}
+.panel b{display:block;font-size:34px;margin:6px 0 10px;user-select:all}
+.panel button{background:var(--negro);color:#fff;font-weight:700;font-size:15px;border-radius:99px;min-height:44px;padding:0 24px}
+.panel img{display:block;width:250px;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px}
+.panel a{display:inline-block;margin-top:10px;color:var(--negro);font-weight:700}
+form,.listo{border-radius:22px;background:#161616;padding:18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sombra)}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+input[type=text]{height:48px;border-radius:12px;border:1px solid #6b6b6b;background:var(--negro);color:#fff;padding:0 12px;font:inherit}
+.drop{position:relative;align-items:center;text-align:center;border:2px dashed var(--oro);border-radius:14px;padding:20px 10px;font-size:15px;cursor:pointer;overflow-wrap:anywhere}
+.drop svg{width:28px;height:28px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop:focus-within{outline:3px solid #fff}
+.enviar{min-height:52px;border-radius:14px;background:var(--oro);color:var(--negro);font-weight:700;font-size:17px}
+.enviar:disabled{opacity:.6}
+.msg{color:#ffb4ab;font-size:14px;text-align:center}
+.nota{font-size:12px;color:#B4B4B4;text-align:center}
+.trampa{position:absolute;left:-9999px}
+.listo{text-align:center;align-items:center}
+.listo p{font:600 26px/1.25 'Playfair Display',serif;color:#fff}
+.listo button{background:none;color:var(--oro);font-weight:700;min-height:44px}
+footer{text-align:center;font-size:13px;color:#B4B4B4;margin-top:22px}
+footer a{color:var(--oro);display:block;margin-bottom:8px}
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="/assets/vision/logo-lhscol-dorado.png" alt="LHSCOL Comunidad" width="96" height="96">
-  <h1>Tu generosidad <em>hace esto posible</em></h1>
-  <p class="sub">Elige cómo dar desde la app de tu banco.</p>
-  <div class="caja"><span>Llave (Bre-B)</span><b>0065346082</b><button class="btn" type="button" data-copy="0065346082">Copiar llave</button></div>
-  <div class="caja"><span>Cuenta de ahorros Bancolombia</span><b>62300002793</b><button class="btn" type="button" data-copy="62300002793">Copiar número</button></div>
-  <div class="caja"><span>Código QR</span><img src="/assets/pagos/qr-lhscol.png" alt="Código QR para dar a LHSCOL" width="873" height="873">
-    <a class="btn" href="/assets/pagos/qr-lhscol.png" download="QR-LHSCOL.png">Guardar el QR</a></div>
-  <a class="volver" href="/">Volver a la página principal</a>
+  <a href="/" aria-label="Ir a LHSCOL"><img class="top" src="/assets/vision/logo-lhscol-dorado.png" alt="LHSCOL Comunidad" width="60" height="60"></a>
+  <div class="hero">
+    <img src="/assets/vision/sitio/c-grupo-2.jpg" alt="La comunidad de LHSCOL reunida">
+    <h1>Tu generosidad <em>hace esto posible</em></h1>
+  </div>
+
+  <section aria-labelledby="t1">
+    <h2 id="t1">1 · Elige cómo dar</h2>
+    <div class="formas">
+      <button class="forma" type="button" data-p="llave" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16 7l3 3"/></svg>Llave</button>
+      <button class="forma" type="button" data-p="cuenta" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-6 9 6zM5 12v6M10 12v6M14 12v6M19 12v6M3 21h18"/></svg>Cuenta</button>
+      <button class="forma" type="button" data-p="qr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3z"/></svg>QR</button>
+    </div>
+    <div class="panel" id="llave"><small>LLAVE BRE-B</small><b>0065346082</b><button type="button" data-copy="0065346082">Copiar</button></div>
+    <div class="panel" id="cuenta" hidden><small>AHORROS BANCOLOMBIA</small><b>62300002793</b><button type="button" data-copy="62300002793">Copiar</button></div>
+    <div class="panel" id="qr" hidden>
+      <img src="/assets/pagos/qr-lhscol.png" alt="Código QR para dar a LHSCOL" width="873" height="873">
+      <a href="/assets/pagos/qr-lhscol.png" download="QR-LHSCOL.png">Guardar el QR en el celular</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t2">
+    <h2 id="t2">2 · Adjunta tu comprobante</h2>
+    <form id="f" novalidate>
+      <label>Valor<input type="text" name="valor" id="valor" inputmode="numeric" placeholder="$" autocomplete="off"></label>
+      <label>Tu nombre (opcional)<input type="text" name="nombre" maxlength="80" autocomplete="name"></label>
+      <label class="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C8B273" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+        <span id="fname">Toca para adjuntar la foto o captura</span>
+        <input type="file" name="archivo" id="archivo" accept="image/jpeg,image/png,application/pdf">
+      </label>
+      <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" id="msg" role="alert" hidden></p>
+      <button class="enviar" id="enviar" type="submit">Enviar comprobante</button>
+      <p class="nota">Usamos estos datos solo para registrar tu aporte.</p>
+    </form>
+    <div class="listo" id="listo" role="status" hidden>
+      <p>¡Recibido!<br>Gracias por ser parte de la casa.</p>
+      <button type="button" id="otro">Enviar otro comprobante</button>
+    </div>
+  </section>
+
+  <footer><a href="/">Volver al inicio</a>Hecho con ♥ en el Eje Cafetero.</footer>
 </main>
 <script>
-  document.querySelectorAll('[data-copy]').forEach(function(b){
-    var label = b.textContent;
-    b.addEventListener('click', function(){
-      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){ b.textContent = 'Copiado'; }, function(){ b.textContent = 'Mantén presionado el número'; })
-        .then(function(){ setTimeout(function(){ b.textContent = label; }, 2500); });
-    });
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var tabs = document.querySelectorAll('.forma');
+  tabs.forEach(function(t){ t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-pressed', x === t); $(x.dataset.p).hidden = x !== t; });
+  }); });
+  document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click', function(){
+    navigator.clipboard.writeText(b.dataset.copy).then(function(){ b.textContent = '¡Copiado!'; }, function(){ b.textContent = 'Mantén presionado el número'; })
+      .then(function(){ setTimeout(function(){ b.textContent = 'Copiar'; }, 2500); });
+  }); });
+  $('valor').addEventListener('input', function(){
+    var n = this.value.replace(/\D/g, '').slice(0, 10);
+    this.value = n ? '$' + Number(n).toLocaleString('es-CO') : '';
   });
+  var vacio = $('fname').textContent;
+  $('archivo').addEventListener('change', function(){ $('fname').textContent = this.files[0] ? this.files[0].name : vacio; });
+  function error(t){ $('msg').textContent = t; $('msg').hidden = false; }
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    $('msg').hidden = true;
+    var file = $('archivo').files[0];
+    if (Number($('valor').value.replace(/\D/g, '')) < 1000) return error('Escribe el valor que enviaste.');
+    if (!file) return error('Adjunta la foto o el PDF del comprobante.');
+    if (file.size > 5 * 1024 * 1024) return error('El archivo supera los 5 MB. Prueba con una captura.');
+    var btn = $('enviar'); btn.disabled = true; btn.textContent = 'Enviando…';
+    fetch('/api/generosidad', {method:'POST', body:new FormData($('f'))})
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if (!r.ok) return error(r.message);
+        $('f').reset(); $('fname').textContent = vacio; $('f').hidden = true; $('listo').hidden = false;
+      })
+      .catch(function(){ error('No se pudo enviar. Revisa tu conexión e intenta de nuevo.'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Enviar comprobante'; });
+  });
+  $('otro').addEventListener('click', function(){ $('listo').hidden = true; $('f').hidden = false; });
+})();
 </script>
 </body>
 </html>

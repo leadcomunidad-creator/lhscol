@@ -40,3 +40,10 @@
 /vision/equipo/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
+
+/generosidad/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
+/generosidad/*
+  Cache-Control: no-cache
