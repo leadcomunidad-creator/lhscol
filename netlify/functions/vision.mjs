@@ -72,7 +72,6 @@ const DEFAULT_EDITION = {
   capacity: 300,
   holdMinutes: 60,
   correctionHours: 24,
-  paymentUrl: 'https://checkout.wompi.co/l/VPOS_nEkNT7',
 };
 const PRIVATE_FIELDS = ['capacity', 'holdMinutes', 'correctionHours', 'paymentUrl', 'groups', 'hasQr', 'waitlist', 'equipo', 'rev', 'staffKeyHash', 'caja'];
 
@@ -397,7 +396,7 @@ async function register(req, context) {
   });
   const { g, e } = result;
   await store().setJSON(tokenKey(g.token), { type: 'group', editionId: eid, groupId: g.id });
-  return json({ ok: true, token: g.token, expected: g.expected, holdUntil: g.holdUntil, paymentUrl: e.paymentUrl || '', hasQr: !!e.hasQr, edition: publicEdition(e) });
+  return json({ ok: true, token: g.token, expected: g.expected, holdUntil: g.holdUntil, edition: publicEdition(e) });
 }
 
 async function loadRef(t, type) {
@@ -418,8 +417,6 @@ function groupPublic(e, g) {
     hasProof: g.proofs.length > 0,
     reason: ['rechazado', 'incompleto'].includes(g.status) ? g.review?.reason || '' : '',
     attendees: g.attendees.map((a) => ({ name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, ...(st === 'aprobado' && a.ticket ? { ticket: a.ticket.token, code: a.ticket.code, color: colorOf(a) } : {}) })),
-    paymentUrl: st === 'aprobado' ? '' : e.paymentUrl || '',
-    hasQr: !!e.hasQr,
     edition: publicEdition(e),
   };
 }

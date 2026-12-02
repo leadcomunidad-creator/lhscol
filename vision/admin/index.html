@@ -254,7 +254,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
         <label class="f">Adultos (uno por línea: Nombre Apellido)<textarea id="aAdults" rows="3" required></textarea></label>
         <label class="f">Niños (uno por línea: Nombre Apellido, edad)<textarea id="aKids" rows="3" placeholder="Sara Gómez, 7"></textarea></label>
         <label class="f">WhatsApp del responsable<input id="aPhone" type="tel" inputmode="tel" required maxlength="20"></label>
-        <label class="f">Cómo pagó<select id="aMethod"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="wompi">Wompi</option><option value="cortesia">Cortesía</option></select></label>
+        <label class="f">Cómo pagó<select id="aMethod"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="cortesia">Cortesía</option></select></label>
         <label class="f">Valor recibido (vacío = precio completo)<input id="aAmount" type="number" min="0" step="1000"></label>
         <div class="row-btns" style="align-self:end;margin:0"><button class="b pri" type="submit">Inscribir · llegó y pagó</button></div>
       </form>
@@ -333,7 +333,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   <section class="panel hidden" id="t-ev">
     <div class="card">
       <h2>Datos de la edición</h2>
-      <p class="note">El formulario público (<b>lhscolweb.netlify.app/vision</b>) toma estos datos al instante. El aforo, el enlace de pago y las reglas internas no se muestran en ninguna página pública.</p>
+      <p class="note">El formulario público (<b>lhscolweb.netlify.app/vision</b>) toma estos datos al instante. El aforo y las reglas internas no se muestran en ninguna página pública.</p>
       <form id="evForm">
         <div class="grid">
           <label class="f">Fecha<input type="date" id="eDate" required></label>
@@ -356,7 +356,6 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
           <label class="f">Minutos para pagar (reserva)<input type="number" id="eHold" min="10" max="1440"></label>
           <label class="f">Horas para corregir un rechazo<input type="number" id="eCorr" min="1" max="240"></label>
           <label class="f">Estado<select id="eStatus"><option value="open">Abiertas</option><option value="closed">Cerradas manualmente</option></select></label>
-          <label class="f" style="grid-column:1/-1">Enlace de pago (Wompi)<input id="ePay" type="url" maxlength="500"></label>
         </div>
         <div class="row-btns"><button class="b pri" type="submit">Guardar cambios</button></div>
         <div class="msg" id="evMsg"></div>
@@ -369,13 +368,6 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       <form id="skForm" style="display:flex;gap:8px;flex-wrap:wrap"><input class="search" id="skKey" type="text" minlength="6" maxlength="60" autocomplete="off" placeholder="Clave nueva (mínimo 6 caracteres)" required style="flex:1 1 240px"><button class="b pri" type="submit">Guardar clave</button><button class="b red" type="button" id="skOff">Quitar clave</button></form>
       <div class="row-btns"><a class="b" href="/vision/entregas/" target="_blank" rel="noopener">Abrir pantalla de voluntarios</a></div>
       <div class="msg" id="skMsg"></div>
-    </div>
-    <div class="card">
-      <h2>QR de pago</h2>
-      <p class="note">Imagen del QR bancario que se muestra en el paso de pago. Se guarda aparte, no en el código de la web.</p>
-      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img id="qrPrev" alt="" style="width:140px;height:auto;border:1px solid var(--g2);border-radius:8px" class="hidden">
-        <label class="b"><input type="file" id="qrFile" accept="image/png,image/jpeg" style="display:none">Subir imagen del QR</label></div>
-      <div class="msg" id="qrMsg"></div>
     </div>
   </section>
 </main>
@@ -914,7 +906,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     var t = cajaTotals();
     var row = function(k, v){ return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; };
     $('cjHave').textContent = signed(t.debe);
-    $('cjSum').innerHTML = row('Pagos aprobados por transferencia o Wompi', money(t.banco)) + row('Entradas', money(t.entradas)) +
+    $('cjSum').innerHTML = row('Pagos aprobados por banco', money(t.banco)) + row('Entradas', money(t.entradas)) +
       row('Menos diferencias', '−' + money(t.diferencias)) + row('Menos gastos pagados', '−' + money(t.gastos)) +
       row('<b>Presupuesto total de gastos</b>', money(t.presupuesto)) + row('Falta por pagar del presupuesto', money(t.pendiente)) +
       row('<b>Quedaría después de pagar todo</b>', '<b>' + signed(t.debe - t.pendiente) + '</b>') + row('Efectivo de la puerta (aparte)', money(t.efectivo));
@@ -954,7 +946,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   });
   $('cjCsv').addEventListener('click', function(){
     var t = cajaTotals(), safe = function(v){ v = String(v==null?'':v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
-    var rows = [['Tipo','Concepto','Presupuestado','Valor','Anotó']].concat([['Ingreso','Pagos aprobados por transferencia o Wompi','',t.banco,'']])
+    var rows = [['Tipo','Concepto','Presupuestado','Valor','Anotó']].concat([['Ingreso','Pagos aprobados por banco','',t.banco,'']])
       .concat(t.items.map(function(x){ return [CJ[x.type], x.concept, x.type === 'gasto' ? x.budget : '', x.amount, x.by]; })).concat([['Total','Debe haber en el bolsillo','',t.debe,'']]);
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(function(r){ return r.map(safe).join(','); }).join('\r\n')], {type:'text/csv;charset=utf-8'})); a.download = 'vision-' + E.id + '-caja.csv'; a.click();
   });
@@ -1039,16 +1031,15 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     if (document.activeElement && $('evForm').contains(document.activeElement)) return;
     var close = E.closeAt ? new Date(new Date(E.closeAt).getTime() - 5*3600000).toISOString().slice(0,16) : '';
     var map = {eDate:E.date, eTime:E.time, eEnd:E.endTime, eVenue:E.venue, eCity:E.city, eAddr:E.address, eMaps:E.mapsUrl, eTag:E.tagline, eIncl:E.includes, eRefund:E.refundText, eHigh:E.highlights, eTheme:E.theme, eAdult:E.prices.adult, eChild:E.prices.child,
-      eClose:close, eMax:E.maxGroup, eCap:E.capacity, eHold:E.holdMinutes, eCorr:E.correctionHours, eStatus:E.status, ePay:E.paymentUrl};
+      eClose:close, eMax:E.maxGroup, eCap:E.capacity, eHold:E.holdMinutes, eCorr:E.correctionHours, eStatus:E.status};
     Object.keys(map).forEach(function(k){ $(k).value = map[k] == null ? '' : map[k]; });
     $('skState').textContent = E.hasStaffKey ? 'Hay una clave activa. Por seguridad no se muestra: si la olvidan, guarda una nueva.' : 'Todavía no hay clave: la pantalla de voluntarios está cerrada.';
-    if (E.hasQr) { $('qrPrev').src = API + '/qr?v=' + Date.now(); $('qrPrev').classList.remove('hidden'); }
   }
   $('evForm').addEventListener('submit', function(e){
     e.preventDefault(); var m = $('evMsg');
     var b = {date:$('eDate').value, time:$('eTime').value, endTime:$('eEnd').value, venue:$('eVenue').value, city:$('eCity').value, address:$('eAddr').value, mapsUrl:$('eMaps').value,
       tagline:$('eTag').value, includes:$('eIncl').value, refundText:$('eRefund').value, highlights:$('eHigh').value, theme:$('eTheme').value, priceAdult:$('eAdult').value, priceChild:$('eChild').value, closeAt:$('eClose').value, maxGroup:$('eMax').value,
-      capacity:$('eCap').value, holdMinutes:$('eHold').value, correctionHours:$('eCorr').value, status:$('eStatus').value, paymentUrl:$('ePay').value};
+      capacity:$('eCap').value, holdMinutes:$('eHold').value, correctionHours:$('eCorr').value, status:$('eStatus').value};
     api('/admin/edition', {method:'POST', body:b}).then(function(r){
       m.className = 'msg show ' + (r.ok ? 'good' : 'bad'); m.textContent = r.ok ? 'Guardado. El formulario ya muestra estos datos.' : r.message;
       if (r.ok) { document.activeElement.blur(); reload(); }
@@ -1063,13 +1054,6 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   }
   $('skForm').addEventListener('submit', function(e){ e.preventDefault(); saveStaffKey($('skKey').value.trim()); });
   $('skOff').addEventListener('click', function(){ if (confirm('¿Quitar la clave? Los voluntarios dejarán de poder entrar.')) saveStaffKey(''); });
-  $('qrFile').addEventListener('change', function(){
-    var f = this.files[0], m = $('qrMsg'); if (!f) return;
-    api('/admin/qr', {method:'POST', raw: f}).then(function(r){
-      m.className = 'msg show ' + (r.ok ? 'good' : 'bad'); m.textContent = r.ok ? 'QR guardado. Ya aparece en el paso de pago.' : r.message;
-      if (r.ok) reload();
-    });
-  });
 })();
 </script>
 <script src="/assets/vision/nav.js?v=5"></script>

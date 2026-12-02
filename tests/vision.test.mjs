@@ -68,7 +68,7 @@ test('2 adultos y 2 niños: total calculado en el servidor = $220.000 y nombres 
   const r = await fam(1, { adults: [{ firstName: 'adulto', lastName: 'uno' }, { firstName: 'ADULTO', lastName: 'DOS' }] });
   assert.equal(r.ok, true, r.message);
   assert.equal(r.expected, 2 * 75000 + 2 * 40000);
-  assert.ok(r.paymentUrl.startsWith('https://'));
+  assert.ok(!('paymentUrl' in r));
   g1 = r.token;
   const v = await call('/g/' + g1);
   assert.equal(v.status, 'reservado');
