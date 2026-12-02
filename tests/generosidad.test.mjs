@@ -1,0 +1,54 @@
+// Pruebas de GENEROSIDAD con almacenamiento simulado. Ejecutar: node --test tests/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+const data = new Map();
+globalThis.__generosidadTestStore = {
+  async set(k, buf, { metadata } = {}) { data.set(k, { data: buf, metadata }); },
+  async setJSON(k, v) { data.set(k, { data: JSON.stringify(v) }); },
+  async getWithMetadata(k, { type } = {}) {
+    const v = data.get(k);
+    return v ? { data: type === 'json' ? JSON.parse(v.data) : v.data, metadata: v.metadata || {} } : null;
+  },
+  async list({ prefix }) { return { blobs: [...data.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }; },
+};
+process.env.VISION_ADMIN_KEY = 'clave-de-prueba';
+const { default: handler } = await import('../netlify/functions/generosidad.mjs');
+
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
+const send = (fields, bytes = png) => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries(fields)) f.set(k, v);
+  if (bytes) f.set('archivo', new Blob([bytes]), 'comprobante.png');
+  return handler(new Request('http://x/api/generosidad', { method: 'POST', body: f }));
+};
+const admin = (path, init = {}, key = 'clave-de-prueba') =>
+  handler(new Request('http://x/api/generosidad/admin' + path, { ...init, headers: { 'x-admin-key': key } }));
+
+test('rechaza envíos incompletos o con archivo no permitido', async () => {
+  assert.equal((await send({ valor: '' })).status, 400);
+  assert.equal((await send({ valor: '$50.000' }, null)).status, 400);
+  assert.equal((await send({ valor: '$50.000' }, new TextEncoder().encode('<html>'))).status, 400);
+  assert.equal(data.size, 0);
+});
+
+test('guarda el comprobante y solo el panel con clave lo ve', async () => {
+  assert.equal((await send({ valor: '$50.000', nombre: 'Prueba <b>' })).status, 200);
+  assert.equal((await admin('', {}, 'mala')).status, 401);
+  const { items } = await (await admin('')).json();
+  assert.equal(items.length, 1);
+  assert.equal(items[0].amount, 50000);
+  assert.equal(items[0].name, 'Prueba b');
+  const file = await admin('/file/' + items[0].id);
+  assert.equal(file.headers.get('content-type'), 'image/png');
+  assert.equal((await admin('/file/' + items[0].id, {}, '')).status, 401);
+  const r = await (await admin('/' + items[0].id, { method: 'POST', body: JSON.stringify({ status: 'revisado', amount: '60000' }) })).json();
+  assert.equal(r.item.status, 'revisado');
+  assert.equal(r.item.amount, 60000);
+});
+
+test('el campo trampa no guarda nada', async () => {
+  const before = data.size;
+  assert.equal((await send({ valor: '50000', web: 'spam' })).status, 200);
+  assert.equal(data.size, before);
+});

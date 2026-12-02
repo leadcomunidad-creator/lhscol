@@ -465,6 +465,7 @@ async function uploadProof(req, t) {
     g.proofs.push({ n, type, size: buf.byteLength, sha, at: nowIso(), ...(dupProof ? { duplicate: true } : {}) });
     g.status = 'revision';
     g.holdUntil = null;
+    delete g.verifAt; // comprobante nuevo: se puede avisar otra vez
     return { value: e, result: { e, g, n } };
   });
   await store().set(proofKey(ref.editionId, ref.groupId, res.n), buf, { metadata: { type, sha } });
@@ -674,7 +675,7 @@ async function adminFlags(req) {
   const g = await mutate(editionKey(idx.currentId), (e) => {
     const g = e?.groups.find((x) => x.id === gid);
     if (!g) throw new HttpError(404, 'not_found', 'Inscripción no encontrada.');
-    for (const k of ['sentAt', 'remindedAt', 'hoyAt', 'rejectSentAt', 'payAskedAt', 'colorAt']) if (k in b) g[k] = b[k] ? nowIso() : null;
+    for (const k of ['sentAt', 'remindedAt', 'hoyAt', 'rejectSentAt', 'payAskedAt', 'colorAt', 'verifAt']) if (k in b) g[k] = b[k] ? nowIso() : null;
     // El mensaje de las boletas ya dice el color: no hace falta avisarlo aparte.
     if (b.sentAt) g.colorAt = g.sentAt;
     return { value: e, result: g };

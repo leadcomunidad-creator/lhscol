@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de Generosidad · LHSCOL</title>
+<link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0A0A0A;--crema:#EDE9DE;--oro:#C8B273;--sombra:0 0 18px 3px rgba(0,0,0,.55)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--negro);color:var(--crema);font:400 15px/1.45 'DM Sans',system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+h1{font:600 28px 'Playfair Display',serif;color:#fff;text-align:center}
+input,select{height:46px;border-radius:12px;border:1px solid #6b6b6b;background:#161616;color:#fff;padding:0 12px;font:inherit;width:100%;color-scheme:dark}
+button{font:700 15px 'DM Sans',sans-serif;border:0;border-radius:12px;min-height:46px;padding:0 16px;background:var(--oro);color:var(--negro);cursor:pointer}
+button.sec{background:#262626;color:#fff}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#B4B4B4}
+form,#app{display:flex;flex-direction:column;gap:12px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.total{background:var(--oro);color:var(--negro);border-radius:20px;padding:18px;text-align:center;box-shadow:var(--sombra)}
+.total b{display:block;font-size:34px}
+.item{background:#161616;border-radius:18px;padding:14px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:10px}
+.item header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item header b{font-size:22px;color:#fff}
+.chip{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:99px;padding:4px 10px;background:#3a2f10;color:#f1dc9a}
+.chip.revisado{background:#123a22;color:#a5e5bd}
+.chip.anulado{background:#3a1414;color:#ffb4ab}
+.msg{color:#ffb4ab;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <h1>Generosidad</h1>
+  <form id="login">
+    <label>Contraseña del panel<input type="password" id="key" autocomplete="current-password"></label>
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="msg" id="msg" role="alert" hidden></p>
+  <div id="app" hidden>
+    <div class="dos">
+      <label>Mes<input type="month" id="mes"></label>
+      <label>Ver<select id="ver"><option value="">Todos</option><option value="nuevo">Por revisar</option><option value="revisado">Revisados</option><option value="anulado">Anulados</option></select></label>
+    </div>
+    <div class="total"><span id="resumen"></span><b id="total"></b></div>
+    <div class="dos"><button class="sec" id="recargar" type="button">Actualizar</button><button class="sec" id="csv" type="button">Descargar lista</button></div>
+    <div id="lista" style="display:flex;flex-direction:column;gap:14px"></div>
+    <button class="sec" id="salir" type="button">Salir</button>
+  </div>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var API = '/api/generosidad/admin', key = '', items = [];
+  try { key = sessionStorage.getItem('genKey') || ''; } catch(e){}
+  var cop = function(n){ return '$' + n.toLocaleString('es-CO'); };
+  var local = function(at){ return new Date(at).toLocaleString('sv-SE', {timeZone:'America/Bogota'}); };
+  var names = {nuevo:'Por revisar', revisado:'Revisado', anulado:'Anulado'};
+  function error(t){ $('msg').textContent = t || ''; $('msg').hidden = !t; }
+  function call(path, opts){
+    opts = opts || {}; opts.headers = {'x-admin-key': key, 'content-type':'application/json'};
+    return fetch(API + path, opts);
+  }
+  function load(){
+    error('');
+    return call('').then(function(r){ return r.json(); }).then(function(r){
+      if (!r.ok) { error(r.message); $('app').hidden = true; $('login').hidden = false; return; }
+      items = r.items;
+      try { sessionStorage.setItem('genKey', key); } catch(e){}
+      $('login').hidden = true; $('app').hidden = false; paint();
+    }).catch(function(){ error('Sin conexión. Intenta de nuevo.'); });
+  }
+  function shown(){
+    var m = $('mes').value, s = $('ver').value;
+    return items.filter(function(i){ return (!m || local(i.at).slice(0,7) === m) && (!s || i.status === s); });
+  }
+  function el(tag, props, kids){
+    var e = document.createElement(tag);
+    Object.assign(e, props || {});
+    (kids || []).forEach(function(k){ e.append(k); });
+    return e;
+  }
+  function save(id, data){
+    error('');
+    call('/' + id, {method:'POST', body:JSON.stringify(data)}).then(function(r){ return r.json(); }).then(function(r){
+      if (!r.ok) return error(r.message);
+      items = items.map(function(i){ return i.id === id ? r.item : i; }); paint();
+    }).catch(function(){ error('Sin conexión. No se guardó.'); });
+  }
+  function view(id){
+    var w = window.open('', '_blank');
+    call('/file/' + id).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+      var url = URL.createObjectURL(b);
+      if (w) w.location = url; else location.href = url;
+    }).catch(function(){ if (w) w.close(); error('No se pudo abrir el comprobante.'); });
+  }
+  function card(i){
+    var name = el('input', {value:i.name, maxLength:80});
+    var amount = el('input', {value:i.amount, inputMode:'numeric'});
+    var ver = el('button', {type:'button', textContent:'Ver comprobante', onclick:function(){ view(i.id); }});
+    var ok = el('button', {type:'button', className:'sec', textContent:i.status === 'revisado' ? 'Volver a por revisar' : 'Marcar revisado', onclick:function(){ save(i.id, {status:i.status === 'revisado' ? 'nuevo' : 'revisado'}); }});
+    var guardar = el('button', {type:'button', className:'sec', textContent:'Guardar cambios', onclick:function(){ save(i.id, {name:name.value, amount:amount.value}); }});
+    var anular = el('button', {type:'button', className:'sec', textContent:i.status === 'anulado' ? 'Recuperar' : 'Anular', onclick:function(){ save(i.id, {status:i.status === 'anulado' ? 'nuevo' : 'anulado'}); }});
+    return el('article', {className:'item'}, [
+      el('header', {}, [el('b', {textContent:cop(i.amount)}), el('span', {className:'chip ' + i.status, textContent:names[i.status]})]),
+      el('div', {textContent:(i.name || 'Sin nombre') + ' · ' + local(i.at).slice(0,16)}),
+      el('div', {className:'dos'}, [ver, ok]),
+      el('div', {className:'dos'}, [el('label', {}, ['Nombre', name]), el('label', {}, ['Valor', amount])]),
+      el('div', {className:'dos'}, [guardar, anular])
+    ]);
+  }
+  function paint(){
+    var list = shown(), good = list.filter(function(i){ return i.status !== 'anulado'; });
+    $('resumen').textContent = good.length + (good.length === 1 ? ' aporte' : ' aportes');
+    $('total').textContent = cop(good.reduce(function(s,i){ return s + i.amount; }, 0));
+    $('lista').replaceChildren.apply($('lista'), list.length ? list.map(card) : [el('p', {textContent:'No hay comprobantes para mostrar.'})]);
+  }
+  $('login').addEventListener('submit', function(e){ e.preventDefault(); key = $('key').value; load(); });
+  $('mes').addEventListener('change', paint);
+  $('ver').addEventListener('change', paint);
+  $('recargar').addEventListener('click', load);
+  $('salir').addEventListener('click', function(){ try { sessionStorage.removeItem('genKey'); } catch(e){} location.reload(); });
+  $('csv').addEventListener('click', function(){
+    var q = function(v){ v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var rows = [['Fecha','Nombre','Valor','Estado']].concat(shown().map(function(i){ return [local(i.at).slice(0,16), i.name, i.amount, names[i.status]]; }));
+    var a = el('a', {href:URL.createObjectURL(new Blob(['﻿' + rows.map(function(r){ return r.map(q).join(';'); }).join('\n')], {type:'text/csv'})), download:'generosidad.csv'});
+    document.body.append(a); a.click(); a.remove();
+  });
+  if (key) load();
+})();
+</script>
+</body>
+</html>
