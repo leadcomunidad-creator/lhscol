@@ -82,6 +82,8 @@ input:focus,select:focus{border-color:var(--azul);outline:none;box-shadow:0 0 0 
 .chk input::after{content:'';width:10px;height:6px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0);transition:transform .15s;margin-top:-2px}
 .chk input:checked{background:var(--azul)}.chk input:checked::after{transform:rotate(-45deg) scale(1)}
 .msg{color:var(--err);font-size:15px;min-height:1.3em;margin-top:.5rem}
+.pay{border:1px solid var(--g2);border-radius:12px;padding:.9rem 1rem;margin-bottom:.7rem}
+.pay b{display:block;font-size:1.45rem;letter-spacing:.03em;user-select:all}
 .qr{background:#fff;border-radius:10px;padding:10px;margin:1rem 0 1.4rem;box-shadow:0 0 0 1px rgba(14,25,88,.45),0 14px 30px rgba(14,25,88,.12)}
 .qr img{display:block;width:100%;height:auto}
 .drop{position:relative;display:block;border:1px dashed var(--azul);border-radius:6px;padding:1.4rem 1rem;text-align:center;color:var(--soft);cursor:pointer;transition:background .2s}
@@ -209,9 +211,12 @@ body.negro .badge{background:#1d1d1d}
   <div class="big" id="t4"></div>
   <p class="note" id="pHold"></p>
   <p class="note" id="refund" style="margin-top:-.8rem"></p>
-  <a class="btn" id="payLink" href="#" target="_blank" rel="noopener">Pagar con enlace de pago</a>
-  <div id="qrWrap" class="hidden"><p class="note" style="margin-top:1.4rem">O escanea este código QR desde tu app bancaria:</p>
-    <div class="qr"><img id="qrImg" alt="Código QR de pago de LHSCOL" loading="lazy"></div></div>
+  <p class="note">Paga desde la app de tu banco con una de estas tres opciones.</p>
+  <div class="pay"><span class="hint">1. Llave (Bre-B)</span><b>0065346082</b><button class="link" type="button" data-copy="0065346082">Copiar llave</button></div>
+  <div class="pay"><span class="hint">2. Cuenta de ahorros Bancolombia</span><b>62300002793</b><button class="link" type="button" data-copy="62300002793">Copiar número</button></div>
+  <div class="pay"><span class="hint">3. Código QR</span>
+    <div class="qr"><img src="/assets/pagos/qr-lhscol.png" alt="Código QR de pago de LHSCOL" width="873" height="873" loading="lazy"></div>
+    <a class="link" href="/assets/pagos/qr-lhscol.png" download="QR-LHSCOL.png">Guardar el QR en el celular</a></div>
   <h2 style="font-size:1.5rem;margin-top:1.6rem">Adjunta tu comprobante</h2>
   <p class="hint" style="margin-bottom:.8rem">Una captura o foto del pago, en JPG, PNG o PDF de hasta 5 MB.</p>
   <label class="drop"><input type="file" id="file" accept="image/jpeg,image/png,application/pdf"><span id="fname">Toca para elegir una foto o un PDF</span></label>
@@ -408,12 +413,17 @@ body.negro .badge{background:#1d1d1d}
     }).catch(function(){ btn.disabled = false; m.textContent = 'Sin conexión. Intenta de nuevo.'; });
   });
 
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var label = b.textContent;
+    b.addEventListener('click', function(){
+      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){ b.textContent = 'Copiado'; }, function(){ b.textContent = 'Mantén presionado el número'; })
+        .then(function(){ setTimeout(function(){ b.textContent = label; }, 2500); });
+    });
+  });
+
   // ── Paso 4: pago y comprobante
   function showPay(g){
     $('#t4').textContent = cop(g.expected);
-    $('#payLink').href = g.paymentUrl || '#'; $('#payLink').classList.toggle('hidden', !g.paymentUrl);
-    $('#qrWrap').classList.toggle('hidden', !g.hasQr);
-    if (g.hasQr && !$('#qrImg').src) $('#qrImg').src = API + '/qr';
     var rej = g.status === 'rechazado' || g.status === 'incompleto';
     $('#pBadge').classList.toggle('hidden', !rej && g.status !== 'vencido');
     $('#pBadge').textContent = g.status === 'vencido' ? 'Reserva vencida' : g.status === 'incompleto' ? 'Pago incompleto' : 'Comprobante rechazado';

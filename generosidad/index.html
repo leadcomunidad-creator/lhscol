@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generosidad · LHSCOL</title>
+<meta name="description" content="Tu generosidad hace esto posible. Llave, cuenta Bancolombia y código QR.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0A0A0A;color:#fff;font:400 16px/1.5 'DM Sans',system-ui,sans-serif;padding:24px 16px 48px}
+main{max-width:420px;margin:0 auto;text-align:center}
+.logo{width:76px;height:auto}
+h1{font:400 2.1rem/1.15 'Playfair Display',serif;margin:14px 0 8px}
+h1 em{color:#C8B273}
+.sub{color:#cfcfca;margin-bottom:22px}
+.caja{background:#161616;border:1px solid rgba(200,178,115,.35);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.caja span{display:block;color:#cfcfca;font-size:15px}
+.caja b{display:block;font-size:1.7rem;letter-spacing:.03em;margin:4px 0 12px;user-select:all}
+.btn{display:block;width:100%;border:0;border-radius:10px;background:#C8B273;color:#0A0A0A;font:600 1rem 'DM Sans',sans-serif;padding:13px;cursor:pointer;text-decoration:none}
+.caja img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;margin:12px 0}
+.volver{display:inline-block;margin-top:14px;color:#C8B273}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/assets/vision/logo-lhscol-dorado.png" alt="LHSCOL Comunidad" width="96" height="96">
+  <h1>Tu generosidad <em>hace esto posible</em></h1>
+  <p class="sub">Elige cómo dar desde la app de tu banco.</p>
+  <div class="caja"><span>Llave (Bre-B)</span><b>0065346082</b><button class="btn" type="button" data-copy="0065346082">Copiar llave</button></div>
+  <div class="caja"><span>Cuenta de ahorros Bancolombia</span><b>62300002793</b><button class="btn" type="button" data-copy="62300002793">Copiar número</button></div>
+  <div class="caja"><span>Código QR</span><img src="/assets/pagos/qr-lhscol.png" alt="Código QR para dar a LHSCOL" width="873" height="873">
+    <a class="btn" href="/assets/pagos/qr-lhscol.png" download="QR-LHSCOL.png">Guardar el QR</a></div>
+  <a class="volver" href="/">Volver a la página principal</a>
+</main>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var label = b.textContent;
+    b.addEventListener('click', function(){
+      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){ b.textContent = 'Copiado'; }, function(){ b.textContent = 'Mantén presionado el número'; })
+        .then(function(){ setTimeout(function(){ b.textContent = label; }, 2500); });
+    });
+  });
+</script>
+</body>
+</html>
