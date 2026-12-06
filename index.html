@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/favicon-lhscol.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -533,15 +533,22 @@ footer{background:var(--negro);border-top:1px solid rgba(200,178,115,.09);paddin
 .staff-hero{--ev:#FF7A1A;--ev-txt:#0A0A0A}
 @media(max-width:600px){.ev-hero{padding:0 1.25rem;top:47%}.ev-hero h2{font-size:clamp(2.6rem,12vw,3.6rem)}.ev-new{font-size:10px;letter-spacing:.12em;padding:.5rem .8rem}.ev-new b{font-size:15px}.ev-meta{font-size:.72rem;letter-spacing:.12em}.ev-logo{width:84px;margin-bottom:1rem}}
 /* ── VISIÓN 2027 EN EL HERO (negro y dorado) ── */
-.hero-slide-vision{background:radial-gradient(110% 70% at 80% 10%,rgba(200,178,115,.22),transparent 60%),linear-gradient(180deg,rgba(10,10,10,.42),rgba(10,10,10,.72)),url('assets/vision/hero-vision.jpg') center 40%/cover no-repeat,#0A0A0A}
+.hero-slide-vision{background:linear-gradient(180deg,rgba(27,33,69,.62),rgba(27,33,69,.86)),url('assets/vision/hero-vision.jpg') center 40%/cover no-repeat,#1B2145}
 #hero[data-panel="vision"] .hero-content{visibility:hidden}
 #hero[data-panel="vision"] .vision-hero{visibility:visible;opacity:1}
-.vision-hero{--ev:#C8B273;--ev-txt:#0A0A0A}
-.vision-hero .vision-wm{display:block;width:min(440px,78vw);height:auto;margin:0 auto 1.4rem}
+.vision-hero{--ev:#FF7F57;--ev-txt:#1B2145}
+.vision-hero .ev-eyebrow{color:#6CC0C4}
+.vision-hero h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em;color:#F2EDE4}
+.vision-hero h2 em{font-style:normal;color:#E6B24C}
+.vision-hero .ev-new b{font-family:inherit;font-style:normal;font-weight:700;font-size:inherit;letter-spacing:inherit;text-transform:inherit}
+.vision-hero .btn-ev{border-radius:99px}
+.vbeat{display:block;width:min(360px,70vw);height:auto;margin:.9rem auto 0;overflow:visible}.vbeat path{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.vision-name{font:800 clamp(3.4rem,9vw,6rem)/.84 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;text-transform:uppercase;color:#F2EDE4}.vision-name b{display:block;font-size:.62em;font-weight:800}
+.vision-hero .vision-wm{display:block;margin:0 auto 1.4rem}
 .vision-hero h2{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.05}
 .vision-hero h2 .vl{display:block;white-space:nowrap}
 @media(max-width:600px){.vision-hero h2{font-size:clamp(1.5rem,7.4vw,2.3rem)}}
-.vision-hero .ev-new{background:transparent;color:var(--ev);border:1px solid rgba(200,178,115,.6)}
+.vision-hero .ev-new{background:transparent;color:#F2EDE4;border:1px solid rgba(242,237,228,.5);border-radius:99px}
 /* ── NOCHE BLANCA EN EL HERO (blanco y rojo) ── */
 .hero-slide-blanca{background:linear-gradient(180deg,rgba(120,8,22,0),rgba(140,10,24,.22) 52%,rgba(165,12,28,.88) 90%),url('assets/blanca/hero.jpg') center 35%/cover no-repeat,#B4101F}
 #hero[data-panel="blanca"] .hero-content{visibility:hidden}
@@ -688,7 +695,7 @@ footer{background:var(--negro);border-top:1px solid rgba(200,178,115,.09);paddin
     </div>
   </div>
   <div class="ev-hero vision-hero" data-expira="2026-12-20T00:00:00-05:00">
-    <img class="vision-wm" src="/assets/vision/wordmark-dorado.png" alt="Visión 2027" width="1000" height="232">
+    <div class="vision-wm" role="img" aria-label="Visión 2027"><div class="vision-name">Visión<b>2027</b></div><svg class="vbeat" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg></div>
     <div class="ev-eyebrow">Experiencia de fin de año · LHSCOL</div>
     <h2><span class="vl">Celebramos lo <em>vivido</em>.</span> <span class="vl">Descubrimos lo que <em>viene</em>.</span></h2>
     <div class="ev-new">Sábado 19 de diciembre en <b>Fundación Batuta</b></div>
@@ -990,7 +997,7 @@ footer{background:var(--negro);border-top:1px solid rgba(200,178,115,.09);paddin
         <a href="https://www.google.com/maps/search/?api=1&query=Auditorio+Fundaci%C3%B3n+Batuta+Manizales" target="_blank" rel="noopener noreferrer" class="btn-outline-gold" style="align-self:flex-start">Cómo llegar</a>
       </div>
       <div class="evento-card reveal d1" id="visionCard" data-expira="2026-12-20T00:00:00-05:00">
-        <div class="evento-icon-wrap"><img src="/assets/vision/wordmark-dorado.png" alt="" width="104" height="24" style="display:block;width:104px;height:auto"></div>
+        <div class="evento-icon-wrap" style="font:800 22px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;text-transform:uppercase;color:#F2EDE4" aria-hidden="true">Visión 2027</div>
         <h3>Visión 2027 — Experiencia de fin de año</h3>
         <div>
           <span class="evento-nuevo">Inscripciones abiertas</span>
