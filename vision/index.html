@@ -10,7 +10,7 @@ document.documentElement.className = 'js';
 </script>
 <title>Visión 2027 · LHSCOL</title>
 <meta name="description" content="Visión 2027: la experiencia de fin de año de LHSCOL. Sábado 19 de diciembre, Auditorio Fundación Batuta, Manizales. Inscríbete aquí.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#1B2145">
 <link rel="canonical" href="https://lhscolweb.netlify.app/vision/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LHSCOL">
@@ -18,8 +18,8 @@ document.documentElement.className = 'js';
 <meta property="og:url" content="https://lhscolweb.netlify.app/vision/">
 <meta property="og:title" content="Visión 2027 · Inscríbete">
 <meta property="og:description" content="Celebramos lo vivido. Descubrimos lo que viene. Sábado 19 de diciembre · Auditorio Fundación Batuta, Manizales.">
-<meta property="og:image" content="https://lhscolweb.netlify.app/assets/vision/og-vision.jpg">
-<meta property="og:image:secure_url" content="https://lhscolweb.netlify.app/assets/vision/og-vision.jpg">
+<meta property="og:image" content="https://lhscolweb.netlify.app/assets/vision/og-vision-2027.jpg">
+<meta property="og:image:secure_url" content="https://lhscolweb.netlify.app/assets/vision/og-vision-2027.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,104 +28,130 @@ document.documentElement.className = 'js';
 <link rel="icon" type="image/png" href="/assets/vision/logo-lhscol-azul.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=DM+Sans:wght@400;500;700&family=Jost:wght@500&family=Playfair+Display:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--oro:#C8B273;--soft:#E0D3A9;--crema:#F3EEE2;--negro:#0A0A0A;--g1:#141414;--g2:#242424;--tx:#B9B5AA}
+/* Visión 2027 con el estilo de la temporada: azul noche, color en acentos, la línea del latido y marcas de agua tenues.
+   Sin logo, símbolo ni palabras del nombre de la temporada (se revela el 19 de diciembre). */
+:root{--navy:#1B2145;--deep:#141834;--deep2:#20275200;--crema:#F2EDE4;--tx:#C9C7D6;--line:rgba(242,237,228,.14);
+  --lila:#97A4E6;--turq:#6CC0C4;--verde:#A3CC72;--oro:#E6B24C;--coral:#FF7F57;--acc:var(--coral)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--negro);color:var(--crema);font:400 17px/1.6 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--navy);color:var(--crema);font:300 17.5px/1.55 'Outfit',system-ui,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
-a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.w{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
-.eyebrow{font:500 12px/1.4 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
-h2{font:italic 400 clamp(36px,7vw,66px)/1.04 'Playfair Display',serif;color:#fff;margin:12px 0 18px}
-h2 em{font-style:normal;display:block;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;color:var(--oro);letter-spacing:-.02em;font-size:.78em;line-height:1}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.w{width:100%;max-width:1120px;margin:0 auto;padding:0 22px;position:relative}
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 12.5px/1.4 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--acc)}
+.eyebrow::before{content:'';width:28px;height:3px;border-radius:3px;background:var(--acc)}
+h2{font:800 clamp(44px,8.4vw,96px)/.88 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:var(--crema);margin:16px 0 20px}
+h2 em{font-style:normal;display:block;color:var(--acc)}
 .lead{font-size:clamp(18px,2.4vw,21px);color:var(--tx);max-width:620px}
-section{padding:clamp(70px,10vw,130px) 0 0}
-.btn{display:inline-block;border-radius:99px;padding:16px 30px;font-weight:700;font-size:16px;letter-spacing:.03em;text-decoration:none;transition:transform .2s,background .2s}
+section{position:relative;padding:clamp(80px,11vw,140px) 0 0}
+.btn{display:inline-block;border-radius:99px;padding:16px 30px;font:600 16px/1.2 'Outfit',sans-serif;letter-spacing:.01em;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
-.pri{background:var(--oro);color:var(--negro)}
-.sec{border:1px solid rgba(200,178,115,.6);color:var(--oro)}
+.pri{background:var(--coral);color:var(--navy);box-shadow:0 10px 30px rgba(255,127,87,.28)}
+.pri:hover{box-shadow:0 14px 36px rgba(255,127,87,.4)}
+.sec{border:1.5px solid rgba(242,237,228,.5);color:var(--crema)}
+.sec:hover{border-color:var(--crema)}
+
+/* La línea del latido */
+.beat{display:block;width:100%;height:auto;overflow:visible}
+.beat path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.js .draw path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.4s cubic-bezier(.6,.1,.2,1) .4s forwards}
+.js .draw path:nth-child(2){animation-delay:1.05s;animation-duration:.5s}
+.js .draw path:nth-child(3){animation-delay:1.2s;animation-duration:.5s}
+.js .draw path:nth-child(4){animation-delay:1.35s;animation-duration:.5s}
+.js .draw path:nth-child(5){animation-delay:1.5s;animation-duration:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
 
 header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.solid{background:rgba(10,10,10,.94);border-color:var(--g2)}
+header.solid{background:rgba(27,33,69,.95);border-color:var(--line);backdrop-filter:blur(10px)}
 header .w{display:flex;align-items:center;gap:14px;height:68px}
 header img{width:40px;height:40px}
-header nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px;font-weight:500}
+header nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:15px;font-weight:400}
 header nav a{text-decoration:none}
 header nav a.l{display:none}
+header nav a.l:hover{color:var(--coral)}
 header .btn{padding:10px 18px;font-size:14px}
-header .team{border:1px solid rgba(243,238,226,.35);border-radius:99px;padding:8px 15px;font-size:14px}
+header .team{border:1px solid rgba(242,237,228,.4);border-radius:99px;padding:8px 15px;font-size:14px}
 @media(min-width:820px){header nav a.l{display:inline}}
 
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero .ph{position:absolute;inset:0;background:url(/assets/vision/hero-vision.jpg) 50% 40%/cover no-repeat;animation:zoom 16s ease-out both}
+.hero .ph{position:absolute;inset:0;background:url(/assets/vision/hero-vision.jpg) 50% 40%/cover no-repeat;filter:grayscale(1) contrast(1.05);animation:zoom 16s ease-out both}
 @keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1.02)}}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,.15) 28%,rgba(10,10,10,.78) 62%,var(--negro) 98%)}
-.hero .w{position:relative;padding-bottom:44px;text-align:center}
-.hero h1 img{width:100%;max-width:760px;margin:0 auto;height:auto}
-.hero .lema{font:italic 400 clamp(22px,4.4vw,36px)/1.25 'Playfair Display',serif;color:#fff;margin-top:18px}
-.hero .meta{margin-top:12px;color:#d8d4ca;font-size:clamp(15px,2vw,18px)}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,33,69,.82) 0%,rgba(27,33,69,.35) 30%,rgba(27,33,69,.82) 60%,var(--navy) 97%);mix-blend-mode:normal}
+.hero .w{padding:96px 22px 44px;text-align:center}
+.hero .kick{font:500 12.5px/1.4 'Outfit',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--crema);opacity:.85;margin-bottom:14px}
+.hero h1{font:800 clamp(64px,min(24vw,19svh),232px)/.84 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;color:var(--crema);text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .y{font-size:.62em;letter-spacing:-.04em;margin-top:.04em}
+.hero .beat{max-width:min(760px,92%);margin:clamp(10px,2vw,20px) auto 0}
+.hero .lema{font:600 clamp(24px,4.4vw,40px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:#fff;margin-top:22px}
+.hero .lema b{font-weight:600;color:var(--oro)}
+.hero .meta{margin-top:12px;color:var(--tx);font-size:clamp(15px,2vw,18px)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
-.count{display:flex;justify-content:center;gap:clamp(16px,4vw,38px);margin-top:28px}
-.count b{display:block;font:italic 400 clamp(34px,7vw,54px)/1 'Playfair Display',serif;color:var(--oro);font-variant-numeric:tabular-nums}
-.count span{font:500 11px/1.6 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--tx)}
+.count{display:flex;justify-content:center;gap:clamp(18px,5vw,48px);margin-top:30px}
+.count b{display:block;font:800 clamp(40px,7.5vw,64px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:var(--crema);font-variant-numeric:tabular-nums}
+.count div:nth-child(1) b{color:var(--coral)}
+.count span{font:500 11px/1.8 'Outfit',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--tx)}
 
-.steps{display:grid;gap:14px;margin-top:34px;counter-reset:s}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{list-style:none;background:var(--g1);border:1px solid var(--g2);border-radius:20px;padding:26px}
-.steps li::before{counter-increment:s;content:counter(s);display:block;font:800 56px/1 'Archivo',sans-serif;font-stretch:125%;color:var(--oro)}
-.steps h3{font:italic 600 25px/1.2 'Playfair Display',serif;color:#fff;margin:12px 0 6px}
-.steps p{color:var(--tx);font-size:15.5px}
-
-details{border-top:1px solid var(--g2)}
-details:last-of-type{border-bottom:1px solid var(--g2)}
-summary{list-style:none;cursor:pointer;position:relative;padding:22px 44px 22px 0;font-weight:700;font-size:18px;color:#fff}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;position:relative;padding:22px 48px 22px 0;font:500 19px/1.35 'Outfit',sans-serif;color:#fff}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:6px;top:15px;font:400 30px/1 'DM Sans',sans-serif;color:var(--oro);transition:transform .2s}
+summary::after{content:'+';position:absolute;right:6px;top:14px;font:300 32px/1 'Outfit',sans-serif;color:var(--acc);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 22px;color:var(--tx);max-width:720px}
 
-.final{position:relative;margin-top:clamp(80px,11vw,140px);padding:clamp(90px,14vw,170px) 0;text-align:center;overflow:hidden}
-.final .ph{position:absolute;inset:0;background:url(/assets/vision/sitio/a-grupo.jpg) 50% 50%/cover no-repeat;opacity:.35}
-.final .ov{position:absolute;inset:0;background:linear-gradient(180deg,var(--negro),transparent 35%,transparent 65%,var(--negro))}
-.final .w{position:relative}
-.final h2{margin-bottom:28px}
+.final{position:relative;margin-top:clamp(80px,11vw,140px);padding:clamp(100px,15vw,180px) 0;text-align:center;overflow:hidden}
+.final .ph{position:absolute;inset:0;background:url(/assets/vision/sitio/a-grupo.jpg) 50% 50%/cover no-repeat;filter:grayscale(1);opacity:.3}
+.final .ov{position:absolute;inset:0;background:linear-gradient(180deg,var(--deep),rgba(27,33,69,.4) 35%,rgba(27,33,69,.4) 65%,var(--navy))}
+.final h2{margin-bottom:30px}
+.final .beat{max-width:520px;margin:0 auto 34px}
 
-footer{border-top:1px solid var(--g2);padding:40px 0 calc(46px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14.5px;color:#8d8a80}
-footer .s{font:italic 400 22px/1.4 'Playfair Display',serif;color:var(--soft);margin-bottom:18px}
+footer{border-top:1px solid var(--line);padding:40px 0 calc(46px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px;color:var(--tx)}
+footer .s{font:600 clamp(20px,3vw,26px)/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--crema);margin-bottom:18px}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px}
 footer a{color:var(--crema)}
-
+footer a:hover{color:var(--coral)}
 
 /* Cinta */
-.tape{position:relative;z-index:2;overflow:hidden;background:var(--oro);color:var(--negro);transform:rotate(-2deg) scale(1.04);margin:-18px 0 0;padding:14px 0}
+.tape{position:relative;z-index:2;overflow:hidden;background:var(--crema);color:var(--navy);transform:rotate(-2deg) scale(1.04);margin:-18px 0 0;padding:15px 0}
 .tape div{display:flex;width:max-content;animation:run 26s linear infinite}
-.tape span{font:800 clamp(24px,5vw,46px)/1 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;white-space:nowrap;padding-right:28px}
-.tape span i{font:italic 400 1em 'Playfair Display',serif;text-transform:none;padding:0 22px}
+.tape span{font:800 clamp(26px,5vw,48px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;white-space:nowrap;padding-right:28px;display:flex;align-items:center}
+.tape span i{display:inline-block;width:.34em;height:.34em;border-radius:50%;margin:0 .6em;background:var(--coral)}
+.tape span i:nth-of-type(2){background:var(--turq)}
 @keyframes run{to{transform:translateX(-50%)}}
 
+/* Marcas de agua tenues */
+.wm{position:absolute;pointer-events:none;user-select:none;z-index:0;color:rgba(242,237,228,.045);font:800 clamp(200px,40vw,520px)/.8 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;white-space:nowrap}
+.wm.beat path{stroke:rgba(242,237,228,.05)!important;stroke-width:14}
+section>.w,.final>.w{z-index:1}
+
 /* Manifiesto que se enciende al bajar */
-.say{padding:clamp(110px,18vw,220px) 0 clamp(60px,10vw,120px)}
-.say p{font:800 clamp(34px,7.4vw,92px)/1.06 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;color:#fff;margin-top:22px}
-.js .say p span{opacity:.13;transition:opacity .35s}
+.say{padding:clamp(120px,18vw,220px) 0 clamp(70px,10vw,120px);overflow:hidden}
+.say .wm{left:50%;top:50%;transform:translate(-50%,-50%);width:150%;max-width:none}
+.say p{font:800 clamp(40px,8vw,104px)/.9 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em;color:#fff;margin-top:24px}
+.js .say p span{opacity:.14;transition:opacity .35s}
 .js .say p span.on{opacity:1}
-.say p span.g{color:var(--oro);font-family:'Playfair Display',serif;font-style:italic;font-weight:400;text-transform:none;font-stretch:normal;letter-spacing:0}
+.say p span.g{color:var(--oro)}
 
 /* Capítulos a pantalla completa, uno sobre otro */
-.chap{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--negro);border-top:1px solid rgba(200,178,115,.45)}
-.chap .im{position:absolute;inset:0;background-position:50% 40%;background-size:cover}
-.chap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.1) 35%,rgba(10,10,10,.9) 88%)}
-.chap .w{position:relative;z-index:1;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
-.chap .num{font:italic 400 clamp(22px,3vw,30px) 'Playfair Display',serif;color:var(--oro)}
-.chap h3{font:800 clamp(48px,11.6vw,150px)/.9 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;color:#fff;margin:8px 0 14px}
-.chap p{font-size:clamp(18px,2.6vw,24px);max-width:560px;color:#ddd8cc}
-.chap.last h3{color:var(--oro);font-size:clamp(34px,10.2vw,160px)}
-.secret{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 20px}
-.secret b{display:block;width:min(560px,86vw);height:clamp(44px,8vw,84px);border-radius:8px;background:linear-gradient(100deg,#2a2415 20%,var(--oro) 40%,#fff3cf 50%,var(--oro) 60%,#2a2415 80%);background-size:260% 100%;animation:shine 3.4s linear infinite}
-@keyframes shine{from{background-position:120% 0}to{background-position:-60% 0}}
-.secret small{font:500 12px/1 'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.chap{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--navy);border-top:6px solid var(--c,var(--coral))}
+.chap .im{position:absolute;inset:0;background-position:50% 40%;background-size:cover;filter:grayscale(1)}
+.chap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,33,69,.55),rgba(27,33,69,.2) 35%,rgba(20,24,52,.94) 86%)}
+.chap .w{z-index:1;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.chap .num{display:flex;align-items:center;gap:12px;font:500 13px/1.4 'Outfit',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--c,var(--coral))}
+.chap .num::before{content:'';width:28px;height:3px;border-radius:3px;background:currentColor}
+.chap h3{font:800 clamp(60px,14vw,180px)/.84 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;color:var(--crema);margin:12px 0 16px}
+.chap p{font-size:clamp(18px,2.6vw,24px);max-width:560px;color:#E4E1EC}
+.chap.last h3{font-size:clamp(48px,11.5vw,170px)}
+.secret{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 22px}
+.secret b{position:relative;display:block;width:min(560px,86vw);height:clamp(48px,8vw,84px);border-radius:12px;overflow:hidden;background:rgba(242,237,228,.08);border:1px solid rgba(242,237,228,.18);backdrop-filter:blur(6px)}
+.secret b::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(242,237,228,.16) 0 14%,transparent 14% 18%);filter:blur(7px)}
+.secret b svg{position:absolute;left:0;top:50%;width:46%;transform:translateY(-50%);animation:sweep 3.6s linear infinite}
+@keyframes sweep{from{left:-46%}to{left:100%}}
+.secret small{font:500 12.5px/1.2 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--crema)}
 
 /* Tiras de fotos */
 .film{overflow:hidden;margin-top:44px}
@@ -133,30 +159,42 @@ footer a{color:var(--crema)}
 .film + .film{margin-top:10px}
 .film + .film div{animation-direction:reverse;animation-duration:70s}
 .film:hover div{animation-play-state:paused}
-.film img{height:clamp(210px,34vw,400px);width:auto;border-radius:14px}
+.film img{height:clamp(210px,34vw,400px);width:auto;border-radius:16px;filter:grayscale(1);transition:filter .4s}
+.film img:hover{filter:none}
+.cap{margin-top:16px;font-size:14px;color:var(--tx)}
 
 /* Colores */
-.colors{display:flex;height:clamp(340px,52vw,540px);margin-top:40px}
-.colors button{flex:1;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:22px 0;color:#12110f;font:800 clamp(18px,3.4vw,40px)/1 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;writing-mode:vertical-rl;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
+.colors{display:flex;height:clamp(340px,52vw,540px);margin-top:40px;border-radius:22px;overflow:hidden}
+.colors button{flex:1;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:22px 0;color:var(--navy);font:800 clamp(20px,3.6vw,44px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;writing-mode:vertical-rl;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
 .colors button[aria-pressed=true]{flex:3.4}
 @media (hover:hover){.colors button:hover{flex:3.4}}
 
 /* Pasos */
-.steps li{background:none;border:0;border-top:2px solid var(--oro);border-radius:0;padding:22px 0}
-.steps li::before{font-size:clamp(90px,13vw,160px);color:transparent;-webkit-text-stroke:2px var(--oro)}
+#inscripcion{background:var(--deep);padding-bottom:clamp(80px,11vw,130px);margin-top:clamp(80px,11vw,140px);overflow:hidden}
+#inscripcion .wm{right:-4%;top:6%}
+.steps{display:grid;gap:14px;margin-top:36px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:26px}}
+.steps li{list-style:none;border-top:3px solid var(--k);padding:22px 0}
+.steps li:nth-child(1){--k:var(--lila)}.steps li:nth-child(2){--k:var(--turq)}.steps li:nth-child(3){--k:var(--oro)}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font:800 clamp(96px,13vw,160px)/.86 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;color:var(--k)}
+.steps h3{font:800 clamp(26px,3vw,32px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:#fff;margin:14px 0 8px}
+.steps p{color:var(--tx);font-size:16px}
 
 /* Fecha gigante */
-.when{text-align:center}
-.when .big{font:800 clamp(100px,27vw,360px)/.86 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.05em;color:var(--oro);white-space:nowrap}
-.when h3{font:italic 400 clamp(28px,5vw,52px)/1.2 'Playfair Display',serif;color:#fff;margin-top:18px}
-.when p{color:var(--tx);margin-top:8px}
+.when{text-align:center;overflow:hidden}
+.when .wm{left:50%;top:58%;transform:translate(-50%,-50%);width:140%;max-width:none}
+.when .eyebrow{justify-content:center}
+.when .big{font:800 clamp(120px,30vw,400px)/.8 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:var(--crema);white-space:nowrap;margin-top:18px}
+.when .big i{font-style:normal;color:var(--turq)}
+.when h3{font:800 clamp(30px,5vw,56px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:#fff;margin-top:22px}
+.when p{color:var(--tx);margin-top:10px}
 .when .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 
 /* Botón fijo en el celular */
-.dock{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6);transform:translateY(160%);transition:transform .35s}
+.dock{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:19;text-align:center;box-shadow:0 14px 40px rgba(10,12,30,.6);transform:translateY(160%);transition:transform .35s}
 .dock.show{transform:none}.dock.show:hover{transform:translateY(-2px)}
 @media(min-width:820px){.dock{display:none}}
-@media (prefers-reduced-motion:reduce){.tape div,.film div,.secret b{animation:none}.film{overflow-x:auto}.chap{position:relative}.js .say p span{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tape div,.film div,.secret b svg{animation:none}.film{overflow-x:auto}.chap{position:relative}.js .say p span{opacity:1}.js .draw path{animation:none;stroke-dashoffset:0}}
 
 .js .r{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .js .r.in{opacity:1;transform:none}
@@ -182,8 +220,10 @@ footer a{color:var(--crema)}
 <div class="hero">
   <div class="ph"></div><div class="ov"></div>
   <div class="w">
-    <h1><img src="/assets/vision/wordmark-dorado.png" alt="Visión 2027" width="1000" height="232"></h1>
-    <p class="lema">Celebramos lo vivido. Descubrimos lo que viene.</p>
+    <p class="kick">La experiencia de fin de año de LHSCOL</p>
+    <h1 aria-label="Visión 2027"><span>Visión</span><span class="y">2027</span></h1>
+    <svg class="beat draw" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg>
+    <p class="lema">Celebramos lo vivido. <b>Descubrimos lo que viene.</b></p>
     <p class="meta" id="meta">Sábado 19 de diciembre · 6:00 p. m. · Auditorio Fundación Batuta, Manizales</p>
     <div class="cta">
       <a class="btn pri js-reg" href="/vision/inscripcion/">Quiero ir · Inscribirme</a>
@@ -195,10 +235,11 @@ footer a{color:var(--crema)}
   </div>
 </div>
 
-<div class="tape" aria-hidden="true"><div><span>Celebramos lo vivido<i>·</i>Descubrimos lo que viene<i>·</i></span><span>Celebramos lo vivido<i>·</i>Descubrimos lo que viene<i>·</i></span><span>Celebramos lo vivido<i>·</i>Descubrimos lo que viene<i>·</i></span><span>Celebramos lo vivido<i>·</i>Descubrimos lo que viene<i>·</i></span></div></div>
+<div class="tape" aria-hidden="true"><div><span>Celebramos lo vivido<i></i>Descubrimos lo que viene<i></i></span><span>Celebramos lo vivido<i></i>Descubrimos lo que viene<i></i></span><span>Celebramos lo vivido<i></i>Descubrimos lo que viene<i></i></span><span>Celebramos lo vivido<i></i>Descubrimos lo que viene<i></i></span></div></div>
 
 <main>
   <section class="say" aria-label="Un año se cierra y otro se abre. Vamos a vivirlo juntos.">
+    <svg class="beat wm" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg>
     <div class="w">
       <div class="eyebrow">La experiencia de fin de año de LHSCOL</div>
       <p id="say" aria-hidden="true"><span>Un</span> <span>año</span> <span>se</span> <span>cierra</span> <span>y</span> <span>otro</span> <span>se</span> <span>abre.</span> <span>Vamos</span> <span>a</span> <span>vivirlo</span> <span class="g">juntos.</span></p>
@@ -206,12 +247,12 @@ footer a{color:var(--crema)}
   </section>
 
   <div id="noche">
-    <article class="chap"><div class="im" style="background-image:url(/assets/vision/sitio/music.jpg);background-position:68% 30%" role="img" aria-label="Las voces de LHSCOL cantando en vivo"></div><div class="w"><div class="num">Primero · @lhscolmusic</div><h3>Music</h3><p>La banda de la casa en vivo. Para cantar, saltar y celebrar lo que vivimos.</p></div></article>
-    <article class="chap"><div class="im" style="background-image:url(/assets/vision/sitio/mensaje.jpg);background-position:84% 40%" role="img" aria-label="El mensaje en una noche de LHSCOL"></div><div class="w"><div class="num">Después · para ti</div><h3>Mensaje</h3><p>Palabras directas y prácticas para cerrar este año y empezar el siguiente con dirección.</p></div></article>
-    <article class="chap last"><div class="im" style="background-image:url(/assets/vision/sitio/a-luces.jpg)" role="img" aria-label="Celebración con luces en el escenario"></div><div class="w"><div class="num">El momento central</div><h3>Temporada 2027</h3><div class="secret"><b aria-hidden="true"></b><small>Su nombre se revela esa noche</small></div><p>No lo vamos a contar antes. Hay que estar ahí.</p></div></article>
+    <article class="chap" style="--c:var(--coral)"><div class="im" style="background-image:url(/assets/vision/sitio/music.jpg);background-position:68% 30%" role="img" aria-label="Las voces de LHSCOL cantando en vivo"></div><div class="w"><div class="num">Primero · @lhscolmusic</div><h3>Music</h3><p>La banda de la casa en vivo. Para cantar, saltar y celebrar lo que vivimos.</p></div></article>
+    <article class="chap" style="--c:var(--turq)"><div class="im" style="background-image:url(/assets/vision/sitio/mensaje.jpg);background-position:84% 40%" role="img" aria-label="El mensaje en una noche de LHSCOL"></div><div class="w"><div class="num">Después · para ti</div><h3>Mensaje</h3><p>Palabras directas y prácticas para cerrar este año y empezar el siguiente con dirección.</p></div></article>
+    <article class="chap last" style="--c:var(--oro)"><div class="im" style="background-image:url(/assets/vision/sitio/a-luces.jpg)" role="img" aria-label="Celebración con luces en el escenario"></div><div class="w"><div class="num">El momento central</div><h3>Temporada 2027</h3><div class="secret"><b aria-hidden="true"><svg class="beat" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg></b><small>Su nombre se revela esa noche</small></div><p>No lo vamos a contar antes. Hay que estar ahí.</p></div></article>
   </div>
 
-  <section aria-label="Fotos">
+  <section aria-label="Fotos" style="--acc:var(--turq)">
     <div class="w r">
       <div class="eyebrow">Así se vive en casa</div>
       <h2>Ven como <em>estás</em></h2>
@@ -222,10 +263,10 @@ footer a{color:var(--crema)}
     <div class="w"><p class="cap">Fotos del Aniversario #4 y de la experiencia campestre 2025.</p></div>
   </section>
 
-  <section id="color">
+  <section id="color" style="--acc:var(--lila)">
     <div class="w r">
       <div class="eyebrow">Código de vestuario</div>
-      <h2>Ponle tu color a la <em>noche</em></h2>
+      <h2>Ponle tu color a la <em style="color:var(--oro)">noche</em></h2>
       <p class="lead">En tu boleta viene un color sugerido. Úsalo en una prenda o accesorio, en ese tono o parecido. Es opcional.</p>
     </div>
     <div class="colors r" aria-label="Colores sugeridos">
@@ -233,7 +274,8 @@ footer a{color:var(--crema)}
     </div>
   </section>
 
-  <section id="inscripcion">
+  <section id="inscripcion" style="--acc:var(--coral)">
+    <div class="wm" aria-hidden="true">2027</div>
     <div class="w">
       <div class="r">
         <div class="eyebrow">Es fácil</div>
@@ -249,10 +291,11 @@ footer a{color:var(--crema)}
     </div>
   </section>
 
-  <section id="lugar" class="when">
+  <section id="lugar" class="when" style="--acc:var(--turq)">
+    <svg class="beat wm" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg>
     <div class="w r">
       <div class="eyebrow">Fecha y lugar</div>
-      <div class="big"><span id="dnum">19</span>.<span id="dmon">12</span></div>
+      <div class="big"><span id="dnum">19</span><i>.</i><span id="dmon">12</span></div>
       <h3 id="venue">Auditorio Fundación Batuta</h3>
       <p id="when">Sábado · 6:00 a 9:00 p. m. · Manizales, Caldas</p>
       <div class="cta">
@@ -262,7 +305,7 @@ footer a{color:var(--crema)}
     </div>
   </section>
 
-  <section id="preguntas">
+  <section id="preguntas" style="--acc:var(--verde)">
     <div class="w">
       <div class="r">
         <div class="eyebrow">Antes de venir</div>
@@ -283,6 +326,7 @@ footer a{color:var(--crema)}
   <div class="final">
     <div class="ph"></div><div class="ov"></div>
     <div class="w r">
+      <svg class="beat" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg>
       <h2>Nos vemos el <em id="fday">19 de diciembre</em></h2>
       <a class="btn pri js-reg" href="/vision/inscripcion/">Quiero ir · Inscribirme</a>
     </div>
