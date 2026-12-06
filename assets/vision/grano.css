@@ -1,0 +1,9 @@
+/* Grano de película de Visión 2027 (elegido por Juan el 05-12-2026: "muy fuerte", igual que en las piezas).
+   Se mezcla en modo superposición: el blanco y el negro puros no cambian (los códigos QR siguen limpios).
+   .grano necesita un contenedor con posición (relative o absolute). */
+.grano-pagina::after,.grano::after{content:"";pointer-events:none;background:url(/assets/vision/grano.png) 0 0/100px 100px repeat;mix-blend-mode:overlay;opacity:.8}
+.grano-pagina::after{position:fixed;inset:0;z-index:2147483000}
+.grano::after{position:absolute;inset:0;border-radius:inherit;z-index:3}
+/* Portada: la diapositiva de Visión está muy oscura; ahí la superposición no se ve, así que va un grano claro y oscuro encima. */
+#hero[data-panel="vision"] .hero-slider::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background:url(/assets/vision/grano-claro.png) 0 0/100px 100px repeat}
+@media print{.grano-pagina::after,.grano::after,#hero .hero-slider::after{display:none}}
