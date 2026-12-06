@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Visión 2027 · LHSCOL</title>
 <meta name="description" content="Visión 2027: la experiencia de fin de año de LHSCOL. Sábado 19 de diciembre, Auditorio Fundación Batuta, Manizales. Inscríbete aquí.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#1B2145">
 <link rel="canonical" href="https://lhscolweb.netlify.app/vision/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LHSCOL">
@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://lhscolweb.netlify.app/vision/">
 <meta property="og:title" content="Visión 2027 · Inscríbete">
 <meta property="og:description" content="Celebramos lo vivido. Descubrimos lo que viene. Sábado 19 de diciembre · Auditorio Fundación Batuta, Manizales.">
-<meta property="og:image" content="https://lhscolweb.netlify.app/assets/vision/og-vision.jpg">
-<meta property="og:image:secure_url" content="https://lhscolweb.netlify.app/assets/vision/og-vision.jpg">
+<meta property="og:image" content="https://lhscolweb.netlify.app/assets/vision/og-vision-2027.jpg">
+<meta property="og:image:secure_url" content="https://lhscolweb.netlify.app/assets/vision/og-vision-2027.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@300;400;500;600&family=Jost:wght@400;500&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400;1,900&display=swap" rel="stylesheet">
 <style>
 :root{--fondo:#fff;--g1:#F3F4F9;--g2:#D9DCEB;--g3:#6a7096;--azul:#0e1958;--soft:#3a4170;--texto:#4b5278;--err:#b3261e;--ok:#1d7a46;color-scheme:light;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit;margin:0}
@@ -139,16 +139,16 @@ footer a{color:var(--soft)}
 .night .hl{font:italic 400 1.6rem/1.25 'Playfair Display',serif;color:var(--azul);margin:.5rem 0 .4rem}
 .night .inc{font-size:15.5px;color:var(--azul)}
 /* Variante negro y dorado */
-body.negro{--fondo:#0A0A0A;--g1:#151515;--g2:#2a2a2a;--g3:#8d8a80;--azul:#C8B273;--soft:#E0D3A9;--texto:#bdbab0;--err:#f0a99b;--ok:#8fd3a8;color-scheme:dark;color:#EDE9DE}
-body.negro{background:radial-gradient(120% 55% at 88% 0,rgba(200,178,115,.12),transparent 60%),#0A0A0A;background-attachment:fixed}
-body.negro .btn{color:#0A0A0A}body.negro .btn.ghost{color:var(--azul);border-color:rgba(200,178,115,.4)}body.negro .btn.wa{color:#fff}
+body.negro{--fondo:#1B2145;--g1:#232A57;--g2:#363E72;--g3:#9AA0C4;--azul:#F2EDE4;--soft:#E4E1EC;--texto:#C9C7D6;--err:#FFB4A1;--ok:#A3CC72;--coral:#FF7F57;color-scheme:dark;color:#F2EDE4}
+body.negro{background:#1B2145;font-family:'Outfit',system-ui,sans-serif;font-weight:300}
+body.negro .btn{background:var(--coral);color:#1B2145;border-radius:99px;font-family:'Outfit',sans-serif}body.negro .btn.ghost{background:transparent;color:var(--azul);border-color:rgba(242,237,228,.45)}body.negro .btn.wa{color:#fff}
 body.negro .lead,body.negro .venue,body.negro .seal,body.negro ul.ppl li,body.negro .night .inc,body.negro .date div span:not(:first-child),body.negro label,body.negro .chk{color:#EDE9DE}
-body.negro .tix,body.negro .box{background:linear-gradient(160deg,#161616,#0d0d0d);border-color:rgba(200,178,115,.3)}
-body.negro .seal,body.negro .night{border-color:rgba(200,178,115,.3)}body.negro .tk+.tk{border-left-color:rgba(200,178,115,.4)}
+body.negro .tix,body.negro .box{background:#141834;border-color:rgba(242,237,228,.16)}
+body.negro .seal,body.negro .night{border-color:rgba(242,237,228,.16)}body.negro .tk+.tk{border-left-color:rgba(242,237,228,.22)}
 body.negro input:not([type=checkbox]):not([type=file]),body.negro select{color:#fff}
-body.negro .chk input::after{border-color:#0A0A0A}
-body.negro ul.ppl li a{color:#0A0A0A}
-body.negro .badge{background:#1d1d1d}
+body.negro .chk input::after{border-color:#1B2145}
+body.negro ul.ppl li a{color:#1B2145;background:var(--coral);border-radius:99px}
+body.negro .badge{background:#232A57}
 
 .cta{position:sticky;bottom:0;padding:1.2rem 0 calc(.6rem + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--fondo) 30%)}
 .hero>.lema,.hero>.date,.hero>.venue,.hero>.lead,.hero>.night,.hero>.seal,.hero>.tix,.hero>.note,.hero>.cta{opacity:0;animation:fade .9s ease forwards}
@@ -157,6 +157,32 @@ body.negro .badge{background:#1d1d1d}
 @keyframes bump{40%{transform:scale(1.18)}}
 .bump{display:inline-block;animation:bump .3s ease}
 .hidden{display:none!important}
+/* Estilo de la temporada (05-12-2026): azul noche, color en acentos, latido. Sin nombre ni símbolo de la temporada. */
+.beat{display:block;width:100%;height:auto;overflow:visible}
+.beat path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.wm .nm{display:block;font:800 clamp(4.2rem,22vw,6.4rem)/.84 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-align:center;color:var(--azul)}
+.wm .nm b{display:block;font-weight:800;font-size:.62em;margin-top:.05em}
+.wm .beat{max-width:88%;margin:.9rem auto 0}
+body.negro .frame i{border-color:rgba(242,237,228,.35)}
+body.negro h2,body.negro .big{font:800 2.6rem/.9 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em;font-style:normal}
+body.negro .lema{font-family:'Outfit',sans-serif;letter-spacing:.2em}
+body.negro .lema span+span{color:#E6B24C}
+body.negro .date b{font:800 clamp(5rem,26vw,6.8rem)/.8 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;font-style:normal;color:var(--coral)}
+body.negro .date div{border-left:3px solid #6CC0C4}
+body.negro .ctr output,body.negro .sum b,body.negro .tk b{font:800 1.9rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;font-style:normal}
+body.negro .tk span,body.negro legend,body.negro .night .hl{font:800 1.4rem/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;font-style:normal}
+body.negro .night .hl{font-size:1.55rem}
+body.negro .night .k{font-family:'Outfit',sans-serif;letter-spacing:.24em;color:#6CC0C4}
+body.negro .tk:nth-child(1) b{color:#97A4E6}body.negro .tk:nth-child(2) b{color:#E6B24C}
+body.negro fieldset{border-left:3px solid #6CC0C4}
+body.negro .ctr button{border-color:rgba(242,237,228,.5)}
+body.negro .prog i:nth-child(1)::after{background:#97A4E6}body.negro .prog i:nth-child(2)::after{background:#6CC0C4}body.negro .prog i:nth-child(3)::after{background:#A3CC72}body.negro .prog i:nth-child(4)::after{background:#E6B24C}body.negro .prog i:nth-child(5)::after{background:#FF7F57}
+body.negro .chk input{border-color:rgba(242,237,228,.6)}body.negro .chk input:checked{background:var(--coral);border-color:var(--coral)}
+body.negro input:not([type=checkbox]):not([type=file]),body.negro select{font-family:'Outfit',sans-serif;border-radius:10px}
+body.negro .drop{border-color:rgba(242,237,228,.5);border-radius:12px}
+body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{stroke:#A3CC72}
+.seal .sb{width:64px;height:auto;background:none}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ok path{stroke-dashoffset:0}.wm{clip-path:none!important}.hero>*{opacity:1!important}}
 </style>
 </head>
@@ -167,13 +193,13 @@ body.negro .badge{background:#1d1d1d}
 
 <section class="step on hero" data-s="1">
   <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <img class="wm" src="/assets/vision/wordmark-dorado.png" alt="Visión 2027" width="1000" height="232">
+  <h1 class="wm" aria-label="Visión 2027"><span class="nm">Visión<b>2027</b></span><svg class="beat" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg></h1>
   <p class="lema" id="lema"><span>Celebramos lo vivido.</span><span>Descubrimos lo que viene.</span></p>
   <div class="date"><b id="hDay">19</b><div><span id="hWd">Sábado</span><span id="hMo">diciembre de 2026</span><span id="hTime">6:00 a 9:00 p. m.</span></div></div>
   <p class="venue"><span id="hVenue">Auditorio Fundación Batuta, Manizales, Caldas</span><a id="hMap" class="hidden" href="#" target="_blank" rel="noopener">Ver mapa</a></p>
   <p class="lead">Estás invitado a vivir juntos el cierre de la temporada.</p>
   <div class="night"><p class="k">Una noche especial</p><p class="hl" id="hHigh">Music · Mensaje · Temporada 2027</p><p class="inc" id="hIncl">Incluye comida y dos bebidas por persona.</p></div>
-  <div class="seal"><span class="sb" aria-hidden="true"></span><p>El nombre de la nueva temporada se revela esa noche.</p></div>
+  <div class="seal"><span class="sb"><svg class="beat" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg></span><p>El nombre de la nueva temporada se revela esa noche.</p></div>
   <div class="tix"><div class="tk"><span>Adulto</span><small id="adAges">Desde 12 años</small><b id="pA">$75.000</b></div><div class="tk"><span>Niño</span><small id="kidAges">De 2 a 11 años</small><b id="pN">$40.000</b></div></div>
   <p class="note" id="hNote">Los menores de 2 años no pagan, pero no se registran ni incluyen alimentación. Cada persona tiene su propia boleta.</p>
   <div class="cta"><button class="btn" id="goReg" data-go="2" disabled>Cargando…</button><p class="msg" id="m1" role="alert"></p></div>
@@ -273,9 +299,8 @@ body.negro .badge{background:#1d1d1d}
   function setTheme(t){
     var dark = t === 'negro';
     document.body.classList.toggle('negro', dark);
-    document.querySelector('.wm').src = '/assets/vision/wordmark' + (dark ? '-dorado' : '') + '.png';
-    document.querySelector('header img').src = '/assets/vision/logo-lhscol-' + (dark ? 'dorado' : 'azul') + '.png';
-    document.querySelector('meta[name=theme-color]').content = dark ? '#0A0A0A' : '#ffffff';
+        document.querySelector('header img').src = '/assets/vision/logo-lhscol-' + (dark ? 'dorado' : 'azul') + '.png';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#1B2145' : '#ffffff';
   }
   var store = {
     get: function(k){ try { return JSON.parse(localStorage.getItem('vision.'+k)); } catch(e){ return null; } },
