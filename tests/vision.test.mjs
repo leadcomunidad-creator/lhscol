@@ -77,7 +77,7 @@ test('2 adultos y 2 niños: total calculado en el servidor = $220.000 y nombres 
 });
 
 test('validaciones: edad de niño, adulto responsable, autorizaciones y máximo por grupo', async () => {
-  assert.equal((await fam(2, { children: [{ firstName: 'Ana', lastName: 'Paz', age: 12 }] })).error, 'age');
+  assert.equal((await fam(2, { children: [{ firstName: 'Ana', lastName: 'Paz', age: 16 }] })).error, 'age');
   assert.equal((await fam(2, { adults: [] })).error, 'adult');
   assert.equal((await fam(2, { consent: false })).error, 'consent');
   assert.equal((await fam(2, { guardian: false })).error, 'guardian');

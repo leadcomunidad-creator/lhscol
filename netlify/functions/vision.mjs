@@ -63,7 +63,7 @@ const DEFAULT_EDITION = {
   theme: 'negro', // 'negro' (negro y dorado, aprobado el 19-11-2026) o 'claro' (blanco y azul)
   prices: { adult: 75000, child: 40000 },
   childAgeMin: 2,
-  childAgeMax: 11,
+  childAgeMax: 15,
   closeAt: '2026-12-15T23:59:59-05:00', // inscripciones del 15 de noviembre al 15 de diciembre
   maxGroup: 10,
   status: 'open',
@@ -168,6 +168,8 @@ function migrate(e) {
   if (!Array.isArray(e.waitlist)) e.waitlist = [];
   if (!e.equipo) e.equipo = structuredClone(DEFAULT_EQUIPO);
   if ((e.rev || 0) < 4) { addMissingTeam(e.equipo); e.rev = 4; }
+  // 07-12-2026: los niños van hasta los 15 años (pedido de Juan). Los grupos ya inscritos conservan su total.
+  if ((e.rev || 0) < 5) { if (Number(e.childAgeMax) === 11) e.childAgeMax = 15; e.rev = 5; }
   assignColors(e);
   return e;
 }
