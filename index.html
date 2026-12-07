@@ -492,6 +492,9 @@ footer{background:var(--negro);border-top:1px solid rgba(200,178,115,.09);paddin
   border-color:var(--dorado);
 }
 @media(max-width:960px){.btn-generosidad-nav{display:none}}
+/* Menú: nunca partir en dos renglones; si no cabe en una línea, usar el botón de menú */
+.nav-links a{white-space:nowrap}
+@media(max-width:1180px){nav .nav-links,nav .nav-cta,nav .btn-generosidad-nav{display:none}nav .menu-btn{display:flex}}
 
 .evento-icon-wrap{
   font-size:1.6rem;font-weight:300;color:var(--dorado);
