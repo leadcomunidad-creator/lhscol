@@ -9,7 +9,7 @@
 //   POST /api/mesa/r/:token/cancel      Liberar el cupo
 //   GET  /api/mesa/p/:personToken       Datos para reinscribirse en un toque
 //
-// Administración (cabecera x-admin-key = variable de entorno MESA_ADMIN_KEY):
+// Administración (cabecera x-admin-key = MESA_ADMIN_KEY, o la del panel de Visión VISION_ADMIN_KEY):
 //   GET  /api/mesa/admin/overview
 //   GET  /api/mesa/admin/session/:id
 //   POST /api/mesa/admin/session        Crear o editar una sesión
@@ -386,8 +386,10 @@ function checkAdmin(req) {
   if (expected.length < 8) throw new HttpError(503, 'not_configured', 'Falta configurar la contraseña del panel (MESA_ADMIN_KEY) en Netlify.');
   const given = req.headers.get('x-admin-key') || '';
   const a = createHash('sha256').update(given).digest();
-  const b = createHash('sha256').update(expected).digest();
-  if (!timingSafeEqual(a, b)) throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
+  const same = (k) => k.length >= 8 && timingSafeEqual(a, createHash('sha256').update(k).digest());
+  // Una sola clave: también entra la del panel de Visión (la misma de La casa).
+  const okMesa = same(expected), okVision = same(process.env.VISION_ADMIN_KEY || '');
+  if (!okMesa && !okVision) throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
 }
 
 // Cada inscripción lleva su Mesa reconocida (grupo); '' si no se pudo reconocer.
