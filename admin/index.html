@@ -226,7 +226,7 @@ html,body{overflow-x:hidden}
         {t:'Inscripciones y boletas', d:'Panel', href:'/vision/admin/'},
         {t:'Ingreso y entregas', d:'Para el equipo en la puerta', href:'/vision/entregas/'},
         {t:'Plan del equipo', d:'Quién hace qué', href:'/vision/equipo/'}]}]},
-    {k:'comedor', n:'III', nombre:'Comedor', lema:'Todos a la Mesa.', foto:'terraza', resumen:'Todos a la Mesa',
+    {k:'comedor', n:'III', nombre:'Comedor', lema:'Todos a la Mesa.', foto:'mesa-noche', pos:'center 28%', resumen:'Todos a la Mesa',
      amb:[{t:'Todos a la Mesa', filas:[
        {t:'Inscripciones', d:'Panel', href:'/mesa/admin/'},
        {t:'Es hoy', d:'La página del día del encuentro', href:'/mesa/hoy/'},
@@ -262,7 +262,9 @@ html,body{overflow-x:hidden}
       if (!r.ok && r.message !== 'Todavía no hay semana cargada.') {
         error(r.message); $('login').hidden = false; $('casa').hidden = true; return;
       }
-      try { sessionStorage.setItem('casaClave', clave); sessionStorage.setItem('vision.admin', clave); sessionStorage.setItem('genKey', clave); } catch(e){}
+      try { sessionStorage.setItem('casaClave', clave); sessionStorage.setItem('vision.admin', clave); sessionStorage.setItem('vision.staff', clave); sessionStorage.setItem('genKey', clave); if (!localStorage.getItem('vision.who')) localStorage.setItem('vision.who', 'Juan'); } catch(e){}
+      // Si la clave también abre el panel de la Mesa, se deja lista para no pedirla otra vez.
+      if (!LOCAL) fetch('/api/mesa/admin/overview', {headers:{'x-admin-key': clave}}).then(function(m){ if (m.ok) try { sessionStorage.setItem('mesa.admin', clave); } catch(e){} }).catch(function(){});
       semana = r.datos || null; hechos = r.hechos || {};
       $('login').hidden = true; $('casa').hidden = false; $('pie').hidden = false; $('barra').hidden = false;
       pintar();
