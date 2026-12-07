@@ -1,5 +1,5 @@
 // LA SEMANA: tablero privado de Juan (/admin/semana).
-// Todo pide la cabecera x-admin-key: la llave de la casa (CASA_ADMIN_KEY), solo de Juan y distinta de la de los paneles.
+// Todo pide la cabecera x-admin-key: la misma clave del panel de Visión (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY).
 //   GET  /api/semana            La semana actual y lo que ya está marcado
 //   POST /api/semana/hecho      Marcar o desmarcar { id, hecho }
 //   GET  /api/semana/img/:k     Imagen de una pieza
@@ -19,10 +19,10 @@ const json = (data, status = 200) =>
 const fail = (status, message) => json({ ok: false, message }, status);
 
 function checkKey(req) {
-  const expected = process.env.CASA_ADMIN_KEY || '';
-  if (expected.length < 8) return fail(503, 'Falta crear la llave de la casa en Netlify.');
+  const expected = process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '';
+  if (expected.length < 8) return fail(503, 'Falta configurar la contraseña del panel en Netlify.');
   const h = (s) => createHash('sha256').update(s).digest();
-  return timingSafeEqual(h(expected), h(req.headers.get('x-admin-key') || '')) ? null : fail(401, 'Llave incorrecta.');
+  return timingSafeEqual(h(expected), h(req.headers.get('x-admin-key') || '')) ? null : fail(401, 'Contraseña incorrecta.');
 }
 
 async function actual() {

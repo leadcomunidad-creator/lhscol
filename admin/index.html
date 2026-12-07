@@ -110,7 +110,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
     <img src="/assets/vision/logo-lhscol-dorado.png" alt="LHSCOL">
     <h1 class="serif">La <em>casa</em></h1>
     <form id="form">
-      <input type="password" id="clave" placeholder="Llave de la casa" autocomplete="current-password" aria-label="Llave de la casa">
+      <input type="password" id="clave" placeholder="Clave" autocomplete="current-password" aria-label="Clave">
       <button class="btn" type="submit">Entrar</button>
     </form>
     <p class="msg" id="msg" role="alert" hidden></p>
@@ -159,18 +159,15 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
       {t:'Visión 2027', f:'2026-12-19', filas:[
         {t:'Inscripciones y boletas', d:'Panel', href:'/vision/admin/'},
         {t:'Ingreso y entregas', d:'Para el equipo en la puerta', href:'/vision/entregas/'},
-        {t:'Plan del equipo', d:'Quién hace qué', href:'/vision/equipo/'}]}],
-     nota:'Cada panel pide su propia clave, la de siempre.'},
+        {t:'Plan del equipo', d:'Quién hace qué', href:'/vision/equipo/'}]}]},
     {k:'comedor', n:'III', nombre:'Comedor', lema:'Todos a la Mesa.', foto:'terraza', resumen:'Todos a la Mesa',
      amb:[{t:'Todos a la Mesa', filas:[
        {t:'Inscripciones', d:'Panel', href:'/mesa/admin/'},
        {t:'Es hoy', d:'La página del día del encuentro', href:'/mesa/hoy/'},
-       {t:'Plan del equipo', d:'Quién hace qué', href:'/mesa/equipo/'}]}],
-     nota:'El panel pide su propia clave, la de siempre.'},
+       {t:'Plan del equipo', d:'Quién hace qué', href:'/mesa/equipo/'}]}]},
     {k:'generosidad', n:'IV', nombre:'Generosidad', lema:'Lo que llega a la casa.', foto:'sunday', resumen:'Aportes',
      amb:[{t:'Aportes', filas:[
-       {t:'Aportes y comprobantes', d:'Panel', href:'/generosidad/admin/'}]}],
-     nota:'El panel pide su propia clave, la de siempre.'},
+       {t:'Aportes y comprobantes', d:'Panel', href:'/generosidad/admin/'}]}]},
     {k:'taller', n:'V', nombre:'Taller', lema:'Diseño y comunicación.', foto:'mesas', resumen:'Pronto', pronto:true,
      amb:[{t:'Lo que vendrá', filas:[
        {t:'Piezas por publicar', e:'Pronto'},
@@ -199,7 +196,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
       if (!r.ok && r.message !== 'Todavía no hay semana cargada.') {
         error(r.message); $('login').hidden = false; $('casa').hidden = true; return;
       }
-      try { sessionStorage.setItem('casaClave', clave); } catch(e){}
+      try { sessionStorage.setItem('casaClave', clave); sessionStorage.setItem('vision.admin', clave); sessionStorage.setItem('genKey', clave); } catch(e){}
       semana = r.datos || null; hechos = r.hechos || {};
       $('login').hidden = true; $('casa').hidden = false; $('pie').hidden = false; $('barra').hidden = false;
       pintar();
