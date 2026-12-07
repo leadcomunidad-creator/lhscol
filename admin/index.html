@@ -40,6 +40,7 @@ img{display:block}
 .hero{position:relative;height:min(62vh,430px);min-height:340px;overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero.gris img{filter:grayscale(1)}
+.hero.sala{height:300px;min-height:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 30%,rgba(10,10,10,.55) 62%,#0A0A0A 100%)}
 .hero .arriba{position:absolute;z-index:1;top:calc(18px + env(safe-area-inset-top));left:20px;right:20px;display:flex;align-items:center;gap:10px}
 .hero .arriba img{position:static;width:38px;height:38px}
@@ -69,7 +70,7 @@ img{display:block}
 .carta.pronto .t small{color:var(--g5)}
 
 /* Próximos encuentros */
-.proximos{padding:6px 20px 0;display:flex;flex-direction:column;gap:10px}
+.proximos{padding:0 20px 0 0;display:flex;flex-direction:column;gap:10px}
 .prox{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--g1)}
 .prox .dia{width:50px;flex:none;text-align:center;border-right:1px solid var(--g3);padding-right:12px}
 .prox .dia b{display:block;font:400 26px/1 'Playfair Display',serif;color:#fff}
@@ -101,6 +102,51 @@ nav.barra a[aria-current="page"]{color:var(--dorado)}
 nav.barra svg{width:21px;height:21px}
 footer{display:flex;justify-content:center;padding:26px 0 0}
 footer button{color:var(--g5);font-size:13px;padding:10px}
+
+/* Tablet */
+@media (min-width:700px){
+  .app{max-width:960px;padding:0 28px calc(110px + env(safe-area-inset-bottom))}
+  .hero{height:460px;border-radius:28px;margin-top:24px}
+  .hero .arriba{top:22px;left:28px;right:28px}
+  .hero .abajo{left:28px;right:28px;bottom:26px}
+  .hero h1{font-size:48px}
+  .hero .sub{font-size:15px}
+  .seccion{padding:34px 0 0}
+  .seccion .tit{padding-right:0}
+  .seccion h2{font-size:30px}
+  .galeria{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;overflow:visible;padding:0}
+  .carta{width:auto;height:260px;grid-column:span 2}
+  .carta:nth-child(-n+2){grid-column:span 3;height:330px}
+  .proximos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0}
+  .hero.sala{height:340px}
+  .ambientes{padding:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+  nav.barra{width:560px}
+}
+/* Computador */
+@media (min-width:1100px){
+  .app{max-width:1280px;padding:0 40px 60px}
+  nav.barra{top:18px;bottom:auto;width:auto;height:54px;padding:0 8px;gap:2px}
+  nav.barra a{flex-direction:row;gap:8px;min-width:0;height:40px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600}
+  nav.barra a:hover{color:var(--crema)}
+  nav.barra a[aria-current="page"]{background:rgba(200,178,115,.14)}
+  nav.barra svg{width:18px;height:18px}
+  .hero{height:540px;margin-top:92px}
+  .hero.sala{height:400px}
+  .hero .arriba{top:28px;left:40px;right:40px}
+  .hero .abajo{left:44px;right:44px;bottom:40px;max-width:720px}
+  .hero h1{font-size:66px}
+  .hero .sub{font-size:16px;margin-top:10px}
+  .hero .btn{min-height:50px;font-size:15px;margin-top:22px}
+  .seccion{padding:48px 0 0}
+  .seccion h2{font-size:36px}
+  .galeria{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+  .carta,.carta:nth-child(-n+2){grid-column:auto;height:380px}
+  .carta .t b{font-size:30px}
+  .proximos{gap:20px}
+  .prox{padding:20px 22px}
+  .ambientes{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  footer{padding-top:40px}
+}
 </style>
 </head>
 <body>
@@ -239,7 +285,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
     c.append(hero);
 
     var s = el('section', 'seccion');
-    s.innerHTML = '<div class="tit"><h2 class="serif">Habitaciones</h2><span>' + CASA.length + '</span></div>';
+    s.innerHTML = '<div class="tit"><h2 class="serif">Habitaciones</h2></div>';
     var g = el('div', 'galeria');
     CASA.forEach(function(r){
       var a = el('a', 'carta' + (r.pronto ? ' pronto' : '')); a.href = '#' + r.k;
@@ -250,9 +296,9 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
     s.append(g); c.append(s);
 
     if (prox.length) {
-      var s2 = el('section', 'seccion'); s2.style.paddingRight = '0';
+      var s2 = el('section', 'seccion');
       s2.innerHTML = '<div class="tit"><h2 class="serif">Lo que viene</h2></div>';
-      var l = el('div', 'proximos'); l.style.padding = '0 20px 0 0';
+      var l = el('div', 'proximos');
       prox.forEach(function(e){
         var a = el('a', 'prox'); a.href = '#' + e.donde;
         a.innerHTML = '<span class="dia"><b></b><small></small></span><span class="q"><b></b><small></small></span>' + svg('flecha', '#6f6a5c');
@@ -268,7 +314,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
 
   function habitacion(r){
     var c = $('casa'); c.replaceChildren();
-    var hero = el('header', 'hero'); hero.style.height = '300px'; hero.style.minHeight = '0';
+    var hero = el('header', 'hero sala');
     hero.innerHTML = '<img src="/assets/casa/' + r.foto + '.jpg" alt="">' +
       '<div class="arriba"><a class="volver" href="#">' + svg('atras') + 'La casa</a></div>' +
       '<div class="abajo"><p class="cap" style="margin:0"></p><h1 class="serif" style="font-size:42px;margin-top:4px"></h1><p class="sub"></p></div>';
