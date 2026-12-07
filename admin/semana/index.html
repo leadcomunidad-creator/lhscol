@@ -148,6 +148,7 @@ header.top p{margin:2px 0 0;font-size:13px;color:var(--g5)}
 .sig span{color:var(--g5)}
 .proy.pausa{opacity:.55}
 footer{margin-top:20px;display:flex;justify-content:center}
+.volver{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;margin:0 0 14px -4px;border-radius:999px;background:var(--g1);font-size:13.5px;color:var(--crema);text-decoration:none}
 footer button{color:var(--g5);font-size:13px;padding:10px}
 </style>
 </head>
@@ -158,13 +159,14 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
     <img src="/assets/vision/logo-lhscol-dorado.png" alt="LHSCOL">
     <h1>La <em>semana</em></h1>
     <form id="form">
-      <input type="password" id="clave" placeholder="Clave" autocomplete="current-password" aria-label="Clave">
+      <input type="password" id="clave" placeholder="Llave de la casa" autocomplete="current-password" aria-label="Llave de la casa">
       <button class="btn" type="submit">Entrar</button>
     </form>
     <p class="msg" id="msg" role="alert" hidden></p>
   </section>
 
   <main id="app" hidden>
+    <a class="volver" href="/admin/#estudio"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Estudio</a>
     <header class="top">
       <img src="/assets/vision/logo-lhscol-dorado.png" alt="">
       <div class="t">
@@ -217,7 +219,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
   var API = '/api/semana';
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var clave = '', datos = null, hechos = {}, sel = 0;
-  try { clave = sessionStorage.getItem('semanaClave') || ''; } catch(e){}
+  try { clave = sessionStorage.getItem('casaClave') || ''; } catch(e){}
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var CANAL = {historia:'Historia', feed:'Feed', whatsapp:'WhatsApp', pantalla:'Pantalla', tarea:''};
@@ -260,7 +262,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
       : pedir('');
     p.then(function(r){
       if (!r.ok) { error(r.message); $('app').hidden = true; $('login').hidden = false; return; }
-      try { sessionStorage.setItem('semanaClave', clave); } catch(e){}
+      try { sessionStorage.setItem('casaClave', clave); } catch(e){}
       datos = r.datos; hechos = r.hechos || {};
       var h = hoyISO(), i = datos.dias.findIndex(function(d){ return d.fecha === h; });
       sel = i >= 0 ? i : 0;
@@ -410,7 +412,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
 
   $('form').addEventListener('submit', function(e){ e.preventDefault(); clave = $('clave').value; cargar(); });
   $('visor').addEventListener('click', function(){ $('visor').hidden = true; });
-  $('salir').addEventListener('click', function(){ try { sessionStorage.removeItem('semanaClave'); } catch(e){} location.reload(); });
+  $('salir').addEventListener('click', function(){ try { sessionStorage.removeItem('casaClave'); } catch(e){} location.href = '/admin/'; });
   if (clave || LOCAL) cargar();
 })();
 </script>
