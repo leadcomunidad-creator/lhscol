@@ -168,6 +168,8 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{overflow-x:hidden}
 </style>
+<script>try{if(sessionStorage.getItem('casaClave'))document.documentElement.classList.add('con-clave')}catch(e){}</script>
+<style>.con-clave #login{display:none!important}</style>
 </head>
 <body>
 <div class="app">
@@ -260,7 +262,7 @@ html,body{overflow-x:hidden}
       : fetch('/api/semana', {headers:{'x-admin-key': clave}}).then(function(r){ return r.json(); });
     p.then(function(r){
       if (!r.ok && r.message !== 'Todavía no hay semana cargada.') {
-        error(r.message); $('login').hidden = false; $('casa').hidden = true; return;
+        document.documentElement.classList.remove('con-clave'); error(r.message); $('login').hidden = false; $('casa').hidden = true; return;
       }
       try { sessionStorage.setItem('casaClave', clave); sessionStorage.setItem('vision.admin', clave); sessionStorage.setItem('vision.staff', clave); sessionStorage.setItem('genKey', clave); if (!localStorage.getItem('vision.who')) localStorage.setItem('vision.who', 'Juan'); } catch(e){}
       // Si la clave también abre el panel de la Mesa, se deja lista para no pedirla otra vez.
@@ -268,7 +270,7 @@ html,body{overflow-x:hidden}
       semana = r.datos || null; hechos = r.hechos || {};
       $('login').hidden = true; $('casa').hidden = false; $('pie').hidden = false; $('barra').hidden = false;
       pintar();
-    }).catch(function(){ error('Sin conexión. Intenta de nuevo.'); });
+    }).catch(function(){ document.documentElement.classList.remove('con-clave'); error('Sin conexión. Intenta de nuevo.'); });
   }
 
   function barra(actual){
