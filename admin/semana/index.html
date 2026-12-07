@@ -175,6 +175,8 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
 html,body{overflow-x:hidden}
 </style>
+<script>try{if(sessionStorage.getItem('casaClave'))document.documentElement.classList.add('con-clave')}catch(e){}</script>
+<style>.con-clave #login{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -285,7 +287,7 @@ html,body{overflow-x:hidden}
         })
       : pedir('');
     p.then(function(r){
-      if (!r.ok) { error(r.message); $('app').hidden = true; $('login').hidden = false; return; }
+      if (!r.ok) { document.documentElement.classList.remove('con-clave'); error(r.message); $('app').hidden = true; $('login').hidden = false; return; }
       try { sessionStorage.setItem('casaClave', clave); } catch(e){}
       datos = r.datos; hechos = r.hechos || {};
       var h = hoyISO(), i = datos.dias.findIndex(function(d){ return d.fecha === h; });
@@ -294,7 +296,7 @@ html,body{overflow-x:hidden}
       $('login').hidden = true; $('app').hidden = false;
       pintar();
       if (location.hash === '#p') vista('proy');
-    }).catch(function(){ error('Sin conexión. Intenta de nuevo.'); });
+    }).catch(function(){ document.documentElement.classList.remove('con-clave'); error('Sin conexión. Intenta de nuevo.'); });
   }
 
   function marcar(id, valor){
