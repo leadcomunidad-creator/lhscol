@@ -80,19 +80,22 @@ img{display:block}
 .prox .q small{font-size:12.5px;color:var(--g5)}
 
 /* Ambientes de una habitación */
-.ambientes{padding:18px 16px 0;display:flex;flex-direction:column;gap:14px}
-.amb{background:var(--g1);border-radius:22px;padding:16px 18px 4px;box-shadow:0 10px 22px rgba(0,0,0,.45)}
-.amb header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
-.amb h3{margin:0;font-size:23px;color:#fff}
-.amb header span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dorado);white-space:nowrap}
-.amb header span.paso{color:var(--g5)}
-.fila{display:flex;align-items:center;gap:12px;min-height:50px;padding:12px 0;border-top:1px solid #222;font-size:15px;color:var(--crema)}
-.fila .q{flex:1}
-.fila .q small{display:block;font-size:12.5px;color:var(--g5)}
-.fila .e{font-size:12px;color:var(--g5)}
-.fila.off{color:var(--g6)}
-a.fila:hover .q{color:#fff}
-.nota{margin:4px 4px 0;font-size:13px;color:var(--g5)}
+.ambientes{padding:8px 16px 0}
+.amb{margin-top:22px}
+.amb header{display:flex;align-items:baseline;gap:12px;margin:0 4px 12px}
+.amb h3{margin:0;font-size:26px;color:#fff}
+.amb header span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dorado);padding:4px 10px;border-radius:999px;background:rgba(200,178,115,.12)}
+.amb header span.paso{color:var(--g5);background:var(--g2)}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px}
+.tile{display:flex;align-items:center;gap:14px;min-height:72px;padding:16px 18px;border-radius:20px;background:var(--g1);border:1px solid #1f1f1f;color:var(--crema);box-shadow:0 10px 22px rgba(0,0,0,.35);transition:border-color .2s,transform .2s}
+.tile .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(200,178,115,.1);color:var(--dorado)}
+.tile .q{flex:1;min-width:0}
+.tile .q b{display:block;font-weight:600;font-size:15.5px;color:#fff}
+.tile .q small{display:block;font-size:12.5px;color:var(--g5);margin-top:2px}
+.tile .e{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
+.tile .ir{color:var(--g6)}
+a.tile:hover{border-color:rgba(200,178,115,.55);transform:translateY(-2px)}
+.tile.off{opacity:.55;box-shadow:none}
 
 /* Barra de abajo */
 nav.barra{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));height:64px;border-radius:999px;
@@ -119,7 +122,15 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
   .carta:nth-child(-n+2){grid-column:span 3;height:330px}
   .proximos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0}
   .hero.sala{height:340px}
-  .ambientes{padding:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+  .ambientes{padding:10px 0 0}
+  .amb{margin-top:30px}
+  .amb h3{font-size:30px}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .tile{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:168px;padding:20px}
+  .tile .q b{font:400 24px/1.15 'Playfair Display',serif}
+  .tile .q small{font-size:13px;margin-top:6px}
+  .tile .ir,.tile .e{position:absolute;top:22px;right:20px}
+  .tile{position:relative}
   nav.barra{width:560px}
 }
 /* Computador */
@@ -144,7 +155,11 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
   .carta .t b{font-size:30px}
   .proximos{gap:20px}
   .prox{padding:20px 22px}
-  .ambientes{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .amb{margin-top:40px}
+  .amb h3{font-size:34px}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .tile{min-height:190px;padding:24px}
+  .tile .q b{font-size:27px}
   footer{padding-top:40px}
 }
 </style>
@@ -211,10 +226,10 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
        {t:'Inscripciones', d:'Panel', href:'/mesa/admin/'},
        {t:'Es hoy', d:'La página del día del encuentro', href:'/mesa/hoy/'},
        {t:'Plan del equipo', d:'Quién hace qué', href:'/mesa/equipo/'}]}]},
-    {k:'generosidad', n:'IV', nombre:'Generosidad', lema:'Lo que llega a la casa.', foto:'sunday', resumen:'Aportes',
+    {k:'generosidad', n:'IV', nombre:'Generosidad', lema:'Lo que llega a la casa.', foto:'sunday', pos:'center 12%', resumen:'Aportes',
      amb:[{t:'Aportes', filas:[
        {t:'Aportes y comprobantes', d:'Panel', href:'/generosidad/admin/'}]}]},
-    {k:'taller', n:'V', nombre:'Taller', lema:'Diseño y comunicación.', foto:'mesas', resumen:'Pronto', pronto:true,
+    {k:'taller', n:'V', nombre:'Taller', lema:'Diseño y comunicación.', foto:'mesas', pos:'center 18%', resumen:'Pronto', pronto:true,
      amb:[{t:'Lo que vendrá', filas:[
        {t:'Piezas por publicar', e:'Pronto'},
        {t:'Identidad de la temporada', e:'Pronto'},
@@ -318,6 +333,7 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
     hero.innerHTML = '<img src="/assets/casa/' + r.foto + '.jpg" alt="">' +
       '<div class="arriba"><a class="volver" href="#">' + svg('atras') + 'La casa</a></div>' +
       '<div class="abajo"><p class="cap" style="margin:0"></p><h1 class="serif" style="font-size:42px;margin-top:4px"></h1><p class="sub"></p></div>';
+    if (r.pos) hero.querySelector('img').style.objectPosition = r.pos;
     hero.querySelector('.abajo .cap').textContent = r.n + ' · Habitación';
     hero.querySelector('h1').textContent = r.nombre;
     hero.querySelector('.sub').textContent = r.lema;
@@ -329,18 +345,19 @@ footer button{color:var(--g5);font-size:13px;padding:10px}
       hd.append(txt('h3', 'serif', a.t));
       if (a.f) { var n = dias(a.f); hd.append(txt('span', n < 0 ? 'paso' : '', n < 0 ? 'Ya pasó' : corta(a.f))); }
       box.append(hd);
+      var g = el('div', 'tiles');
       a.filas.forEach(function(f){
-        var row = el(f.href ? 'a' : 'div', 'fila' + (f.href ? '' : ' off'));
-        if (f.href) row.href = f.href;
-        var q = el('span', 'q'); q.append(document.createTextNode(f.t)); if (f.d) q.append(txt('small', '', f.d));
-        row.append(q);
-        if (f.e) row.append(txt('span', 'e', f.e));
-        if (f.href) row.insertAdjacentHTML('beforeend', svg('flecha', '#6f6a5c'));
-        box.append(row);
+        var t = el(f.href ? 'a' : 'div', 'tile' + (f.href ? '' : ' off'));
+        if (f.href) t.href = f.href;
+        t.append(el('span', 'ic', svg(r.k)));
+        var q = el('span', 'q'); q.append(txt('b', '', f.t)); if (f.d) q.append(txt('small', '', f.d));
+        t.append(q);
+        if (f.e) t.append(txt('span', 'e', f.e));
+        if (f.href) t.append(el('span', 'ir', svg('flecha')));
+        g.append(t);
       });
-      w.append(box);
+      box.append(g); w.append(box);
     });
-    if (r.nota) w.append(txt('p', 'nota', r.nota));
     c.append(w);
     barra(r.k);
   }

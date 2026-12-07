@@ -150,6 +150,25 @@ header.top p{margin:2px 0 0;font-size:13px;color:var(--g5)}
 footer{margin-top:20px;display:flex;justify-content:center}
 .volver{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;margin:0 0 14px -4px;border-radius:999px;background:var(--g1);font-size:13.5px;color:var(--crema);text-decoration:none}
 footer button{color:var(--g5);font-size:13px;padding:10px}
+
+/* Tablet y computador */
+@media (min-width:760px){
+  .wrap{max-width:1180px;padding:32px 32px 60px}
+  header.top h1{font-size:38px}
+  .tabs{max-width:420px}
+  .dias{gap:10px}
+  .dia{padding:12px 0 13px}
+  .dia b{font-size:22px}
+  .cabeza h2,.pcab h2{font-size:52px}
+  #grupos{columns:2;column-gap:28px}
+  .grupo{break-inside:avoid}
+  #proyectos .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .cuenta{max-width:620px}
+}
+@media (min-width:1100px){
+  #proyectos .lista{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .aviso{max-width:760px}
+}
 </style>
 </head>
 <body>
