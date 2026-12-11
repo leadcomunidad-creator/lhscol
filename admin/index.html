@@ -67,6 +67,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .mtop img{width:28px;height:28px}
   .mtop b{font-family:'Playfair Display',serif;font-weight:400;font-size:19px;color:var(--bl)}
   .mtop span{margin-left:auto;font-size:12px;color:var(--g5);letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+  .mtop .msalir{margin-left:12px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--g3);font-size:12.5px;font-weight:700;color:var(--cr)}
+  .mtop span:empty + .msalir{margin-left:auto}
   .tabs{display:grid;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:rgba(22,22,22,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--g3);border-radius:20px;padding:6px}
   .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:14px;font-size:10.5px;color:var(--g5);font-weight:500}
   .tabs svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -303,7 +305,7 @@ a.nodo:hover{background:var(--g2)}
     <div class="pie"><button type="button" class="salir">Cerrar la casa</button></div>
   </aside>
   <div class="main">
-    <div class="mtop"><img src="/assets/vision/logo-lhscol-dorado.png" alt=""><b id="mtit">La casa</b><span id="mquien"></span></div>
+    <div class="mtop"><img src="/assets/vision/logo-lhscol-dorado.png" alt=""><b id="mtit">La casa</b><span id="mquien"></span><button type="button" class="salir msalir">Salir</button></div>
     <div class="cont" id="vista"></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
