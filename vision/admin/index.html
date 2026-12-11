@@ -236,6 +236,11 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   <!-- PUERTA -->
   <section class="panel hidden door" id="t-door">
     <div class="stats" id="doorStats"></div>
+    <div class="card" id="revCard">
+      <h2>La temporada en las boletas</h2>
+      <p class="note" id="revNote">Cuando se revele en el escenario, toca el botón: el nombre aparece en todas las boletas abiertas en menos de 20 segundos.</p>
+      <div class="row-btns" style="margin:0"><button class="b pri" type="button" id="revBtn">Revelar la temporada</button></div>
+    </div>
     <div class="card">
       <h2>Escanear boleta</h2>
       <p class="note">Apunta la cámara al código QR de la boleta, o escribe el código (VIS27-…). Cada boleta entra una sola vez.</p>
@@ -439,7 +444,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   function msgTickets(g){
     var t = 'Hola ' + first(g.responsible) + ', tu pago para *Visión 2027* fue aprobado. Ya tienes tus boletas para:\n\n';
     t += ticketLines(g);
-    return t + '\nAquí encuentras todas las boletas juntas: ' + gLink(g) + '\n\n' + COLOR_NOTE + '\n\nNos vemos el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + '. Cada persona presenta su boleta en la entrada.';
+    return t + '\nAquí encuentras todas las boletas juntas: ' + gLink(g) + '\n\n' + COLOR_NOTE + '\n\nNos vemos el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + '. Cada persona presenta su boleta en la entrada.' + (E.includes ? ' ' + E.includes : '');
   }
   function msgPay(g){
     var until = E.closeAt && Date.parse(E.closeAt) > Date.now() ? ' antes del ' + new Date(E.closeAt).toLocaleDateString('es-CO',{day:'numeric',month:'long',timeZone:'America/Bogota'}) : '';
@@ -461,7 +466,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     return 'Hola ' + first(g.responsible) + ', revisamos tu pago para *Visión 2027* y necesitamos que lo corrijas: ' + (g.review && g.review.reason || '') + '.\n\nAdjunta el comprobante correcto aquí:\n' + gLink(g);
   }
   function msgRemind(g){
-    return 'Hola ' + first(g.responsible) + ', te esperamos en *Visión 2027* el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + (E.city ? ', ' + E.city : '') + '.\n\nAquí están las boletas de tu grupo (' + people(g) + '):\n' + gLink(g) + '\n\nCada persona presenta la suya en la entrada.';
+    return 'Hola ' + first(g.responsible) + ', te esperamos en *Visión 2027* el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + (E.city ? ', ' + E.city : '') + '.\n\nAquí están las boletas de tu grupo (' + people(g) + '):\n' + gLink(g) + '\n\nCada persona presenta la suya en la entrada.' + (E.includes ? ' ' + E.includes : '');
   }
   function msgHoy(g){
     return '¡Hola ' + first(g.responsible) + '! *Hoy es Visión 2027.* Te esperamos a las ' + fTime() + ' en ' + E.venue + '.\n\nTen a mano las boletas de tu grupo:\n' + gLink(g) + '\n\n¡Nos vemos esta noche!';
@@ -792,7 +797,25 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     });
   }
   $('codeForm').addEventListener('submit', function(e){ e.preventDefault(); var v = $('code').value.trim(); if (!v) return; checkin({code: v}); $('code').value = ''; });
+  function renderRev(){
+    var on = !!(E && E.revealedAt);
+    $('revBtn').textContent = on ? 'Volver a ocultar' : 'Revelar la temporada';
+    $('revBtn').className = 'b' + (on ? '' : ' pri');
+    $('revNote').textContent = on ? 'Revelada a las ' + new Date(E.revealedAt).toLocaleTimeString('es-CO', {hour:'numeric', minute:'2-digit', timeZone:'America/Bogota'}) + '. Ya aparece en las boletas.' :
+      'Cuando se revele en el escenario, toca el botón: el nombre aparece en todas las boletas abiertas en menos de 20 segundos.';
+  }
+  $('revBtn').addEventListener('click', function(){
+    var on = !(E && E.revealedAt);
+    if (on && !confirm('¿Revelar ya el nombre de la temporada en todas las boletas?')) return;
+    $('revBtn').disabled = true;
+    api('/admin/revelar', {method:'POST', body:{on:on}}).then(function(r){
+      $('revBtn').disabled = false;
+      if (!r.ok) return toast(r.message || 'No se pudo.');
+      E.revealedAt = r.revealedAt; renderRev(); toast(on ? 'Temporada revelada en las boletas' : 'Oculta otra vez');
+    });
+  });
   function renderDoor(){
+    renderRev();
     var q = $('dq').value.trim();
     if (q.length < 2) { $('doorList').innerHTML = '<div class="empty">Escribe al menos 2 letras para buscar.</div>'; return; }
     var out = [];

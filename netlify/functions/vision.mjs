@@ -30,6 +30,9 @@
 //   POST /api/vision/admin/add                 Inscribir en la puerta o a mano (queda aprobado)
 //   POST /api/vision/admin/waitlist            Marcar avisado o quitar de la lista de espera
 //   POST /api/vision/admin/equipo              Guardar plan y equipos, o la hora real de inicio
+//   POST /api/vision/admin/revelar             Mostrar (o volver a ocultar) el nombre de la temporada en las boletas.
+//                                              El nombre no está en el código: vive en la variable VISION_TEMPORADA de Netlify.
+//   GET  /api/vision/temporada/logo            Logo de la temporada (almacén, clave "temporada/logo"); 404 hasta que se revela.
 //   POST /api/vision/admin/staffkey            Crear, cambiar o quitar la clave de voluntarios
 //   POST /api/vision/admin/caja                Gastos, diferencias, entradas y arqueos (privado)
 
@@ -57,7 +60,7 @@ const DEFAULT_EDITION = {
   address: '',
   mapsUrl: '',
   tagline: 'Celebramos lo vivido. Descubrimos lo que viene.',
-  includes: 'Incluye comida y dos bebidas por persona.',
+  includes: 'Incluye comida tipo bowl, bebida y granizado.',
   highlights: 'Music · Mensaje · Temporada 2027',
   refundText: 'Al pagar, tu cupo queda reservado para ti. No hacemos devoluciones de dinero, salvo casos de fuerza mayor (por ejemplo, un accidente o una calamidad). Si no puedes asistir, escríbenos por WhatsApp.',
   theme: 'negro', // 'negro' (negro y dorado, aprobado el 19-11-2026) o 'claro' (blanco y azul)
@@ -73,7 +76,7 @@ const DEFAULT_EDITION = {
   holdMinutes: 60,
   correctionHours: 24,
 };
-const PRIVATE_FIELDS = ['capacity', 'holdMinutes', 'correctionHours', 'paymentUrl', 'groups', 'hasQr', 'waitlist', 'equipo', 'rev', 'staffKeyHash', 'caja'];
+const PRIVATE_FIELDS = ['revealedAt', 'capacity', 'holdMinutes', 'correctionHours', 'paymentUrl', 'groups', 'hasQr', 'waitlist', 'equipo', 'rev', 'staffKeyHash', 'caja'];
 
 // Borrador del plan de la noche y de los equipos (se edita en Panel → Equipo).
 const DEFAULT_EQUIPO = {
@@ -83,7 +86,7 @@ const DEFAULT_EQUIPO = {
     { t: '18:00', title: 'Bienvenida', who: 'Coordinación', note: '' },
     { t: '18:10', title: 'Music', who: 'Music', note: '' },
     { t: '18:45', title: 'Celebramos lo vivido', who: 'Media', note: 'Video y testimonios del año.' },
-    { t: '19:05', title: 'Comida y bebidas', who: 'Comida y bebidas', note: 'Una comida y dos bebidas por persona.' },
+    { t: '19:05', title: 'Comida y bebidas', who: 'Comida y bebidas', note: 'Comida tipo bowl, bebida y granizado por persona.' },
     { t: '19:45', title: 'Mensaje', who: 'Coordinación', note: '' },
     { t: '20:15', title: 'Revelación de la Temporada 2027', who: 'Media', note: 'Momento central de la noche.' },
     { t: '20:30', title: 'Music y cierre', who: 'Music', note: '' },
@@ -94,7 +97,7 @@ const DEFAULT_EQUIPO = {
     { name: 'Music', people: 'Esteban y Dani', tasks: ['Prueba de sonido a las 5:00', 'Music de apertura y de cierre'] },
     { name: 'Media', people: 'War y Danna', tasks: ['Fotos y reels', 'Video de lo vivido', 'Grabar el mensaje', 'Revelación del tema'] },
     { name: 'Puerta y boletas', people: 'Por definir', tasks: ['Escanear boletas en Panel → Puerta', 'Inscribir a quien paga en la puerta'] },
-    { name: 'Comida y bebidas', people: 'Por definir', tasks: ['Una comida y dos bebidas por persona'] },
+    { name: 'Comida y bebidas', people: 'Por definir', tasks: ['Comida tipo bowl y bebida por persona'] },
     { name: 'Kids', people: 'Por definir', tasks: ['Acompañar a los niños'] },
     { name: 'Logística', people: 'Por definir', tasks: ['Auditorio, sillas y salida'] },
   ],
@@ -148,6 +151,7 @@ function addMissingTeam(q) {
 
 // Ediciones guardadas antes de un cambio de reglas se ponen al día al leerlas.
 const OLD_INCLUDES = 'Incluye alimentación y un concierto de nuestro grupo musical.';
+const OLD_INCLUDES_2 = 'Incluye comida y dos bebidas por persona.';
 function migrate(e) {
   if (!e || typeof e !== 'object' || !Array.isArray(e.groups)) return e;
   if ((e.rev || 0) < 2) {
@@ -170,6 +174,13 @@ function migrate(e) {
   if ((e.rev || 0) < 4) { addMissingTeam(e.equipo); e.rev = 4; }
   // 07-12-2026: los niños van hasta los 15 años (pedido de Juan). Los grupos ya inscritos conservan su total.
   if ((e.rev || 0) < 5) { if (Number(e.childAgeMax) === 11) e.childAgeMax = 15; e.rev = 5; }
+  // 11-12-2026: «comida tipo bowl, bebida y granizado» (pedido de Juan). Solo cambia el texto viejo; respeta lo editado en el panel.
+  if ((e.rev || 0) < 6) {
+    if (e.includes === OLD_INCLUDES_2) e.includes = DEFAULT_EDITION.includes;
+    for (const it of (e.equipo && e.equipo.plan) || []) if (it && it.note === 'Una comida y dos bebidas por persona.') it.note = 'Comida tipo bowl, bebida y granizado por persona.';
+    for (const r of (e.equipo && e.equipo.roles) || []) if (r && Array.isArray(r.tasks)) r.tasks = r.tasks.map((x) => x === 'Una comida y dos bebidas por persona' ? 'Comida tipo bowl y bebida por persona' : x);
+    e.rev = 6;
+  }
   assignColors(e);
   return e;
 }
@@ -481,8 +492,11 @@ async function ticketView(t) {
   const a = g?.attendees.find((x) => x.id === ref.attendeeId);
   if (!a || !a.ticket || a.ticket.token !== clean(t, 40)) throw new HttpError(404, 'not_found', 'Esta boleta no existe o fue anulada.');
   const valid = effStatus(g) === 'aprobado';
-  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, served: servedOf(a), group: g.responsible, edition: publicEdition(e) });
+  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, served: servedOf(a), group: g.responsible, temporada: temporadaOf(e), edition: publicEdition(e) });
 }
+
+// Nombre de la temporada: solo después de que el panel lo revela esa noche.
+const temporadaOf = (e) => (e && e.revealedAt && process.env.VISION_TEMPORADA ? clean(process.env.VISION_TEMPORADA, 80) : null);
 
 const STATIONS = ['ingreso', 'comida', 'granizado'];
 const servedOf = (a) => ({ ingreso: !!a.attended, comida: !!a.served?.comida, granizado: !!a.served?.granizado });
@@ -807,6 +821,23 @@ async function equipoView() {
     plan: q.plan, roles: q.roles, start: q.startDate === today ? q.start || null : null, updatedAt: q.updatedAt || null });
 }
 
+async function temporadaLogo() {
+  const idx = await ensureIndex();
+  const e = (await read(editionKey(idx.currentId))).data;
+  if (!e || !e.revealedAt) return fail(404, 'not_found', 'Aún no.');
+  const r = await store().getWithMetadata('temporada/logo', { type: 'arrayBuffer' });
+  if (!r) return fail(404, 'not_found', 'Sin logo.');
+  return new Response(r.data, { headers: { 'content-type': 'image/png', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+}
+
+async function adminRevelar(req) {
+  const b = await req.json().catch(() => ({}));
+  if (b.on && !process.env.VISION_TEMPORADA) throw new HttpError(400, 'temporada', 'Falta el nombre de la temporada en Netlify.');
+  const idx = await ensureIndex();
+  const at = await mutate(editionKey(idx.currentId), (e) => { e.revealedAt = b.on ? nowIso() : null; return { value: e, result: e.revealedAt }; });
+  return json({ ok: true, revealedAt: at });
+}
+
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 async function adminEquipo(req) {
   const b = await req.json().catch(() => ({}));
@@ -1004,6 +1035,7 @@ export default async (req, context) => {
     if (parts[0] === 't' && parts[1] && m === 'GET') return await ticketView(parts[1]);
     if (parts[0] === 'waitlist' && m === 'POST') return await joinWaitlist(req);
     if (parts[0] === 'equipo' && m === 'GET') return await equipoView();
+    if (parts[0] === 'temporada' && parts[1] === 'logo' && m === 'GET') return await temporadaLogo();
     if (parts[0] === 'staff') {
       const e = await checkStaff(req);
       if (parts[1] === 'check' && m === 'GET') return json({ ok: true });
@@ -1026,6 +1058,7 @@ export default async (req, context) => {
       if (parts[1] === 'equipo' && m === 'POST') return await adminEquipo(req);
       if (parts[1] === 'staffkey' && m === 'POST') return await adminStaffKey(req);
       if (parts[1] === 'caja' && m === 'POST') return await adminCaja(req);
+      if (parts[1] === 'revelar' && m === 'POST') return await adminRevelar(req);
     }
     return fail(404, 'not_found', 'Ruta no encontrada.');
   } catch (e) {
