@@ -215,7 +215,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
     <div class="eyebrow">Durante el mensaje</div>
     <h2>Tres momentos <em>clave</em></h2>
     <div class="flow">
-      <div class="step"><h3>Luces bajas</h3><div class="wh">Media · 7:57 p. m.</div><p>Al empezar la parte III se bajan las luces del auditorio. Se suben en la lectura de Juan 1:5. Confirmar el momento con Juan.</p></div>
+      <div class="step"><h3>Luces bajas</h3><div class="wh">Media · 8:27 p. m.</div><p>Al empezar la parte III se bajan las luces del auditorio. Se suben en la lectura de Juan 1:5. Confirmar el momento con Juan.</p></div>
       <div class="step"><h3>Músicos al escenario</h3><div class="wh">Music · desde la oración</div><p>Suben con música suave durante la oración final, para entrar al musical sin corte.</p></div>
       <div class="step"><h3>Líderes al frente</h3><div class="wh">Líderes · al final</div><p>Pasan al frente para orar con quien lo necesite.</p></div>
     </div>
@@ -239,9 +239,9 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   var ROLES = [
     {id:'todos', ic:'Todos', t:'Todo el equipo', pp:['Todo el equipo'], wh:'Auditorio Fundación Batuta', d:'Armar escenario y ensayos desde las 3:00 p. m., oración a las 6:30 p. m. y desmontaje al final.'},
     {id:'juan', ic:'Coordinación', t:'Juan', pp:['Juan'], wh:'Todo el lugar', d:'Oración con el equipo, saludo, anuncios y mensaje.'},
-    {id:'music', ic:'Music', t:'Music', pp:['Music'], wh:'Escenario', d:'Ensayo en la tarde, 30 min de Music a las 7:00 p. m. y el musical de 20 min. Suben desde la oración final, con música suave.'},
+    {id:'music', ic:'Music', t:'Music', pp:['Music'], wh:'Escenario', d:'Ensayo en la tarde, 30 min de Music a las 7:30 p. m. y el musical de 20 min. Suben desde la oración final, con música suave.'},
     {id:'media', ic:'Media', t:'Media y luces', pp:['Media'], wh:'Cabina', d:'Pantalla por momentos, letras, video de cultura y las 13 pantallas del mensaje. Luces bajas en la parte III.'},
-    {id:'coffee', ic:'Coffee', t:'Coffee', pp:['Coffee'], wh:'Entrada y salida', d:'Chocolate con masmelos al ingreso y la tradicional oblea a la salida.'},
+    {id:'coffee', ic:'Coffee', t:'Coffee', pp:['Coffee'], wh:'Entrada y salida', d:'Espacio de Coffee de 7:00 a 7:30 p. m. con chocolate con masmelos, y la tradicional oblea a la salida.'},
     {id:'welcome', ic:'Bienvenida', t:'Welcome', pp:['Welcome'], wh:'Puerta', d:'Recibir a la gente y ayudar a ubicarla.'},
     {id:'lideres', ic:'Líderes', t:'Líderes', pp:['Líderes'], wh:'Auditorio', d:'Al frente al final del mensaje para orar con quien lo necesite. Despedir a la gente a la salida.'}
   ];
@@ -249,17 +249,18 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   var T_ = ['todos','juan','music','media','coffee','welcome','lideres'];
   var TL = [
     {s:'15:00', e:'18:30', h:'3:00', m:'Llegada del equipo', q:'Todo el equipo', r:T_, x:'Armar escenario y ensayos.'},
-    {s:'18:30', e:'19:00', h:'6:30', m:'Oración y últimas palabras · Ingreso', q:'Todo el equipo · Coffee · Welcome', r:T_, x:'Oramos con Juan. Abren puertas: chocolate con masmelos, Mi pobre angelito y pantalla 01 rotando.'},
-    {s:'19:00', e:'19:30', h:'7:00', m:'Music', q:'Music · Media', r:['music','media'], x:'Letras en pantalla.'},
-    {s:'19:30', e:'19:35', h:'7:30', m:'Saludo', q:'Juan · Media', r:['juan','media'], x:'Pantalla 03.'},
-    {s:'19:35', e:'19:37', h:'7:35', m:'Video de cultura', q:'Media', r:['media'], x:'El video actual.'},
-    {s:'19:37', e:'19:42', h:'7:37', m:'Anuncios variables', q:'Juan · Media', r:['juan','media'], x:'Pantalla 05: Un solo link, Visión, STARS, enero, Coffee, generosidad.'},
-    {s:'19:42', e:'20:12', h:'7:42', m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music · Líderes', r:['juan','media','music','lideres'], x:'13 pantallas en orden. 7:57 luces bajas (parte III). 8:04 parte IV y oración: músicos suben, líderes al frente.'},
-    {s:'20:12', e:'20:32', h:'8:12', m:'Musical', q:'Music · Media', r:['music','media'], x:'Pantalla 07.'},
-    {s:'20:32', e:'21:02', h:'8:32', m:'Salida', q:'Coffee · Líderes · Media', r:['coffee','lideres','media'], x:'La tradicional oblea. Pantalla 08 rotando.'},
-    {s:'21:02', e:'21:32', h:'9:02', m:'Desmontaje', q:'Todo el equipo', r:T_, x:'Dejamos el auditorio listo.'}
+    {s:'18:30', e:'19:00', h:'6:30', m:'Oración y últimas palabras', q:'Todo el equipo', r:T_, x:'Oramos con Juan antes de abrir puertas.'},
+    {s:'19:00', e:'19:30', h:'7:00', m:'Ingreso · Espacio de Coffee', q:'Coffee · Welcome · Media', r:['coffee','welcome','media'], x:'Chocolate con masmelos. Música de Mi pobre angelito para ambientar y pantalla 01 rotando.'},
+    {s:'19:30', e:'20:00', h:'7:30', m:'Music', q:'Music · Media', r:['music','media'], x:'Letras en pantalla.'},
+    {s:'20:00', e:'20:05', h:'8:00', m:'Saludo', q:'Juan · Media', r:['juan','media'], x:'Pantalla 03.'},
+    {s:'20:05', e:'20:07', h:'8:05', m:'Video de cultura', q:'Media', r:['media'], x:'El video actual.'},
+    {s:'20:07', e:'20:12', h:'8:07', m:'Anuncios variables', q:'Juan · Media', r:['juan','media'], x:'Pantalla 05: Un solo link, Visión, STARS, enero, Coffee, generosidad.'},
+    {s:'20:12', e:'20:42', h:'8:12', m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music · Líderes', r:['juan','media','music','lideres'], x:'13 pantallas en orden. 8:27 luces bajas (parte III). 8:34 parte IV y oración: músicos suben, líderes al frente.'},
+    {s:'20:42', e:'21:02', h:'8:42', m:'Musical', q:'Music · Media', r:['music','media'], x:'Pantalla 07.'},
+    {s:'21:02', e:'21:32', h:'9:02', m:'Salida', q:'Coffee · Líderes · Media', r:['coffee','lideres','media'], x:'La tradicional oblea. Pantalla 08 rotando.'},
+    {s:'21:32', e:'22:02', h:'9:32', m:'Desmontaje', q:'Todo el equipo', r:T_, x:'Dejamos el auditorio listo.'}
   ];
-  var BASE_START = '19:30', startReal = null;
+  var BASE_START = '20:00', startReal = null;
   function mins(t){ var a = t.split(':'); return +a[0] * 60 + +a[1]; }
   function lab12(t){ var m = mins(t), h = Math.floor(m / 60) % 12 || 12; return h + ':' + ('0' + m % 60).slice(-2); }
   function applyStart(){ TL.forEach(function(b){ b.S = new Date(D + b.s + Z); b.E = new Date(D + b.e + Z); }); }
@@ -327,7 +328,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       $('nowLab').textContent = 'Esta noche';
       $('nowT').textContent = 'Faltan ' + fmt(first.S - now);
       $('nowD').textContent = 'para que llegue el equipo al Auditorio Fundación Batuta (3:00 p. m.).';
-      $('nowN').innerHTML = 'Armamos escenario y ensayamos. A las <b>6:30 p. m.</b> oramos juntos y abren puertas.';
+      $('nowN').innerHTML = 'Armamos escenario y ensayamos. A las <b>6:30 p. m.</b> oramos juntos y a las <b>7:00</b> abren puertas.';
     } else if (cur >= 0) {
       var b = TL[cur], n = TL[cur + 1];
       $('nowLab').textContent = 'Ahora · hasta las ' + b.e.replace(/^(\d+):/, function(m, h){ return (h % 12 || 12) + ':'; }) + ' p. m.';
