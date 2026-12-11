@@ -57,7 +57,7 @@ const DEFAULT_EDITION = {
   address: '',
   mapsUrl: '',
   tagline: 'Celebramos lo vivido. Descubrimos lo que viene.',
-  includes: 'Incluye comida y dos bebidas por persona.',
+  includes: 'Incluye comida tipo bowl, bebida y granizado.',
   highlights: 'Music · Mensaje · Temporada 2027',
   refundText: 'Al pagar, tu cupo queda reservado para ti. No hacemos devoluciones de dinero, salvo casos de fuerza mayor (por ejemplo, un accidente o una calamidad). Si no puedes asistir, escríbenos por WhatsApp.',
   theme: 'negro', // 'negro' (negro y dorado, aprobado el 19-11-2026) o 'claro' (blanco y azul)
@@ -83,7 +83,7 @@ const DEFAULT_EQUIPO = {
     { t: '18:00', title: 'Bienvenida', who: 'Coordinación', note: '' },
     { t: '18:10', title: 'Music', who: 'Music', note: '' },
     { t: '18:45', title: 'Celebramos lo vivido', who: 'Media', note: 'Video y testimonios del año.' },
-    { t: '19:05', title: 'Comida y bebidas', who: 'Comida y bebidas', note: 'Una comida y dos bebidas por persona.' },
+    { t: '19:05', title: 'Comida y bebidas', who: 'Comida y bebidas', note: 'Comida tipo bowl, bebida y granizado por persona.' },
     { t: '19:45', title: 'Mensaje', who: 'Coordinación', note: '' },
     { t: '20:15', title: 'Revelación de la Temporada 2027', who: 'Media', note: 'Momento central de la noche.' },
     { t: '20:30', title: 'Music y cierre', who: 'Music', note: '' },
@@ -94,7 +94,7 @@ const DEFAULT_EQUIPO = {
     { name: 'Music', people: 'Esteban y Dani', tasks: ['Prueba de sonido a las 5:00', 'Music de apertura y de cierre'] },
     { name: 'Media', people: 'War y Danna', tasks: ['Fotos y reels', 'Video de lo vivido', 'Grabar el mensaje', 'Revelación del tema'] },
     { name: 'Puerta y boletas', people: 'Por definir', tasks: ['Escanear boletas en Panel → Puerta', 'Inscribir a quien paga en la puerta'] },
-    { name: 'Comida y bebidas', people: 'Por definir', tasks: ['Una comida y dos bebidas por persona'] },
+    { name: 'Comida y bebidas', people: 'Por definir', tasks: ['Comida tipo bowl y bebida por persona'] },
     { name: 'Kids', people: 'Por definir', tasks: ['Acompañar a los niños'] },
     { name: 'Logística', people: 'Por definir', tasks: ['Auditorio, sillas y salida'] },
   ],
@@ -148,6 +148,7 @@ function addMissingTeam(q) {
 
 // Ediciones guardadas antes de un cambio de reglas se ponen al día al leerlas.
 const OLD_INCLUDES = 'Incluye alimentación y un concierto de nuestro grupo musical.';
+const OLD_INCLUDES_2 = 'Incluye comida y dos bebidas por persona.';
 function migrate(e) {
   if (!e || typeof e !== 'object' || !Array.isArray(e.groups)) return e;
   if ((e.rev || 0) < 2) {
@@ -170,6 +171,13 @@ function migrate(e) {
   if ((e.rev || 0) < 4) { addMissingTeam(e.equipo); e.rev = 4; }
   // 07-12-2026: los niños van hasta los 15 años (pedido de Juan). Los grupos ya inscritos conservan su total.
   if ((e.rev || 0) < 5) { if (Number(e.childAgeMax) === 11) e.childAgeMax = 15; e.rev = 5; }
+  // 11-12-2026: «comida tipo bowl, bebida y granizado» (pedido de Juan). Solo cambia el texto viejo; respeta lo editado en el panel.
+  if ((e.rev || 0) < 6) {
+    if (e.includes === OLD_INCLUDES_2) e.includes = DEFAULT_EDITION.includes;
+    for (const it of (e.equipo && e.equipo.plan) || []) if (it && it.note === 'Una comida y dos bebidas por persona.') it.note = 'Comida tipo bowl, bebida y granizado por persona.';
+    for (const r of (e.equipo && e.equipo.roles) || []) if (r && Array.isArray(r.tasks)) r.tasks = r.tasks.map((x) => x === 'Una comida y dos bebidas por persona' ? 'Comida tipo bowl y bebida por persona' : x);
+    e.rev = 6;
+  }
   assignColors(e);
   return e;
 }
