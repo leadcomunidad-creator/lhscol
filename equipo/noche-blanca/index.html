@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Equipo · Noche Blanca</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#1A0306">
 <meta property="og:title" content="Equipo · Noche Blanca">
 <meta property="og:description" content="Funciones, horarios y todo lo que necesitas para servir esta noche.">
 <meta property="og:image" content="https://lhscolweb.netlify.app/assets/blanca/og-equipo-noche-blanca.jpg">
@@ -18,7 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Playfair+Display:ital,wght@0,400;1,400;1,600;1,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--rojo:#D41F30;--crema:#F8F4EE;--dorado:#F0A3AA;--negro:#0A0A0A;--g1:#141414;--g2:#1F1F1F;--g3:#2C2C2C;--g5:#9A9A96;--blanco:#fff}
+:root{--rojo:#B4101F;--crema:#F8F4EE;--dorado:#F0A3AA;--negro:#1A0306;--g1:#2A070D;--g2:#3A0A12;--g3:#561019;--g5:#C9B8B4;--blanco:#fff}
+body{background:radial-gradient(140% 60% at 50% 100%,#3A050C 0%,#1A0306 60%) fixed,#1A0306}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--negro);color:var(--crema);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -34,7 +35,7 @@ h2 em{color:var(--rojo)}
 /* Hero */
 .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
 .hero .ph{position:absolute;inset:0;background:url(/assets/casa/blanca.jpg) 50% 40%/cover no-repeat;transform:scale(1.05)}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.35) 30%,rgba(10,10,10,.85) 65%,var(--negro) 100%)}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,3,6,.55) 0%,rgba(58,5,12,.35) 30%,rgba(58,5,12,.85) 65%,var(--negro) 100%)}
 .hero .wrap{position:relative;padding-bottom:40px;width:100%}
 .hero .handle{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--rojo);font-size:18px}
 .hero img{width:74px;display:block;margin-bottom:22px}
@@ -46,7 +47,7 @@ h2 em{color:var(--rojo)}
 .hero .meta b{color:var(--blanco)}
 
 /* Ahora */
-.now{margin-top:-6px;background:var(--rojo);color:var(--blanco);border-radius:18px;padding:20px 22px;box-shadow:0 18px 50px rgba(212,31,48,.3)}
+.now{margin-top:-6px;background:radial-gradient(120% 120% at 0% 0%,#D41F30 0%,#B4101F 45%,#6A0A15 100%);color:var(--blanco);border-radius:18px;padding:20px 22px;box-shadow:0 18px 50px rgba(180,16,31,.35)}
 .now .lab{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .now .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
@@ -70,25 +71,38 @@ h2 em{color:var(--rojo)}
 .mine li{padding:4px 0;color:var(--crema)}
 .mine li b{color:var(--rojo);display:inline-block;min-width:78px}
 
-/* Timeline */
-.tl{position:relative;list-style:none;margin-top:6px}
-.tl::before{content:'';position:absolute;left:73px;top:8px;bottom:8px;width:2px;background:var(--g3)}
-.tl li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:36px;padding:12px 0;transition:opacity .2s}
-.tl .h{font-weight:700;font-size:14px;color:var(--g5);text-align:right;padding-top:2px;font-variant-numeric:tabular-nums}
-.tl .h small{display:block;font-weight:500;font-size:11px;letter-spacing:.08em}
-.tl li::after{content:'';position:absolute;left:68px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--negro);border:2px solid var(--g5)}
-.tl .m{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.15;color:var(--blanco)}
-.tl .q{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dorado);margin-top:4px}
-.tl .x{font-size:14.5px;color:#cbc6bb;margin-top:4px}
+/* Minuto a minuto (diseño del 11-12-2026: horas clave, franja de tiempo y filas) */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:4px 0 0}
+.keys div{border-top:2px solid var(--rojo);padding-top:10px}
+.keys b{display:block;font:800 24px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.03em;color:var(--blanco)}
+.keys b{white-space:nowrap}.keys b small{font:600 13px 'DM Sans',sans-serif;letter-spacing:0;color:var(--g5);margin-left:4px}
+.keys span{color:var(--g5);font-size:14px}
+.strip{display:flex;height:54px;margin-top:26px;border-radius:8px;overflow:hidden}
+.strip div{display:flex;align-items:flex-end;padding:6px;font-size:12px;line-height:1.1;color:var(--crema);border-right:1px solid var(--negro);overflow:hidden;white-space:nowrap}
+.strip div.lt{color:var(--negro)}
+.ticks{position:relative;height:20px;color:var(--g5);font-size:13px;margin-top:6px}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.tl{list-style:none;margin-top:22px}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid rgba(248,244,238,.14);transition:opacity .2s}
+.tl .h{font:800 22px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.03em;color:var(--crema);font-variant-numeric:tabular-nums}
+.tl li.pub .h{color:var(--dorado)}
+.tl .h small{display:block;font:400 13px 'DM Sans',sans-serif;color:var(--g5);letter-spacing:0;margin-top:6px}
+.tl .m{font-weight:700;font-size:18px;line-height:1.3;color:var(--blanco)}
+.tl .w{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tl .w span{font-size:13px;padding:3px 9px;border-radius:99px;background:rgba(248,244,238,.09)}
+.tl ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:#e2d6d2}.tl ul li{display:list-item;padding:0;border:0;margin:3px 0}
+.tl .scr{font-size:14px;color:var(--g5);margin:6px 0 0}.tl .scr b{color:var(--crema);font-weight:600}
+.tl .sub{margin-top:10px;display:grid;gap:4px;font-size:14px}
+.tl .sub div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.tl .sub em{font-style:normal;color:var(--dorado);font-weight:600}
 .tl li.past{opacity:.45}
-.tl li.cur::after{background:var(--rojo);border-color:var(--rojo);box-shadow:0 0 0 5px rgba(212,31,48,.3)}
-.tl li.cur .h{color:var(--rojo)}
-.tl li.cur .m::after{content:'Ahora';font-family:'DM Sans',sans-serif;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--rojo);color:#fff;border-radius:999px;padding:3px 9px;margin-left:10px;vertical-align:4px}
-.tl li.me .m{color:var(--rojo)}
-.tl li.me::after{border-color:var(--crema)}
+.tl li.cur .h{color:#FF5A66}
+.tl li.cur .m::after{content:'Ahora';font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--rojo);color:#fff;border-radius:999px;padding:3px 9px;margin-left:10px;vertical-align:2px}
+.tl li.me .m{color:var(--dorado)}
+.tl li.me{box-shadow:inset 3px 0 0 var(--rojo);padding-left:12px;margin-left:-12px}
 body.picked .tl li:not(.me):not(.cur){opacity:.5}
 body.picked .tl li.me.past{opacity:.6}
 body.picked .tl li.cur{opacity:1}
+@media(max-width:560px){.tl li{grid-template-columns:72px minmax(0,1fr)}.tl .h{font-size:19px}.strip div span{display:none}}
 
 /* Roles */
 .roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
@@ -112,8 +126,7 @@ body.picked .role:not(.me){opacity:.45}
 .step p{font-size:14px;color:#cfcac0;margin-top:8px}
 @media(max-width:620px){.flow{grid-template-columns:1fr}}
 .tips{margin-top:14px;list-style:none;display:grid;gap:8px}
-.tips li{background:var(--g1);border-radius:12px;padding:12px 14px 12px 40px;position:relative;font-size:14.5px;color:#d8d3c8}
-.tips li::before{content:'→';position:absolute;left:15px;color:var(--rojo);font-weight:700}
+.tips li{background:rgba(180,16,31,.18);border-left:3px solid var(--rojo);border-radius:0 8px 8px 0;padding:12px 16px;font-size:15px;color:#eadfdb}
 
 /* Principios */
 .pr{display:grid;gap:10px}
@@ -202,6 +215,15 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   <section class="reveal" id="orden">
     <div class="eyebrow">Orden de la noche</div>
     <h2>Minuto a <em>minuto</em></h2>
+    <div class="keys">
+      <div><b>3:00<small>p. m.</small></b><span>Llega el equipo</span></div>
+      <div><b>6:30<small>p. m.</small></b><span>Oración con el equipo</span></div>
+      <div><b>7:00<small>p. m.</small></b><span>Ingreso · espacio de Coffee</span></div>
+      <div><b>7:30<small>p. m.</small></b><span>Empieza Music</span></div>
+      <div><b id="fin"></b><span>Fin del desmontaje (aprox.)</span></div>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="ticks" id="ticks"></div>
     <ol class="tl" id="tl"></ol>
   </section>
 
@@ -215,7 +237,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
     <div class="eyebrow">Durante el mensaje</div>
     <h2>Tres momentos <em>clave</em></h2>
     <div class="flow">
-      <div class="step"><h3>Luces bajas</h3><div class="wh">Media · 7:57 p. m.</div><p>Al empezar la parte III se bajan las luces del auditorio. Se suben en la lectura de Juan 1:5. Confirmar el momento con Juan.</p></div>
+      <div class="step"><h3>Luces bajas</h3><div class="wh">Media · 8:27 p. m.</div><p>Al empezar la parte III se bajan las luces del auditorio. Se suben en la lectura de Juan 1:5. Confirmar el momento con Juan.</p></div>
       <div class="step"><h3>Músicos al escenario</h3><div class="wh">Music · desde la oración</div><p>Suben con música suave durante la oración final, para entrar al musical sin corte.</p></div>
       <div class="step"><h3>Líderes al frente</h3><div class="wh">Líderes · al final</div><p>Pasan al frente para orar con quien lo necesite.</p></div>
     </div>
@@ -239,27 +261,30 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   var ROLES = [
     {id:'todos', ic:'Todos', t:'Todo el equipo', pp:['Todo el equipo'], wh:'Auditorio Fundación Batuta', d:'Armar escenario y ensayos desde las 3:00 p. m., oración a las 6:30 p. m. y desmontaje al final.'},
     {id:'juan', ic:'Coordinación', t:'Juan', pp:['Juan'], wh:'Todo el lugar', d:'Oración con el equipo, saludo, anuncios y mensaje.'},
-    {id:'music', ic:'Music', t:'Music', pp:['Music'], wh:'Escenario', d:'Ensayo en la tarde, 30 min de Music a las 7:00 p. m. y el musical de 20 min. Suben desde la oración final, con música suave.'},
+    {id:'music', ic:'Music', t:'Music', pp:['Music'], wh:'Escenario', d:'Ensayo en la tarde, 30 min de Music a las 7:30 p. m. y el musical de 20 min. Suben desde la oración final, con música suave.'},
     {id:'media', ic:'Media', t:'Media y luces', pp:['Media'], wh:'Cabina', d:'Pantalla por momentos, letras, video de cultura y las 13 pantallas del mensaje. Luces bajas en la parte III.'},
-    {id:'coffee', ic:'Coffee', t:'Coffee', pp:['Coffee'], wh:'Entrada y salida', d:'Chocolate con masmelos al ingreso y la tradicional oblea a la salida.'},
+    {id:'coffee', ic:'Coffee', t:'Coffee', pp:['Coffee'], wh:'Entrada y salida', d:'Espacio de Coffee de 7:00 a 7:30 p. m. con chocolate con masmelos, y la tradicional oblea a la salida.'},
     {id:'welcome', ic:'Bienvenida', t:'Welcome', pp:['Welcome'], wh:'Puerta', d:'Recibir a la gente y ayudar a ubicarla.'},
     {id:'lideres', ic:'Líderes', t:'Líderes', pp:['Líderes'], wh:'Auditorio', d:'Al frente al final del mensaje para orar con quien lo necesite. Despedir a la gente a la salida.'}
   ];
   var D = '2026-12-12T', Z = ':00-05:00';
   var T_ = ['todos','juan','music','media','coffee','welcome','lideres'];
+  // d: minutos · w: quiénes · x: qué hay · p: pantalla · pub: lo ve la gente · c y s: color y nombre en la franja
   var TL = [
-    {s:'15:00', e:'18:30', h:'3:00', m:'Llegada del equipo', q:'Todo el equipo', r:T_, x:'Armar escenario y ensayos.'},
-    {s:'18:30', e:'19:00', h:'6:30', m:'Oración y últimas palabras · Ingreso', q:'Todo el equipo · Coffee · Welcome', r:T_, x:'Oramos con Juan. Abren puertas: chocolate con masmelos, Mi pobre angelito y pantalla 01 rotando.'},
-    {s:'19:00', e:'19:30', h:'7:00', m:'Music', q:'Music · Media', r:['music','media'], x:'Letras en pantalla.'},
-    {s:'19:30', e:'19:35', h:'7:30', m:'Saludo', q:'Juan · Media', r:['juan','media'], x:'Pantalla 03.'},
-    {s:'19:35', e:'19:37', h:'7:35', m:'Video de cultura', q:'Media', r:['media'], x:'El video actual.'},
-    {s:'19:37', e:'19:42', h:'7:37', m:'Anuncios variables', q:'Juan · Media', r:['juan','media'], x:'Pantalla 05: Un solo link, Visión, STARS, enero, Coffee, generosidad.'},
-    {s:'19:42', e:'20:12', h:'7:42', m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music · Líderes', r:['juan','media','music','lideres'], x:'13 pantallas en orden. 7:57 luces bajas (parte III). 8:04 parte IV y oración: músicos suben, líderes al frente.'},
-    {s:'20:12', e:'20:32', h:'8:12', m:'Musical', q:'Music · Media', r:['music','media'], x:'Pantalla 07.'},
-    {s:'20:32', e:'21:02', h:'8:32', m:'Salida', q:'Coffee · Líderes · Media', r:['coffee','lideres','media'], x:'La tradicional oblea. Pantalla 08 rotando.'},
-    {s:'21:02', e:'21:32', h:'9:02', m:'Desmontaje', q:'Todo el equipo', r:T_, x:'Dejamos el auditorio listo.'}
+    {s:'15:00', e:'18:30', h:'3:00', d:210, m:'Llegada del equipo', q:'Todo el equipo', r:T_, w:['Todo el equipo'], x:['Armar escenario','Ensayos']},
+    {s:'18:30', e:'19:00', h:'6:30', d:30, m:'Oración y últimas palabras', q:'Todo el equipo', r:T_, w:['Todo el equipo','Juan'], x:['Oramos con Juan antes de abrir puertas'], c:'#5E0812', st:'Oración'},
+    {s:'19:00', e:'19:30', h:'7:00', d:30, m:'Ingreso · Espacio de Coffee', q:'Coffee · Welcome · Media', r:['coffee','welcome','media'], w:['Coffee','Welcome','Media'], x:['Chocolate con masmelos','Música de ambiente: Mi pobre angelito'], p:'01 Ingreso · rotan 13 pantallas: anuncios con QR (incluida STARS), versículos, la frase de la noche y el logo de LHS', pub:1, c:'#8E0C18', st:'Coffee'},
+    {s:'19:30', e:'20:00', h:'7:30', d:30, m:'Music', q:'Music · Media', r:['music','media'], w:['Music','Media'], p:'Letras de las canciones', pub:1, c:'#B4101F', st:'Music'},
+    {s:'20:00', e:'20:05', h:'8:00', d:5, m:'Saludo', q:'Juan · Media', r:['juan','media'], w:['Juan'], p:'03 Saludo · Noche Blanca', pub:1, c:'#C8434F'},
+    {s:'20:05', e:'20:07', h:'8:05', d:2, m:'Video de cultura', q:'Media', r:['media'], w:['Media'], p:'El video actual', pub:1, c:'#D9707A'},
+    {s:'20:07', e:'20:12', h:'8:07', d:5, m:'Anuncios variables', q:'Juan · Media', r:['juan','media'], w:['Juan','Media'], p:'05 Anuncios · Un solo link, Visión, STARS, enero, Coffee, generosidad', pub:1, c:'#E5737D'},
+    {s:'20:12', e:'20:42', h:'8:12', d:30, m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music · Líderes', r:['juan','media','music','lideres'], w:['Juan','Media','Luces','Music','Líderes'], p:'06 Mensaje · 13 pantallas, en orden', pub:1, c:'#F0A3AA', st:'Mensaje', lt:1,
+      sub:[['8:12','Apertura · pantallas 01 y 02'],['8:16','I · La Vida llegó · 03 a 05'],['8:22','II · No había lugar · 06 a 08'],['8:27','III · No pudo apagarla · 09 a 11 · luces bajas'],['8:34','IV · Los que la recibieron · 12 y 13 · oración: músicos suben, líderes al frente']]},
+    {s:'20:42', e:'21:02', h:'8:42', d:20, m:'Musical', q:'Music · Media', r:['music','media'], w:['Music','Media'], p:'07 Musical · Noche Blanca', pub:1, c:'#B4101F', st:'Musical'},
+    {s:'21:02', e:'21:32', h:'9:02', d:30, m:'Salida', q:'Coffee · Líderes · Media', r:['coffee','lideres','media'], w:['Coffee','Líderes','Media'], x:['La tradicional oblea a la salida'], p:'08 Salida · rotan las mismas 13 del ingreso', pub:1, c:'#8E0C18', st:'Salida'},
+    {s:'21:32', e:'22:02', h:'9:32', d:30, m:'Desmontaje', q:'Todo el equipo', r:T_, w:['Todo el equipo'], x:['Dejamos el auditorio listo'], c:'#3A050C', st:'Desmontaje'}
   ];
-  var BASE_START = '19:30', startReal = null;
+  var BASE_START = '20:00', startReal = null;
   function mins(t){ var a = t.split(':'); return +a[0] * 60 + +a[1]; }
   function lab12(t){ var m = mins(t), h = Math.floor(m / 60) % 12 || 12; return h + ':' + ('0' + m % 60).slice(-2); }
   function applyStart(){ TL.forEach(function(b){ b.S = new Date(D + b.s + Z); b.E = new Date(D + b.e + Z); }); }
@@ -277,10 +302,22 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       '<div class="pp">' + r.pp.map(function(p){ return '<span data-p="' + esc(p) + '">' + esc(p) + '</span>'; }).join('') + '</div><p>' + esc(r.d) + '</p></article>';
   }).join('');
   // Render timeline
+  function dur(d){ return d >= 60 ? (Math.round(d / 6) / 10) + ' h' : d + ' min'; }
+  function lab(m){ var h = Math.floor(m / 60), n = m % 60; return (h % 12 || 12) + ':' + ('0' + n).slice(-2); }
   function renderTL(){ $('tl').innerHTML = TL.map(function(b, i){
-    var hr = b.h === 'Antes' ? 'Antes<small>de 6:30</small>' : b.h + '<small>p. m.</small>';
-    return '<li data-i="' + i + '"><div class="h">' + hr + '</div><div><div class="m">' + esc(b.m) + '</div><div class="q">' + esc(b.q) + '</div><div class="x">' + esc(b.x) + '</div></div></li>';
-  }).join(''); }
+    return '<li data-i="' + i + '"' + (b.pub ? ' class="pub"' : '') + '><div class="h">' + b.h + '<small>' + dur(b.d) + '</small></div><div>' +
+      '<div class="m">' + esc(b.m) + '</div>' +
+      '<div class="w">' + b.w.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      (b.x ? '<ul>' + b.x.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (b.p ? '<p class="scr"><b>Pantalla:</b> ' + esc(b.p) + '</p>' : '') +
+      (b.sub ? '<div class="sub">' + b.sub.map(function(s){ return '<div><em>' + s[0] + '</em><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' : '') +
+      '</div></li>';
+  }).join('');
+    var seg = TL.slice(1), a0 = mins(seg[0].s), z = mins(TL[TL.length - 1].e);
+    $('strip').innerHTML = seg.map(function(b){ return '<div class="' + (b.lt ? 'lt' : '') + '" style="flex:' + b.d + ';background:' + b.c + '" title="' + esc(b.m) + '"><span>' + esc(b.st || '') + '</span></div>'; }).join('');
+    $('ticks').innerHTML = ['18:30','19:00','19:30','20:12','21:02','22:02'].map(function(h){ return '<span style="left:' + ((mins(h) - a0) / (z - a0) * 100) + '%">' + lab(mins(h)) + '</span>'; }).join('');
+    $('fin').innerHTML = lab(z) + '<small>p. m.</small>';
+  }
   renderTL();
   // Selector
   $('who').innerHTML = '<button class="chip" type="button" aria-pressed="true" data-p="">Todos</button>' +
@@ -298,7 +335,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       el.querySelectorAll('.pp span').forEach(function(s){ s.classList.toggle('you', s.dataset.p === picked); });
     });
     var mineTL = [];
-    document.querySelectorAll('#tl li').forEach(function(li){
+    document.querySelectorAll('#tl > li').forEach(function(li){
       var b = TL[+li.dataset.i], on = !!picked && b.r.some(function(x){ return ids.indexOf(x) >= 0; });
       li.classList.toggle('me', on); if (on) mineTL.push(b);
     });
@@ -317,7 +354,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   function tick(){
     var now = new Date(), cur = -1;
     TL.forEach(function(b, i){ if (now >= b.S && now < b.E) cur = i; });
-    document.querySelectorAll('#tl li').forEach(function(li){
+    document.querySelectorAll('#tl > li').forEach(function(li){
       var b = TL[+li.dataset.i];
       li.classList.toggle('cur', +li.dataset.i === cur);
       li.classList.toggle('past', now >= b.E);
@@ -327,12 +364,12 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       $('nowLab').textContent = 'Esta noche';
       $('nowT').textContent = 'Faltan ' + fmt(first.S - now);
       $('nowD').textContent = 'para que llegue el equipo al Auditorio Fundación Batuta (3:00 p. m.).';
-      $('nowN').innerHTML = 'Armamos escenario y ensayamos. A las <b>6:30 p. m.</b> oramos juntos y abren puertas.';
+      $('nowN').innerHTML = 'Armamos escenario y ensayamos. A las <b>6:30 p. m.</b> oramos juntos y a las <b>7:00</b> abren puertas.';
     } else if (cur >= 0) {
       var b = TL[cur], n = TL[cur + 1];
       $('nowLab').textContent = 'Ahora · hasta las ' + b.e.replace(/^(\d+):/, function(m, h){ return (h % 12 || 12) + ':'; }) + ' p. m.';
       $('nowT').textContent = b.m;
-      $('nowD').textContent = b.q + ' · ' + b.x;
+      $('nowD').textContent = b.q + (b.x ? ' · ' + b.x.join(' · ') : '') + (b.p ? ' · Pantalla ' + b.p.split(' ·')[0] : '');
       $('nowN').innerHTML = n ? 'Sigue: <b>' + esc(n.m) + '</b> a las ' + n.h + ' p. m. · ' + esc(n.q) : 'Último momento de la noche.';
     }
     $('nowAdj').classList.toggle('hidden', !startReal || startReal === BASE_START);
