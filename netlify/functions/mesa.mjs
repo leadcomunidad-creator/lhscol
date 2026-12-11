@@ -383,13 +383,14 @@ async function personPrefill(t) {
 // ───────── administración ─────────
 function checkAdmin(req) {
   const expected = process.env.MESA_ADMIN_KEY || '';
-  if (expected.length < 8) throw new HttpError(503, 'not_configured', 'Falta configurar la contraseña del panel (MESA_ADMIN_KEY) en Netlify.');
+  const corta = process.env.JUAN_CLAVE || '';
+  if (expected.length < 8 && corta.length < 4) throw new HttpError(503, 'not_configured', 'Falta configurar la contraseña del panel (MESA_ADMIN_KEY) en Netlify.');
   const given = req.headers.get('x-admin-key') || '';
   const a = createHash('sha256').update(given).digest();
-  const same = (k) => k.length >= 8 && timingSafeEqual(a, createHash('sha256').update(k).digest());
-  // Una sola clave: también entra la del panel de Visión (la misma de La casa).
-  const okMesa = same(expected), okVision = same(process.env.VISION_ADMIN_KEY || '');
-  if (!okMesa && !okVision) throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
+  const same = (k, min = 8) => k.length >= min && timingSafeEqual(a, createHash('sha256').update(k).digest());
+  // Una sola clave: también entra la del panel de Visión (la misma de La casa) y la clave corta de Juan (JUAN_CLAVE).
+  const okMesa = same(expected), okVision = same(process.env.VISION_ADMIN_KEY || ''), okJuan = same(corta, 4);
+  if (!okMesa && !okVision && !okJuan) throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
 }
 
 // Cada inscripción lleva su Mesa reconocida (grupo); '' si no se pudo reconocer.

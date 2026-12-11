@@ -495,13 +495,16 @@ async function getQr() {
 }
 
 // ───────── administración ─────────
-function checkAdmin(req) {
+// También entra la clave corta de Juan (JUAN_CLAVE, 4 dígitos).
+async function checkAdmin(req) {
   const expected = process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '';
-  if (expected.length < 8) throw new HttpError(503, 'not_configured', 'Falta configurar la contraseña del panel (VISION_ADMIN_KEY) en Netlify.');
-  const given = req.headers.get('x-admin-key') || '';
-  const a = createHash('sha256').update(given).digest();
-  const b = createHash('sha256').update(expected).digest();
-  if (!timingSafeEqual(a, b)) throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
+  const corta = process.env.JUAN_CLAVE || '';
+  if (expected.length < 8 && corta.length < 4) throw new HttpError(503, 'not_configured', 'Falta configurar la contraseña del panel (VISION_ADMIN_KEY) en Netlify.');
+  const a = createHash('sha256').update(req.headers.get('x-admin-key') || '').digest();
+  const ok = (k, min) => k.length >= min && timingSafeEqual(a, createHash('sha256').update(k).digest());
+  if (ok(expected, 8) || ok(corta, 4)) return;
+  await new Promise((r) => setTimeout(r, 600));
+  throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
 }
 
 function adminEdition(full) {
@@ -902,6 +905,8 @@ async function checkStaff(req) {
   const e = await currentEdition();
   const admin = process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '';
   if (e && admin.length >= 8 && given && sameHash(hashKey(given), hashKey(admin))) return e;
+  // Claves cortas: la de Juan (JUAN_CLAVE) y la del equipo (EQUIPO_CLAVE) también sirven para escanear.
+  for (const k of [process.env.JUAN_CLAVE || '', process.env.EQUIPO_CLAVE || '']) if (e && k.length >= 4 && given && sameHash(hashKey(given), hashKey(k))) return e;
   if (!e?.staffKeyHash) throw new HttpError(503, 'not_configured', 'Todavía no hay clave de voluntarios. Pídela a quien coordina.');
   if (!given || !sameHash(hashKey(given), e.staffKeyHash)) {
     await new Promise((r) => setTimeout(r, 400)); // frena los intentos al azar
@@ -1007,7 +1012,7 @@ export default async (req, context) => {
       if (parts[1] === 'mark' && m === 'POST') return await staffMark(req);
     }
     if (parts[0] === 'admin') {
-      checkAdmin(req);
+      await checkAdmin(req);
       if (parts[1] === 'overview' && m === 'GET') return await adminOverview();
       if (parts[1] === 'proof' && parts[2] && m === 'GET') return await adminProof(parts[2], parts[3]);
       if (parts[1] === 'edition' && m === 'POST') return await adminSaveEdition(req);
