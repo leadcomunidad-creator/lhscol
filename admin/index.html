@@ -284,6 +284,14 @@ a.nodo:hover{background:var(--g2)}
 .acc em{font-style:normal;font-size:13px;font-weight:700;color:var(--do);margin-top:6px}
 .aviso{padding:18px;border-radius:16px;background:#14120d;border:1px solid #2b271d;font-size:14px;color:var(--g6)}
 .aviso b{color:var(--dc)}
+
+/* Expediente privado: se abre encima de La casa */
+.visor{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}
+.visor .vb{display:flex;align-items:center;gap:10px;min-height:52px;padding:env(safe-area-inset-top) 12px 0 16px;background:var(--g0);border-bottom:1px solid var(--g2)}
+.visor .vb b{flex:1;font-family:'Playfair Display',serif;font-weight:400;font-size:17px;color:var(--bl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visor .vb button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--g3);font-size:13px;font-weight:700}
+.visor iframe{flex:1;width:100%;border:0;background:#fff}
+.msg .rs button.exp{height:28px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:700;background:var(--do);color:var(--n)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -554,12 +562,12 @@ a.nodo:hover{background:var(--g2)}
   }
 
   // EVENTOS: cada evento con sus cosas SIEMPRE en el mismo orden
-  var ORDEN = ['plan','inscripciones','ingreso','hoy','piezas','pantalla'];
-  var NOMBRE = {plan:'Plan del equipo', inscripciones:'Inscripciones', ingreso:'Ingreso y entregas', hoy:'Página del día', piezas:'Piezas para publicar', pantalla:'Pantalla'};
+  var ORDEN = ['expediente','plan','inscripciones','ingreso','hoy','piezas','pantalla'];
+  var NOMBRE = {expediente:'Expediente del mensaje', plan:'Plan del equipo', inscripciones:'Inscripciones', ingreso:'Ingreso y entregas', hoy:'Página del día', piezas:'Piezas para publicar', pantalla:'Pantalla'};
   function cosas(e){ return e.cosas.filter(function(c){ return rol === 'juan' || c.staff; }).sort(function(a, b){ return ORDEN.indexOf(a.k) - ORDEN.indexOf(b.k); }); }
   function paso(e, c, n){
-    var t = c.href ? 'a' : 'div';
-    return '<' + t + ' class="pasoi' + (c.href ? '' : ' off') + '" style="--c:' + e.c + '"' + (c.href ? ' href="' + c.href + '"' : '') + '><div class="num">' + (n == null ? '●' : n) + '</div><div><h4>' + (n == null ? esc(e.n) + ' · ' : '') + esc(NOMBRE[c.k]) + '</h4><p>' + esc(c.d || '') + '</p></div>' +
+    var t = c.href ? 'a' : c.exp ? 'button' : 'div';
+    return '<' + t + ' class="pasoi' + (c.href || c.exp ? '' : ' off') + '" style="--c:' + e.c + (c.exp ? ';width:100%;text-align:left' : '') + '"' + (c.href ? ' href="' + c.href + '"' : '') + (c.exp ? ' type="button" data-exp="' + esc(c.exp) + '" data-t="' + esc(c.d) + '"' : '') + '><div class="num">' + (n == null ? '●' : n) + '</div><div><h4>' + (n == null ? esc(e.n) + ' · ' : '') + esc(NOMBRE[c.k]) + '</h4><p>' + esc(c.d || '') + '</p></div>' +
       (c.e ? '<span class="pill do">' + esc(c.e) + '</span>' : rol === 'juan' && c.staff && n != null ? '<span class="pill">También el equipo</span>' : c.href ? '<span class="mut">›</span>' : '') + '</' + t + '>';
   }
   function vEventos(id){
@@ -586,7 +594,7 @@ a.nodo:hover{background:var(--g2)}
     if (t.productos && t.productos.length) h += '<div class="g3" style="margin-bottom:22px">' + t.productos.map(function(p){ return p[1] ? '<a class="box prod" href="' + p[1] + '" target="_blank" rel="noopener"><b>' + esc(p[0]) + '</b><span class="eb">Abrir ↗</span></a>' : '<div class="box prod"><b>' + esc(p[0]) + '</b><span class="mut" style="font-size:12.5px">En su carpeta</span></div>'; }).join('') + '</div>';
     if (!t.mensajes) return h + '<div class="box vacio">' + (t.anio === 2027 ? 'Esta temporada empieza en enero. Aquí irán apareciendo sus mensajes.' : 'Los mensajes de esta temporada viven en su carpeta y en la app THE WAY.') + '</div>';
     var ms = t.mensajes;
-    h += '<div class="stats"><div><b>' + ms.length + '</b><span>mensajes</span></div><div><b>' + ms.filter(function(m){ return m.links.Expediente; }).length + '</b><span>expedientes</span></div><div><b>' + ms.filter(function(m){ return m.links.Video; }).length + '</b><span>videos</span></div><div><b>3</b><span>fases</span></div></div>';
+    h += '<div class="stats"><div><b>' + ms.length + '</b><span>mensajes</span></div><div><b>' + ms.filter(function(m){ return m.links.Expediente || m.expPriv; }).length + '</b><span>expedientes</span></div><div><b>' + ms.filter(function(m){ return m.links.Video; }).length + '</b><span>videos</span></div><div><b>3</b><span>fases</span></div></div>';
     h += '<label class="buscar">' + ic('lupa') + '<input id="q" type="search" placeholder="Buscar un mensaje" value="' + esc(est.q) + '" autocomplete="off"></label>';
     h += '<div class="chips">' + [[0,'Todos'],[1,'Fase 1'],[2,'Fase 2'],[3,'Fase 3'],['exp','Con expediente']].map(function(f){ return '<button type="button" class="chip' + (String(est.fase) === String(f[0]) ? ' on' : '') + '" data-fase="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
     return h + '<div class="msgs" id="msgs">' + tarjetasMsg(ms) + '</div>';
@@ -594,11 +602,11 @@ a.nodo:hover{background:var(--g2)}
   function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function tarjetasMsg(ms){
     var q = norm(est.q);
-    var f = ms.filter(function(m){ return (!est.fase || (est.fase === 'exp' ? m.links.Expediente : m.fase === +est.fase)) && (!q || norm(m.t + ' ' + m.code).indexOf(q) >= 0); }).slice().reverse();
+    var f = ms.filter(function(m){ return (!est.fase || (est.fase === 'exp' ? (m.links.Expediente || m.expPriv) : m.fase === +est.fase)) && (!q || norm(m.t + ' ' + m.code).indexOf(q) >= 0); }).slice().reverse();
     if (!f.length) return '<div class="vacio" style="grid-column:1/-1">No hay mensajes con ese nombre.</div>';
     return f.map(function(m){
       return '<article class="msg"><div class="th' + (m.yt ? '' : ' sin') + '" data-t="' + esc(m.t) + '"' + (m.yt ? ' style="background-image:url(https://i.ytimg.com/vi/' + m.yt + '/mqdefault.jpg)"' : '') + '><span class="co">F' + m.fase + ' · ' + esc(m.code) + '</span></div>' +
-        '<div class="bd"><h4>' + esc(m.t) + '</h4><div class="rs">' + RORDEN.filter(function(k){ return m.links[k]; }).map(function(k){ return '<a class="' + (k === 'Expediente' ? 'exp' : '') + '" href="' + m.links[k] + '" target="_blank" rel="noopener">' + k + '</a>'; }).join('') + '</div></div></article>';
+        '<div class="bd"><h4>' + esc(m.t) + '</h4><div class="rs">' + (m.expPriv ? '<button type="button" class="exp" data-exp="' + esc(m.expPriv) + '" data-t="' + esc(m.t) + '">Expediente</button>' : '') + RORDEN.filter(function(k){ return m.links[k]; }).map(function(k){ return '<a class="' + (k === 'Expediente' ? 'exp' : '') + '" href="' + m.links[k] + '" target="_blank" rel="noopener">' + k + '</a>'; }).join('') + '</div></div></article>';
     }).join('');
   }
 
@@ -663,8 +671,22 @@ a.nodo:hover{background:var(--g2)}
     v.querySelectorAll('[data-tem]').forEach(function(b){ b.onclick = function(){ est.tem = +b.dataset.tem; est.fase = 0; est.q = ''; pintar(); }; });
     v.querySelectorAll('[data-fase]').forEach(function(b){ b.onclick = function(){ est.fase = b.dataset.fase === '0' ? 0 : b.dataset.fase; pintar(); }; });
     v.querySelectorAll('[data-copiar]').forEach(function(b){ b.onclick = function(){ try { navigator.clipboard.writeText(b.dataset.copiar); } catch(e){} var s = b.querySelector('small'), o = s.textContent; s.textContent = 'Copiado'; setTimeout(function(){ s.textContent = o; }, 1200); }; });
+    v.querySelectorAll('[data-exp]').forEach(function(x){ x.onclick = function(){ verExp(x.dataset.exp, x.dataset.t); }; });
     var q = $('q');
-    if (q) q.oninput = function(){ est.q = q.value; var t = casa.temporadas.filter(function(x){ return x.anio === est.tem; })[0]; $('msgs').innerHTML = tarjetasMsg(t.mensajes); };
+    if (q) q.oninput = function(){ est.q = q.value; var t = casa.temporadas.filter(function(x){ return x.anio === est.tem; })[0]; $('msgs').innerHTML = tarjetasMsg(t.mensajes); $('msgs').querySelectorAll('[data-exp]').forEach(function(x){ x.onclick = function(){ verExp(x.dataset.exp, x.dataset.t); }; }); };
+  }
+  // Expediente que aún no está en la web de la temporada: se trae con la clave y se abre encima de La casa.
+  function verExp(id, titulo){
+    var url = LOCAL ? '_muestra/exp/' + id + '.html' : '/api/equipo/exp/' + id;
+    var v = document.createElement('div'); v.className = 'visor';
+    v.innerHTML = '<div class="vb"><b></b><button type="button">Cerrar</button></div><iframe title="Expediente"></iframe>';
+    v.querySelector('b').textContent = titulo || 'Expediente';
+    document.body.appendChild(v); document.body.style.overflow = 'hidden';
+    var u = null;
+    v.querySelector('button').onclick = function(){ v.remove(); document.body.style.overflow = ''; if (u) URL.revokeObjectURL(u); };
+    fetch(url, {headers:{'x-equipo-key': encodeURIComponent(clave)}, cache:'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.text(); })
+      .then(function(html){ u = URL.createObjectURL(new Blob([html], {type:'text/html'})); v.querySelector('iframe').src = u; })
+      .catch(function(){ v.querySelector('iframe').srcdoc = '<p style="font:16px sans-serif;padding:24px">No se pudo abrir el expediente. Intenta de nuevo.</p>'; });
   }
   function marcar(id, v){
     if (v) hechos[id] = new Date().toISOString(); else delete hechos[id];

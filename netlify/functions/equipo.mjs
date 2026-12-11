@@ -5,11 +5,12 @@
 //   GET /api/equipo/casa   lo que hay dentro de La casa (proyectos de la web, biblioteca, identidad, mapa…).
 //     No vive en el repositorio (es público): se carga en Netlify Blobs, almacén "casa-lhscol", clave "actual".
 //     Al equipo solo le llega lo suyo: eventos (plan e ingreso) y enseñanzas, sin la temporada que aún es secreta.
+//   GET /api/equipo/exp/:id  expediente que aún no está publicado en la web de la temporada (mismo almacén, clave "exp/<id>").
 
 import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export const config = { path: ['/api/equipo', '/api/equipo/casa'] };
+export const config = { path: ['/api/equipo', '/api/equipo/casa', '/api/equipo/exp/*'] };
 
 const store = () => globalThis.__casaTestStore || getStore({ name: 'casa-lhscol', consistency: 'strong' });
 
@@ -37,6 +38,12 @@ export default async (req) => {
   }
   const path = new URL(req.url).pathname.replace(/\/$/, '');
   if (path === '/api/equipo') return json({ ok: true, rol });
+  const exp = /^\/api\/equipo\/exp\/([a-z0-9-]{1,40})$/.exec(path);
+  if (exp) {
+    const r = await store().getWithMetadata('exp/' + exp[1], { type: 'text' }).catch(() => null);
+    if (!r) return json({ ok: false, message: 'Expediente no encontrado.' }, 404);
+    return new Response(r.data, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
+  }
   if (path !== '/api/equipo/casa') return json({ ok: false, message: 'No encontrado.' }, 404);
   try {
     const r = await store().getWithMetadata('actual', { type: 'json' });

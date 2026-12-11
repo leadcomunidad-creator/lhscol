@@ -10,7 +10,7 @@ const CASA = {
   temporadas: [{ anio: 2026, n: 'Pública' }, { anio: 2099, n: 'Secreta', revela: '2099-01-01', estado: 'Pronto' }],
   identidad: { lema: 'x' }, mapa: [{ g: 'Base' }], fechas: [['2099-01-01', 'x']], paneles: [['P', 'd', '/p']]
 };
-globalThis.__casaTestStore = { getWithMetadata: async () => ({ data: CASA }) };
+globalThis.__casaTestStore = { getWithMetadata: async (k) => k === 'actual' ? { data: CASA } : k === 'exp/navidad' ? { data: '<h1>EXP</h1>' } : null };
 const { default: handler } = await import('../netlify/functions/equipo.mjs');
 const call = (key, ruta = '/api/equipo') => handler(new Request('http://x' + ruta, { headers: key == null ? {} : { 'x-equipo-key': key } }));
 
@@ -40,4 +40,12 @@ test('el equipo solo recibe lo suyo, sin notas internas ni la temporada secreta'
   assert.equal(r.casa.eventos[0].pendiente, undefined);
   assert.equal(r.casa.temporadas[1].n, 'Se revela pronto');
   assert.equal((await call('1234', '/api/equipo/casa')).status, 401);
+});
+
+test('el expediente privado solo abre con clave', async () => {
+  assert.equal((await call('1234', '/api/equipo/exp/navidad')).status, 401);
+  const r = await call('8080', '/api/equipo/exp/navidad');
+  assert.equal(r.status, 200);
+  assert.equal(await r.text(), '<h1>EXP</h1>');
+  assert.equal((await call('9090', '/api/equipo/exp/otro')).status, 404);
 });
