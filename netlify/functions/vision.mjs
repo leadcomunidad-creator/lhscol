@@ -32,6 +32,7 @@
 //   POST /api/vision/admin/equipo              Guardar plan y equipos, o la hora real de inicio
 //   POST /api/vision/admin/revelar             Mostrar (o volver a ocultar) el nombre de la temporada en las boletas.
 //                                              El nombre no está en el código: vive en la variable VISION_TEMPORADA de Netlify.
+//   GET  /api/vision/temporada/logo            Logo de la temporada (almacén, clave "temporada/logo"); 404 hasta que se revela.
 //   POST /api/vision/admin/staffkey            Crear, cambiar o quitar la clave de voluntarios
 //   POST /api/vision/admin/caja                Gastos, diferencias, entradas y arqueos (privado)
 
@@ -820,6 +821,15 @@ async function equipoView() {
     plan: q.plan, roles: q.roles, start: q.startDate === today ? q.start || null : null, updatedAt: q.updatedAt || null });
 }
 
+async function temporadaLogo() {
+  const idx = await ensureIndex();
+  const e = (await read(editionKey(idx.currentId))).data;
+  if (!e || !e.revealedAt) return fail(404, 'not_found', 'Aún no.');
+  const r = await store().getWithMetadata('temporada/logo', { type: 'arrayBuffer' });
+  if (!r) return fail(404, 'not_found', 'Sin logo.');
+  return new Response(r.data, { headers: { 'content-type': 'image/png', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+}
+
 async function adminRevelar(req) {
   const b = await req.json().catch(() => ({}));
   if (b.on && !process.env.VISION_TEMPORADA) throw new HttpError(400, 'temporada', 'Falta el nombre de la temporada en Netlify.');
@@ -1025,6 +1035,7 @@ export default async (req, context) => {
     if (parts[0] === 't' && parts[1] && m === 'GET') return await ticketView(parts[1]);
     if (parts[0] === 'waitlist' && m === 'POST') return await joinWaitlist(req);
     if (parts[0] === 'equipo' && m === 'GET') return await equipoView();
+    if (parts[0] === 'temporada' && parts[1] === 'logo' && m === 'GET') return await temporadaLogo();
     if (parts[0] === 'staff') {
       const e = await checkStaff(req);
       if (parts[1] === 'check' && m === 'GET') return json({ ok: true });

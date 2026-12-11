@@ -66,6 +66,10 @@ body{background:var(--azul);color:var(--azul);font:400 16px/1.5 'DM Sans',system
 .temp .beat{width:62%;margin:10px auto 8px;opacity:.35;transition:opacity .8s}
 .temp p{font-size:13.5px;color:var(--texto)}
 .temp b{display:block;font:800 30px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin-top:2px}
+.temp img{display:block;width:100%;max-width:300px;height:auto;margin:14px auto 4px}
+.temp.on img{animation:sube 1.1s cubic-bezier(.2,.8,.2,1) both}
+.temp.on .k{display:none}
+.temp.on img{margin:6px auto 12px}
 .temp.on{border-style:solid;border-color:rgba(242,237,228,.25)}
 .temp.on .beat{opacity:1}
 .temp.on b{animation:sube 1.1s cubic-bezier(.2,.8,.2,1) both}
@@ -135,8 +139,12 @@ body.negro .temp b{color:#F2EDE4}
       var box = $('temp');
       if (!n || box.classList.contains('on')) return;
       box.classList.add('on');
-      $('tempTxt').outerHTML = '<b></b>';
-      box.querySelector('b').textContent = n;
+      // El logo oficial solo lo entrega el servidor después de revelarlo; si no carga, queda el nombre.
+      var img = new Image();
+      img.alt = n;
+      img.onload = function(){ $('tempTxt').remove(); box.insertBefore(img, box.querySelector('.beat')); };
+      img.onerror = function(){ var b = document.createElement('b'); b.textContent = n; $('tempTxt').replaceWith(b); };
+      img.src = '/api/vision/temporada/logo?v=' + Date.now();
     }
     paint(b);
     if (new Date().toLocaleDateString('en-CA', o) === E.date) setInterval(function(){

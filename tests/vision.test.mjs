@@ -449,3 +449,15 @@ test('la temporada solo aparece en la boleta después de revelarla en el panel',
   await call('/admin/revelar', { method: 'POST', body: { on: false }, headers: K });
   assert.equal((await call('/t/' + tok)).temporada, null);
 });
+
+test('el logo de la temporada no se entrega antes de revelarla', async () => {
+  await globalThis.__visionTestStore.set('temporada/logo', new Uint8Array([137, 80, 78, 71]));
+  process.env.VISION_TEMPORADA = 'Nombre de prueba';
+  await call('/admin/revelar', { method: 'POST', body: { on: false }, headers: K });
+  assert.equal((await call('/temporada/logo')).code, 404);
+  await call('/admin/revelar', { method: 'POST', body: { on: true }, headers: K });
+  const r = await call('/temporada/logo');
+  assert.equal(r.code, 200);
+  assert.equal(r.ct, 'image/png');
+  await call('/admin/revelar', { method: 'POST', body: { on: false }, headers: K });
+});
