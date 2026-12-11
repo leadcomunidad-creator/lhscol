@@ -270,7 +270,9 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   var ROLES = [
     {id:'todos', ic:'Todos', t:'Todo el equipo', pp:['Todo el equipo'], wh:'Auditorio Fundación Batuta', d:'Llegada a las 3:00 p. m. para montar y ensayar, oración a las 6:30 p. m. y desmontaje a las 9:30 p. m. La House funciona así: armar y desarmar.',
       f:['Cada equipo reclama lo suyo en la bodega, lo lleva y al final lo devuelve ahí.','Solo Welcome entra a la bodega.']},
-    {id:'juan', ic:'Coordinación', t:'Juan', pp:['Juan'], wh:'Todo el lugar', d:'Oración con el equipo, saludo, anuncios y mensaje.', f:[]},
+    {id:'juan', ic:'Coordinación', t:'Juan', pp:['Juan'], wh:'Todo el lugar', d:'Anuncios y mensaje.', f:[]},
+    {id:'lili', ic:'Coordinación', t:'Lili', pp:['Lili'], wh:'Todo el lugar', d:'La oración antes de empezar y el saludo.',
+      f:['6:30 p. m.: dirige la oración con el equipo antes de abrir puertas.','8:00 p. m.: recibe a Music en el escenario y saluda al público.']},
     {id:'welcome', ic:'Logística', t:'Welcome', pp:['Welcome'], wh:'Bodega, entrada, auditorio y salida', d:'Se encarga de toda la logística.',
       f:['Saca todo de la bodega y entrega a cada equipo lo suyo. Nadie más entra a la bodega, y Welcome no lo lleva: cada equipo llega, lo reclama y lo lleva.',
          'Arma los alineadores de las filas para el ingreso, las mesas de la zona info y la librería.',
@@ -306,8 +308,8 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
          'Apenas acaba la experiencia: oran por quien lo pida o lo escuchan.']}
   ];
   var D = '2026-12-12T', Z = ':00-05:00';
-  var T_ = ['todos','juan','welcome','media','music','coffee','kids','pray'];
-  var K = {Todos:'todos', Juan:'juan', Welcome:'welcome', Media:'media', Music:'music', Coffee:'coffee', Kids:'kids', Pray:'pray'};
+  var T_ = ['todos','juan','lili','welcome','media','music','coffee','kids','pray'];
+  var K = {Todos:'todos', Juan:'juan', Lili:'lili', Welcome:'welcome', Media:'media', Music:'music', Coffee:'coffee', Kids:'kids', Pray:'pray'};
   // d: minutos · w: quiénes · x: qué hace cada equipo · p: pantalla · pub: lo ve la gente · c y st: color y nombre en la franja
   var TL = [
     {s:'15:00', e:'18:30', h:'3:00', d:210, m:'Llegada del equipo y montaje', q:'Todo el equipo', r:T_, w:['Todo el equipo'], x:[
@@ -317,8 +319,8 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       ['Music','Arma todo lo de dentro del escenario y ensaya.'],
       ['Coffee','Arma el café y la mesa de bienvenida de la zona info.'],
       ['Kids','Los maestros preparan sus cosas y limpian y revisan los salones.']]},
-    {s:'18:30', e:'19:00', h:'6:30', d:30, m:'Oración y últimas palabras', q:'Todo el equipo', r:T_, w:['Todo el equipo','Juan'], x:[
-      ['Todos','Oramos con Juan antes de abrir puertas.'],
+    {s:'18:30', e:'19:00', h:'6:30', d:30, m:'Oración y últimas palabras', q:'Todo el equipo', r:T_, w:['Todo el equipo','Lili'], x:[
+      ['Lili','Dirige la oración con el equipo antes de abrir puertas.'],
       ['Media','Todo listo y encendido antes de abrir.']], c:'#5E0812', st:'Oración'},
     {s:'19:00', e:'19:30', h:'7:00', d:30, m:'Ingreso · Espacio de Coffee', q:'Welcome · Coffee · Kids · Media · Pray', r:['welcome','coffee','kids','media','pray'], w:['Welcome','Coffee','Kids','Media','Pray'], x:[
       ['Welcome','Recibe con los letreros de bienvenida, indica el momento de entrar al auditorio, guía y ubica a la gente en orden de llegada.'],
@@ -329,7 +331,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
     {s:'19:30', e:'20:00', h:'7:30', d:30, m:'Music', q:'Music · Media · Kids', r:['music','media','kids'], w:['Music','Media'], x:[
       ['Music','Tiempo de adoración: usualmente 4 canciones.'],
       ['Kids','Actividad interna de los niños y su detalle de regalo.']], p:'Letras de las canciones', pub:1, c:'#B4101F', st:'Music'},
-    {s:'20:00', e:'20:05', h:'8:00', d:5, m:'Saludo', q:'Juan · Media', r:['juan','media'], w:['Juan'], p:'03 Saludo · Noche Blanca', pub:1, c:'#C8434F'},
+    {s:'20:00', e:'20:05', h:'8:00', d:5, m:'Saludo', q:'Lili · Media', r:['lili','media'], w:['Lili'], x:[['Lili','Recibe a Music en el escenario y saluda al público.']], p:'03 Saludo · Noche Blanca', pub:1, c:'#C8434F'},
     {s:'20:05', e:'20:07', h:'8:05', d:2, m:'Video de cultura', q:'Media', r:['media'], w:['Media'], p:'El video actual', pub:1, c:'#D9707A'},
     {s:'20:07', e:'20:12', h:'8:07', d:5, m:'Anuncios variables', q:'Juan · Media', r:['juan','media'], w:['Juan','Media'], p:'05 Anuncios · Un solo link, Visión, STARS, enero, Coffee, generosidad', pub:1, c:'#E5737D'},
     {s:'20:12', e:'20:40', h:'8:12', d:28, m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music', r:['juan','media','music'], w:['Juan','Media','Luces','Music'], p:'06 Mensaje · 13 pantallas, en orden', pub:1, c:'#F0A3AA', st:'Mensaje', lt:1,
