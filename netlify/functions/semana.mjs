@@ -18,11 +18,17 @@ const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (status, message) => json({ ok: false, message }, status);
 
-function checkKey(req) {
+// Entra la clave del panel (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY) o la clave corta de Juan (JUAN_CLAVE).
+async function checkKey(req) {
   const expected = process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '';
-  if (expected.length < 8) return fail(503, 'Falta configurar la contraseña del panel en Netlify.');
+  const corta = process.env.JUAN_CLAVE || '';
+  if (expected.length < 8 && corta.length < 4) return fail(503, 'Falta configurar la contraseña del panel en Netlify.');
   const h = (s) => createHash('sha256').update(s).digest();
-  return timingSafeEqual(h(expected), h(req.headers.get('x-admin-key') || '')) ? null : fail(401, 'Contraseña incorrecta.');
+  const given = h(req.headers.get('x-admin-key') || '');
+  const ok = (k, min) => k.length >= min && timingSafeEqual(h(k), given);
+  if (ok(expected, 8) || ok(corta, 4)) return null;
+  await new Promise((r) => setTimeout(r, 600)); // frena los intentos al azar
+  return fail(401, 'Contraseña incorrecta.');
 }
 
 async function actual() {
@@ -57,7 +63,7 @@ async function imagen(k) {
 }
 
 export default async (req) => {
-  const denied = checkKey(req);
+  const denied = await checkKey(req);
   if (denied) return denied;
   const path = new URL(req.url).pathname.replace(/^\/api\/semana\/?/, '').replace(/\/$/, '');
   try {

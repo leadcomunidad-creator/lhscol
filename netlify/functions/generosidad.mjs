@@ -52,11 +52,17 @@ async function submit(req) {
   return json({ ok: true });
 }
 
-function checkKey(req) {
+// Entra la clave del panel (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY) o la clave corta de Juan (JUAN_CLAVE).
+async function checkKey(req) {
   const expected = process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '';
-  if (expected.length < 8) return fail(503, 'Falta configurar la contraseña del panel en Netlify.');
+  const corta = process.env.JUAN_CLAVE || '';
+  if (expected.length < 8 && corta.length < 4) return fail(503, 'Falta configurar la contraseña del panel en Netlify.');
   const h = (s) => createHash('sha256').update(s).digest();
-  return timingSafeEqual(h(expected), h(req.headers.get('x-admin-key') || '')) ? null : fail(401, 'Contraseña incorrecta.');
+  const given = h(req.headers.get('x-admin-key') || '');
+  const ok = (k, min) => k.length >= min && timingSafeEqual(h(k), given);
+  if (ok(expected, 8) || ok(corta, 4)) return null;
+  await new Promise((r) => setTimeout(r, 600)); // frena los intentos al azar
+  return fail(401, 'Contraseña incorrecta.');
 }
 
 async function list() {
@@ -96,7 +102,7 @@ export default async (req) => {
   try {
     if (!parts.length && m === 'POST') return await submit(req);
     if (parts[0] === 'admin') {
-      const denied = checkKey(req);
+      const denied = await checkKey(req);
       if (denied) return denied;
       if (parts.length === 1 && m === 'GET') return await list();
       if (parts[1] === 'file' && parts[2] && m === 'GET') return await getFile(parts[2]);

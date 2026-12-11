@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Equipo · Noche Blanca</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Equipo · Noche Blanca">
+<meta property="og:description" content="Funciones, horarios y todo lo que necesitas para servir esta noche.">
+<meta property="og:image" content="https://lhscolweb.netlify.app/assets/mesa/og-todos-a-la-mesa.jpg">
+<link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Playfair+Display:ital,wght@0,400;1,400;1,600;1,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#D41F30;--crema:#F8F4EE;--dorado:#F0A3AA;--negro:#0A0A0A;--g1:#141414;--g2:#1F1F1F;--g3:#2C2C2C;--g5:#9A9A96;--blanco:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--crema);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.serif{font-family:'Playfair Display',serif;font-style:italic}
+.big{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--dorado)}
+section{padding:44px 0 8px}
+h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(30px,8vw,40px);line-height:1.05;color:var(--blanco);margin:8px 0 18px}
+h2 em{color:var(--rojo)}
+
+/* Hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(/assets/casa/blanca.jpg) 50% 40%/cover no-repeat;transform:scale(1.05)}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.35) 30%,rgba(10,10,10,.85) 65%,var(--negro) 100%)}
+.hero .wrap{position:relative;padding-bottom:40px;width:100%}
+.hero .handle{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--rojo);font-size:18px}
+.hero img{width:74px;display:block;margin-bottom:22px}
+.hero .big{font-size:clamp(46px,14vw,92px)}
+.hero .big span{display:block}
+.hero .big .b{color:var(--rojo)}
+.hero .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,6.5vw,34px);color:var(--blanco);margin-top:18px}
+.hero .meta{margin-top:14px;font-size:15px;color:#cfcac0;line-height:1.5}
+.hero .meta b{color:var(--blanco)}
+
+/* Ahora */
+.now{margin-top:-6px;background:var(--rojo);color:var(--blanco);border-radius:18px;padding:20px 22px;box-shadow:0 18px 50px rgba(212,31,48,.3)}
+.now .lab{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.now .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.now .t{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(28px,7.5vw,38px);line-height:1.1;margin:8px 0 4px}
+.now .d{font-size:15px;opacity:.95}
+.now .nx{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35);font-size:14px}
+.now .nx b{font-weight:700}
+.now .adj{margin-top:10px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700}
+.hidden{display:none !important}
+
+/* Quién eres */
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--g3);background:var(--g1);color:var(--crema);border-radius:999px;padding:9px 15px;font:inherit;font-size:14.5px;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--g5)}
+.chip[aria-pressed=true]{background:var(--crema);color:var(--negro);border-color:var(--crema);font-weight:700}
+.mine{margin-top:16px;background:var(--g1);border:1px solid var(--g2);border-left:4px solid var(--rojo);border-radius:14px;padding:16px 18px;display:none}
+.mine.show{display:block}
+.mine h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:24px;color:var(--blanco)}
+.mine p{color:#d8d3c8;margin-top:6px;font-size:15px}
+.mine ul{margin-top:10px;list-style:none;font-size:14.5px}
+.mine li{padding:4px 0;color:var(--crema)}
+.mine li b{color:var(--rojo);display:inline-block;min-width:78px}
+
+/* Timeline */
+.tl{position:relative;list-style:none;margin-top:6px}
+.tl::before{content:'';position:absolute;left:73px;top:8px;bottom:8px;width:2px;background:var(--g3)}
+.tl li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:36px;padding:12px 0;transition:opacity .2s}
+.tl .h{font-weight:700;font-size:14px;color:var(--g5);text-align:right;padding-top:2px;font-variant-numeric:tabular-nums}
+.tl .h small{display:block;font-weight:500;font-size:11px;letter-spacing:.08em}
+.tl li::after{content:'';position:absolute;left:68px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--negro);border:2px solid var(--g5)}
+.tl .m{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.15;color:var(--blanco)}
+.tl .q{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dorado);margin-top:4px}
+.tl .x{font-size:14.5px;color:#cbc6bb;margin-top:4px}
+.tl li.past{opacity:.45}
+.tl li.cur::after{background:var(--rojo);border-color:var(--rojo);box-shadow:0 0 0 5px rgba(212,31,48,.3)}
+.tl li.cur .h{color:var(--rojo)}
+.tl li.cur .m::after{content:'Ahora';font-family:'DM Sans',sans-serif;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--rojo);color:#fff;border-radius:999px;padding:3px 9px;margin-left:10px;vertical-align:4px}
+.tl li.me .m{color:var(--rojo)}
+.tl li.me::after{border-color:var(--crema)}
+body.picked .tl li:not(.me):not(.cur){opacity:.5}
+body.picked .tl li.me.past{opacity:.6}
+body.picked .tl li.cur{opacity:1}
+
+/* Roles */
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.role{background:var(--g1);border:1px solid var(--g2);border-radius:16px;padding:18px;transition:all .2s}
+.role .ic{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado)}
+.role h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:23px;color:var(--blanco);margin:6px 0 2px;line-height:1.15}
+.role .wh{font-size:13px;color:var(--g5)}
+.role .pp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.role .pp span{background:var(--g2);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:500}
+.role p{font-size:14.5px;color:#cfcac0}
+.role.me{border-color:var(--rojo);background:linear-gradient(180deg,rgba(212,31,48,.14),var(--g1) 60%)}
+.role.me .pp span.you{background:var(--rojo);color:#fff}
+body.picked .role:not(.me){opacity:.45}
+
+/* Llegada */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:s}
+.step{background:var(--g1);border:1px solid var(--g2);border-radius:16px;padding:18px 16px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:44px;line-height:1;color:var(--rojo)}
+.step h3{font-size:16px;font-weight:700;color:var(--blanco);margin:10px 0 2px}
+.step .wh{font-size:13px;color:var(--dorado);font-weight:700}
+.step p{font-size:14px;color:#cfcac0;margin-top:8px}
+@media(max-width:620px){.flow{grid-template-columns:1fr}}
+.tips{margin-top:14px;list-style:none;display:grid;gap:8px}
+.tips li{background:var(--g1);border-radius:12px;padding:12px 14px 12px 40px;position:relative;font-size:14.5px;color:#d8d3c8}
+.tips li::before{content:'→';position:absolute;left:15px;color:var(--rojo);font-weight:700}
+
+/* Principios */
+.pr{display:grid;gap:10px}
+.pr>div{border-top:1px solid var(--g3);padding-top:14px;display:grid;grid-template-columns:44px 1fr;gap:12px}
+.pr .n{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:28px;color:var(--rojo);line-height:1}
+.pr b{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:21px;color:var(--blanco);display:block;line-height:1.2}
+.pr span{font-size:14.5px;color:#cfcac0}
+
+/* Casos */
+details{background:var(--g1);border:1px solid var(--g2);border-radius:14px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:15px 44px 15px 18px;font-weight:700;color:var(--blanco);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:18px;top:11px;font-size:22px;color:var(--rojo);font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .bd{padding:0 18px 16px;font-size:14.5px;color:#cfcac0}
+details .bd i{font-style:normal;color:var(--dorado);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-top:6px}
+
+footer{padding:56px 0 70px;text-align:center}
+footer .serif{font-size:clamp(28px,7vw,40px);color:var(--blanco);line-height:1.15}
+footer .serif em{color:var(--rojo)}
+footer p{color:var(--g5);font-size:13px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.now .dot{animation:none}}
+
+.esc{display:grid;gap:12px}
+.esc figure{margin:0}
+.esc a{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--g2);background:var(--g1)}
+.esc img{display:block;width:100%;height:auto}
+.esc figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blanco);background:rgba(10,10,10,.72);padding:6px 10px;border-radius:8px}
+.esc-lista{margin-top:14px;display:grid;gap:8px;list-style:none}
+.esc-lista li{background:var(--g1);border:1px solid var(--g2);border-radius:12px;padding:12px 14px;font-size:14.5px;color:#d6d1c7}
+.esc-lista li b{color:var(--blanco)}
+.esc-nota{margin-top:10px;font-size:13px;color:var(--g5)}
+@media (min-width:900px){.esc{grid-template-columns:1fr 1fr}.esc img{aspect-ratio:16/11;object-fit:cover}}
+</style>
+<script>try{if(!sessionStorage.getItem('casaClave')&&!localStorage.getItem('equipoClave'))location.replace('/admin/?equipo');}catch(e){}</script>
+<style>.nbw .i{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(46px,13vw,84px);line-height:.85;text-transform:none;color:var(--crema)}.hero .big.nbw .b{color:var(--crema)}.nv{display:inline-block;margin-top:14px;font-family:'Archivo',sans-serif;font-stretch:125%;font-size:15px;letter-spacing:.06em;text-transform:uppercase}.nv s{text-decoration:none;opacity:.6;font-weight:400}.nv b{background:var(--rojo);color:#fff;padding:2px 6px;border-radius:3px;font-weight:800}</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ph"></div><div class="ov"></div>
+  <div class="handle">· @lhscol ·</div>
+  <div class="wrap">
+    <div class="eyebrow">Plan del equipo</div>
+    <div class="big nbw" style="margin-top:14px"><span class="i">Noche</span><span class="b">Blanca</span></div>
+    <div class="nv"><s>Na</s><b>VIDA</b><s>d</s></div>
+    <div class="sub">La Vida se mudó al barrio</div>
+    <div class="meta"><b>Sábado 12 de diciembre · 7:00 p. m.</b><br>Auditorio Fundación Batuta<br>Equipo en el lugar desde las 3:00 p. m.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="now" id="now" aria-live="polite">
+    <div class="lab"><span class="dot"></span><span id="nowLab">Esta noche</span></div>
+    <div class="t" id="nowT">Noche Blanca</div>
+    <div class="d" id="nowD"></div>
+    <div class="nx" id="nowN"></div>
+    <div class="adj hidden" id="nowAdj"></div>
+  </div>
+
+  <section class="reveal">
+    <div class="eyebrow">Tu lugar</div>
+    <h2>¿En qué equipo <em>estás?</em></h2>
+    <div class="who" id="who"></div>
+    <div class="mine" id="mine"></div>
+  </section>
+
+  <section class="reveal" id="escenario">
+    <div class="eyebrow">Así va a quedar</div>
+    <h2>El <em>escenario</em></h2>
+    <div class="esc">
+      <a href="/assets/blanca/escenario-frente.jpg" target="_blank" rel="noopener"><figure><img src="/assets/blanca/escenario-frente.jpg" alt="Render del escenario de Noche Blanca visto de frente" loading="lazy" width="1800" height="1350"><figcaption>De frente</figcaption></figure></a>
+      <a href="/assets/blanca/escenario-arriba.jpg" target="_blank" rel="noopener"><figure><img src="/assets/blanca/escenario-arriba.jpg" alt="Render del escenario de Noche Blanca visto desde arriba" loading="lazy" width="1800" height="1013"><figcaption>Desde arriba</figcaption></figure></a>
+    </div>
+    <ul class="esc-lista">
+      <li><b>Centro:</b> cuatro árboles de Navidad iluminados, con velas al pie.</li>
+      <li><b>Izquierda:</b> teclado y guitarra acústica sobre tapete, con velas.</li>
+      <li><b>Derecha:</b> cajón y bajo sobre tapete, con micrófonos y velas.</li>
+      <li><b>Luces:</b> rojas, desde arriba y desde el piso a los lados.</li>
+    </ul>
+    <p class="esc-nota">Es una imagen de referencia: toca una foto para verla grande. En la pantalla va lo que preparó media.</p>
+  </section>
+
+  <section class="reveal" id="orden">
+    <div class="eyebrow">Orden de la noche</div>
+    <h2>Minuto a <em>minuto</em></h2>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Equipo</div>
+    <h2>Quién hace <em>qué</em></h2>
+    <div class="roles" id="roles"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Durante el mensaje</div>
+    <h2>Tres momentos <em>clave</em></h2>
+    <div class="flow">
+      <div class="step"><h3>Luces bajas</h3><div class="wh">Media · 7:57 p. m.</div><p>Al empezar la parte III se bajan las luces del auditorio. Se suben en la lectura de Juan 1:5. Confirmar el momento con Juan.</p></div>
+      <div class="step"><h3>Músicos al escenario</h3><div class="wh">Music · desde la oración</div><p>Suben con música suave durante la oración final, para entrar al musical sin corte.</p></div>
+      <div class="step"><h3>Líderes al frente</h3><div class="wh">Líderes · al final</div><p>Pasan al frente para orar con quien lo necesite.</p></div>
+    </div>
+    <ul class="tips">
+      <li>La pantalla está en Drive, carpeta PANTALLA_NOCHE_2026-12-12, numerada en el orden de la noche.</li>
+      <li>Tiempos aproximados: si algo se corre, sigue el orden.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="serif">La Vida se mudó <em>al barrio</em>.</div>
+    <p>LHSCOL · Un lugar donde puedes pertenecer, incluso antes de creer.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  var ROLES = [
+    {id:'todos', ic:'Todos', t:'Todo el equipo', pp:['Todo el equipo'], wh:'Auditorio Fundación Batuta', d:'Armar escenario y ensayos desde las 3:00 p. m., oración a las 6:30 p. m. y desmontaje al final.'},
+    {id:'juan', ic:'Coordinación', t:'Juan', pp:['Juan'], wh:'Todo el lugar', d:'Oración con el equipo, saludo, anuncios y mensaje.'},
+    {id:'music', ic:'Music', t:'Music', pp:['Music'], wh:'Escenario', d:'Ensayo en la tarde, 30 min de Music a las 7:00 p. m. y el musical de 20 min. Suben desde la oración final, con música suave.'},
+    {id:'media', ic:'Media', t:'Media y luces', pp:['Media'], wh:'Cabina', d:'Pantalla por momentos, letras, video de cultura y las 13 pantallas del mensaje. Luces bajas en la parte III.'},
+    {id:'coffee', ic:'Coffee', t:'Coffee', pp:['Coffee'], wh:'Entrada y salida', d:'Chocolate con masmelos al ingreso y la tradicional oblea a la salida.'},
+    {id:'welcome', ic:'Bienvenida', t:'Welcome', pp:['Welcome'], wh:'Puerta', d:'Recibir a la gente y ayudar a ubicarla.'},
+    {id:'lideres', ic:'Líderes', t:'Líderes', pp:['Líderes'], wh:'Auditorio', d:'Al frente al final del mensaje para orar con quien lo necesite. Despedir a la gente a la salida.'}
+  ];
+  var D = '2026-12-12T', Z = ':00-05:00';
+  var T_ = ['todos','juan','music','media','coffee','welcome','lideres'];
+  var TL = [
+    {s:'15:00', e:'18:30', h:'3:00', m:'Llegada del equipo', q:'Todo el equipo', r:T_, x:'Armar escenario y ensayos.'},
+    {s:'18:30', e:'19:00', h:'6:30', m:'Oración y últimas palabras · Ingreso', q:'Todo el equipo · Coffee · Welcome', r:T_, x:'Oramos con Juan. Abren puertas: chocolate con masmelos, Mi pobre angelito y pantalla 01 rotando.'},
+    {s:'19:00', e:'19:30', h:'7:00', m:'Music', q:'Music · Media', r:['music','media'], x:'Letras en pantalla.'},
+    {s:'19:30', e:'19:35', h:'7:30', m:'Saludo', q:'Juan · Media', r:['juan','media'], x:'Pantalla 03.'},
+    {s:'19:35', e:'19:37', h:'7:35', m:'Video de cultura', q:'Media', r:['media'], x:'El video actual.'},
+    {s:'19:37', e:'19:42', h:'7:37', m:'Anuncios variables', q:'Juan · Media', r:['juan','media'], x:'Pantalla 05: Un solo link, Visión, STARS, enero, Coffee, generosidad.'},
+    {s:'19:42', e:'20:12', h:'7:42', m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music · Líderes', r:['juan','media','music','lideres'], x:'13 pantallas en orden. 7:57 luces bajas (parte III). 8:04 parte IV y oración: músicos suben, líderes al frente.'},
+    {s:'20:12', e:'20:32', h:'8:12', m:'Musical', q:'Music · Media', r:['music','media'], x:'Pantalla 07.'},
+    {s:'20:32', e:'21:02', h:'8:32', m:'Salida', q:'Coffee · Líderes · Media', r:['coffee','lideres','media'], x:'La tradicional oblea. Pantalla 08 rotando.'},
+    {s:'21:02', e:'21:32', h:'9:02', m:'Desmontaje', q:'Todo el equipo', r:T_, x:'Dejamos el auditorio listo.'}
+  ];
+  var BASE_START = '19:30', startReal = null;
+  function mins(t){ var a = t.split(':'); return +a[0] * 60 + +a[1]; }
+  function lab12(t){ var m = mins(t), h = Math.floor(m / 60) % 12 || 12; return h + ':' + ('0' + m % 60).slice(-2); }
+  function applyStart(){ TL.forEach(function(b){ b.S = new Date(D + b.s + Z); b.E = new Date(D + b.e + Z); }); }
+  applyStart();
+  var CASOS = [];
+
+  // Personas (orden del selector)
+  var PEOPLE = [];
+  ROLES.forEach(function(r){ r.pp.forEach(function(p){ if (PEOPLE.indexOf(p) < 0) PEOPLE.push(p); }); });
+  function rolesOf(p){ return ROLES.filter(function(r){ return r.pp.indexOf(p) >= 0; }); }
+
+  // Render roles
+  $('roles').innerHTML = ROLES.map(function(r){
+    return '<article class="role" data-r="' + r.id + '"><div class="ic">' + esc(r.ic) + '</div><h3>' + esc(r.t) + '</h3><div class="wh">' + esc(r.wh) + '</div>' +
+      '<div class="pp">' + r.pp.map(function(p){ return '<span data-p="' + esc(p) + '">' + esc(p) + '</span>'; }).join('') + '</div><p>' + esc(r.d) + '</p></article>';
+  }).join('');
+  // Render timeline
+  function renderTL(){ $('tl').innerHTML = TL.map(function(b, i){
+    var hr = b.h === 'Antes' ? 'Antes<small>de 6:30</small>' : b.h + '<small>p. m.</small>';
+    return '<li data-i="' + i + '"><div class="h">' + hr + '</div><div><div class="m">' + esc(b.m) + '</div><div class="q">' + esc(b.q) + '</div><div class="x">' + esc(b.x) + '</div></div></li>';
+  }).join(''); }
+  renderTL();
+  // Selector
+  $('who').innerHTML = '<button class="chip" type="button" aria-pressed="true" data-p="">Todos</button>' +
+    PEOPLE.map(function(p){ return '<button class="chip" type="button" aria-pressed="false" data-p="' + esc(p) + '">' + esc(p) + '</button>'; }).join('');
+
+  var picked = '';
+  function pick(p, keep){
+    picked = keep ? p : ((picked === p || !p) ? '' : p);
+    try { picked ? localStorage.setItem('nbEquipoYo', picked) : localStorage.removeItem('nbEquipoYo'); } catch(e) {}
+    document.body.classList.toggle('picked', !!picked);
+    document.querySelectorAll('#who .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.p === picked); });
+    var mine = rolesOf(picked), ids = mine.map(function(r){ return r.id; });
+    document.querySelectorAll('.role').forEach(function(el){
+      el.classList.toggle('me', ids.indexOf(el.dataset.r) >= 0);
+      el.querySelectorAll('.pp span').forEach(function(s){ s.classList.toggle('you', s.dataset.p === picked); });
+    });
+    var mineTL = [];
+    document.querySelectorAll('#tl li').forEach(function(li){
+      var b = TL[+li.dataset.i], on = !!picked && b.r.some(function(x){ return ids.indexOf(x) >= 0; });
+      li.classList.toggle('me', on); if (on) mineTL.push(b);
+    });
+    var box = $('mine');
+    if (!picked) { box.classList.remove('show'); box.innerHTML = ''; return; }
+    box.innerHTML = '<h3>' + esc(mine.map(function(r){ return r.t; }).join(' y ')) + '</h3>' +
+      '<p>' + esc(mine[0].wh) + '. ' + esc(mine[0].d) + '</p>' +
+      '<ul>' + mineTL.map(function(b){ return '<li><b>' + (b.h === 'Antes' ? 'Antes' : b.h + ' p. m.') + '</b>' + esc(b.m) + '</li>'; }).join('') + '</ul>';
+    box.classList.add('show');
+  }
+  $('who').addEventListener('click', function(e){ var c = e.target.closest('.chip'); if (c) pick(c.dataset.p || ''); });
+  try { var saved = localStorage.getItem('nbEquipoYo'); if (saved && PEOPLE.indexOf(saved) >= 0) pick(saved); } catch(e) {}
+
+  // Ahora
+  function fmt(ms){ var m = Math.round(ms / 60000), h = Math.floor(m / 60); m = m % 60; return (h ? h + ' h ' : '') + m + ' min'; }
+  function tick(){
+    var now = new Date(), cur = -1;
+    TL.forEach(function(b, i){ if (now >= b.S && now < b.E) cur = i; });
+    document.querySelectorAll('#tl li').forEach(function(li){
+      var b = TL[+li.dataset.i];
+      li.classList.toggle('cur', +li.dataset.i === cur);
+      li.classList.toggle('past', now >= b.E);
+    });
+    var first = TL[0], last = TL[TL.length - 1];
+    if (now < first.S) {
+      $('nowLab').textContent = 'Esta noche';
+      $('nowT').textContent = 'Faltan ' + fmt(first.S - now);
+      $('nowD').textContent = 'para que llegue el equipo al Auditorio Fundación Batuta (3:00 p. m.).';
+      $('nowN').innerHTML = 'Armamos escenario y ensayamos. A las <b>6:30 p. m.</b> oramos juntos y abren puertas.';
+    } else if (cur >= 0) {
+      var b = TL[cur], n = TL[cur + 1];
+      $('nowLab').textContent = 'Ahora · hasta las ' + b.e.replace(/^(\d+):/, function(m, h){ return (h % 12 || 12) + ':'; }) + ' p. m.';
+      $('nowT').textContent = b.m;
+      $('nowD').textContent = b.q + ' · ' + b.x;
+      $('nowN').innerHTML = n ? 'Sigue: <b>' + esc(n.m) + '</b> a las ' + n.h + ' p. m. · ' + esc(n.q) : 'Último momento de la noche.';
+    }
+    $('nowAdj').classList.toggle('hidden', !startReal || startReal === BASE_START);
+    if (startReal) $('nowAdj').textContent = 'Horario ajustado: el programa empieza a las ' + lab12(startReal) + ' p. m.'; else if (now >= last.E) {
+      $('nowLab').textContent = 'Terminó';
+      $('nowT').textContent = '¡Gracias, equipo!';
+      $('nowD').textContent = 'Mejor juntos.';
+      $('nowN').innerHTML = 'Media: fotos y clips para Juan.';
+    }
+  }
+  tick(); setInterval(tick, 30000);
+
+  // Leer la hora real de inicio (la cambia Juan desde el panel)
+  function loadStart(){
+    fetch('/api/mesa/equipo', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(r){
+      var st = (r && r.ok && r.date === D.slice(0, 10) && r.start) ? r.start : null;
+      if (st === startReal) return;
+      startReal = st; applyStart(st); renderTL(); pick(picked, true); tick();
+    }).catch(function(){});
+  }
+
+  // Aparición suave
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.08}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+})();
+</script>
+<script src="/assets/casa/volver.js" defer></script>
+</body>
+</html>
