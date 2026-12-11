@@ -432,3 +432,20 @@ test('migración del 21-11: niño a $40.000 y "Temporada 2027" sin tocar los tot
   const o = await call('/admin/overview', { headers: K });
   assert.deepEqual(o.edition.groups ? o.edition.groups.map((g) => g.expected) : before, before);
 });
+
+test('la temporada solo aparece en la boleta después de revelarla en el panel', async () => {
+  const tok = (await call('/admin/overview', { headers: K })).edition.groups.flatMap((g) => g.attendees.filter((a) => a.ticket)).map((a) => a.ticket.token)[0];
+  assert.ok(tok);
+  delete process.env.VISION_TEMPORADA;
+  assert.equal((await call('/admin/revelar', { method: 'POST', body: { on: true }, headers: K })).error, 'temporada');
+  process.env.VISION_TEMPORADA = 'Nombre de prueba';
+  assert.equal((await call('/t/' + tok)).temporada, null);
+  assert.equal((await call('/admin/revelar', { method: 'POST', body: { on: true } })).code, 401);
+  const r = await call('/admin/revelar', { method: 'POST', body: { on: true }, headers: K });
+  assert.ok(r.revealedAt);
+  const t = await call('/t/' + tok);
+  assert.equal(t.temporada, 'Nombre de prueba');
+  assert.ok(!('revealedAt' in t.edition));
+  await call('/admin/revelar', { method: 'POST', body: { on: false }, headers: K });
+  assert.equal((await call('/t/' + tok)).temporada, null);
+});

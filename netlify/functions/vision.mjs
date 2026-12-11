@@ -30,6 +30,8 @@
 //   POST /api/vision/admin/add                 Inscribir en la puerta o a mano (queda aprobado)
 //   POST /api/vision/admin/waitlist            Marcar avisado o quitar de la lista de espera
 //   POST /api/vision/admin/equipo              Guardar plan y equipos, o la hora real de inicio
+//   POST /api/vision/admin/revelar             Mostrar (o volver a ocultar) el nombre de la temporada en las boletas.
+//                                              El nombre no está en el código: vive en la variable VISION_TEMPORADA de Netlify.
 //   POST /api/vision/admin/staffkey            Crear, cambiar o quitar la clave de voluntarios
 //   POST /api/vision/admin/caja                Gastos, diferencias, entradas y arqueos (privado)
 
@@ -73,7 +75,7 @@ const DEFAULT_EDITION = {
   holdMinutes: 60,
   correctionHours: 24,
 };
-const PRIVATE_FIELDS = ['capacity', 'holdMinutes', 'correctionHours', 'paymentUrl', 'groups', 'hasQr', 'waitlist', 'equipo', 'rev', 'staffKeyHash', 'caja'];
+const PRIVATE_FIELDS = ['revealedAt', 'capacity', 'holdMinutes', 'correctionHours', 'paymentUrl', 'groups', 'hasQr', 'waitlist', 'equipo', 'rev', 'staffKeyHash', 'caja'];
 
 // Borrador del plan de la noche y de los equipos (se edita en Panel → Equipo).
 const DEFAULT_EQUIPO = {
@@ -489,8 +491,11 @@ async function ticketView(t) {
   const a = g?.attendees.find((x) => x.id === ref.attendeeId);
   if (!a || !a.ticket || a.ticket.token !== clean(t, 40)) throw new HttpError(404, 'not_found', 'Esta boleta no existe o fue anulada.');
   const valid = effStatus(g) === 'aprobado';
-  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, served: servedOf(a), group: g.responsible, edition: publicEdition(e) });
+  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, served: servedOf(a), group: g.responsible, temporada: temporadaOf(e), edition: publicEdition(e) });
 }
+
+// Nombre de la temporada: solo después de que el panel lo revela esa noche.
+const temporadaOf = (e) => (e && e.revealedAt && process.env.VISION_TEMPORADA ? clean(process.env.VISION_TEMPORADA, 80) : null);
 
 const STATIONS = ['ingreso', 'comida', 'granizado'];
 const servedOf = (a) => ({ ingreso: !!a.attended, comida: !!a.served?.comida, granizado: !!a.served?.granizado });
@@ -815,6 +820,14 @@ async function equipoView() {
     plan: q.plan, roles: q.roles, start: q.startDate === today ? q.start || null : null, updatedAt: q.updatedAt || null });
 }
 
+async function adminRevelar(req) {
+  const b = await req.json().catch(() => ({}));
+  if (b.on && !process.env.VISION_TEMPORADA) throw new HttpError(400, 'temporada', 'Falta el nombre de la temporada en Netlify.');
+  const idx = await ensureIndex();
+  const at = await mutate(editionKey(idx.currentId), (e) => { e.revealedAt = b.on ? nowIso() : null; return { value: e, result: e.revealedAt }; });
+  return json({ ok: true, revealedAt: at });
+}
+
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 async function adminEquipo(req) {
   const b = await req.json().catch(() => ({}));
@@ -1034,6 +1047,7 @@ export default async (req, context) => {
       if (parts[1] === 'equipo' && m === 'POST') return await adminEquipo(req);
       if (parts[1] === 'staffkey' && m === 'POST') return await adminStaffKey(req);
       if (parts[1] === 'caja' && m === 'POST') return await adminCaja(req);
+      if (parts[1] === 'revelar' && m === 'POST') return await adminRevelar(req);
     }
     return fail(404, 'not_found', 'Ruta no encontrada.');
   } catch (e) {
