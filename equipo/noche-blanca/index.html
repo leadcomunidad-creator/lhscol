@@ -99,13 +99,16 @@ h2 em{color:var(--rojo)}
 .tl li.cur .m::after{content:'Ahora';font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--rojo);color:#fff;border-radius:999px;padding:3px 9px;margin-left:10px;vertical-align:2px}
 .tl li.me .m{color:var(--dorado)}
 .tl li.me{box-shadow:inset 3px 0 0 var(--rojo);padding-left:12px;margin-left:-12px}
-body.picked .tl li:not(.me):not(.cur){opacity:.5}
-body.picked .tl li.me.past{opacity:.6}
-body.picked .tl li.cur{opacity:1}
+body.picked .tl>li:not(.me):not(.cur){opacity:.5}
+body.picked .tl>li.me.past{opacity:.6}
+body.picked .tl>li.cur{opacity:1}
+.tl ul li b{color:var(--dorado);font-weight:700}
+body.picked .tl ul li:not(.mi){opacity:.45}
+body.picked .tl ul li.mi{color:#fff}
 @media(max-width:560px){.tl li{grid-template-columns:72px minmax(0,1fr)}.tl .h{font-size:19px}.strip div span{display:none}}
 
 /* Roles */
-.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .role{background:var(--g1);border:1px solid var(--g2);border-radius:16px;padding:18px;transition:all .2s}
 .role .ic{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado)}
 .role h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:23px;color:var(--blanco);margin:6px 0 2px;line-height:1.15}
@@ -113,6 +116,11 @@ body.picked .tl li.cur{opacity:1}
 .role .pp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .role .pp span{background:var(--g2);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:500}
 .role p{font-size:14.5px;color:#cfcac0}
+.fx{margin:10px 0 0;padding-left:18px;font-size:14px;color:#e2d6d2}.fx li{margin:5px 0}
+.mine .fx{list-style:disc}.mine .fx li{padding:0}
+.mine .sm{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado)}
+.mine .it{display:block;color:#cfc2be;font-size:13.5px;margin:2px 0 4px 78px}
+@media(max-width:560px){.mine .it{margin-left:0}}
 .role.me{border-color:var(--rojo);background:linear-gradient(180deg,rgba(212,31,48,.14),var(--g1) 60%)}
 .role.me .pp span.you{background:var(--rojo);color:#fff}
 body.picked .role:not(.me){opacity:.45}
@@ -239,11 +247,12 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
     <div class="flow">
       <div class="step"><h3>Luces bajas</h3><div class="wh">Media · 8:27 p. m.</div><p>Al empezar la parte III se bajan las luces del auditorio. Se suben en la lectura de Juan 1:5. Confirmar el momento con Juan.</p></div>
       <div class="step"><h3>Músicos al escenario</h3><div class="wh">Music · desde la oración</div><p>Suben con música suave durante la oración final, para entrar al musical sin corte.</p></div>
-      <div class="step"><h3>Líderes al frente</h3><div class="wh">Líderes · al final</div><p>Pasan al frente para orar con quien lo necesite.</p></div>
+      <div class="step"><h3>Oración al final</h3><div class="wh">Pray · apenas acaba</div><p>Oran por quien lo pida o lo escuchan.</p></div>
     </div>
     <ul class="tips">
       <li>La pantalla está en Drive, carpeta PANTALLA_NOCHE_2026-12-12, numerada en el orden de la noche.</li>
-      <li>Tiempos aproximados: si algo se corre, sigue el orden.</li>
+      <li>Solo Welcome entra a la bodega. Cada equipo reclama ahí lo suyo, lo lleva y al final lo devuelve ahí.</li>
+      <li>La experiencia termina a las 9:00 p. m.; a las 9:30 empieza el desmontaje. Si algo se corre, sigue el orden.</li>
     </ul>
   </section>
 
@@ -259,30 +268,88 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   var ROLES = [
-    {id:'todos', ic:'Todos', t:'Todo el equipo', pp:['Todo el equipo'], wh:'Auditorio Fundación Batuta', d:'Armar escenario y ensayos desde las 3:00 p. m., oración a las 6:30 p. m. y desmontaje al final.'},
-    {id:'juan', ic:'Coordinación', t:'Juan', pp:['Juan'], wh:'Todo el lugar', d:'Oración con el equipo, saludo, anuncios y mensaje.'},
-    {id:'music', ic:'Music', t:'Music', pp:['Music'], wh:'Escenario', d:'Ensayo en la tarde, 30 min de Music a las 7:30 p. m. y el musical de 20 min. Suben desde la oración final, con música suave.'},
-    {id:'media', ic:'Media', t:'Media y luces', pp:['Media'], wh:'Cabina', d:'Pantalla por momentos, letras, video de cultura y las 13 pantallas del mensaje. Luces bajas en la parte III.'},
-    {id:'coffee', ic:'Coffee', t:'Coffee', pp:['Coffee'], wh:'Entrada y salida', d:'Espacio de Coffee de 7:00 a 7:30 p. m. con chocolate con masmelos, y la tradicional oblea a la salida.'},
-    {id:'welcome', ic:'Bienvenida', t:'Welcome', pp:['Welcome'], wh:'Puerta', d:'Recibir a la gente y ayudar a ubicarla.'},
-    {id:'lideres', ic:'Líderes', t:'Líderes', pp:['Líderes'], wh:'Auditorio', d:'Al frente al final del mensaje para orar con quien lo necesite. Despedir a la gente a la salida.'}
+    {id:'todos', ic:'Todos', t:'Todo el equipo', pp:['Todo el equipo'], wh:'Auditorio Fundación Batuta', d:'Llegada a las 3:00 p. m. para montar y ensayar, oración a las 6:30 p. m. y desmontaje a las 9:30 p. m. La House funciona así: armar y desarmar.',
+      f:['Cada equipo reclama lo suyo en la bodega, lo lleva y al final lo devuelve ahí.','Solo Welcome entra a la bodega.']},
+    {id:'juan', ic:'Coordinación', t:'Juan', pp:['Juan'], wh:'Todo el lugar', d:'Anuncios y mensaje.', f:[]},
+    {id:'lili', ic:'Coordinación', t:'Lili', pp:['Lili'], wh:'Todo el lugar', d:'La oración antes de empezar y el saludo.',
+      f:['6:30 p. m.: dirige la oración con el equipo antes de abrir puertas.','8:00 p. m.: recibe a Music en el escenario y saluda al público.']},
+    {id:'welcome', ic:'Logística', t:'Welcome', pp:['Welcome'], wh:'Bodega, entrada, auditorio y salida', d:'Se encarga de toda la logística.',
+      f:['Saca todo de la bodega y entrega a cada equipo lo suyo. Nadie más entra a la bodega, y Welcome no lo lleva: cada equipo llega, lo reclama y lo lleva.',
+         'Arma los alineadores de las filas para el ingreso, las mesas de la zona info y la librería.',
+         'Limpieza: barrer, trapear y que todo huela bien.',
+         'Escenario: arma los árboles, los velones y las lucecitas; al final los desarma y los guarda.',
+         'Ingreso: recibe a la gente con los letreros de bienvenida, le indica el momento de entrar al auditorio, la guía y la ubica en orden de llegada.',
+         'Salida: organiza las filas de acuerdo con Coffee y ayuda a la gente a salir en el orden previsto.',
+         'Recibe en la bodega lo que devuelve cada equipo y lo guarda.']},
+    {id:'media', ic:'Media', t:'Media y luces', pp:['Media'], wh:'Cabina', d:'Luces, sonido y proyección: antes, durante y después.',
+      f:['Instala las luces que hay que colocar (otras ya están fijas) y maneja la iluminación durante el evento.',
+         'Sonido a punto.',
+         'Proyección: las imágenes de antes, las letras, el video, los slides de la enseñanza y las pistas del musical.',
+         'Ambientación: todo listo y encendido antes de empezar, las luces como deben ser, la neblina y el humo.',
+         'Luces bajas en la parte III del mensaje.']},
+    {id:'music', ic:'Music', t:'Music', pp:['Music'], wh:'Escenario', d:'La adoración del inicio y el musical del final.',
+      f:['Adoración de 7:30 a 8:00 p. m.: usualmente 4 canciones.',
+         'Musical de 8:40 a 9:00 p. m.: 4 canciones con los niños que están programados.',
+         'Suben con música suave durante la oración final del mensaje.',
+         'Arman todo lo de dentro del escenario; al final lo desarman, lo guardan y lo entregan en la bodega a Welcome.',
+         'Vestuario del musical listo, si es distinto al de la adoración.']},
+    {id:'coffee', ic:'Coffee', t:'Coffee', pp:['Coffee'], wh:'Café, zona info y salida', d:'Consiguen la materia prima, la preparan y arman todo.',
+      f:['El área del café de siempre: café, capuchinos, croissants, pasteles, agua, chicles.',
+         'Mesa de bienvenida en la zona info: venden café en bolsa y esta noche dan chocolate con masmelos (cada quien decide si se los echa).',
+         'Al final, la tradicional oblea con queso, coco, arequipe y crema de leche: se entrega armada a medida que la gente sale, en las filas que organizan con Welcome.']},
+    {id:'kids', ic:'Iglesia de niños', t:'Kids', pp:['Kids'], wh:'Puerta y salones de niños', d:'El cuidado de los niños: una experiencia paralela, con su propia programación.',
+      f:['Los maestros llegan antes: preparan sus cosas y limpian y revisan los salones.',
+         'De 7:00 a 7:30 p. m. reciben a los niños en la puerta de niños.',
+         'Actividad interna y un detalle de regalo para cada niño.',
+         'Los niños salen al musical: unos participan y los demás lo ven.',
+         'Al final entregan a los niños en la puerta de niños.']},
+    {id:'pray', ic:'Oración', t:'Pray', pp:['Pray'], wh:'Arriba y al final', d:'Sostienen la noche en oración.',
+      f:['Antes de la experiencia: arriba, orando.',
+         'Apenas acaba la experiencia: oran por quien lo pida o lo escuchan.']}
   ];
   var D = '2026-12-12T', Z = ':00-05:00';
-  var T_ = ['todos','juan','music','media','coffee','welcome','lideres'];
-  // d: minutos · w: quiénes · x: qué hay · p: pantalla · pub: lo ve la gente · c y s: color y nombre en la franja
+  var T_ = ['todos','juan','lili','welcome','media','music','coffee','kids','pray'];
+  var K = {Todos:'todos', Juan:'juan', Lili:'lili', Welcome:'welcome', Media:'media', Music:'music', Coffee:'coffee', Kids:'kids', Pray:'pray'};
+  // d: minutos · w: quiénes · x: qué hace cada equipo · p: pantalla · pub: lo ve la gente · c y st: color y nombre en la franja
   var TL = [
-    {s:'15:00', e:'18:30', h:'3:00', d:210, m:'Llegada del equipo', q:'Todo el equipo', r:T_, w:['Todo el equipo'], x:['Armar escenario','Ensayos']},
-    {s:'18:30', e:'19:00', h:'6:30', d:30, m:'Oración y últimas palabras', q:'Todo el equipo', r:T_, w:['Todo el equipo','Juan'], x:['Oramos con Juan antes de abrir puertas'], c:'#5E0812', st:'Oración'},
-    {s:'19:00', e:'19:30', h:'7:00', d:30, m:'Ingreso · Espacio de Coffee', q:'Coffee · Welcome · Media', r:['coffee','welcome','media'], w:['Coffee','Welcome','Media'], x:['Chocolate con masmelos','Música de ambiente: Mi pobre angelito'], p:'01 Ingreso · rotan 13 pantallas: anuncios con QR (incluida STARS), versículos, la frase de la noche y el logo de LHS', pub:1, c:'#8E0C18', st:'Coffee'},
-    {s:'19:30', e:'20:00', h:'7:30', d:30, m:'Music', q:'Music · Media', r:['music','media'], w:['Music','Media'], p:'Letras de las canciones', pub:1, c:'#B4101F', st:'Music'},
-    {s:'20:00', e:'20:05', h:'8:00', d:5, m:'Saludo', q:'Juan · Media', r:['juan','media'], w:['Juan'], p:'03 Saludo · Noche Blanca', pub:1, c:'#C8434F'},
+    {s:'15:00', e:'18:30', h:'3:00', d:210, m:'Llegada del equipo y montaje', q:'Todo el equipo', r:T_, w:['Todo el equipo'], x:[
+      ['Welcome','Saca todo de la bodega y entrega a cada equipo lo suyo. Cada equipo llega, lo reclama y lo lleva.'],
+      ['Welcome','Arma árboles, velones y lucecitas del escenario, alineadores de filas, mesas de la zona info y librería. Limpieza: barrer, trapear y que todo huela bien.'],
+      ['Media','Instala las luces que hay que colocar y deja a punto sonido, proyección, neblina y humo.'],
+      ['Music','Arma todo lo de dentro del escenario y ensaya.'],
+      ['Coffee','Arma el café y la mesa de bienvenida de la zona info.'],
+      ['Kids','Los maestros preparan sus cosas y limpian y revisan los salones.']]},
+    {s:'18:30', e:'19:00', h:'6:30', d:30, m:'Oración y últimas palabras', q:'Todo el equipo', r:T_, w:['Todo el equipo','Lili'], x:[
+      ['Lili','Dirige la oración con el equipo antes de abrir puertas.'],
+      ['Media','Todo listo y encendido antes de abrir.']], c:'#5E0812', st:'Oración'},
+    {s:'19:00', e:'19:30', h:'7:00', d:30, m:'Ingreso · Espacio de Coffee', q:'Welcome · Coffee · Kids · Media · Pray', r:['welcome','coffee','kids','media','pray'], w:['Welcome','Coffee','Kids','Media','Pray'], x:[
+      ['Welcome','Recibe con los letreros de bienvenida, indica el momento de entrar al auditorio, guía y ubica a la gente en orden de llegada.'],
+      ['Coffee','Chocolate con masmelos y café en bolsa en la mesa de bienvenida; el café abierto con lo de siempre.'],
+      ['Kids','Reciben a los niños en la puerta de niños.'],
+      ['Media','Música de ambiente: Mi pobre angelito.'],
+      ['Pray','Arriba, orando antes de la experiencia.']], p:'01 Ingreso · rotan 13 pantallas: anuncios con QR (incluida STARS), versículos, la frase de la noche y el logo de LHS', pub:1, c:'#8E0C18', st:'Coffee'},
+    {s:'19:30', e:'20:00', h:'7:30', d:30, m:'Music', q:'Music · Media · Kids', r:['music','media','kids'], w:['Music','Media'], x:[
+      ['Music','Tiempo de adoración: usualmente 4 canciones.'],
+      ['Kids','Actividad interna de los niños y su detalle de regalo.']], p:'Letras de las canciones', pub:1, c:'#B4101F', st:'Music'},
+    {s:'20:00', e:'20:05', h:'8:00', d:5, m:'Saludo', q:'Lili · Media', r:['lili','media'], w:['Lili'], x:[['Lili','Recibe a Music en el escenario y saluda al público.']], p:'03 Saludo · Noche Blanca', pub:1, c:'#C8434F'},
     {s:'20:05', e:'20:07', h:'8:05', d:2, m:'Video de cultura', q:'Media', r:['media'], w:['Media'], p:'El video actual', pub:1, c:'#D9707A'},
     {s:'20:07', e:'20:12', h:'8:07', d:5, m:'Anuncios variables', q:'Juan · Media', r:['juan','media'], w:['Juan','Media'], p:'05 Anuncios · Un solo link, Visión, STARS, enero, Coffee, generosidad', pub:1, c:'#E5737D'},
-    {s:'20:12', e:'20:42', h:'8:12', d:30, m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music · Líderes', r:['juan','media','music','lideres'], w:['Juan','Media','Luces','Music','Líderes'], p:'06 Mensaje · 13 pantallas, en orden', pub:1, c:'#F0A3AA', st:'Mensaje', lt:1,
-      sub:[['8:12','Apertura · pantallas 01 y 02'],['8:16','I · La Vida llegó · 03 a 05'],['8:22','II · No había lugar · 06 a 08'],['8:27','III · No pudo apagarla · 09 a 11 · luces bajas'],['8:34','IV · Los que la recibieron · 12 y 13 · oración: músicos suben, líderes al frente']]},
-    {s:'20:42', e:'21:02', h:'8:42', d:20, m:'Musical', q:'Music · Media', r:['music','media'], w:['Music','Media'], p:'07 Musical · Noche Blanca', pub:1, c:'#B4101F', st:'Musical'},
-    {s:'21:02', e:'21:32', h:'9:02', d:30, m:'Salida', q:'Coffee · Líderes · Media', r:['coffee','lideres','media'], w:['Coffee','Líderes','Media'], x:['La tradicional oblea a la salida'], p:'08 Salida · rotan las mismas 13 del ingreso', pub:1, c:'#8E0C18', st:'Salida'},
-    {s:'21:32', e:'22:02', h:'9:32', d:30, m:'Desmontaje', q:'Todo el equipo', r:T_, w:['Todo el equipo'], x:['Dejamos el auditorio listo'], c:'#3A050C', st:'Desmontaje'}
+    {s:'20:12', e:'20:40', h:'8:12', d:28, m:'Mensaje · La Vida se mudó al barrio', q:'Juan · Media · Music', r:['juan','media','music'], w:['Juan','Media','Luces','Music'], p:'06 Mensaje · 13 pantallas, en orden', pub:1, c:'#F0A3AA', st:'Mensaje', lt:1,
+      sub:[['8:12','Apertura · pantallas 01 y 02'],['8:16','I · La Vida llegó · 03 a 05'],['8:22','II · No había lugar · 06 a 08'],['8:27','III · No pudo apagarla · 09 a 11 · luces bajas'],['8:34','IV · Los que la recibieron · 12 y 13 · oración: músicos suben']]},
+    {s:'20:40', e:'21:00', h:'8:40', d:20, m:'Musical', q:'Music · Kids · Media', r:['music','kids','media'], w:['Music','Kids','Media'], x:[
+      ['Music','Las 4 canciones del musical, con los niños que están programados.'],
+      ['Kids','Los niños salen al musical: unos participan y los demás lo ven.'],
+      ['Media','Pistas del musical.']], p:'07 Musical · Noche Blanca', pub:1, c:'#B4101F', st:'Musical'},
+    {s:'21:00', e:'21:30', h:'9:00', d:30, m:'Cierre y salida', q:'Coffee · Welcome · Pray · Kids · Media', r:['coffee','welcome','pray','kids','media'], w:['Coffee','Welcome','Pray','Kids','Media'], x:[
+      ['Todos','Media hora para que la gente camine, coma y tome algo antes de salir.'],
+      ['Coffee','La tradicional oblea con queso, coco, arequipe y crema de leche, entregada armada a medida que la gente sale.'],
+      ['Welcome','Organiza las filas de salida de acuerdo con Coffee y ayuda a la gente a salir en orden.'],
+      ['Pray','Oran por quien lo pida o lo escuchan.'],
+      ['Kids','Entregan a los niños en la puerta de niños.']], p:'08 Salida · rotan las mismas 13 del ingreso', pub:1, c:'#8E0C18', st:'Salida'},
+    {s:'21:30', e:'22:00', h:'9:30', d:30, m:'Desmontaje', q:'Todo el equipo', r:T_, w:['Todo el equipo'], x:[
+      ['Welcome','Desarma árboles, velones y lucecitas y guarda todo en la bodega.'],
+      ['Music','Desarma lo del escenario y lo entrega en la bodega a Welcome.'],
+      ['Todos','Cada equipo devuelve lo suyo en la bodega. Solo Welcome entra a la bodega.']], c:'#3A050C', st:'Desmontaje'}
   ];
   var BASE_START = '20:00', startReal = null;
   function mins(t){ var a = t.split(':'); return +a[0] * 60 + +a[1]; }
@@ -299,7 +366,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   // Render roles
   $('roles').innerHTML = ROLES.map(function(r){
     return '<article class="role" data-r="' + r.id + '"><div class="ic">' + esc(r.ic) + '</div><h3>' + esc(r.t) + '</h3><div class="wh">' + esc(r.wh) + '</div>' +
-      '<div class="pp">' + r.pp.map(function(p){ return '<span data-p="' + esc(p) + '">' + esc(p) + '</span>'; }).join('') + '</div><p>' + esc(r.d) + '</p></article>';
+      '<div class="pp">' + r.pp.map(function(p){ return '<span data-p="' + esc(p) + '">' + esc(p) + '</span>'; }).join('') + '</div><p>' + esc(r.d) + '</p>' + (r.f.length ? '<ul class="fx">' + r.f.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
   }).join('');
   // Render timeline
   function dur(d){ return d >= 60 ? (Math.round(d / 6) / 10) + ' h' : d + ' min'; }
@@ -308,14 +375,14 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
     return '<li data-i="' + i + '"' + (b.pub ? ' class="pub"' : '') + '><div class="h">' + b.h + '<small>' + dur(b.d) + '</small></div><div>' +
       '<div class="m">' + esc(b.m) + '</div>' +
       '<div class="w">' + b.w.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-      (b.x ? '<ul>' + b.x.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (b.x ? '<ul>' + b.x.map(function(x){ return '<li data-t="' + K[x[0]] + '"><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' : '') +
       (b.p ? '<p class="scr"><b>Pantalla:</b> ' + esc(b.p) + '</p>' : '') +
       (b.sub ? '<div class="sub">' + b.sub.map(function(s){ return '<div><em>' + s[0] + '</em><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' : '') +
       '</div></li>';
   }).join('');
     var seg = TL.slice(1), a0 = mins(seg[0].s), z = mins(TL[TL.length - 1].e);
     $('strip').innerHTML = seg.map(function(b){ return '<div class="' + (b.lt ? 'lt' : '') + '" style="flex:' + b.d + ';background:' + b.c + '" title="' + esc(b.m) + '"><span>' + esc(b.st || '') + '</span></div>'; }).join('');
-    $('ticks').innerHTML = ['18:30','19:00','19:30','20:12','21:02','22:02'].map(function(h){ return '<span style="left:' + ((mins(h) - a0) / (z - a0) * 100) + '%">' + lab(mins(h)) + '</span>'; }).join('');
+    $('ticks').innerHTML = ['18:30','19:00','19:30','20:12','21:00','22:00'].map(function(h){ return '<span style="left:' + ((mins(h) - a0) / (z - a0) * 100) + '%">' + lab(mins(h)) + '</span>'; }).join('');
     $('fin').innerHTML = lab(z) + '<small>p. m.</small>';
   }
   renderTL();
@@ -339,11 +406,15 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       var b = TL[+li.dataset.i], on = !!picked && b.r.some(function(x){ return ids.indexOf(x) >= 0; });
       li.classList.toggle('me', on); if (on) mineTL.push(b);
     });
+    function mio(x){ return !!picked && (ids.indexOf(K[x[0]]) >= 0 || x[0] === 'Todos'); }
+    document.querySelectorAll('#tl li[data-t]').forEach(function(li){ li.classList.toggle('mi', !!picked && (ids.indexOf(li.dataset.t) >= 0 || li.dataset.t === 'todos')); });
     var box = $('mine');
     if (!picked) { box.classList.remove('show'); box.innerHTML = ''; return; }
     box.innerHTML = '<h3>' + esc(mine.map(function(r){ return r.t; }).join(' y ')) + '</h3>' +
       '<p>' + esc(mine[0].wh) + '. ' + esc(mine[0].d) + '</p>' +
-      '<ul>' + mineTL.map(function(b){ return '<li><b>' + (b.h === 'Antes' ? 'Antes' : b.h + ' p. m.') + '</b>' + esc(b.m) + '</li>'; }).join('') + '</ul>';
+      (mine[0].f.length ? '<ul class="fx">' + mine[0].f.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="sm">Tus momentos</div><ul>' + mineTL.map(function(b){ var its = (b.x || []).filter(mio);
+        return '<li><b>' + b.h + ' p. m.</b>' + esc(b.m) + (its.length ? '<span class="it">' + its.map(function(x){ return esc(x[1]); }).join(' ') + '</span>' : '') + '</li>'; }).join('') + '</ul>';
     box.classList.add('show');
   }
   $('who').addEventListener('click', function(e){ var c = e.target.closest('.chip'); if (c) pick(c.dataset.p || ''); });
@@ -369,7 +440,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       var b = TL[cur], n = TL[cur + 1];
       $('nowLab').textContent = 'Ahora · hasta las ' + b.e.replace(/^(\d+):/, function(m, h){ return (h % 12 || 12) + ':'; }) + ' p. m.';
       $('nowT').textContent = b.m;
-      $('nowD').textContent = b.q + (b.x ? ' · ' + b.x.join(' · ') : '') + (b.p ? ' · Pantalla ' + b.p.split(' ·')[0] : '');
+      $('nowD').textContent = b.q + (b.p ? ' · Pantalla ' + b.p.split(' ·')[0] : '');
       $('nowN').innerHTML = n ? 'Sigue: <b>' + esc(n.m) + '</b> a las ' + n.h + ' p. m. · ' + esc(n.q) : 'Último momento de la noche.';
     }
     $('nowAdj').classList.toggle('hidden', !startReal || startReal === BASE_START);
