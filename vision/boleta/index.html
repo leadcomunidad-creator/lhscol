@@ -39,6 +39,7 @@ body{background:var(--azul);color:var(--azul);font:400 16px/1.5 'DM Sans',system
 .qr svg{width:210px;height:210px}
 .code{text-align:center;font:600 20px/1 'Jost',sans-serif;letter-spacing:.16em;margin:8px 0 2px}
 .small{text-align:center;font-size:13.5px;color:var(--texto)}
+.incl{text-align:center;font-size:14px;font-weight:600;margin:14px 0 2px}
 .st{display:block;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:9px;background:var(--g1)}
 .st.bad{background:#fde8e6;color:#b3261e}
 .st.ok{background:#e4f3ea;color:#1d7a46}
@@ -66,6 +67,7 @@ body{background:var(--azul);color:var(--azul);font:400 16px/1.5 'DM Sans',system
       <div><span class="k">Hora</span><b id="time"></b></div>
       <div style="grid-column:1/-1"><span class="k">Lugar</span><b id="venue"></b></div>
     </div>
+    <p class="incl" id="incl">Incluye comida tipo bowl, bebida y granizado.</p>
     <div class="qr" id="qr" aria-label="Código QR de la boleta"></div>
     <p class="code" id="code"></p>
     <p class="small">Una boleta por persona. Preséntala en la entrada.</p>
@@ -91,6 +93,7 @@ body{background:var(--azul);color:var(--azul);font:400 16px/1.5 'DM Sans',system
     $('time').textContent = new Date(E.startsAt).toLocaleTimeString('es-CO', Object.assign({hour:'numeric', minute:'2-digit'}, o));
     $('venue').textContent = E.venue + (E.city ? ', ' + E.city : '');
     if (E.tagline) $('lema').textContent = E.tagline;
+    if (E.includes) $('incl').textContent = E.includes;
     $('code').textContent = b.code;
     if (b.valid && b.color) { $('color').style.background = b.color.hex; $('colorName').textContent = b.color.name; $('color').hidden = false; }
     var q = qrcode(0, 'M'); q.addData(location.origin + '/vision/boleta/?t=' + t); q.make();

@@ -439,7 +439,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   function msgTickets(g){
     var t = 'Hola ' + first(g.responsible) + ', tu pago para *Visión 2027* fue aprobado. Ya tienes tus boletas para:\n\n';
     t += ticketLines(g);
-    return t + '\nAquí encuentras todas las boletas juntas: ' + gLink(g) + '\n\n' + COLOR_NOTE + '\n\nNos vemos el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + '. Cada persona presenta su boleta en la entrada.';
+    return t + '\nAquí encuentras todas las boletas juntas: ' + gLink(g) + '\n\n' + COLOR_NOTE + '\n\nNos vemos el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + '. Cada persona presenta su boleta en la entrada.' + (E.includes ? ' ' + E.includes : '');
   }
   function msgPay(g){
     var until = E.closeAt && Date.parse(E.closeAt) > Date.now() ? ' antes del ' + new Date(E.closeAt).toLocaleDateString('es-CO',{day:'numeric',month:'long',timeZone:'America/Bogota'}) : '';
@@ -461,7 +461,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     return 'Hola ' + first(g.responsible) + ', revisamos tu pago para *Visión 2027* y necesitamos que lo corrijas: ' + (g.review && g.review.reason || '') + '.\n\nAdjunta el comprobante correcto aquí:\n' + gLink(g);
   }
   function msgRemind(g){
-    return 'Hola ' + first(g.responsible) + ', te esperamos en *Visión 2027* el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + (E.city ? ', ' + E.city : '') + '.\n\nAquí están las boletas de tu grupo (' + people(g) + '):\n' + gLink(g) + '\n\nCada persona presenta la suya en la entrada.';
+    return 'Hola ' + first(g.responsible) + ', te esperamos en *Visión 2027* el ' + fDate().toLowerCase() + ' a las ' + fTime() + ' en ' + E.venue + (E.city ? ', ' + E.city : '') + '.\n\nAquí están las boletas de tu grupo (' + people(g) + '):\n' + gLink(g) + '\n\nCada persona presenta la suya en la entrada.' + (E.includes ? ' ' + E.includes : '');
   }
   function msgHoy(g){
     return '¡Hola ' + first(g.responsible) + '! *Hoy es Visión 2027.* Te esperamos a las ' + fTime() + ' en ' + E.venue + '.\n\nTen a mano las boletas de tu grupo:\n' + gLink(g) + '\n\n¡Nos vemos esta noche!';
