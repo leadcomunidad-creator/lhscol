@@ -349,6 +349,18 @@ a.nodo:hover{background:var(--g2)}
 .tb .fr b{font-weight:700;color:var(--bl)}.tb .fr .es{font-size:13px;color:var(--s);margin-left:6px;font-weight:500}
 .tb .fr .m{grid-column:2;font-size:14px;color:var(--g5);overflow-wrap:anywhere}
 .tb .fr .px{grid-column:2;font-size:15px}.tb .fr .px span{color:var(--c);font-weight:700}
+
+.tb .tr .grp{font-size:13px;color:var(--g5);margin:18px 0 2px}
+.tb .tw{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--g2)}
+.tb .tw .cc{color:var(--c);margin-top:2px}.tb .tw .cc svg{stroke:var(--n)}
+.tb .tw .tx{flex:1}.tb .tw b{display:block;font-weight:500;color:var(--bl);line-height:1.35}
+.tb .tw b.f{font-weight:700}
+.tb .tw .dt{display:block;font-size:14px;color:var(--g6);margin-top:2px}
+.tb .tw .nm{display:inline-block;min-width:26px;font-size:12.5px;font-weight:700;color:var(--do);margin-right:4px}
+.tb .tw .m{display:block;font-size:13px;color:var(--g5);overflow-wrap:anywhere}
+.tb .tw.ok{opacity:.55}.tb .tw.ok b{text-decoration:line-through;color:var(--g5)}
+.tb .tw.foco{background:rgba(200,178,115,.1);border:1px solid rgba(200,178,115,.35);border-radius:14px;padding:12px;margin-bottom:6px}
+@media (min-width:1100px){.tb .tr .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start}}
 @media (min-width:700px){.tb .frs{columns:2;column-gap:32px}.tb .frs > div{break-inside:avoid}}
 
 /* Expediente privado: se abre encima de La casa */
@@ -807,6 +819,24 @@ a.nodo:hover{background:var(--g2)}
         return '<button type="button" class="d' + (f === tb.dia ? ' sel' : '') + (d && d.nota ? ' ev' : '') + (f === hoy ? ' hoyd' : '') + '" data-dia="' + f + '" aria-label="' + esc(larga(f)) + '"><span class="w">' + (f === hoy ? 'Hoy' : DC[fd(f).getDay()]) + '</span><span class="n">' + fd(f).getDate() + '</span>' +
           '<span class="c">' + (its.length ? ok + '/' + its.length : '—') + '</span><span class="b"><i style="width:' + (its.length ? ok * 100 / its.length : 0) + '%"></i></span></button>';
       }).join('') + '</div><p class="dn">' + esc(cap(larga(tb.dia)) + (dSel && dSel.nota ? ' · ' + dSel.nota : '')) + '</p>' + tPersonas(dSel) + '</section>';
+
+    // Trabajos: el inventario del tablero (lo que Juan escoge para trabajar)
+    var tr = plan.trabajos || [];
+    if (tr.length) {
+      var tw = function(x){
+        var p = PER[x.quien] || ['', 'var(--g5)'], ok = !!ph[x.id];
+        var q = String(x.que || ''), k = q.indexOf('. '), tit = q.length > 70 && k > 0 ? q.slice(0, k) : q, det = tit === q ? '' : q.slice(k + 2);
+        var meta = [x.area, x.cuando, x.depende ? 'depende de ' + x.depende : '', x.nota].filter(function(z){ return z && z !== '—'; }).join(' · ');
+        return '<div class="tw' + (ok ? ' ok' : '') + (x.tramo === 'primero' ? ' foco' : '') + '" style="--c:' + p[1] + '"><button type="button" class="cc" data-ph="' + esc(x.id) + '" aria-label="' + (ok ? 'Desmarcar: ' : 'Marcar hecho: ') + esc(x.que) + '">' + CK + '</button>' +
+          '<div class="tx"><b' + (x.fuerte ? ' class="f"' : '') + '><span class="nm">' + esc(x.n || '') + '</span>' + esc(tit) + '</b>' + (det ? '<span class="dt">' + esc(det) + '</span>' : '') + '<span class="m">' + esc(meta) + '</span></div></div>';
+      };
+      var tbp = plan.tablero || {}, prim = tr.filter(function(x){ return x.tramo === 'primero'; });
+      h += '<section class="ancho tr"><h2 class="t">Trabajos <small>' + tr.filter(function(x){ return !ph[x.id]; }).length + ' abiertos</small></h2><p class="sub">' + esc(tbp.intro || 'El inventario de La House. Tú decides en qué se trabaja.') + '</p>' +
+        prim.map(tw).join('') + '<div class="cols">' + (plan.tramos || []).map(function(t){
+          var xs = tr.filter(function(x){ return x.tramo === t.id; });
+          return xs.length ? '<div><div class="grp">' + esc(t.nombre) + '</div>' + xs.map(tw).join('') + '</div>' : '';
+        }).join('') + '</div>' + (tbp.siempre || []).map(function(z){ return '<p class="sub" style="margin:14px 0 0">Siempre: ' + esc(z) + '</p>'; }).join('') + '</section>';
+    }
 
     // Hasta el regreso
     var hit = (plan.hitos || []).filter(function(x){ return dias(x.hasta || x.fecha) >= 0; });

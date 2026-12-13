@@ -30,9 +30,10 @@ test('sin plan cargado avisa', async () => {
 test('marca tareas de cualquiera y lo que espera por Juan, con la clave corta', async () => {
   data.set('actual', { data: JSON.stringify({
     esperando: [{ id: 'e-mesa' }],
+    trabajos: [{ id: 'w-1' }],
     dias: [{ fecha: '2026-12-14', items: [{ id: 't1', quien: 'juan' }, { id: 't2', quien: 'equipo' }] }],
   }) });
-  for (const id of ['t1', 't2', 'e-mesa']) assert.equal((await poner(id, true, '4321')).status, 200);
+  for (const id of ['t1', 't2', 'e-mesa', 'w-1']) assert.equal((await poner(id, true, '4321')).status, 200);
   let r = await (await call('')).json();
   assert.ok(r.hechos.t1 && r.hechos.t2 && r.hechos['e-mesa']);
   await poner('t2', false);

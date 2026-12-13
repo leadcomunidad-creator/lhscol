@@ -33,9 +33,10 @@ async function checkKey(req) {
 
 const leerJSON = async (k) => (await store().getWithMetadata(k, { type: 'json' }))?.data ?? null;
 
-// Todos los id que se pueden marcar: tareas de cada día y lo que espera por Juan.
+// Todos los id que se pueden marcar: lo que espera por Juan, los trabajos del tablero y las tareas de cada día.
 const ids = (plan) => new Set([
   ...(plan.esperando || []).map((e) => e.id),
+  ...(plan.trabajos || []).map((t) => t.id),
   ...(plan.dias || []).flatMap((d) => (d.items || []).map((i) => i.id)),
 ]);
 
