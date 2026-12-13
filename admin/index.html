@@ -409,11 +409,11 @@ a.nodo:hover{background:var(--g2)}
   var plan = null, ph = {}, tb = {sem:null, todo:false, dia:null}; // plan único de La House y lo marcado
   var est = {proy:'juan', fase:0, q:'', tem:2026};
   try { clave = sessionStorage.getItem('casaClave') || localStorage.getItem('equipoClave') || ''; } catch(e){}
-  // A dónde se vuelve: la página de la web desde donde se tocó la llave; si se abrió directo (app), a /unlink.
+  // A dónde se vuelve: la página de la web desde donde se tocó la llave; si se abrió directo (app) o por /equipo, a /unlink.
   var volverA = '/unlink/';
   try {
     var ref = document.referrer ? new URL(document.referrer) : null;
-    if (ref && ref.origin === location.origin && !/^\/admin/.test(ref.pathname)) sessionStorage.setItem('casaVolver', ref.pathname + ref.search);
+    if (ref && ref.origin === location.origin && !/^\/(admin|equipo)(\/|$)/.test(ref.pathname)) sessionStorage.setItem('casaVolver', ref.pathname + ref.search);
     volverA = sessionStorage.getItem('casaVolver') || volverA;
   } catch(e){}
   $('volver').href = volverA;
