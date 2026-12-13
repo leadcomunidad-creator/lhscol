@@ -1,2 +1,6 @@
 # El enlace del equipo responde directo, sin saltar a /equipo/ (para que WhatsApp arme la tarjeta).
 /equipo  /equipo/index.html  200!
+
+# «Un solo link»: la página de enlaces se llama /unlink (Juan, 13-12-2026). /links sigue funcionando.
+/unlink   /links/index.html  200
+/unlink/  /links/index.html  200
