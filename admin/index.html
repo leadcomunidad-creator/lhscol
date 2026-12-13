@@ -372,6 +372,10 @@ a.nodo:hover{background:var(--g2)}
 .tb .tw .tx{flex:1}.tb .tw b{display:block;font-weight:500;color:var(--bl);line-height:1.35}
 .tb .tw b.f{font-weight:700}
 .tb .tw .dt{display:block;font-size:14px;color:var(--g6);margin-top:2px}
+.tb .urg{border:1px solid #E0786A;border-radius:22px;padding:22px clamp(16px,3vw,26px);background:rgba(224,120,106,.08)}
+.tb .urg h2.t{color:#F2A398}.tb .urg .sub{color:var(--cr);font-size:15px;line-height:1.5}
+.tb .urg .tw:first-of-type{border-top:0}
+.tb .tw .ur{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F2A398;border:1px solid rgba(224,120,106,.6);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .tb .tw .nm{display:inline-block;min-width:26px;font-size:12.5px;font-weight:700;color:var(--do);margin-right:4px}
 .tb .tw .m{display:block;font-size:13px;color:var(--g5);overflow-wrap:anywhere}
 .tb .tw.ok{opacity:.55}.tb .tw.ok b{text-decoration:line-through;color:var(--g5)}
@@ -811,6 +815,22 @@ a.nodo:hover{background:var(--g2)}
     var h = '<div class="tb"><div class="cab">' + head(cap(larga(hoy)), saludo + ', <em>Juan</em>') +
       '<div class="anillo" style="--p:' + pct + '" aria-label="Lo tuyo de hoy: ' + pct + '% hecho"><span>' + pct + '%</span></div></div><div class="grid" style="margin-top:28px">';
 
+    // Lo urgente: lo que el plan marca con prioridad «urgente», con el texto del centro de mando
+    var tr = plan.trabajos || [], enUrg = true, tbp0 = plan.tablero || {};
+    var urg = tr.filter(function(x){ return x.prioridad === 'urgente'; }).sort(function(a, b){ return (!!ph[a.id]) - (!!ph[b.id]); });
+    if (urg.length || tbp0.intro) {
+      var twU = function(x){
+        var p = PER[x.quien] || ['', 'var(--g5)'], ok = !!ph[x.id];
+        var q = String(x.que || ''), k = q.indexOf('. '), tit = q.length > 70 && k > 0 ? q.slice(0, k) : q, det = tit === q ? '' : q.slice(k + 2);
+        var meta = [p[0], x.cuando, x.depende ? 'depende de ' + x.depende : ''].filter(function(z){ return z && z !== '—'; }).join(' · ');
+        return '<div class="tw' + (ok ? ' ok' : '') + '" style="--c:' + p[1] + '"><button type="button" class="cc" data-ph="' + esc(x.id) + '" aria-label="' + (ok ? 'Desmarcar: ' : 'Marcar hecho: ') + esc(x.que) + '">' + CK + '</button>' +
+          '<div class="tx"><b class="f"><span class="nm">' + esc(x.n || '') + '</span>' + esc(tit) + '</b>' + (det ? '<span class="dt">' + esc(det) + '</span>' : '') + '<span class="m">' + esc(meta) + '</span></div></div>';
+      };
+      var urgP = urg.filter(function(x){ return !ph[x.id]; }).length;
+      h += '<section class="urg ancho"><h2 class="t">Lo urgente <small>' + (urg.length ? (urgP ? urgP + ' por hacer' : 'todo hecho') : '') + '</small></h2>' +
+        (tbp0.intro ? '<p class="sub">' + esc(cap(String(tbp0.intro).replace(/^LO URGENTE( YA)?:\s*/i, ''))) + '</p>' : '') + urg.map(twU).join('') + '</section>';
+    }
+
     // Esperando por ti
     var esp = (plan.esperando || []).slice().sort(function(a, b){ return (!!ph[a.id]) - (!!ph[b.id]) || (a.para || '9').localeCompare(b.para || '9'); });
     var pend = esp.filter(function(e){ return !ph[e.id]; }).length;
@@ -846,17 +866,17 @@ a.nodo:hover{background:var(--g2)}
       }).join('') + '</div><p class="dn">' + esc(cap(larga(tb.dia)) + (dSel && dSel.nota ? ' · ' + dSel.nota : '')) + '</p>' + tPersonas(dSel) + '</section>';
 
     // Trabajos: el inventario del tablero (lo que Juan escoge para trabajar)
-    var tr = plan.trabajos || [];
+    enUrg = false;
     if (tr.length) {
       var tw = function(x){
         var p = PER[x.quien] || ['', 'var(--g5)'], ok = !!ph[x.id];
         var q = String(x.que || ''), k = q.indexOf('. '), tit = q.length > 70 && k > 0 ? q.slice(0, k) : q, det = tit === q ? '' : q.slice(k + 2);
         var meta = [x.area, x.cuando, x.depende ? 'depende de ' + x.depende : '', x.nota].filter(function(z){ return z && z !== '—'; }).join(' · ');
         return '<div class="tw' + (ok ? ' ok' : '') + (x.tramo === 'primero' ? ' foco' : '') + '" style="--c:' + p[1] + '"><button type="button" class="cc" data-ph="' + esc(x.id) + '" aria-label="' + (ok ? 'Desmarcar: ' : 'Marcar hecho: ') + esc(x.que) + '">' + CK + '</button>' +
-          '<div class="tx"><b' + (x.fuerte ? ' class="f"' : '') + '><span class="nm">' + esc(x.n || '') + '</span>' + esc(tit) + '</b>' + (det ? '<span class="dt">' + esc(det) + '</span>' : '') + '<span class="m">' + esc(meta) + '</span></div></div>';
+          '<div class="tx"><b' + (x.fuerte ? ' class="f"' : '') + '><span class="nm">' + esc(x.n || '') + '</span>' + esc(tit) + (x.prioridad === 'urgente' && !enUrg ? '<span class="ur">Urgente</span>' : '') + '</b>' + (det ? '<span class="dt">' + esc(det) + '</span>' : '') + '<span class="m">' + esc(meta) + '</span></div></div>';
       };
       var tbp = plan.tablero || {}, prim = tr.filter(function(x){ return x.tramo === 'primero'; });
-      h += '<section class="ancho tr"><h2 class="t">Trabajos <small>' + tr.filter(function(x){ return !ph[x.id]; }).length + ' abiertos</small></h2><p class="sub">' + esc(tbp.intro || 'El inventario de La House. Tú decides en qué se trabaja.') + '</p>' +
+      h += '<section class="ancho tr"><h2 class="t">Trabajos <small>' + tr.filter(function(x){ return !ph[x.id]; }).length + ' abiertos</small></h2><p class="sub">' + 'El inventario de La House. Tú decides en qué se trabaja.' + '</p>' +
         prim.map(tw).join('') + '<div class="cols">' + (plan.tramos || []).map(function(t){
           var xs = tr.filter(function(x){ return x.tramo === t.id; });
           return xs.length ? '<div><div class="grp">' + esc(t.nombre) + '</div>' + xs.map(tw).join('') + '</div>' : '';
