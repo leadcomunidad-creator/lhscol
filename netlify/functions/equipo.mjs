@@ -6,11 +6,12 @@
 //     No vive en el repositorio (es público): se carga en Netlify Blobs, almacén "casa-lhscol", clave "actual".
 //     Al equipo solo le llega lo suyo: eventos (plan e ingreso) y enseñanzas, sin la temporada que aún es secreta.
 //   GET /api/equipo/exp/:id  expediente que aún no está publicado en la web de la temporada (mismo almacén, clave "exp/<id>").
+//   GET /api/equipo/img/:id  imagen privada del equipo (p. ej. renders del escenario de Visión), mismo almacén, clave "img/<id>" (JPEG).
 
 import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export const config = { path: ['/api/equipo', '/api/equipo/casa', '/api/equipo/exp/*'] };
+export const config = { path: ['/api/equipo', '/api/equipo/casa', '/api/equipo/exp/*', '/api/equipo/img/*'] };
 
 const store = () => globalThis.__casaTestStore || getStore({ name: 'casa-lhscol', consistency: 'strong' });
 
@@ -43,6 +44,12 @@ export default async (req) => {
     const r = await store().getWithMetadata('exp/' + exp[1], { type: 'text' }).catch(() => null);
     if (!r) return json({ ok: false, message: 'Expediente no encontrado.' }, 404);
     return new Response(r.data, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
+  }
+  const img = /^\/api\/equipo\/img\/([a-z0-9_-]{1,60})$/.exec(path);
+  if (img) {
+    const r = await store().getWithMetadata('img/' + img[1], { type: 'arrayBuffer' }).catch(() => null);
+    if (!r) return json({ ok: false, message: 'Imagen no encontrada.' }, 404);
+    return new Response(r.data, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' } });
   }
   if (path !== '/api/equipo/casa') return json({ ok: false, message: 'No encontrado.' }, 404);
   try {

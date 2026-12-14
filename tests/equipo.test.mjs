@@ -10,7 +10,7 @@ const CASA = {
   temporadas: [{ anio: 2026, n: 'Pública' }, { anio: 2099, n: 'Secreta', revela: '2099-01-01', estado: 'Pronto' }],
   identidad: { lema: 'x' }, mapa: [{ g: 'Base' }], fechas: [['2099-01-01', 'x']], paneles: [['P', 'd', '/p']]
 };
-globalThis.__casaTestStore = { getWithMetadata: async (k) => k === 'actual' ? { data: CASA } : k === 'exp/navidad' ? { data: '<h1>EXP</h1>' } : null };
+globalThis.__casaTestStore = { getWithMetadata: async (k) => k === 'actual' ? { data: CASA } : k === 'exp/navidad' ? { data: '<h1>EXP</h1>' } : k === 'img/vision-escenario' ? { data: new Uint8Array([255, 216, 255]).buffer } : null };
 const { default: handler } = await import('../netlify/functions/equipo.mjs');
 const call = (key, ruta = '/api/equipo') => handler(new Request('http://x' + ruta, { headers: key == null ? {} : { 'x-equipo-key': key } }));
 
@@ -48,4 +48,15 @@ test('el expediente privado solo abre con clave', async () => {
   assert.equal(r.status, 200);
   assert.equal(await r.text(), '<h1>EXP</h1>');
   assert.equal((await call('9090', '/api/equipo/exp/otro')).status, 404);
+});
+
+test('las imágenes privadas del equipo solo abren con clave', async () => {
+  assert.equal((await call(null, '/api/equipo/img/vision-escenario')).status, 401);
+  assert.equal((await call('1234', '/api/equipo/img/vision-escenario')).status, 401);
+  const r = await call('8080', '/api/equipo/img/vision-escenario');
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('content-type'), 'image/jpeg');
+  assert.equal(new Uint8Array(await r.arrayBuffer())[0], 255);
+  assert.equal((await call('9090', '/api/equipo/img/no-existe')).status, 404);
+  assert.equal((await call('9090', '/api/equipo/img/../actual')).status, 404);
 });
