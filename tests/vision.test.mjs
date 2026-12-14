@@ -389,7 +389,7 @@ test('equipo del 27-11: agrega a quienes faltaban una sola vez y respeta lo edit
 
 test('el nombre de la temporada no aparece en la API ni en las páginas', async () => {
   const { readFileSync, readdirSync } = await import('node:fs');
-  const files = ['netlify/functions/vision.mjs', ...readdirSync('vision', { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => 'vision/' + f)];
+  const files = ['netlify/functions/vision.mjs', ...readdirSync('vision', { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => 'vision/' + f), 'equipo/vision/index.html'];
   const secret = Buffer.from('YSB0b2RvIGNvbG9y', 'base64').toString(); // se guarda codificado para no escribirlo
   for (const f of files) assert.ok(!plainText(readFileSync(f, 'utf8')).includes(secret), f);
 });
