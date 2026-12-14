@@ -3,7 +3,7 @@
 (function(){
   try { if (!sessionStorage.getItem('casaClave') && !localStorage.getItem('equipoClave')) return; } catch(e){ return; }
   var p = location.pathname;
-  var destino = p.indexOf('/vision') === 0 ? 'eventos/vision' : p.indexOf('/mesa') === 0 ? 'eventos/mesa'
+  var destino = (p.indexOf('/vision') === 0 || p.indexOf('/equipo/vision') === 0) ? 'eventos/vision' : p.indexOf('/mesa') === 0 ? 'eventos/mesa'
     : p.indexOf('/equipo/noche-blanca') === 0 ? 'eventos/noche-blanca' : p.indexOf('/generosidad') === 0 ? 'paneles' : '';
   function poner(){
     if (document.getElementById('volverCasa')) return;
