@@ -21,7 +21,7 @@ export const CHEQUEO = [
   'fondos', 'probar-fondos', 'videos-media', 'video-intro', 'video-temporada', 'video-conteo', 'peticiones', 'mensaje-inscritos',
   'acompanan', 'brindis', 'permiso', 'gerardo', 'musica-fondo', 'tomas', 'mauro', 'sala-music',
   'sala', 'edades', 'recreacion', 'cajitas', 'granizado', 'teckel', 'extras', 'revisar-plan',
-  'paneles', 'llegar', 'negro', 'pegar-videos', 'calcomanias', 'bajar', 'sin-boleta', 'repartir-brindis',
+  'paneles', 'llegar', 'negro', 'pegar-videos', 'calcomanias', 'bajar', 'sin-boleta', 'ninos-auditorio', 'repartir-brindis',
   'anunciar-comida', 'pines'
 ];
 const CK = 'chequeo/vision/';

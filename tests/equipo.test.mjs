@@ -98,5 +98,5 @@ test('las tareas de la página y las de la función son las mismas', async () =>
   const html = await readFile(new URL('../equipo/vision/index.html', import.meta.url), 'utf8');
   const ids = [...html.matchAll(/^ \['([a-z-]+)','(?:antes|sabado)',/gm)].map((m) => m[1]);
   assert.deepEqual(ids, CHEQUEO);
-  assert.equal(new Set(ids).size, 34);
+  assert.equal(new Set(ids).size, 35);
 });
