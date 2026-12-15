@@ -224,15 +224,16 @@ details:not(.hoy) .pub{background:#202020}
     var info = cab + '<h3>' + esc(p.titulo) + '</h3>' + (p.nota ? '<p class="m">' + esc(p.nota) + '</p>' : '') + (p.falta ? '<p class="rojo">' + esc(p.falta) + '</p>' : '') + stk;
     var copiarLink = p.sticker ? '<button type="button" class="btn b-sec" data-copiar="' + UNLINK + '" data-que="Enlace copiado">' + ICO.cp + 'Copiar enlace</button>' : '';
     var bajar = '<button type="button" class="btn b-oro" data-bajar="' + esc(p.id) + '">' + ICO.dl + (im.length > 1 ? 'Descargar ' + im.length : 'Descargar') + '</button>';
+    var textoH = p.texto ? '<div class="texto ' + d + '"><span class="tt">Texto para copiar</span>' + esc(p.texto) + '</div><div class="acciones"><button type="button" class="btn b-oro" data-copiar="' + esc(p.texto) + '" data-que="Texto copiado">' + ICO.cp + 'Copiar texto</button></div>' : '';
     var h;
     if (im.length > 1) {
       var vis = im.slice(0, 5);
       h = '<div class="tira ' + d + '">' + vis.map(function(x, i){ return '<span><img data-k="' + esc(x.k) + '" alt="">' + (i === 4 && im.length > 5 ? '<em>+' + (im.length - 5) + '</em>' : '') + '</span>'; }).join('') + '</div>' +
-        '<div class="info lote-info">' + info + '</div><div class="acciones">' + bajar + copiarLink + '</div>';
+        '<div class="info lote-info">' + info + '</div><div class="acciones">' + bajar + copiarLink + '</div>' + textoH;
     } else {
       h = '<div class="fila"><div class="mini ' + d + '">' + (im[0] ? '<img data-k="' + esc(im[0].k) + '" alt="' + esc(p.titulo) + '">' : '') + '</div>' +
         '<div class="info">' + info + (im[0] ? bajar : '') + '</div></div>' +
-        (p.texto ? '<div class="texto ' + d + '"><span class="tt">Texto para copiar</span>' + esc(p.texto) + '</div><div class="acciones"><button type="button" class="btn b-oro" data-copiar="' + esc(p.texto) + '" data-que="Texto copiado">' + ICO.cp + 'Copiar texto</button></div>'
+        (textoH ? textoH
                  : (copiarLink ? '<div class="acciones">' + copiarLink + '</div>' : ''));
     }
     return '<article class="pub' + (im.length > 1 ? ' lote' : '') + (ok ? ' hecha' : '') + '" data-id="' + esc(p.id) + '">' + h +
