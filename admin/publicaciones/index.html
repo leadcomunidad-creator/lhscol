@@ -93,6 +93,7 @@ details:not(.hoy) .pub{background:#202020}
 /* Varias imágenes en una publicación */
 .tira{display:flex;gap:4px;border-radius:12px;overflow:hidden}
 .tira span{flex:1;aspect-ratio:9/16;background:#000;position:relative}
+.tira.feed span,.tira.whatsapp span{aspect-ratio:4/5}
 .tira em{position:absolute;inset:0;display:grid;place-items:center;font:700 20px 'DM Sans',sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.55)}
 .lote-info{margin-top:10px}
 
@@ -121,6 +122,7 @@ details:not(.hoy) .pub{background:#202020}
   .donde{font-size:12px}
   .otros{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .otros details[open]{grid-column:1/-1}
+  .sinfecha .lote{grid-column:auto}
   .mom{font-size:26px;margin-top:30px}
 }
 /* PC: mañana, mediodía y noche lado a lado */
@@ -135,6 +137,7 @@ details:not(.hoy) .pub{background:#202020}
   .lote .tira{max-height:none}
   .mini{width:48%}
   .otros{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tarjetas.sinfecha{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -218,7 +221,7 @@ details:not(.hoy) .pub{background:#202020}
     var h;
     if (im.length > 1) {
       var vis = im.slice(0, 5);
-      h = '<div class="tira">' + vis.map(function(x, i){ return '<span><img data-k="' + esc(x.k) + '" alt="">' + (i === 4 && im.length > 5 ? '<em>+' + (im.length - 5) + '</em>' : '') + '</span>'; }).join('') + '</div>' +
+      h = '<div class="tira ' + d + '">' + vis.map(function(x, i){ return '<span><img data-k="' + esc(x.k) + '" alt="">' + (i === 4 && im.length > 5 ? '<em>+' + (im.length - 5) + '</em>' : '') + '</span>'; }).join('') + '</div>' +
         '<div class="info lote-info">' + info + '</div><div class="acciones">' + bajar + copiarLink + '</div>';
     } else {
       h = '<div class="fila"><div class="mini ' + d + '">' + (im[0] ? '<img data-k="' + esc(im[0].k) + '" alt="' + esc(p.titulo) + '">' : '') + '</div>' +
@@ -264,7 +267,7 @@ details:not(.hoy) .pub{background:#202020}
       var resto = vienen.slice(1);
       if (resto.length) h += '<div class="otros">' + resto.map(function(d){ return dia(d, false, false); }).join('') + '</div>';
     }
-    if ((pub.sin_fecha || []).length) h += '<p class="grupo">Sin fecha todavía</p><div class="tarjetas">' + pub.sin_fecha.map(tarjeta).join('') + '</div>';
+    if ((pub.sin_fecha || []).length) h += '<p class="grupo">Sin fecha todavía</p><div class="tarjetas sinfecha">' + pub.sin_fecha.map(tarjeta).join('') + '</div>';
     if (pasados.length) h += '<p class="grupo">Días anteriores</p><div class="otros" style="margin-top:0">' + pasados.reverse().map(function(d){ return dia(d, false, false); }).join('') + '</div>';
     $('dias').innerHTML = h;
     $('pie').hidden = false;
