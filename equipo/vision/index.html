@@ -135,6 +135,11 @@ img[data-img]:not([src]){background:var(--g2);aspect-ratio:16/10}
 @media(max-width:620px){.flow{grid-template-columns:1fr}}
 .dl{display:grid;gap:10px;margin-top:14px}@media(min-width:700px){.dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dl a{display:block;background:var(--g2);border-radius:14px;padding:16px 18px;color:var(--blanco);text-decoration:none;border-top:4px solid var(--mostaza)}.dl a b{display:block;font-size:17px}.dl a span{font-size:13.5px;color:var(--g5)}.dl a:hover{background:var(--g3)}
+.ir{position:sticky;top:0;z-index:50;background:rgba(27,33,69,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--g3)}
+.ir .in{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1100px;margin:0 auto;scrollbar-width:none}.ir .in::-webkit-scrollbar{display:none}
+.ir a{flex:none;color:var(--crema);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--g2);white-space:nowrap}
+.ir a.on{background:var(--mostaza);color:var(--navy);font-weight:600}.ir a.media{border:1px solid var(--mostaza)}
+main section{scroll-margin-top:70px}
 .nota{margin-top:12px;background:rgba(230,178,76,.14);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#efe6d2}
 .nota b{color:var(--mostaza)}
 
@@ -187,6 +192,16 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
     <div class="meta"><b>Sábado 19 de diciembre · 6:00 a 9:00 p. m.</b><br>Auditorio Fundación Batuta<br>Equipo en el lugar desde las 3:00 p. m.</div>
   </div>
 </header>
+
+<nav class="ir" aria-label="Ir a"><div class="in">
+  <a href="#tu-equipo">Mi equipo</a><a href="#media-archivos" class="media">Archivos Media</a><a href="#chequeo">Chequeo</a><a href="#orden">Minuto a minuto</a><a href="#escenario">Escenario y luces</a><a href="#revelacion">Revelación</a><a href="#comida">Comida</a><a href="#equipos">Quién hace qué</a><a href="#juan">Lo de Juan</a><a href="#definir">Abierto</a>
+</div></nav>
+<script>
+(function(){var L=[].slice.call(document.querySelectorAll('.ir a'));
+function upd(){var y=window.scrollY+90,cur=null;L.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));a.style.display=(s&&s.hidden)?'none':'';if(s&&!s.hidden&&s.offsetTop<=y)cur=a;});
+L.forEach(function(a){a.classList.toggle('on',a===cur)});if(cur&&cur.scrollIntoView&&cur.dataset.v!=='1'){}}
+window.addEventListener('scroll',upd,{passive:true});document.addEventListener('click',function(){setTimeout(upd,50)});window.addEventListener('load',upd);})();
+</script>
 
 <main class="wrap">
   <div class="now" aria-live="polite">
