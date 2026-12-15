@@ -10,8 +10,13 @@ const CASA = {
   temporadas: [{ anio: 2026, n: 'Pública' }, { anio: 2099, n: 'Secreta', revela: '2099-01-01', estado: 'Pronto' }],
   identidad: { lema: 'x' }, mapa: [{ g: 'Base' }], fechas: [['2099-01-01', 'x']], paneles: [['P', 'd', '/p']]
 };
-globalThis.__casaTestStore = { getWithMetadata: async (k) => k === 'actual' ? { data: CASA } : k === 'exp/navidad' ? { data: '<h1>EXP</h1>' } : k === 'img/vision-escenario' ? { data: new Uint8Array([255, 216, 255]).buffer } : null };
-const { default: handler } = await import('../netlify/functions/equipo.mjs');
+const marcas = new Map();
+globalThis.__casaTestStore = {
+  setJSON: async (k, v) => { marcas.set(k, v); },
+  delete: async (k) => { marcas.delete(k); },
+  list: async ({ prefix }) => ({ blobs: [...marcas.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }),
+  getWithMetadata: async (k) => k === 'actual' ? { data: CASA } : k === 'exp/navidad' ? { data: '<h1>EXP</h1>' } : k === 'img/vision-escenario' ? { data: new Uint8Array([255, 216, 255]).buffer } : null };
+const { default: handler, CHEQUEO } = await import('../netlify/functions/equipo.mjs');
 const call = (key, ruta = '/api/equipo') => handler(new Request('http://x' + ruta, { headers: key == null ? {} : { 'x-equipo-key': key } }));
 
 test('sin clave o con clave mala no entra nadie', async () => {
@@ -59,4 +64,39 @@ test('las imágenes privadas del equipo solo abren con clave', async () => {
   assert.equal(new Uint8Array(await r.arrayBuffer())[0], 255);
   assert.equal((await call('9090', '/api/equipo/img/no-existe')).status, 404);
   assert.equal((await call('9090', '/api/equipo/img/../actual')).status, 404);
+});
+
+const marcar = (key, body) => handler(new Request('http://x/api/equipo/chequeo', { method: 'POST', headers: key == null ? {} : { 'x-equipo-key': key }, body: typeof body === 'string' ? body : JSON.stringify(body) }));
+const hechas = async (key) => (await (await call(key, '/api/equipo/chequeo')).json()).hechas;
+
+test('la lista de chequeo es compartida: lo que uno marca lo ven todos', async () => {
+  assert.deepEqual(await hechas('8080'), []);
+  assert.equal((await marcar('8080', { id: 'brindis', hecho: true })).status, 200);
+  assert.deepEqual(await hechas('9090'), ['brindis']);
+  await Promise.all([marcar('9090', { id: 'sala', hecho: true }), marcar('8080', { id: 'teckel', hecho: true })]);
+  assert.deepEqual((await hechas('8080')).sort(), ['brindis', 'sala', 'teckel']);
+  for (const id of ['brindis', 'sala', 'teckel']) await marcar('8080', { id, hecho: false });
+  assert.deepEqual(await hechas('8080'), []);
+});
+
+test('sin clave no se ve ni se marca la lista', async () => {
+  assert.equal((await call(null, '/api/equipo/chequeo')).status, 401);
+  assert.equal((await marcar('1234', { id: 'brindis', hecho: true })).status, 401);
+  assert.equal(marcas.size, 0);
+});
+
+test('solo se aceptan las tareas de la lista y nada más se puede escribir', async () => {
+  for (const b of [{ id: 'otra', hecho: true }, { id: '../../actual', hecho: true }, { id: 'brindis' }, { id: 'brindis', hecho: 'si' }, {}, 'null', 'x', '']) assert.equal((await marcar('8080', b)).status, 400);
+  const otro = await handler(new Request('http://x/api/equipo/casa', { method: 'POST', headers: { 'x-equipo-key': '9090' }, body: '{}' }));
+  assert.equal(otro.status, 405);
+  assert.equal((await handler(new Request('http://x/api/equipo/chequeo', { method: 'DELETE', headers: { 'x-equipo-key': '9090' } }))).status, 405);
+  assert.equal(marcas.size, 0);
+});
+
+test('las tareas de la página y las de la función son las mismas', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const html = await readFile(new URL('../equipo/vision/index.html', import.meta.url), 'utf8');
+  const ids = [...html.matchAll(/^ \['([a-z-]+)','(?:antes|sabado)',/gm)].map((m) => m[1]);
+  assert.deepEqual(ids, CHEQUEO);
+  assert.equal(new Set(ids).size, 34);
 });
