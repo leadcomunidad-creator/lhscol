@@ -136,6 +136,25 @@ img[data-img]:not([src]){background:var(--g2);aspect-ratio:16/10}
 .nota{margin-top:12px;background:rgba(230,178,76,.14);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#efe6d2}
 .nota b{color:var(--mostaza)}
 
+/* Lista de chequeo */
+.ck-grp{margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g5)}
+.ck{list-style:none;margin-top:8px}
+.ck li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid rgba(243,239,230,.14)}
+.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--g5);border-radius:8px;margin-top:2px;cursor:pointer;display:grid;place-content:center}
+.ck input:checked{background:var(--verde);border-color:var(--verde)}
+.ck input:checked::after{content:'';width:7px;height:13px;border:solid var(--navy);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck input:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+.ck label{cursor:pointer}
+.ck .q{font-weight:600;font-size:16px;color:var(--blanco);line-height:1.35}
+.ck .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.ck .meta span{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(243,239,230,.09)}
+.ck .meta .cu{color:var(--mostaza);background:rgba(230,178,76,.14)}
+.ck .meta .pd{color:var(--coral);background:rgba(255,127,87,.14)}
+.ck li.ok .q{text-decoration:line-through;color:var(--g5)}
+.ck li.ok{opacity:.65}
+.ck-sum{margin-top:6px;font-size:14px;color:var(--g5)}
+.ck-sum b{color:var(--verde)}
+
 /* Para definir */
 .pr{display:grid;gap:10px;list-style:none}
 .pr>li{border-top:1px solid var(--g3);padding-top:14px;display:grid;grid-template-columns:44px 1fr;gap:12px;font-size:15px;color:#e2e3ee}
@@ -178,6 +197,14 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
     <div class="who" id="who" role="group" aria-label="Filtrar por equipo"></div>
     <div class="filtro" id="filtro">Estás viendo <b>todo el plan</b>. Toca tu equipo y en toda la página queda solo lo tuyo.</div>
     <div class="mine" id="mine"></div>
+  </section>
+
+  <section class="reveal" id="chequeo">
+    <div class="eyebrow">Pendientes de la reunión del 14</div>
+    <h2>Lista de <em>chequeo</em></h2>
+    <p class="intro">Lo que quedó por hacer, con quién lo hace y para cuándo. Marca la casilla cuando esté hecho.</p>
+    <div class="ck-sum" id="ckSum" data-r="todos"></div>
+    <div id="ck"></div>
   </section>
 
   <section class="reveal" id="orden">
@@ -353,6 +380,53 @@ $('log').innerHTML=log.map(card(R_LOG)).join('');
 $('eq').innerHTML=EQ.map(e=>`<article class="card" data-r="${e.id}"><div class="ic"><span ${ac(e.c)}>Equipo</span></div><h3>${e.n}</h3><div class="pp">${e.p.split(/, | y /).map(x=>`<span>${x}</span>`).join('')}</div><ul class="fx">${e.t.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('dec').innerHTML=dec.map((d,i)=>`<li data-r="${R_DEC[i]}"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${d}</span></li>`).join('');
 
+// Lista de chequeo: pendientes de la reunión del 14-12 (fuente: REUNIONES/2026-12-14_LO_QUE_SE_DEFINIO.md)
+// [id, momento, tarea, quién, para cuándo, equipos]. «Por definir» = la reunión no le puso dueño o fecha.
+const CK=[
+ ['fondos','antes','Mandarle a Media los fondos de las letras y el instructivo de ProPresenter','Juan','Lunes 14','coordinacion media'],
+ ['probar-fondos','antes','Probar los fondos de las letras en ProPresenter','Media','Antes del sábado','media'],
+ ['videos-media','antes','Mandarle a Media los videos (intro, lo vivido en 2026, la temporada y el conteo) para preparar las luces','Juan','Antes del sábado','coordinacion media'],
+ ['video-intro','antes','Textos del video de intro','Juan','Antes del sábado','coordinacion'],
+ ['video-temporada','antes','Video de la temporada','Juan','Antes del sábado','coordinacion'],
+ ['video-conteo','antes','Video del conteo que termina en «¡Feliz año!»','Juan','Antes del sábado','coordinacion'],
+ ['peticiones','antes','Formulario de peticiones para los inscritos','Juan','Uno o dos días antes','coordinacion'],
+ ['mensaje-inscritos','antes','Mensaje a los inscritos: que lleguen antes, qué van a vivir y la programación','Juan','Antes del sábado','coordinacion administracion'],
+ ['acompanan','antes','Escribirles a los que acompañan a Juan en la sala durante el mensaje','Juan','Por definir','coordinacion'],
+ ['brindis','antes','Brindis: comprar las champañitas y las copitas','Juan y Carlos','Hablarlo el martes 15','coordinacion administracion'],
+ ['permiso','antes','Permiso de Batuta para la pirotecnia','Por definir','Antes del sábado','coordinacion media'],
+ ['gerardo','antes','Agilizar con Gerardo las luces nuevas para integrarlas al set','Media','Antes del sábado','media'],
+ ['musica-fondo','antes','Escoger la música de fondo de 6:00 a 6:30 (alegre, como en Noche Blanca)','Media','Antes del sábado','media'],
+ ['tomas','antes','Acordar los horarios del montaje y de las tomas de apoyo','Media, Music y Mauro','Antes del sábado','media music'],
+ ['mauro','antes','Reunión con Mauro y el guion de quién canta qué','Music','Martes 15','music'],
+ ['sala-music','antes','Decir qué necesita Music en la sala (por ejemplo, sillas de barra)','Music','Por definir','music welcome'],
+ ['sala','antes','Conseguir la sala del escenario: muebles, matas y detalles','Lili, con Welcome','Antes del sábado','coordinacion welcome'],
+ ['edades','antes','Confirmar la edad de cada niño (Cajita Feliz o bowl)','Kids','Cuando cierren las inscripciones','kids'],
+ ['recreacion','antes','Recreación de los niños: Picardía solo si son 20 o más; si no, proponerle a Juan otra opción','Kids','Por definir','kids'],
+ ['cajitas','antes','Conseguir las Cajitas Felices','Carlos (Kids)','Antes del sábado','kids'],
+ ['granizado','antes','Granizado: acordar con el proveedor la hora y la entrega','Coffee (Nata)','Por definir','coffee'],
+ ['teckel','antes','Bowls con Teckel: escribirles y darles el número final','Coffee (Jonathan)','Escribir el martes 15; número el jueves 17','coffee'],
+ ['extras','antes','Avisarle a Juan quién más come sin estar inscrito (músicos invitados, técnicos)','Todos','Antes del jueves 17','todos'],
+ ['revisar-plan','antes','Leer este plan y avisarle a Juan si algo quedó mal escrito, cruzado o en el aire','Todos','Antes del sábado','todos'],
+ ['paneles','antes','Revisar que los paneles quepan bien en los pasillos','Por definir','Por definir','welcome'],
+ ['llegar','sabado','Todos en Batuta','Todos','3:00 p. m.','todos'],
+ ['negro','sabado','Fotografía y cámaras vestidos de negro','Media','Sábado','media'],
+ ['pegar-videos','sabado','Pegar el video de intro al de 30 minutos para que corra sin cortes','Media','Antes de las 6:00','media'],
+ ['calcomanias','sabado','Pegar las calcomanías en los vasos del granizado y las tapas de los bowls','Coffee','Antes de las 8:30','coffee'],
+ ['bajar','sabado','Bajar a la gente al auditorio','Welcome','Desde las 6:15','welcome'],
+ ['sin-boleta','sabado','Atender a quien diga «pagué y no me llegó la boleta»','Carlos','Toda la noche','administracion kids'],
+ ['repartir-brindis','sabado','Repartir el brindis','Welcome','En el conteo','welcome'],
+ ['anunciar-comida','sabado','Anunciar dónde se reclama la comida','Music','Al cerrar con «Dices de mí»','music'],
+ ['pines','sabado','Pines y stickers guardados hasta la salida','Welcome','Hasta las 8:30','welcome'],
+];
+const CK_KEY='visionChequeo';
+const ckLeer=()=>{try{return JSON.parse(localStorage.getItem(CK_KEY)||'{}')}catch(e){return {}}};
+const ckItem=([id,,q,w,c,r])=>`<li data-r="${r}" data-id="${id}"><input type="checkbox" id="ck-${id}" aria-label="Hecho: ${esc(q)}"><label for="ck-${id}"><div class="q">${q}</div><div class="meta"><span class="${w==='Por definir'?'pd':''}">${w==='Por definir'?'Quién: por definir':w}</span><span class="${c==='Por definir'?'pd':'cu'}">${c==='Por definir'?'Cuándo: por definir':c}</span></div></label></li>`;
+$('ck').innerHTML=[['antes','Antes del sábado'],['sabado','El sábado']].map(([g,n])=>`<div class="ck-grp" data-g="${g}">${n}</div><ol class="ck" data-g="${g}">${CK.filter(x=>x[1]===g).map(ckItem).join('')}</ol>`).join('');
+function ckPintar(){const s=ckLeer();document.querySelectorAll('#ck li').forEach(li=>{const on=!!s[li.dataset.id];li.classList.toggle('ok',on);li.querySelector('input').checked=on});
+  const vis=[...document.querySelectorAll('#ck li')].filter(li=>!li.hidden);$('ckSum').innerHTML=`<b>${vis.filter(li=>li.classList.contains('ok')).length} de ${vis.length}</b> hechas${picked?' de tu equipo':''}. Se guardan en este celular.`;
+  document.querySelectorAll('#ck .ck-grp').forEach(g=>{g.hidden=![...document.querySelectorAll(`#ck ol[data-g="${g.dataset.g}"] li`)].some(li=>!li.hidden)})}
+$('ck').addEventListener('change',ev=>{const li=ev.target.closest('li');if(!li)return;const s=ckLeer();ev.target.checked?s[li.dataset.id]=1:delete s[li.dataset.id];try{localStorage.setItem(CK_KEY,JSON.stringify(s))}catch(e){}ckPintar()});
+
 // Tu equipo: al tocarlo, en toda la página queda solo lo suyo
 $('who').innerHTML='<button class="chip" type="button" aria-pressed="true" data-r="">Todos</button>'+EQ.map(e=>`<button class="chip" type="button" aria-pressed="false" data-r="${e.id}">${e.n}</button>`).join('');
 let picked='';
@@ -365,6 +439,7 @@ function pick(id,keep){
   // Grupos y secciones que se quedan sin nada se ocultan
   ['mon','prog','des'].forEach(g=>{$('g-'+g).hidden=![...$('tl-'+g).children].some(li=>!li.hidden)});
   document.querySelectorAll('main section').forEach(sec=>{const f=sec.querySelectorAll('[data-r]:not(.chip)');if(f.length)sec.hidden=[...f].every(el=>el.hidden)});
+  ckPintar();
   const box=$('mine');
   if(!picked){$('filtro').innerHTML='Estás viendo <b>todo el plan</b>. Toca tu equipo y en toda la página queda solo lo tuyo.';box.classList.remove('show');box.innerHTML='';return}
   const e=EQ.find(x=>x.id===picked);
@@ -375,6 +450,7 @@ function pick(id,keep){
 }
 $('who').addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(c)pick(c.dataset.r||'')});
 try{const s=localStorage.getItem('visionEquipoYo');if(s&&TODOS.includes(s))pick(s,true)}catch(e){}
+ckPintar();
 
 // Ahora
 const dur=ms=>{let m=Math.round(ms/60000);const d=Math.floor(m/1440),h=Math.floor(m%1440/60);m%=60;return d?d+(d===1?' día ':' días ')+h+' h':(h?h+' h ':'')+m+' min'};
