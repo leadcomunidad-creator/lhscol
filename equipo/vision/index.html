@@ -1,231 +1,269 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Equipo · Visión 2027</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1B2145">
 <meta property="og:title" content="Equipo · Visión 2027">
 <meta property="og:description" content="Funciones, horarios y todo lo que necesitas para servir en Visión 2027.">
 <meta property="og:image" content="https://lhscolweb.netlify.app/assets/vision/og-vision-2027.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
 <script>try{if(!sessionStorage.getItem('casaClave')&&!localStorage.getItem('equipoClave'))location.replace('/admin/?equipo');}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1B2145;--ink:#F3EFE6;--dim:#b9bbd3;--navy:#1B2145;--n2:#232A55;--n3:#2E3768;
+:root{--navy:#1B2145;--g1:#232A55;--g2:#2E3768;--g3:#3D4780;--g5:#AEB2D0;--crema:#F3EFE6;--blanco:#fff;
 --coral:#ff7f57;--mostaza:#e6b24c;--verde:#a3cc72;--turq:#6cc0c4;--lila:#97a4e6;
---calido:#e8b27a;--oro:#f0c45a;--unplugged:linear-gradient(90deg,var(--lila),var(--turq),var(--verde),var(--oro),var(--coral));--puertas:#d9a066;--azul:#5a6fd6;--crema:#F3EFE6;--montaje:#8a90b8;
+--oro:#f0c45a;--puertas:#d9a066;--azul:#8fa0ff;--montaje:#AEB2D0;
+--unplugged:linear-gradient(90deg,var(--lila),var(--turq),var(--verde),var(--oro),var(--coral));
 --mensaje:linear-gradient(120deg,var(--turq),var(--mostaza));
 --color:linear-gradient(90deg,var(--coral),var(--mostaza),var(--verde),var(--turq),var(--lila))}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Bricolage Grotesque",Outfit,sans-serif;line-height:1.02;margin:0}
-h1{font-size:clamp(44px,8vw,96px);font-weight:800}
-h2{font-size:clamp(30px,4.5vw,48px);font-weight:800}
-h3{font-size:20px;font-weight:800}
-p{margin:0}
-.w{max-width:1180px;margin:0 auto;padding:0 20px}
-section{padding:52px 0}
-.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.head p{color:var(--dim);max-width:520px}
-.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#0e1230 center/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1b214500 30%,#1b2145e6 78%,#1B2145)}
-.hero .w{position:relative;z-index:1;padding-bottom:40px;width:100%}
-.tag{display:inline-block;background:var(--mostaza);color:var(--navy);font-weight:600;padding:6px 12px;border-radius:6px;margin-bottom:16px}
-.hero p.lead{font-size:clamp(18px,2.2vw,23px);max-width:760px;margin-top:16px}
-.line{height:8px;background:var(--color);margin-top:26px;border-radius:4px}
-nav{position:sticky;top:0;z-index:5;background:#1b2145f2;backdrop-filter:blur(6px)}
-nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
-nav a{flex:none;color:var(--ink);text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600}
-nav a:hover,nav a:focus-visible{background:#ffffff1f;outline:none}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(140% 60% at 50% 100%,#262E63 0%,#1B2145 60%) fixed,#1B2145;color:var(--crema);font:16px/1.55 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:.9;letter-spacing:-.02em}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--mostaza)}
+section{padding:46px 0 8px}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.02;color:var(--blanco);margin:8px 0 18px;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--mostaza)}
+.intro{color:var(--g5);font-size:15px;margin:-6px 0 18px}
+.ac{background:var(--c);-webkit-background-clip:text;background-clip:text;color:transparent}
+[hidden]{display:none!important}
+
+/* Portada */
+.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;overflow:hidden;background:#0e1230}
+.hero .ph{position:absolute;inset:0;background:url(/assets/casa/vision.jpg) 50% 40%/cover no-repeat;transform:scale(1.04)}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,33,69,.5) 0%,rgba(27,33,69,.3) 30%,rgba(27,33,69,.86) 65%,var(--navy) 100%)}
+.hero .wrap{position:relative;padding-bottom:40px;width:100%}
+.hero .handle{position:absolute;top:22px;left:0;right:0;text-align:center;font-weight:600;color:var(--mostaza);font-size:16px;letter-spacing:.04em}
+.hero .big{font-size:clamp(58px,17vw,108px);margin-top:14px;color:var(--blanco)}
+.hero .big span{display:block}
+.hero .line{height:6px;width:min(320px,70%);background:var(--color);border-radius:3px;margin-top:18px}
+.hero .sub{font-size:clamp(20px,5.4vw,26px);color:var(--blanco);margin-top:16px;line-height:1.3}
+.hero .meta{margin-top:14px;font-size:15px;color:#d3d5e6;line-height:1.5}
+.hero .meta b{color:var(--blanco)}
 
 /* Ahora */
-.now{margin-top:26px;background:var(--color);color:var(--navy);border-radius:18px;padding:20px 22px}
-.now .lab{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.now{margin-top:-6px;background:var(--color);color:var(--navy);border-radius:18px;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.now .lab{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .now .dot{width:9px;height:9px;border-radius:50%;background:var(--navy);animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(27,33,69,.6)}70%{box-shadow:0 0 0 10px rgba(27,33,69,0)}100%{box-shadow:0 0 0 0 rgba(27,33,69,0)}}
-.now .t{font:800 clamp(26px,4vw,38px)/1.05 "Bricolage Grotesque",sans-serif;margin:8px 0 4px}
-.now .nx{margin-top:12px;padding-top:12px;border-top:1px solid #1b21454d;font-size:15px}
+.now .t{font:800 clamp(28px,7.5vw,38px)/1.05 'Bricolage Grotesque',sans-serif;margin:8px 0 4px}
+.now .d{font-size:15px;font-weight:500}
+.now .nx{margin-top:12px;padding-top:12px;border-top:1px solid rgba(27,33,69,.3);font-size:14.5px}
 
 /* Tu equipo */
 .who{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid #ffffff33;background:var(--n2);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-size:16px;cursor:pointer}
+.chip{border:1px solid var(--g3);background:var(--g1);color:var(--crema);border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-size:15px;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--g5)}
 .chip:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
-.chip[aria-pressed=true]{background:var(--mostaza);color:var(--navy);border-color:var(--mostaza);font-weight:700}
-.mine{margin-top:16px;border-radius:16px;overflow:hidden;display:none;background:var(--n2)}
+.chip[aria-pressed=true]{background:var(--crema);color:var(--navy);border-color:var(--crema);font-weight:700}
+.filtro{margin-top:12px;font-size:14px;color:var(--g5)}
+.filtro b{color:var(--mostaza)}
+.mine{margin-top:16px;background:var(--g1);border:1px solid var(--g2);border-radius:16px;padding:18px 20px;display:none}
 .mine.show{display:block}
-.mine .top{padding:16px 20px;color:var(--navy)}
-.mine .top .big{font-size:30px;font-weight:800}
-.mine .top .p{font-weight:600;margin-top:4px}
-.mine .bd{padding:14px 20px 18px}
-.mine ul{margin:0;padding-left:20px}.mine li{margin-bottom:5px}
-.mine .sm{margin:16px 0 6px;font-weight:700;color:var(--mostaza)}
-.mine ol{list-style:none;margin:0;padding:0}
-.mine ol li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid #ffffff14}
-.mine ol b{font:800 18px "Bricolage Grotesque",sans-serif;color:var(--mostaza)}
+.mine .ic{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.mine h3{font:800 28px/1.05 'Bricolage Grotesque',sans-serif;color:var(--blanco);margin-top:6px}
+.mine .p{color:var(--g5);font-size:14.5px;margin-top:4px}
+.mine .sm{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mostaza)}
+.mine ol{list-style:none;margin-top:6px}
+.mine ol li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid rgba(243,239,230,.1);font-size:15px}
+.mine ol li b{font:800 17px 'Bricolage Grotesque',sans-serif;color:var(--blanco)}
+.fx{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:#dcdcea}.fx li{margin:5px 0}
 
-/* El sábado */
-.tl{display:flex;gap:4px;min-height:150px}
-.tl div{display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;font-weight:600;color:var(--navy);line-height:1.1;border-radius:10px;min-width:52px;overflow:hidden}
-.tl .h{font:800 20px "Bricolage Grotesque",sans-serif}
-.tl .n{font-size:15px}
+/* Minuto a minuto */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.keys div{border-top:2px solid var(--mostaza);padding-top:10px}
+.keys b{display:block;white-space:nowrap;font:800 24px/1 'Bricolage Grotesque',sans-serif;color:var(--blanco)}
+.keys b small{font:600 13px Outfit,sans-serif;color:var(--g5);margin-left:4px}
+.keys span{color:var(--g5);font-size:14px}
+.strip{display:flex;height:16px;margin-top:26px;border-radius:8px;overflow:hidden;gap:2px}
+.strip div{min-width:3px}
+.ticks{position:relative;height:20px;color:var(--g5);font-size:13px;margin-top:6px}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.grp{margin-top:30px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g5)}
+.tl{list-style:none;margin-top:8px}
+.tl>li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid rgba(243,239,230,.14);transition:opacity .2s}
+.tl .h{font:800 24px/1 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+.tl .h small{display:block;font:400 13px Outfit,sans-serif;color:var(--g5);margin-top:6px;-webkit-text-fill-color:var(--g5)}
+.tl .m{font-weight:700;font-size:18px;line-height:1.3;color:var(--blanco)}
+.tl .w{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tl .w span{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(243,239,230,.09)}
+.tl .w span.you{background:var(--crema);color:var(--navy);font-weight:700}
+.tl p{font-size:14.5px;color:#d6d8e8}
+.tl>li.past{opacity:.45}
+.tl>li.cur .m::after{content:'Ahora';font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--mostaza);color:var(--navy);border-radius:999px;padding:3px 9px;margin-left:10px;vertical-align:2px}
+@media(max-width:560px){.tl>li{grid-template-columns:70px minmax(0,1fr);gap:12px}.tl .h{font-size:20px}}
 
 /* Escenario */
-.amb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.amb figure{margin:0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.amb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.amb figcaption{padding:14px;color:var(--navy);flex:1}
-.amb .num{font:800 34px "Bricolage Grotesque";display:block}
-.amb b{display:block;font-size:19px}
-.five{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}.five figure{margin:0;border-radius:12px;overflow:hidden}.five img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.five figcaption{padding:10px 12px;color:var(--navy);font-weight:600}.five b{font:800 22px "Bricolage Grotesque";display:block}
-.amb.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.pair figure{margin:0;border-radius:14px;overflow:hidden;background:#ffffff10}
-.pair img{width:100%;display:block}
-.pair figcaption{padding:12px 14px;font-size:15px;color:var(--dim)}
-img[data-img]:not([src]){background:#ffffff14;aspect-ratio:16/10}
+.five{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.five figure,.amb figure,.pair figure{margin:0;background:var(--g1);border:1px solid var(--g2);border-radius:16px;overflow:hidden}
+.five img,.amb img,.pair img{display:block;width:100%;height:auto}
+.five img{aspect-ratio:4/3;object-fit:cover}
+.amb img{aspect-ratio:16/10;object-fit:cover}
+img[data-img]:not([src]){background:var(--g2);aspect-ratio:16/10}
+.five figcaption{padding:10px 14px 12px;font-size:13.5px;color:var(--g5)}
+.five figcaption b{display:block;font:800 20px/1.1 'Bricolage Grotesque',sans-serif}
+.amb{display:grid;gap:10px;margin-top:10px}
+.amb figcaption,.pair figcaption{padding:14px 16px 16px;font-size:14.5px;color:#d6d8e8}
+.amb .n{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.amb figcaption b{display:block;font:800 22px/1.15 'Bricolage Grotesque',sans-serif;color:var(--blanco);margin:4px 0 6px}
+.pair{display:grid;gap:10px;margin-top:10px}
+.sub3{margin:26px 0 10px;font:800 20px/1.2 'Bricolage Grotesque',sans-serif;color:var(--blanco)}
+@media(min-width:700px){.five{grid-template-columns:repeat(3,minmax(0,1fr))}.pair{grid-template-columns:1fr 1fr}}
 
-/* Minuto a minuto: bloques de color, filtrables por equipo */
-.grp{font:800 22px "Bricolage Grotesque",sans-serif;margin:26px 0 10px;color:var(--dim)}
-.blocks{display:grid;gap:6px}
-.b{display:grid;grid-template-columns:120px minmax(0,1fr);border-radius:14px;overflow:hidden;color:var(--navy);transition:opacity .2s}
-.b .t{padding:18px 16px;font:800 30px "Bricolage Grotesque",sans-serif;background:#00000014}
-.b .c{padding:18px 20px}
-.b h3{font-size:24px}
-.b .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.b .who span{font-size:13px;font-weight:600;background:#1b21451f;border-radius:6px;padding:2px 8px}
-.b p{margin-top:8px;max-width:760px}
-.b.light{color:var(--ink)}.b.light .who span{background:#ffffff26}
-.b.star h3{font-size:clamp(28px,3.4vw,38px)}
-[hidden]{display:none!important}
-nav .who{padding:8px 20px 0;flex-wrap:nowrap;overflow-x:auto}nav .who .chip{flex:none;min-height:40px;padding:8px 14px;font-size:15px}
-.filtro{margin-top:10px;font-weight:600;color:var(--mostaza)}
-.b.cur{outline:4px solid #fff;outline-offset:-4px}
-.b.cur h3::after{content:'Ahora';font:700 12px Outfit,sans-serif;background:var(--navy);color:#fff;border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:4px}
-.b.past{opacity:.5}
-.b .yo{display:none;font-size:13px;font-weight:700;background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px}
-body.picked .b.me .yo{display:inline-block}
+/* Tarjetas (equipos, comida, revelación, Juan) */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--g1);border:1px solid var(--g2);border-radius:16px;padding:18px}
+.card .ic{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.card h3{font:800 23px/1.12 'Bricolage Grotesque',sans-serif;color:var(--blanco);margin:6px 0 2px}
+.card .wh{font-size:13.5px;color:var(--g5)}
+.card p{font-size:14.5px;color:#d6d8e8;margin-top:8px}
+.card .pp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.card .pp span{background:var(--g2);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:500}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{background:var(--g1);border:1px solid var(--g2);border-radius:16px;padding:18px 16px}
+.step .k{font:800 44px/1 'Bricolage Grotesque',sans-serif}
+.step h3{font-size:16.5px;font-weight:700;color:var(--blanco);margin:10px 0 2px;line-height:1.25}
+.step p{font-size:14px;color:#d6d8e8;margin-top:6px}
+@media(max-width:620px){.flow{grid-template-columns:1fr}}
+.nota{margin-top:12px;background:rgba(230,178,76,.14);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#efe6d2}
+.nota b{color:var(--mostaza)}
 
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.st{border-radius:14px;padding:18px 16px;color:var(--navy);min-height:230px;display:flex;flex-direction:column;gap:10px}
-.st .big{font-size:48px;font-weight:800}
-.st b{font-size:18px;line-height:1.15}
-.st.light{color:var(--ink)}
-.steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.six .st{min-height:170px}
-.flag{margin-top:14px;background:var(--coral);color:var(--navy);border-radius:14px;padding:16px 20px;font-weight:600}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.tile{border-radius:14px;overflow:hidden;background:#ffffff0f;display:flex;flex-direction:column;transition:opacity .2s}
-.tile .top{padding:16px 18px;color:var(--navy)}
-.tile .top .big{font-size:26px;font-weight:800}
-.tile .top .p{font-weight:600;margin-top:4px}
-.tile ul{margin:0;padding:14px 18px 16px 36px}
-.tile li{margin-bottom:4px}
-.tile .body{padding:14px 18px 16px}
-.tile.me{outline:4px solid var(--mostaza);outline-offset:-4px}
-.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;counter-reset:d;padding:0;margin:0;list-style:none}
-.dec li{counter-increment:d;background:var(--mostaza);color:var(--navy);border-radius:14px;padding:16px 18px;font-weight:600;display:flex;gap:12px}
-.dec li::before{content:counter(d);font:800 30px "Bricolage Grotesque";line-height:1}
-footer{padding:30px 0 80px;color:var(--dim);font-size:14px}
-@media(max-width:860px){.amb,.amb.three{grid-template-columns:repeat(2,minmax(0,1fr))}.five{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:1fr}.st{min-height:0}}
-@media(max-width:600px){.tl{flex-direction:column;min-height:0}.tl div{flex:none!important;flex-direction:row;gap:12px;justify-content:flex-start;align-items:baseline}
-.b{grid-template-columns:76px minmax(0,1fr)}.b .t{font-size:20px;padding:16px 10px}.pair{grid-template-columns:1fr}.mine ol li{grid-template-columns:70px minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.now .dot{animation:none}}
+/* Para definir */
+.pr{display:grid;gap:10px;list-style:none}
+.pr>li{border-top:1px solid var(--g3);padding-top:14px;display:grid;grid-template-columns:44px 1fr;gap:12px;font-size:15px;color:#e2e3ee}
+.pr .n{font:800 26px/1 'Bricolage Grotesque',sans-serif;color:var(--mostaza)}
+
+footer{padding:56px 0 70px;text-align:center}
+footer .big{font-size:clamp(28px,7vw,40px);color:var(--blanco);line-height:1.1}
+footer .line{height:5px;width:160px;margin:18px auto 0;background:var(--color);border-radius:3px}
+footer p{color:var(--g5);font-size:13px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.now .dot{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="hero" id="hero">
-  <div class="w">
-    <span class="tag">Visión 2027 · sábado 19 de diciembre · Auditorio Fundación Batuta</span>
-    <h1>Así va a ser<br>la noche</h1>
-    <p class="lead">Un trayecto de luz: el video de intro con cuenta regresiva, un unplugged de seis canciones de un color cada una, el mensaje, la revelación de la temporada y un cierre con todos los colores que termina con el conteo de fin de año, brindis, pirotecnia y «¡Feliz año!», con la sala vestida de los cinco colores de las boletas. Después, todos a comer.</p>
+  <div class="ph" id="ph"></div><div class="ov"></div>
+  <div class="handle">· @lhscol ·</div>
+  <div class="wrap">
+    <div class="eyebrow">Plan del equipo</div>
+    <div class="big"><span>Visión</span><span>2027</span></div>
     <div class="line"></div>
+    <div class="sub">Celebramos lo vivido. Descubrimos lo que viene.</div>
+    <div class="meta"><b>Sábado 19 de diciembre · 6:00 a 9:00 p. m.</b><br>Auditorio Fundación Batuta<br>Equipo en el lugar desde las 3:00 p. m.</div>
   </div>
 </header>
 
-<nav aria-label="Secciones"><div class="who w" id="who" role="group" aria-label="Filtrar por equipo"></div><div class="w" id="links">
-  <a href="#tu-equipo">Tu equipo</a><a href="#dia">El sábado</a><a href="#escenario">Escenario</a><a href="#montaje">Montaje</a><a href="#programa">La noche</a><a href="#revelacion">Revelación</a><a href="#comida">Comida</a><a href="#equipos">Equipos</a><a href="#juan">Juan</a><a href="#lunes">Para definir</a>
-</div></nav>
-
-<div class="w">
+<main class="wrap">
   <div class="now" aria-live="polite">
     <div class="lab"><span class="dot"></span><span id="nowLab">Sábado 19 de diciembre</span></div>
     <div class="t" id="nowT">Visión 2027</div>
-    <div id="nowD"></div>
+    <div class="d" id="nowD"></div>
     <div class="nx" id="nowN"></div>
   </div>
-</div>
 
-<section id="tu-equipo"><div class="w">
-  <div class="head"><h2>¿En qué equipo estás?</h2><p>Toca tu equipo en la barra de arriba: en toda la página queda solo lo tuyo (funciones, programa, montaje, revelación, comida, escenario y lo que hay que definir). Con «Todos» se ve el diseño completo.</p></div>
-  <div class="filtro" id="filtro">Estás viendo: todo el diseño.</div>
-  <div class="mine" id="mine"></div>
-</div></section>
+  <section class="reveal" id="tu-equipo">
+    <div class="eyebrow">Tu lugar</div>
+    <h2>¿En qué equipo <em>estás?</em></h2>
+    <div class="who" id="who" role="group" aria-label="Filtrar por equipo"></div>
+    <div class="filtro" id="filtro">Estás viendo <b>todo el plan</b>. Toca tu equipo y en toda la página queda solo lo tuyo.</div>
+    <div class="mine" id="mine"></div>
+  </section>
 
-<section id="dia"><div class="w">
-  <div class="head"><h2>El sábado, de un vistazo</h2><p>Montaje desde que entregan el auditorio, la noche de 6:00 a 9:00 (arranca a las 6:30 con el video de intro) y el desmontaje.</p></div>
-  <div class="tl" id="tl" data-r="todos" role="img" aria-label="Sábado 19 de 3:00 a 11:00 p. m.: montaje, noche y desmontaje"></div>
-</div></section>
+  <section class="reveal" id="orden">
+    <div class="eyebrow">Orden del día</div>
+    <h2>Minuto a <em>minuto</em></h2>
+    <div class="keys" data-r="todos">
+      <div><b>3:00<small>p. m.</small></b><span>Llega el equipo · montaje</span></div>
+      <div><b>5:00<small>p. m.</small></b><span>Prueba de sonido y ensayo</span></div>
+      <div><b>5:40<small>p. m.</small></b><span>Todo el equipo junto</span></div>
+      <div><b>6:00<small>p. m.</small></b><span>Abren puertas</span></div>
+      <div><b>9:00<small>p. m.</small></b><span>Desmontaje hasta las 11:00</span></div>
+    </div>
+    <div class="strip" id="strip" data-r="todos" role="img" aria-label="Sábado 19 de 3:00 a 11:00 p. m.: montaje, noche y desmontaje"></div>
+    <div class="ticks" id="ticks" data-r="todos"></div>
+    <div class="grp" id="g-mon">Montaje · desde las 3:00</div>
+    <ol class="tl" id="tl-mon"></ol>
+    <div class="grp" id="g-prog">La noche · de 6:00 a 9:00</div>
+    <ol class="tl" id="tl-prog"></ol>
+    <div class="grp" id="g-des">Al final</div>
+    <ol class="tl" id="tl-des"></ol>
+  </section>
 
-<section id="escenario"><div class="w">
-  <div class="head"><h2>Escenario y trayecto de luz</h2><p>Diseño de Juan: banda en una sala al centro (sofá, dos sillas, pouf, mesa y alfombra), teclado y guitarra a un lado, batería al otro, tres cuadros LED, dos torres de luz y la barra LED del latido al frente.</p></div>
-  <div data-r="media music welcome coordinacion"><h3 style="margin-bottom:10px">01 · Unplugged: seis canciones, un color cada una</h3>
-  <div class="five" id="five"></div>
-  <div class="amb three" id="amb"></div>
-  <div class="pair">
-    <figure><img data-img="planta2" alt="Planta del escenario vista desde arriba"><figcaption>Planta: dónde va cada cosa.</figcaption></figure>
-    <figure><img data-img="luces2" alt="Planta de iluminación con la leyenda de luces"><figcaption>Luces: PAR LED de techo (12 a 16), cabezas móviles (4 en techo y 2 en piso), 3 cuadros LED (en el plano dicen triángulos), 2 torres, 1 o 2 barras LED, PAR de piso y neblina. Los PAR de techo ya están puestos en el auditorio.</figcaption></figure>
-  </div></div>
-</div></section>
+  <section class="reveal" id="escenario">
+    <div class="eyebrow">Así va a quedar</div>
+    <h2>Escenario y <em>trayecto de luz</em></h2>
+    <p class="intro">Diseño de Juan: la banda en una sala al centro (sofá, dos sillas, pouf, mesa y alfombra), teclado y guitarra a un lado, batería al otro, tres cuadros LED, dos torres de luz y la barra LED del latido al frente.</p>
+    <div data-r="media music welcome coordinacion">
+      <div class="sub3">01 · Unplugged: seis canciones, un color cada una</div>
+      <div class="five" id="five"></div>
+      <div class="sub3">Los otros ambientes de luz</div>
+      <div class="amb" id="amb"></div>
+      <div class="sub3">Planta y luces</div>
+      <div class="pair">
+        <figure><img data-img="planta2" alt="Planta del escenario vista desde arriba"><figcaption>Planta: dónde va cada cosa.</figcaption></figure>
+        <figure><img data-img="luces2" alt="Planta de iluminación con la leyenda de luces"><figcaption>Luces: PAR LED de techo (12 a 16), cabezas móviles (4 en techo y 2 en piso), 3 cuadros LED (en el plano dicen triángulos), 2 torres, 1 o 2 barras LED, PAR de piso y neblina. Los PAR de techo ya están puestos en el auditorio.</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-<section id="montaje"><div class="w">
-  <div class="head"><h2>Montaje y desmontaje</h2><p>El auditorio se entrega a las 3:00 (Juan negocia entrar antes). El tiempo es justo: conviene que Gerardo llegue con las luces adicionales programadas.</p></div>
-  <div class="blocks" id="mon"></div>
-</div></section>
+  <section class="reveal" id="revelacion">
+    <div class="eyebrow">7:47 p. m.</div>
+    <h2>La revelación, <em>paso a paso</em></h2>
+    <p class="intro">Después del mensaje y de «Los colores de su presencia», con el video de la temporada. Se ensaya a las 5:00.</p>
+    <div class="flow" id="steps"></div>
+    <div class="nota" data-r="coordinacion media"><b>Ojo:</b> el botón «Revelar» es real en la web y en las vistas previas. En el ensayo se prueban solo el video y las luces; el botón se toca una sola vez, el sábado.</div>
+  </section>
 
-<section id="programa"><div class="w">
-  <div class="head"><h2>La noche, momento a momento</h2><p>Cada bloque lleva el color de su ambiente de luz. Si algo se corre, Coordinación ajusta la hora real en Panel → Equipo y la ven todos.</p></div>
-  <div class="blocks" id="prog"></div>
-</div></section>
+  <section class="reveal" id="comida">
+    <div class="eyebrow">8:30 a 9:00 p. m.</div>
+    <h2>Comida y <em>logística</em></h2>
+    <p class="intro">Después del cierre. Informal: se come en el lobby o afuera, por eso son bowls. Tres estaciones con escaneo, con los mismos colores de la boleta; cada una entrega una sola vez.</p>
+    <div class="cards" id="est"></div>
+    <div class="cards" id="log" style="margin-top:12px"></div>
+  </section>
 
-<section id="revelacion"><div class="w">
-  <div class="head"><h2>La revelación, paso a paso</h2><p>A las 7:47, después del mensaje y de «Los colores de su presencia», con el video de la temporada. Se ensaya a las 5:00.</p></div>
-  <div class="steps" id="steps"></div>
-  <div class="flag" data-r="coordinacion media">El botón «Revelar» es real en la web y en las vistas previas. En el ensayo se prueban solo el video y las luces; el botón se toca una sola vez, el sábado.</div>
-</div></section>
+  <section class="reveal" id="equipos">
+    <div class="eyebrow">Equipo</div>
+    <h2>Quién hace <em>qué</em></h2>
+    <div class="cards" id="eq"></div>
+  </section>
 
-<section id="comida"><div class="w">
-  <div class="head"><h2>Comida y logística</h2><p>Después del cierre, de 8:30 a 9:00. Informal: se come en el lobby o afuera, por eso son bowls. Tres estaciones con escaneo, con los mismos colores de la boleta; cada entrega una sola vez.</p></div>
-  <div class="tiles" id="est"></div>
-  <div class="tiles" id="log" style="margin-top:10px"></div>
-</div></section>
+  <section class="reveal" id="juan">
+    <div class="eyebrow">Antes del sábado</div>
+    <h2>Lo que Juan <em>tiene listo</em></h2>
+    <p class="intro">Juan es el encargado del mensaje y de todo lo que conlleva.</p>
+    <div class="flow" id="jl"></div>
+  </section>
 
-<section id="equipos"><div class="w">
-  <div class="head"><h2>Equipos y roles</h2><p>Los que tienen borde punteado están por definir: se completan hoy en la reunión.</p></div>
-  <div class="tiles" id="eq"></div>
-</div></section>
+  <section class="reveal" id="definir">
+    <div class="eyebrow">Pendiente</div>
+    <h2>Lo que hay que <em>definir</em></h2>
+    <ol class="pr" id="dec"></ol>
+  </section>
 
-<section id="juan"><div class="w">
-  <div class="head"><h2>Lo que Juan tiene listo</h2><p>Antes del sábado. Juan es el encargado del mensaje y de todo lo que conlleva.</p></div>
-  <div class="steps six" id="jl"></div>
-</div></section>
-
-<section id="lunes"><div class="w">
-  <div class="head"><h2>Para definir hoy en la reunión</h2><p>Después de la reunión, Juan pasa el audio y se actualizan el orden de la noche y los equipos en Panel → Equipo.</p></div>
-  <ol class="dec" id="dec"></ol>
-</div></section>
-
-<footer class="w">Visión 2027 · documento interno del equipo, no compartir fuera del equipo. Propuesta del 13-12-2026; Juan la corrige.</footer>
+  <footer>
+    <div class="big">Celebramos lo vivido.<br>Descubrimos lo que viene.</div>
+    <div class="line"></div>
+    <p>Visión 2027 · documento interno del equipo, no compartir fuera del equipo.</p>
+  </footer>
+</main>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const V=n=>`var(--${n})`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('hero').style.backgroundImage='url(/assets/casa/vision.jpg)';
 
 const tl=[[180,'montaje','3:00','Montaje'],[30,'puertas','6:00','Puertas'],[40,'unplugged','6:30','Intro y unplugged'],[30,'mensaje','7:10','Mensaje'],[7,'lila','7:40','Canción'],[8,'azul','7:47','Revela'],[35,'color','7:55','Cierre y conteo'],[30,'crema','8:30','Comida'],[120,'montaje','9:00 a 11:00','Desmontaje']];
 const five=[['u1_lavanda','lila','Canción 1','Lavanda'],['u2_turquesa','turq','Canción 2','Turquesa'],['u3_verde','verde','Canción 3','Verde'],['u4_oro','oro','Canción 4','Oro'],['u5_coral','coral','Canción 5','Coral'],['u1_lavanda','lila','Canción 6','Lavanda otra vez · entra Juan']];
@@ -276,11 +314,6 @@ const R_EST=['welcome','coffee welcome kids','coffee welcome'];
 const R_LOG=['welcome','coordinacion administracion','coffee welcome','welcome coffee','welcome coffee','welcome','welcome media administracion coffee'];
 const R_JL=['coordinacion','coordinacion','coordinacion','coordinacion music','coordinacion media','coordinacion media'];
 const R_DEC=['media','coordinacion','media coordinacion','coordinacion welcome coffee','administracion coordinacion','music','welcome coordinacion','music','music coordinacion','music','coordinacion media','coordinacion media','coffee welcome coordinacion','media'];
-// El sábado
-$('tl').innerHTML=tl.map(([f,c,h,t])=>`<div style="flex:${f};background:${V(c)}"><span class="h">${h}</span><span class="n">${t}</span></div>`).join('');
-// Escenario
-$('five').innerHTML=five.map(([f,c,n,h])=>`<figure style="background:${V(c)}"><img data-img="${f}" alt="${n} en ${h}"><figcaption>${n}<b>${h}</b></figcaption></figure>`).join('');
-$('amb').innerHTML=amb.map(([f,c,n,h,p])=>`<figure style="background:${V(c)}"><img data-img="${f}" alt="Ambiente ${h}"><figcaption style="color:${c==='azul'?'var(--ink)':'var(--navy)'}"><span class="num">${n}</span><b>${h}</b>${p}</figcaption></figure>`).join('');
 
 // Equipos: cada uno con su id para el filtro
 const quitar=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -288,46 +321,56 @@ const EQ=eq.map(([n,p,t,c])=>({id:quitar(n),n,p,t,c}));
 const TODOS=EQ.map(e=>e.id);
 const ALIAS={juan:'coordinacion'};
 const equiposDe=w=>{const ids=[];w.split(/,| y /).map(x=>quitar(x.trim())).forEach(x=>{if(x==='todos')TODOS.forEach(i=>ids.includes(i)||ids.push(i));else{const id=ALIAS[x]||x;if(TODOS.includes(id)&&!ids.includes(id))ids.push(id)}});return ids};
+const ac=c=>`class="ac" style="--c:${V(c)}"`;
 
-// Montaje y la noche: hora de inicio y de fin de cada bloque (todas p. m.)
+// Minuto a minuto: montaje, la noche y el desmontaje, con hora de inicio y fin (todas p. m.)
 const a24=h=>{const[a,b]=h.split(' ')[0].split(':').map(Number);return (a<12?a+12:a)*60+b};
 const fmt=m=>(Math.floor(m/60)%12||12)+':'+('0'+m%60).slice(-2);
 const B=[];
-mon.forEach(x=>B.push({x,el:'mon'}));prog.forEach(x=>B.push({x,el:'prog'}));
+mon.forEach(x=>B.push({x,el:/hasta las 11/.test(x[1])?'des':'mon'}));prog.forEach(x=>B.push({x,el:'prog'}));
 B.forEach(o=>{o.s=a24(o.x[0]);o.r=equiposDe(o.x[2])});
-B.forEach(o=>{const sig=B.map(z=>z.s).filter(s=>s>o.s).sort((a,b)=>a-b)[0];o.e=/hasta las 11/.test(o.x[1])?23*60:(sig||o.s+30)});
+B.forEach(o=>{const sig=B.map(z=>z.s).filter(s=>s>o.s).sort((a,b)=>a-b)[0];o.e=o.el==='des'?23*60:(sig||o.s+30)});
 const D=new Date('2026-12-19T00:00:00-05:00').getTime();
-const block=(o,i)=>{const[t,ti,w,n,c,star]=o.x;return `<div class="b${c==='azul'?' light':''}${star?' star':''}" data-i="${i}" data-r="${o.r.join(' ')}" style="background:${V(c)}"><div class="t">${t}</div><div class="c"><h3>${ti}</h3><div class="who">${w.split(', ').map(x=>`<span>${x}</span>`).join('')}<span class="yo">Tú</span></div>${n?`<p>${n}</p>`:''}</div></div>`};
-$('mon').innerHTML=B.map((o,i)=>o.el==='mon'?block(o,i):'').join('');
-$('prog').innerHTML=B.map((o,i)=>o.el==='prog'?block(o,i):'').join('');
+const dura=d=>d<120?d+' min':(Math.round(d/6)/10+' h').replace('.',',');
+const row=(o,i)=>{const[t,ti,w,n,c]=o.x;return `<li data-i="${i}" data-r="${o.r.join(' ')}"><div class="h"><span ${ac(c)}>${t}</span><small>${dura(o.e-o.s)}</small></div><div><div class="m">${ti}</div><div class="w">${w.split(', ').map(x=>`<span data-p="${equiposDe(x).join(' ')}">${x[0].toUpperCase()+x.slice(1)}</span>`).join('')}</div>${n?`<p>${n}</p>`:''}</div></li>`};
+['mon','prog','des'].forEach(g=>{$('tl-'+g).innerHTML=B.map((o,i)=>o.el===g?row(o,i):'').join('')});
+// Franja del día
+const t0=15*60,t1=23*60;
+$('strip').innerHTML=tl.map(([f,c,h,t])=>`<div style="flex:${f};background:${V(c)}" title="${h} · ${t}"></div>`).join('');
+$('ticks').innerHTML=['3:00','6:00','7:10','8:30','11:00'].map(h=>`<span style="left:${(a24(h)-t0)/(t1-t0)*100}%">${h}</span>`).join('');
 
-// Revelación, Juan, comida y logística, equipos, reunión
-const st=R=>([c,b,p],i)=>`<div class="st${c==='azul'?' light':''}" data-r="${R[i]}" style="background:${V(c)}"><span class="big">${i+1}</span><b>${b}</b><span>${p}</span></div>`;
-$('steps').innerHTML=steps.map(st(R_STEPS)).join('');
-$('jl').innerHTML=jl.map(st(R_JL)).join('');
-$('est').innerHTML=est.map(([c,h,p],i)=>`<div class="tile" data-r="${R_EST[i]}"><div class="top" style="background:${V(c)}"><div class="big">${h}</div></div><div class="body">${p}</div></div>`).join('');
-$('log').innerHTML=log.map(([c,h,p],i)=>`<div class="tile" data-r="${R_LOG[i]}"><div class="top" style="background:${V(c)}"><div class="big" style="font-size:20px">${h}</div></div><div class="body">${p}</div></div>`).join('');
-$('eq').innerHTML=EQ.map(e=>`<div class="tile${/definir/i.test(e.p)?' open':''}" data-r="${e.id}"><div class="top" style="background:${V(e.c)}"><div class="big">${e.n}</div><div class="p">${e.p}</div></div><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-$('dec').innerHTML=dec.map((d,i)=>`<li data-r="${R_DEC[i]}"><span>${d}</span></li>`).join('');
+// Escenario
+$('five').innerHTML=five.map(([f,c,n,h])=>`<figure><img data-img="${f}" alt="${n} en ${h}"><figcaption>${n}<b ${ac(c)}>${h}</b></figcaption></figure>`).join('');
+$('amb').innerHTML=amb.map(([f,c,n,h,p])=>`<figure><img data-img="${f}" alt="Ambiente ${h}"><figcaption><span class="n" ${ac(c)}>Ambiente ${n}</span><b>${h}</b>${p}</figcaption></figure>`).join('');
 
-// Tu equipo: el filtro muestra en toda la página solo lo que le toca a ese equipo
+// Revelación, Juan, comida y logística, equipos y lo que hay que definir
+const step=R=>([c,b,p],i)=>`<div class="step" data-r="${R[i]}"><div class="k"><span ${ac(c)}>${i+1}</span></div><h3>${b}</h3><p>${p}</p></div>`;
+$('steps').innerHTML=steps.map(step(R_STEPS)).join('');
+$('jl').innerHTML=jl.map(step(R_JL)).join('');
+const card=R=>([c,h,p],i)=>`<article class="card" data-r="${R[i]}"><div class="ic"><span ${ac(c)}>${R===R_EST?'Estación':'Logística'}</span></div><h3>${h}</h3><p>${p}</p></article>`;
+$('est').innerHTML=est.map(card(R_EST)).join('');
+$('log').innerHTML=log.map(card(R_LOG)).join('');
+$('eq').innerHTML=EQ.map(e=>`<article class="card" data-r="${e.id}"><div class="ic"><span ${ac(e.c)}>Equipo</span></div><h3>${e.n}</h3><div class="pp">${e.p.split(/, | y /).map(x=>`<span>${x}</span>`).join('')}</div><ul class="fx">${e.t.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('dec').innerHTML=dec.map((d,i)=>`<li data-r="${R_DEC[i]}"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${d}</span></li>`).join('');
+
+// Tu equipo: al tocarlo, en toda la página queda solo lo suyo
 $('who').innerHTML='<button class="chip" type="button" aria-pressed="true" data-r="">Todos</button>'+EQ.map(e=>`<button class="chip" type="button" aria-pressed="false" data-r="${e.id}">${e.n}</button>`).join('');
 let picked='';
-const NAV={};document.querySelectorAll('#links a').forEach(a=>NAV[a.getAttribute('href').slice(1)]=a);
 function pick(id,keep){
   picked=keep?id:((picked===id||!id)?'':id);
   try{picked?localStorage.setItem('visionEquipoYo',picked):localStorage.removeItem('visionEquipoYo')}catch(e){}
-  document.body.classList.toggle('picked',!!picked);
   document.querySelectorAll('#who .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===picked));
-  document.querySelectorAll('[data-r]:not(.chip)').forEach(el=>{const r=el.dataset.r.split(' ');el.hidden=!!picked&&!r.includes(picked)&&!r.includes('todos')});
-  document.querySelectorAll('.b[data-i]').forEach(el=>el.classList.toggle('me',!!picked&&!el.hidden));
-  // Una sección sin nada de este equipo se oculta (y su enlace arriba)
-  document.querySelectorAll('section').forEach(sec=>{const f=sec.querySelectorAll('[data-r]');if(!f.length)return;const vacia=[...f].every(el=>el.hidden);sec.hidden=vacia;if(NAV[sec.id])NAV[sec.id].hidden=vacia});
+  document.querySelectorAll('main [data-r]:not(.chip)').forEach(el=>{const r=el.dataset.r.split(' ');el.hidden=!!picked&&!r.includes(picked)&&!r.includes('todos')});
+  document.querySelectorAll('.tl .w span').forEach(s=>s.classList.toggle('you',!!picked&&s.dataset.p.split(' ').includes(picked)));
+  // Grupos y secciones que se quedan sin nada se ocultan
+  ['mon','prog','des'].forEach(g=>{$('g-'+g).hidden=![...$('tl-'+g).children].some(li=>!li.hidden)});
+  document.querySelectorAll('main section').forEach(sec=>{const f=sec.querySelectorAll('[data-r]:not(.chip)');if(f.length)sec.hidden=[...f].every(el=>el.hidden)});
   const box=$('mine');
-  if(!picked){$('filtro').textContent='Estás viendo: todo el diseño.';box.classList.remove('show');box.innerHTML='';return}
+  if(!picked){$('filtro').innerHTML='Estás viendo <b>todo el plan</b>. Toca tu equipo y en toda la página queda solo lo tuyo.';box.classList.remove('show');box.innerHTML='';return}
   const e=EQ.find(x=>x.id===picked);
-  $('filtro').textContent='Estás viendo solo lo de '+e.n+'. Toca «Todos» para ver el diseño completo.';
-  box.innerHTML=`<div class="top" style="background:${V(e.c)}"><div class="big">${e.n}</div><div class="p">${e.p}</div></div><div class="bd"><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  $('filtro').innerHTML='Estás viendo solo lo de <b>'+esc(e.n)+'</b>. Toca «Todos» para ver el plan completo.';
+  const mios=B.map((o,i)=>({o,i})).filter(({o})=>o.r.includes(picked)).sort((a,b)=>a.o.s-b.o.s||a.i-b.i);
+  box.innerHTML=`<div class="ic"><span ${ac(e.c)}>Tu equipo</span></div><h3>${e.n}</h3><div class="p">${e.p}</div><ul class="fx">${e.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="sm">Tus momentos</div><ol>${mios.map(({o})=>`<li><b>${o.x[0]}</b><span>${o.x[1]}</span></li>`).join('')}</ol>`;
   box.classList.add('show');
 }
 $('who').addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(c)pick(c.dataset.r||'')});
@@ -336,9 +379,9 @@ try{const s=localStorage.getItem('visionEquipoYo');if(s&&TODOS.includes(s))pick(
 // Ahora
 const dur=ms=>{let m=Math.round(ms/60000);const d=Math.floor(m/1440),h=Math.floor(m%1440/60);m%=60;return d?d+(d===1?' día ':' días ')+h+' h':(h?h+' h ':'')+m+' min'};
 function tick(){
-  const now=Date.now(),min=(now-D)/60000,cur=[];
+  const min=(Date.now()-D)/60000,cur=[];
   B.forEach((o,i)=>{if(min>=o.s&&min<o.e)cur.push(i)});
-  document.querySelectorAll('.b[data-i]').forEach(el=>{const i=+el.dataset.i,o=B[i];el.classList.toggle('cur',cur.includes(i));el.classList.toggle('past',min>=o.e)});
+  document.querySelectorAll('.tl>li').forEach(el=>{const i=+el.dataset.i,o=B[i];el.classList.toggle('cur',cur.includes(i));el.classList.toggle('past',min>=o.e)});
   const ini=Math.min(...B.map(o=>o.s)),fin=Math.max(...B.map(o=>o.e));
   if(min<ini){$('nowLab').textContent='Sábado 19 de diciembre';$('nowT').textContent='Faltan '+dur((ini-min)*60000);$('nowD').textContent='para que llegue el equipo al Auditorio Fundación Batuta (3:00 p. m.).';$('nowN').innerHTML='Montaje desde las 3:00, ensayo a las 5:00, todo el equipo junto a las <b>5:40</b> y puertas a las <b>6:00 p. m.</b>'}
   else if(cur.length){const o=B[cur[cur.length-1]],n=B.filter(z=>z.s>=o.e).sort((a,b)=>a.s-b.s)[0];$('nowLab').textContent='Ahora · hasta las '+fmt(o.e)+' p. m.';$('nowT').textContent=o.x[1];$('nowD').textContent=o.x[2];$('nowN').innerHTML=n?'Sigue: <b>'+esc(n.x[1])+'</b> a las '+n.x[0]+' p. m. · '+esc(n.x[2]):'Último momento del día.'}
@@ -351,7 +394,11 @@ const clave=(()=>{try{return sessionStorage.getItem('casaClave')||localStorage.g
 const ya={};
 const traer=n=>ya[n]||(ya[n]=fetch('/api/equipo/img/vision-'+n,{headers:{'x-equipo-key':encodeURIComponent(clave)}}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)));
 document.querySelectorAll('img[data-img]').forEach(i=>traer(i.dataset.img).then(u=>{i.src=u}).catch(()=>{}));
-traer('cierre_multicolor').then(u=>{$('hero').style.backgroundImage='url('+u+')'}).catch(()=>{});
+traer('cierre_multicolor').then(u=>{$('ph').style.backgroundImage='url('+u+')'}).catch(()=>{});
+
+// Aparición suave
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 }
 </script>
 <script src="/assets/casa/volver.js" defer></script>
