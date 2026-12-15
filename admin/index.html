@@ -448,6 +448,7 @@ a.nodo:hover{background:var(--g2)}
     mapa:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/>',
     paneles:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
     equipo:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+    publicaciones:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 17.5h4M9 7l6 4-6 4z"/>',
     mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
     ok:'<path d="M5 12l5 5 9-10"/>', lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
   };
@@ -455,7 +456,7 @@ a.nodo:hover{background:var(--g2)}
 
   // Secciones de Juan y del equipo.
   var SEC = [
-    {k:'hoy', n:'Hoy'}, {k:'agenda', n:'Agenda'}, {k:'proyectos', n:'Proyectos'}, {k:'eventos', n:'Eventos'},
+    {k:'hoy', n:'Hoy'}, {k:'publicaciones', n:'Publicaciones', href:'/admin/publicaciones/'}, {k:'agenda', n:'Agenda'}, {k:'proyectos', n:'Proyectos'}, {k:'eventos', n:'Eventos'},
     {sep:1}, {k:'ensenanzas', n:'Enseñanzas'}, {k:'identidad', n:'Identidad'}, {k:'canales', n:'Canales'}, {k:'mapa', n:'Mapa'},
     {sep:1}, {k:'paneles', n:'Paneles'}, {k:'equipo', n:'Equipo'}
   ];
@@ -465,7 +466,7 @@ a.nodo:hover{background:var(--g2)}
     if (rol === 'equipo') return [{k:'hoy', n:'Inicio'}, {k:'eventos', n:'Eventos'}, {k:'ensenanzas', n:'Enseñanzas'}];
     return plan ? SEC.filter(function(x){ return x.k !== 'agenda' && x.k !== 'proyectos'; }) : SEC;
   }
-  function tabsJuan(){ return plan ? ['hoy','eventos','ensenanzas','canales'] : TABS_JUAN; }
+  function tabsJuan(){ return plan ? ['hoy','publicaciones','eventos','ensenanzas'] : TABS_JUAN; }
 
   var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -541,14 +542,14 @@ a.nodo:hover{background:var(--g2)}
   function ruta(){ var h = location.hash.replace(/^#\/?/, '').split('/'); return {s: h[0] || 'hoy', id: h[1] || ''}; }
   function menu(s){
     var lista = secciones();
-    $('nav').innerHTML = lista.map(function(x){ return x.sep ? '<div class="sep"></div>' : '<a href="#' + x.k + '" class="' + (x.k === s ? 'on' : '') + '">' + ic(x.k) + x.n + '</a>'; }).join('');
+    $('nav').innerHTML = lista.map(function(x){ return x.sep ? '<div class="sep"></div>' : '<a href="' + (x.href || '#' + x.k) + '" class="' + (x.k === s ? 'on' : '') + '">' + ic(x.k) + x.n + '</a>'; }).join('');
     var TJ = tabsJuan();
     var tabs = rol === 'equipo' ? lista : lista.filter(function(x){ return TJ.indexOf(x.k) >= 0; });
     var resto = rol === 'equipo' ? [] : lista.filter(function(x){ return x.k && TJ.indexOf(x.k) < 0; });
     $('tabs').style.gridTemplateColumns = 'repeat(' + (tabs.length + (resto.length ? 1 : 0)) + ',1fr)';
-    $('tabs').innerHTML = tabs.map(function(x){ return '<a href="#' + x.k + '" class="' + (x.k === s ? 'on' : '') + '">' + ic(x.k) + x.n + '</a>'; }).join('') +
+    $('tabs').innerHTML = tabs.map(function(x){ return '<a href="' + (x.href || '#' + x.k) + '" class="' + (x.k === s ? 'on' : '') + '">' + ic(x.k) + x.n + '</a>'; }).join('') +
       (resto.length ? '<button type="button" id="btnMas" class="' + (resto.some(function(x){ return x.k === s; }) ? 'on' : '') + '">' + ic('mas') + 'Más</button>' : '');
-    $('mas').innerHTML = resto.map(function(x){ return '<a href="#' + x.k + '" class="' + (x.k === s ? 'on' : '') + '">' + ic(x.k) + x.n + '</a>'; }).join('');
+    $('mas').innerHTML = resto.map(function(x){ return '<a href="' + (x.href || '#' + x.k) + '" class="' + (x.k === s ? 'on' : '') + '">' + ic(x.k) + x.n + '</a>'; }).join('');
     var b = $('btnMas'); if (b) b.onclick = function(){ $('sheet').classList.add('open'); };
     var actual = lista.filter(function(x){ return x.k === s; })[0];
     $('mtit').textContent = actual ? actual.n : 'La casa';
@@ -559,6 +560,8 @@ a.nodo:hover{background:var(--g2)}
     if ($('app').hidden) return;
     var r = ruta();
     if (!secciones().some(function(x){ return x.k === r.s; })) r = {s:'hoy', id:''};
+    var sx = secciones().filter(function(x){ return x.k === r.s; })[0];
+    if (sx && sx.href) { location.href = sx.href; return; } // Publicaciones es una página aparte
     menu(r.s);
     var v = {hoy:(plan && rol === 'juan') ? vTablero : vHoy, agenda:vAgenda, proyectos:vProyectos, eventos:vEventos, ensenanzas:vEnsenanzas, identidad:vIdentidad, canales:vCanales, mapa:vMapa, paneles:vPaneles, equipo:vEquipo}[r.s];
     $('vista').innerHTML = casa ? v(r.id) : '<div class="vacio">No se pudo cargar la casa. Intenta de nuevo en un momento.</div>';
