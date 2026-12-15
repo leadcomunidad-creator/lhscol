@@ -100,11 +100,13 @@ img[data-img]:not([src]){background:#ffffff14;aspect-ratio:16/10}
 .b p{margin-top:8px;max-width:760px}
 .b.light{color:var(--ink)}.b.light .who span{background:#ffffff26}
 .b.star h3{font-size:clamp(28px,3.4vw,38px)}
+[hidden]{display:none!important}
+nav .who{padding:8px 20px 0;flex-wrap:nowrap;overflow-x:auto}nav .who .chip{flex:none;min-height:40px;padding:8px 14px;font-size:15px}
+.filtro{margin-top:10px;font-weight:600;color:var(--mostaza)}
 .b.cur{outline:4px solid #fff;outline-offset:-4px}
 .b.cur h3::after{content:'Ahora';font:700 12px Outfit,sans-serif;background:var(--navy);color:#fff;border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:4px}
 .b.past{opacity:.5}
 .b .yo{display:none;font-size:13px;font-weight:700;background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px}
-body.picked .b:not(.me):not(.cur){opacity:.35}
 body.picked .b.me .yo{display:inline-block}
 
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -123,7 +125,6 @@ body.picked .b.me .yo{display:inline-block}
 .tile li{margin-bottom:4px}
 .tile .body{padding:14px 18px 16px}
 .tile.me{outline:4px solid var(--mostaza);outline-offset:-4px}
-body.picked #eq .tile:not(.me){opacity:.35}
 .dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;counter-reset:d;padding:0;margin:0;list-style:none}
 .dec li{counter-increment:d;background:var(--mostaza);color:var(--navy);border-radius:14px;padding:16px 18px;font-weight:600;display:flex;gap:12px}
 .dec li::before{content:counter(d);font:800 30px "Bricolage Grotesque";line-height:1}
@@ -145,7 +146,7 @@ footer{padding:30px 0 80px;color:var(--dim);font-size:14px}
   </div>
 </header>
 
-<nav aria-label="Secciones"><div class="w">
+<nav aria-label="Secciones"><div class="who w" id="who" role="group" aria-label="Filtrar por equipo"></div><div class="w" id="links">
   <a href="#tu-equipo">Tu equipo</a><a href="#dia">El sábado</a><a href="#escenario">Escenario</a><a href="#montaje">Montaje</a><a href="#programa">La noche</a><a href="#revelacion">Revelación</a><a href="#comida">Comida</a><a href="#equipos">Equipos</a><a href="#juan">Juan</a><a href="#lunes">Para definir</a>
 </div></nav>
 
@@ -159,25 +160,25 @@ footer{padding:30px 0 80px;color:var(--dim);font-size:14px}
 </div>
 
 <section id="tu-equipo"><div class="w">
-  <div class="head"><h2>¿En qué equipo estás?</h2><p>Toca tu equipo: verás tus funciones y tus momentos, y en el programa se resalta lo tuyo.</p></div>
-  <div class="who" id="who"></div>
+  <div class="head"><h2>¿En qué equipo estás?</h2><p>Toca tu equipo en la barra de arriba: en toda la página queda solo lo tuyo (funciones, programa, montaje, revelación, comida, escenario y lo que hay que definir). Con «Todos» se ve el diseño completo.</p></div>
+  <div class="filtro" id="filtro">Estás viendo: todo el diseño.</div>
   <div class="mine" id="mine"></div>
 </div></section>
 
 <section id="dia"><div class="w">
   <div class="head"><h2>El sábado, de un vistazo</h2><p>Montaje desde que entregan el auditorio, la noche de 6:00 a 9:00 (arranca a las 6:30 con el video de intro) y el desmontaje.</p></div>
-  <div class="tl" id="tl" role="img" aria-label="Sábado 19 de 3:00 a 11:00 p. m.: montaje, noche y desmontaje"></div>
+  <div class="tl" id="tl" data-r="todos" role="img" aria-label="Sábado 19 de 3:00 a 11:00 p. m.: montaje, noche y desmontaje"></div>
 </div></section>
 
 <section id="escenario"><div class="w">
   <div class="head"><h2>Escenario y trayecto de luz</h2><p>Diseño de Juan: banda en una sala al centro (sofá, dos sillas, pouf, mesa y alfombra), teclado y guitarra a un lado, batería al otro, tres cuadros LED, dos torres de luz y la barra LED del latido al frente.</p></div>
-  <h3 style="margin-bottom:10px">01 · Unplugged: seis canciones, un color cada una</h3>
+  <div data-r="media music welcome coordinacion"><h3 style="margin-bottom:10px">01 · Unplugged: seis canciones, un color cada una</h3>
   <div class="five" id="five"></div>
   <div class="amb three" id="amb"></div>
   <div class="pair">
     <figure><img data-img="planta2" alt="Planta del escenario vista desde arriba"><figcaption>Planta: dónde va cada cosa.</figcaption></figure>
     <figure><img data-img="luces2" alt="Planta de iluminación con la leyenda de luces"><figcaption>Luces: PAR LED de techo (12 a 16), cabezas móviles (4 en techo y 2 en piso), 3 cuadros LED (en el plano dicen triángulos), 2 torres, 1 o 2 barras LED, PAR de piso y neblina. Los PAR de techo ya están puestos en el auditorio.</figcaption></figure>
-  </div>
+  </div></div>
 </div></section>
 
 <section id="montaje"><div class="w">
@@ -193,7 +194,7 @@ footer{padding:30px 0 80px;color:var(--dim);font-size:14px}
 <section id="revelacion"><div class="w">
   <div class="head"><h2>La revelación, paso a paso</h2><p>A las 7:47, después del mensaje y de «Los colores de su presencia», con el video de la temporada. Se ensaya a las 5:00.</p></div>
   <div class="steps" id="steps"></div>
-  <div class="flag">El botón «Revelar» es real en la web y en las vistas previas. En el ensayo se prueban solo el video y las luces; el botón se toca una sola vez, el sábado.</div>
+  <div class="flag" data-r="coordinacion media">El botón «Revelar» es real en la web y en las vistas previas. En el ensayo se prueban solo el video y las luces; el botón se toca una sola vez, el sábado.</div>
 </div></section>
 
 <section id="comida"><div class="w">
@@ -269,6 +270,12 @@ const eq=[
 ];
 const dec=['Contarle a Media hoy: las letras van en ProPresenter sobre un fondo del color de cada canción (los fondos y las instrucciones están listos en la carpeta PARA_MEDIA_FONDOS_LETRAS) e instalar la letra Outfit en ese computador','Entrada a Batuta antes de las 3:00 y hasta qué hora se puede desmontar','Pirotecnia electrónica y luces adicionales: Media cotiza con Gerardo; permiso de Batuta','Brindis: con qué se brinda, quién lo reparte y en qué momento','Pieza de peticiones 2027 que se envía antes del evento (la diseña Canales)','Las tres canciones alegres y la última','Sala del escenario: qué muebles, matas y detalles consigue Welcome con Lili','Las seis canciones del unplugged','Quiénes de Music y del equipo se quedan en la sala del escenario durante el mensaje','Cómo entran saxo, batería y eléctrica para «Los colores de su presencia» sin cortar el final del mensaje','Textos del video de intro (2025, 2026, hoy…)','Video de la temporada (2:30): guion con Juan, a partir del intro de Mayor que mi realidad','Dónde se entrega la comida (un salón o arriba a la salida)','Video del conteo regresivo, que termina en «¡Feliz año!»: lo diseña Canales'];
 
+// A quién le toca cada punto de la revelación, comida y logística, lo de Juan y lo que se define
+const R_STEPS=['coordinacion','music','media','coordinacion','coordinacion','media music'];
+const R_EST=['welcome','coffee welcome kids','coffee welcome'];
+const R_LOG=['welcome','coordinacion administracion','coffee welcome','welcome coffee','welcome coffee','welcome','welcome media administracion coffee'];
+const R_JL=['coordinacion','coordinacion','coordinacion','coordinacion music','coordinacion media','coordinacion media'];
+const R_DEC=['media','coordinacion','media coordinacion','coordinacion welcome coffee','administracion coordinacion','music','welcome coordinacion','music','music coordinacion','music','coordinacion media','coordinacion media','coffee welcome coordinacion','media'];
 // El sábado
 $('tl').innerHTML=tl.map(([f,c,h,t])=>`<div style="flex:${f};background:${V(c)}"><span class="h">${h}</span><span class="n">${t}</span></div>`).join('');
 // Escenario
@@ -290,33 +297,37 @@ mon.forEach(x=>B.push({x,el:'mon'}));prog.forEach(x=>B.push({x,el:'prog'}));
 B.forEach(o=>{o.s=a24(o.x[0]);o.r=equiposDe(o.x[2])});
 B.forEach(o=>{const sig=B.map(z=>z.s).filter(s=>s>o.s).sort((a,b)=>a-b)[0];o.e=/hasta las 11/.test(o.x[1])?23*60:(sig||o.s+30)});
 const D=new Date('2026-12-19T00:00:00-05:00').getTime();
-const block=(o,i)=>{const[t,ti,w,n,c,star]=o.x;return `<div class="b${c==='azul'?' light':''}${star?' star':''}" data-i="${i}" style="background:${V(c)}"><div class="t">${t}</div><div class="c"><h3>${ti}</h3><div class="who">${w.split(', ').map(x=>`<span>${x}</span>`).join('')}<span class="yo">Tú</span></div>${n?`<p>${n}</p>`:''}</div></div>`};
+const block=(o,i)=>{const[t,ti,w,n,c,star]=o.x;return `<div class="b${c==='azul'?' light':''}${star?' star':''}" data-i="${i}" data-r="${o.r.join(' ')}" style="background:${V(c)}"><div class="t">${t}</div><div class="c"><h3>${ti}</h3><div class="who">${w.split(', ').map(x=>`<span>${x}</span>`).join('')}<span class="yo">Tú</span></div>${n?`<p>${n}</p>`:''}</div></div>`};
 $('mon').innerHTML=B.map((o,i)=>o.el==='mon'?block(o,i):'').join('');
 $('prog').innerHTML=B.map((o,i)=>o.el==='prog'?block(o,i):'').join('');
 
 // Revelación, Juan, comida y logística, equipos, reunión
-const st=([c,b,p],i)=>`<div class="st${c==='azul'?' light':''}" style="background:${V(c)}"><span class="big">${i+1}</span><b>${b}</b><span>${p}</span></div>`;
-$('steps').innerHTML=steps.map(st).join('');
-$('jl').innerHTML=jl.map(st).join('');
-$('est').innerHTML=est.map(([c,h,p])=>`<div class="tile"><div class="top" style="background:${V(c)}"><div class="big">${h}</div></div><div class="body">${p}</div></div>`).join('');
-$('log').innerHTML=log.map(([c,h,p])=>`<div class="tile"><div class="top" style="background:${V(c)}"><div class="big" style="font-size:20px">${h}</div></div><div class="body">${p}</div></div>`).join('');
+const st=R=>([c,b,p],i)=>`<div class="st${c==='azul'?' light':''}" data-r="${R[i]}" style="background:${V(c)}"><span class="big">${i+1}</span><b>${b}</b><span>${p}</span></div>`;
+$('steps').innerHTML=steps.map(st(R_STEPS)).join('');
+$('jl').innerHTML=jl.map(st(R_JL)).join('');
+$('est').innerHTML=est.map(([c,h,p],i)=>`<div class="tile" data-r="${R_EST[i]}"><div class="top" style="background:${V(c)}"><div class="big">${h}</div></div><div class="body">${p}</div></div>`).join('');
+$('log').innerHTML=log.map(([c,h,p],i)=>`<div class="tile" data-r="${R_LOG[i]}"><div class="top" style="background:${V(c)}"><div class="big" style="font-size:20px">${h}</div></div><div class="body">${p}</div></div>`).join('');
 $('eq').innerHTML=EQ.map(e=>`<div class="tile${/definir/i.test(e.p)?' open':''}" data-r="${e.id}"><div class="top" style="background:${V(e.c)}"><div class="big">${e.n}</div><div class="p">${e.p}</div></div><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-$('dec').innerHTML=dec.map(d=>`<li><span>${d}</span></li>`).join('');
+$('dec').innerHTML=dec.map((d,i)=>`<li data-r="${R_DEC[i]}"><span>${d}</span></li>`).join('');
 
-// Tu equipo
+// Tu equipo: el filtro muestra en toda la página solo lo que le toca a ese equipo
 $('who').innerHTML='<button class="chip" type="button" aria-pressed="true" data-r="">Todos</button>'+EQ.map(e=>`<button class="chip" type="button" aria-pressed="false" data-r="${e.id}">${e.n}</button>`).join('');
 let picked='';
+const NAV={};document.querySelectorAll('#links a').forEach(a=>NAV[a.getAttribute('href').slice(1)]=a);
 function pick(id,keep){
   picked=keep?id:((picked===id||!id)?'':id);
   try{picked?localStorage.setItem('visionEquipoYo',picked):localStorage.removeItem('visionEquipoYo')}catch(e){}
   document.body.classList.toggle('picked',!!picked);
   document.querySelectorAll('#who .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===picked));
-  document.querySelectorAll('#eq .tile').forEach(t=>t.classList.toggle('me',t.dataset.r===picked));
-  document.querySelectorAll('.b[data-i]').forEach(el=>el.classList.toggle('me',!!picked&&B[+el.dataset.i].r.includes(picked)));
+  document.querySelectorAll('[data-r]:not(.chip)').forEach(el=>{const r=el.dataset.r.split(' ');el.hidden=!!picked&&!r.includes(picked)&&!r.includes('todos')});
+  document.querySelectorAll('.b[data-i]').forEach(el=>el.classList.toggle('me',!!picked&&!el.hidden));
+  // Una sección sin nada de este equipo se oculta (y su enlace arriba)
+  document.querySelectorAll('section').forEach(sec=>{const f=sec.querySelectorAll('[data-r]');if(!f.length)return;const vacia=[...f].every(el=>el.hidden);sec.hidden=vacia;if(NAV[sec.id])NAV[sec.id].hidden=vacia});
   const box=$('mine');
-  if(!picked){box.classList.remove('show');box.innerHTML='';return}
-  const e=EQ.find(x=>x.id===picked), mios=B.filter(o=>o.r.includes(picked)).sort((a,b)=>a.s-b.s);
-  box.innerHTML=`<div class="top" style="background:${V(e.c)}"><div class="big">${e.n}</div><div class="p">${e.p}</div></div><div class="bd"><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="sm">Tus momentos</div><ol>${mios.map(o=>`<li><b>${o.x[0]}</b><span>${o.x[1]}</span></li>`).join('')}</ol></div>`;
+  if(!picked){$('filtro').textContent='Estás viendo: todo el diseño.';box.classList.remove('show');box.innerHTML='';return}
+  const e=EQ.find(x=>x.id===picked);
+  $('filtro').textContent='Estás viendo solo lo de '+e.n+'. Toca «Todos» para ver el diseño completo.';
+  box.innerHTML=`<div class="top" style="background:${V(e.c)}"><div class="big">${e.n}</div><div class="p">${e.p}</div></div><div class="bd"><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   box.classList.add('show');
 }
 $('who').addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(c)pick(c.dataset.r||'')});
