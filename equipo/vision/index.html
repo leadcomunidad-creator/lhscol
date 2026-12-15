@@ -12,14 +12,15 @@
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
 <script>try{if(!sessionStorage.getItem('casaClave')&&!localStorage.getItem('equipoClave'))location.replace('/admin/?equipo');}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1B2145;--ink:#F3EFE6;--dim:#b9bbd3;--navy:#1B2145;
+:root{color-scheme:dark;--bg:#1B2145;--ink:#F3EFE6;--dim:#b9bbd3;--navy:#1B2145;--n2:#232A55;--n3:#2E3768;
 --coral:#ff7f57;--mostaza:#e6b24c;--verde:#a3cc72;--turq:#6cc0c4;--lila:#97a4e6;
 --calido:#e8b27a;--oro:#f0c45a;--unplugged:linear-gradient(90deg,var(--lila),var(--turq),var(--verde),var(--oro),var(--coral));--puertas:#d9a066;--azul:#5a6fd6;--crema:#F3EFE6;--montaje:#8a90b8;
 --mensaje:linear-gradient(120deg,var(--turq),var(--mostaza));
 --color:linear-gradient(90deg,var(--coral),var(--mostaza),var(--verde),var(--turq),var(--lila))}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Bricolage Grotesque",Outfit,sans-serif;line-height:1.02;margin:0}
 h1{font-size:clamp(44px,8vw,96px);font-weight:800}
@@ -27,10 +28,9 @@ h2{font-size:clamp(30px,4.5vw,48px);font-weight:800}
 h3{font-size:20px;font-weight:800}
 p{margin:0}
 .w{max-width:1180px;margin:0 auto;padding:0 20px}
-section{padding:56px 0}
+section{padding:52px 0}
 .head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .head p{color:var(--dim);max-width:520px}
-.dark{color:var(--navy)}
 .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#0e1230 center/cover no-repeat}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1b214500 30%,#1b2145e6 78%,#1B2145)}
 .hero .w{position:relative;z-index:1;padding-bottom:40px;width:100%}
@@ -41,19 +41,39 @@ nav{position:sticky;top:0;z-index:5;background:#1b2145f2;backdrop-filter:blur(6p
 nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
 nav a{flex:none;color:var(--ink);text-decoration:none;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600}
 nav a:hover,nav a:focus-visible{background:#ffffff1f;outline:none}
+
+/* Ahora */
+.now{margin-top:26px;background:var(--color);color:var(--navy);border-radius:18px;padding:20px 22px}
+.now .lab{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.now .dot{width:9px;height:9px;border-radius:50%;background:var(--navy);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(27,33,69,.6)}70%{box-shadow:0 0 0 10px rgba(27,33,69,0)}100%{box-shadow:0 0 0 0 rgba(27,33,69,0)}}
+.now .t{font:800 clamp(26px,4vw,38px)/1.05 "Bricolage Grotesque",sans-serif;margin:8px 0 4px}
+.now .nx{margin-top:12px;padding-top:12px;border-top:1px solid #1b21454d;font-size:15px}
+
+/* Tu equipo */
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #ffffff33;background:var(--n2);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-size:16px;cursor:pointer}
+.chip:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--mostaza);color:var(--navy);border-color:var(--mostaza);font-weight:700}
+.mine{margin-top:16px;border-radius:16px;overflow:hidden;display:none;background:var(--n2)}
+.mine.show{display:block}
+.mine .top{padding:16px 20px;color:var(--navy)}
+.mine .top .big{font-size:30px;font-weight:800}
+.mine .top .p{font-weight:600;margin-top:4px}
+.mine .bd{padding:14px 20px 18px}
+.mine ul{margin:0;padding-left:20px}.mine li{margin-bottom:5px}
+.mine .sm{margin:16px 0 6px;font-weight:700;color:var(--mostaza)}
+.mine ol{list-style:none;margin:0;padding:0}
+.mine ol li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid #ffffff14}
+.mine ol b{font:800 18px "Bricolage Grotesque",sans-serif;color:var(--mostaza)}
+
+/* El sábado */
 .tl{display:flex;gap:4px;min-height:150px}
 .tl div{display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;font-weight:600;color:var(--navy);line-height:1.1;border-radius:10px;min-width:52px;overflow:hidden}
 .tl .h{font:800 20px "Bricolage Grotesque",sans-serif}
 .tl .n{font-size:15px}
-.blocks{display:grid;gap:6px}
-.b{display:grid;grid-template-columns:120px minmax(0,1fr);border-radius:14px;overflow:hidden;color:var(--navy)}
-.b .t{padding:18px 16px;font:800 30px "Bricolage Grotesque",sans-serif;background:#00000014}
-.b .c{padding:18px 20px}
-.b h3{font-size:24px}
-.b .who{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;background:#1b21451f;border-radius:6px;padding:2px 8px}
-.b p{margin-top:8px;max-width:760px}
-.b.light{color:var(--ink)}.b.light .who{background:#ffffff26}
-.b.star h3{font-size:clamp(28px,3.4vw,38px)}
+
+/* Escenario */
 .amb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .amb figure{margin:0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .amb img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
@@ -66,6 +86,27 @@ nav a:hover,nav a:focus-visible{background:#ffffff1f;outline:none}
 .pair figure{margin:0;border-radius:14px;overflow:hidden;background:#ffffff10}
 .pair img{width:100%;display:block}
 .pair figcaption{padding:12px 14px;font-size:15px;color:var(--dim)}
+img[data-img]:not([src]){background:#ffffff14;aspect-ratio:16/10}
+
+/* Minuto a minuto: bloques de color, filtrables por equipo */
+.grp{font:800 22px "Bricolage Grotesque",sans-serif;margin:26px 0 10px;color:var(--dim)}
+.blocks{display:grid;gap:6px}
+.b{display:grid;grid-template-columns:120px minmax(0,1fr);border-radius:14px;overflow:hidden;color:var(--navy);transition:opacity .2s}
+.b .t{padding:18px 16px;font:800 30px "Bricolage Grotesque",sans-serif;background:#00000014}
+.b .c{padding:18px 20px}
+.b h3{font-size:24px}
+.b .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.b .who span{font-size:13px;font-weight:600;background:#1b21451f;border-radius:6px;padding:2px 8px}
+.b p{margin-top:8px;max-width:760px}
+.b.light{color:var(--ink)}.b.light .who span{background:#ffffff26}
+.b.star h3{font-size:clamp(28px,3.4vw,38px)}
+.b.cur{outline:4px solid #fff;outline-offset:-4px}
+.b.cur h3::after{content:'Ahora';font:700 12px Outfit,sans-serif;background:var(--navy);color:#fff;border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:4px}
+.b.past{opacity:.5}
+.b .yo{display:none;font-size:13px;font-weight:700;background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px}
+body.picked .b:not(.me):not(.cur){opacity:.35}
+body.picked .b.me .yo{display:inline-block}
+
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .st{border-radius:14px;padding:18px 16px;color:var(--navy);min-height:230px;display:flex;flex-direction:column;gap:10px}
 .st .big{font-size:48px;font-weight:800}
@@ -74,23 +115,23 @@ nav a:hover,nav a:focus-visible{background:#ffffff1f;outline:none}
 .steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.six .st{min-height:170px}
 .flag{margin-top:14px;background:var(--coral);color:var(--navy);border-radius:14px;padding:16px 20px;font-weight:600}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.tile{border-radius:14px;overflow:hidden;background:#ffffff0f;display:flex;flex-direction:column}
+.tile{border-radius:14px;overflow:hidden;background:#ffffff0f;display:flex;flex-direction:column;transition:opacity .2s}
 .tile .top{padding:16px 18px;color:var(--navy)}
 .tile .top .big{font-size:26px;font-weight:800}
 .tile .top .p{font-weight:600;margin-top:4px}
 .tile ul{margin:0;padding:14px 18px 16px 36px}
 .tile li{margin-bottom:4px}
 .tile .body{padding:14px 18px 16px}
-.open{outline:3px dashed var(--mostaza);outline-offset:-3px}
+.tile.me{outline:4px solid var(--mostaza);outline-offset:-4px}
+body.picked #eq .tile:not(.me){opacity:.35}
 .dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;counter-reset:d;padding:0;margin:0;list-style:none}
 .dec li{counter-increment:d;background:var(--mostaza);color:var(--navy);border-radius:14px;padding:16px 18px;font-weight:600;display:flex;gap:12px}
 .dec li::before{content:counter(d);font:800 30px "Bricolage Grotesque";line-height:1}
-footer{padding:30px 0 50px;color:var(--dim);font-size:14px}
+footer{padding:30px 0 80px;color:var(--dim);font-size:14px}
 @media(max-width:860px){.amb,.amb.three{grid-template-columns:repeat(2,minmax(0,1fr))}.five{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:1fr}.st{min-height:0}}
 @media(max-width:600px){.tl{flex-direction:column;min-height:0}.tl div{flex:none!important;flex-direction:row;gap:12px;justify-content:flex-start;align-items:baseline}
-.b{grid-template-columns:76px minmax(0,1fr)}.b .t{font-size:20px;padding:16px 10px}.pair{grid-template-columns:1fr}}
-img[data-img]:not([src]){background:#ffffff14;aspect-ratio:16/10}
-@media print{nav{display:none}.hero{min-height:60vh}}
+.b{grid-template-columns:76px minmax(0,1fr)}.b .t{font-size:20px;padding:16px 10px}.pair{grid-template-columns:1fr}.mine ol li{grid-template-columns:70px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.now .dot{animation:none}}
 </style>
 </head>
 <body>
@@ -105,8 +146,23 @@ img[data-img]:not([src]){background:#ffffff14;aspect-ratio:16/10}
 </header>
 
 <nav aria-label="Secciones"><div class="w">
-  <a href="#dia">El sábado</a><a href="#escenario">Escenario</a><a href="#montaje">Montaje</a><a href="#programa">La noche</a><a href="#revelacion">Revelación</a><a href="#comida">Comida</a><a href="#equipos">Equipos</a><a href="#juan">Juan</a><a href="#lunes">Hoy en la reunión</a>
+  <a href="#tu-equipo">Tu equipo</a><a href="#dia">El sábado</a><a href="#escenario">Escenario</a><a href="#montaje">Montaje</a><a href="#programa">La noche</a><a href="#revelacion">Revelación</a><a href="#comida">Comida</a><a href="#equipos">Equipos</a><a href="#juan">Juan</a><a href="#lunes">Para definir</a>
 </div></nav>
+
+<div class="w">
+  <div class="now" aria-live="polite">
+    <div class="lab"><span class="dot"></span><span id="nowLab">Sábado 19 de diciembre</span></div>
+    <div class="t" id="nowT">Visión 2027</div>
+    <div id="nowD"></div>
+    <div class="nx" id="nowN"></div>
+  </div>
+</div>
+
+<section id="tu-equipo"><div class="w">
+  <div class="head"><h2>¿En qué equipo estás?</h2><p>Toca tu equipo: verás tus funciones y tus momentos, y en el programa se resalta lo tuyo.</p></div>
+  <div class="who" id="who"></div>
+  <div class="mine" id="mine"></div>
+</div></section>
 
 <section id="dia"><div class="w">
   <div class="head"><h2>El sábado, de un vistazo</h2><p>Montaje desde que entregan el auditorio, la noche de 6:00 a 9:00 (arranca a las 6:30 con el video de intro) y el desmontaje.</p></div>
@@ -166,19 +222,13 @@ img[data-img]:not([src]){background:#ffffff14;aspect-ratio:16/10}
 <script>
 {
 const $=id=>document.getElementById(id);
-$('hero').style.backgroundImage='url(/assets/casa/vision.jpg)';
 const V=n=>`var(--${n})`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('hero').style.backgroundImage='url(/assets/casa/vision.jpg)';
 
 const tl=[[180,'montaje','3:00','Montaje'],[30,'puertas','6:00','Puertas'],[40,'unplugged','6:30','Intro y unplugged'],[30,'mensaje','7:10','Mensaje'],[7,'lila','7:40','Canción'],[8,'azul','7:47','Revela'],[35,'color','7:55','Cierre y conteo'],[30,'crema','8:30','Comida'],[120,'montaje','9:00 a 11:00','Desmontaje']];
-$('tl').innerHTML=tl.map(([f,c,h,t])=>`<div style="flex:${f};background:${V(c)}"><span class="h">${h}</span><span class="n">${t}</span></div>`).join('');
-
 const five=[['u1_lavanda','lila','Canción 1','Lavanda'],['u2_turquesa','turq','Canción 2','Turquesa'],['u3_verde','verde','Canción 3','Verde'],['u4_oro','oro','Canción 4','Oro'],['u5_coral','coral','Canción 5','Coral'],['u1_lavanda','lila','Canción 6','Lavanda otra vez · entra Juan']];
-$('five').innerHTML=five.map(([f,c,n,h])=>`<figure style="background:${V(c)}">${f?`<img data-img="${f}" alt="${n} en ${h}">`:'<div style="aspect-ratio:4/3;display:grid;place-items:center;font:800 40px Bricolage Grotesque;color:var(--navy);outline:3px dashed var(--mostaza);outline-offset:-10px">?</div>'}<figcaption>${n}<b>${h}</b></figcaption></figure>`).join('');
 const amb=[['a3_mensaje','mensaje','02','Mensaje','Enseñanza inicial de la temporada 2027. Luz clara, enfoque y esperanza.'],['a2_revelacion','azul','03','Revelación','La temporada se revela: «Los colores de su presencia», el video 2027 y, al final, Juan explica un poco el diseño.'],['cierre_multicolor','color','04','Cierre con todos los colores','Oración de gratitud y por las peticiones, tres canciones alegres, conteo de fin de año con brindis y pirotecnia, y una última canción.']];
-$('amb').innerHTML=amb.map(([f,c,n,h,p])=>`<figure style="background:${V(c)}"><img data-img="${f}" alt="Ambiente ${h}"><figcaption style="color:${c==='azul'?'var(--ink)':'var(--navy)'}"><span class="num">${n}</span><b>${h}</b>${p}</figcaption></figure>`).join('');
-
-const block=([t,ti,w,n,c,star])=>`<div class="b${c==='azul'?' light':''}${star?' star':''}" style="background:${V(c)}"><div class="t">${t}</div><div class="c"><h3>${ti}</h3><span class="who">${w}</span>${n?`<p>${n}</p>`:''}</div></div>`;
-
 const mon=[
  ['3:00','Luces, sonido y escenografía, todo a la vez','Media, Welcome','Media: todas las luces, el sonido y la pantalla. Los PAR de techo ya están puestos en el auditorio. Gerardo trae los cuadros LED, las torres con sus luces y la barra LED curva de piso. Welcome, con Lili: consigue y monta la sala del escenario (sofá, sillas, pouf, mesa, alfombra) y la llena con matas y detalles; el diseño de esa zona es de la esposa de Juan. Music: instrumentos.','montaje'],
  ['3:00','Estaciones','Coffee, Welcome','Estación de café y aguas saborizadas (uno o dos sabores) a cargo de Coffee; Welcome solo ayuda a armarla. También bowls, granizado y la mesa de ingreso con celulares y lista impresa.','verde'],
@@ -187,8 +237,6 @@ const mon=[
  ['5:40','Equipo completo','Todos','Oración, repaso del programa, claves y cámaras listas, cada quien en su punto.','mostaza'],
  ['9:00','Desmontaje hasta las 11:00','Welcome, Media, todos','Primero basura y estaciones, luego sala e instrumentos; Media baja luces y sonido. Confirmar con Batuta hasta qué hora.','montaje'],
 ];
-$('mon').innerHTML=mon.map(block).join('');
-
 const prog=[
  ['6:00','Abren puertas','Welcome, Media','Welcome escanea cada boleta (Ingreso). Café y aguas saborizadas libres. Música de fondo, entre ambiental y alegre. En pantalla, un video de 30 minutos que hace Canales: la línea de vida en bucle con frases, anuncios, versículos y saludos que van apareciendo, al estilo de Noche Blanca (sin revelar la temporada). El escenario, con luz constante entre blanco y azul noche, neblina y todo perfectamente ubicado.','puertas'],
  ['6:30','Video de intro con cuenta regresiva','Media','De 1 a 2 minutos, sin voz: solo letras y música. Cuenta regresiva y frases del camino recorrido: en 2025 vivimos El Buen Camino, en 2026 Mayor que mi realidad… y hoy… (textos por escribir con Juan, sin revelar la temporada). Al terminar entra Music con la canción 1. Lo diseña Canales.','unplugged',1],
@@ -206,18 +254,10 @@ const prog=[
  ['8:30','Zona info: pines y stickers','Welcome','Antes de la salida, venta de pines y stickers de la temporada.','lila'],
  ['9:00','Fin','Todos','Salida ordenada. Empieza el desmontaje.','montaje'],
 ];
-$('prog').innerHTML=prog.map(block).join('');
-
 const steps=[['mensaje','Juan cierra el mensaje','Con la frase que lleva a 2027.'],['lila','«Los colores de su presencia»','Music con saxo, batería y guitarra eléctrica sumados a la banda.'],['azul','El video de la temporada','Luz azul y neblina. Unos 2:30 minutos que terminan con el nombre de la temporada. Será el intro de las prédicas de 2027.'],['azul','«Revelar la temporada»','Cuando sale el nombre de la temporada, Juan toca el botón en Panel → Puerta. El logo llega a cada boleta.'],['oro','Juan explica el diseño','Un poco de lo que significa el diseño de la temporada.'],['color','Cierre con todos los colores','Todas las luces en los cinco colores; empieza el cierre con la acción de gracias.']];
 const jl=[['lila','El mensaje','La enseñanza inicial de 2027, desde la sala del escenario. Termina llevando a la revelación.'],['turq','El diseño, en corto','Lo que explica a las 7:50, después del video de la temporada.'],['verde','La oración del cierre','A las 7:55: gratitud por 2026 y las peticiones de 2027.'],['mostaza','Quiénes van en la sala','Los que se sientan con él en el escenario. Se define hoy.'],['coral','Textos del intro de 6:30','Las frases del camino recorrido, con Canales.'],['azul','Video de la temporada','Aprobar el guion, escoger la canción y grabar su voz.']];
-$('jl').innerHTML=jl.map(([c,b,p],i)=>`<div class="st${c==='azul'?' light':''}" style="background:${V(c)}"><span class="big">${i+1}</span><b>${b}</b><span>${p}</span></div>`).join('');
-$('steps').innerHTML=steps.map(([c,b,p],i)=>`<div class="st${c==='azul'?' light':''}" style="background:${V(c)}"><span class="big">${i+1}</span><b>${b}</b><span>${p}</span></div>`).join('');
-
 const est=[['turq','Ingreso','En la puerta, de 6:00 en adelante.'],['mostaza','Bowl y bebida','Adultos: bowl con la calcomanía del isotipo en la tapa. Niños: la inscripción los cuenta de 2 a 15 años. De 2 a 11, Cajita Feliz de McDonald’s; de 12 a 15, bowl. Lo dice la boleta de cada niño (la marca Kids).'],['coral','Granizado','De colores, igual para todos, con la calcomanía del isotipo en el vaso.']];
-$('est').innerHTML=est.map(([c,h,p])=>`<div class="tile"><div class="top" style="background:${V(c)}"><div class="big">${h}</div></div><div class="body">${p}</div></div>`).join('');
 const log=[['lila','Zona info antes de la salida','Venta de pines y stickers de la temporada desde las 8:30 (ya se mandaron a hacer). La arma Welcome.'],['coral','Detalle para los inscritos','Fondos de pantalla de la temporada para el celular (ya existen en la identidad 2027). Llegan en la boleta de cada persona cuando Juan toca «Revelar»: «Tu regalo», para descargarlos.'],['lila','Siempre','Estación de café y aguas saborizadas (uno o dos sabores), a cargo de Coffee.'],['verde','Dónde se entrega y dónde se come','Se entrega en un salón o arriba a la salida (se decide en la reunión). Se come informal, en el lobby o afuera: por eso son bowls. Canecas y servilletas a mano en esos dos lugares.'],['turq','Calcomanías','El isotipo de la V a color en un círculo azul noche, de 3 cm (una sola medida). Va pegada en cada vaso de granizado y encima de cada tapa de bowl. Se piden 400 (200 vasos y 200 tapas) a la litografía, que ya dijo que sí; los archivos están en la carpeta PARA_LITOGRAFIA_CALCOMANIA_VASOS_BOWLS. Las pega Welcome o Coffee antes de las 8:30.'],['mostaza','Sin boleta','Si está en la app es porque pagó. Quien llega sin boleta da su nombre: Welcome lo busca en la app y lo marca, y listo. Igual en la comida y el granizado. Si no está en la app, no entra.'],['coral','Antes del sábado','Clave de voluntarios, cámaras y señal probadas, pruebas desmarcadas, lista impresa y bowls contados por menú. Probar que en la app de voluntarios se busca un nombre y se marca sin QR (nadie lo ha probado).']];
-$('log').innerHTML=log.map(([c,h,p])=>`<div class="tile"><div class="top" style="background:${V(c)}"><div class="big" style="font-size:20px">${h}</div></div><div class="body">${p}</div></div>`).join('');
-
 const eq=[
  ['Coordinación','Juan y Lili',['Juan: encargado del mensaje y de todo lo que conlleva (ver «Lo que Juan tiene listo»)','Juan toca «Revelar» en Panel → Puerta cuando sale el nombre de la temporada','Decide si el programa se corre'],'lila'],
  ['Administración','Juan, Lili y Carlos',['PENDIENTE, que no se pase: el mensaje a todos los inscritos antes del sábado, definido y diseñado muy bien. Lleva el programa de la noche (sin revelar la temporada), la pieza de peticiones y el color: si no tienes el color que te salió, usa cualquiera de los cinco','Revisar pagos y cuentas'],'mostaza'],
@@ -227,10 +267,74 @@ const eq=[
  ['Coffee','Johnatan y Natalia',['Estación de café y aguas saborizadas (uno o dos sabores) toda la noche; Welcome ayuda a armarla','Granizados de colores con la calcomanía del isotipo','Que la comida (bowls, bebidas y Cajitas Felices) esté en el lugar a tiempo','Johnatan es el enlace con Teckel, que hace los bowls (ya está hablado): avisarles el número dos días antes, el jueves 17','Repartir la comida junto con Welcome'],'verde'],
  ['Kids','Carlos y Yuli',['Definir la programación de los niños para toda la noche (son pocos niños)','Esta semana, apenas cierren inscripciones: confirmar por WhatsApp la edad de cada niño inscrito y marcar su boleta en el panel: Cajita Feliz (2 a 11 años) o Bowl (12 a 15). Coffee entrega lo que diga la boleta','Ese día no hay Kids normal: contratar recreacionistas y cuidadores de niños','Conseguir las Cajitas Felices','Entregarles su Cajita Feliz al final'],'mostaza'],
 ];
-$('eq').innerHTML=eq.map(([n,p,t,c])=>`<div class="tile${/definir/i.test(p)?' open':''}"><div class="top" style="background:${V(c)};${c==='azul'?'color:var(--ink)':''}"><div class="big">${n}</div><div class="p">${p}</div></div><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-
 const dec=['Contarle a Media hoy: las letras van en ProPresenter sobre un fondo del color de cada canción (los fondos y las instrucciones están listos en la carpeta PARA_MEDIA_FONDOS_LETRAS) e instalar la letra Outfit en ese computador','Entrada a Batuta antes de las 3:00 y hasta qué hora se puede desmontar','Pirotecnia electrónica y luces adicionales: Media cotiza con Gerardo; permiso de Batuta','Brindis: con qué se brinda, quién lo reparte y en qué momento','Pieza de peticiones 2027 que se envía antes del evento (la diseña Canales)','Las tres canciones alegres y la última','Sala del escenario: qué muebles, matas y detalles consigue Welcome con Lili','Las seis canciones del unplugged','Quiénes de Music y del equipo se quedan en la sala del escenario durante el mensaje','Cómo entran saxo, batería y eléctrica para «Los colores de su presencia» sin cortar el final del mensaje','Textos del video de intro (2025, 2026, hoy…)','Video de la temporada (2:30): guion con Juan, a partir del intro de Mayor que mi realidad','Dónde se entrega la comida (un salón o arriba a la salida)','Video del conteo regresivo, que termina en «¡Feliz año!»: lo diseña Canales'];
+
+// El sábado
+$('tl').innerHTML=tl.map(([f,c,h,t])=>`<div style="flex:${f};background:${V(c)}"><span class="h">${h}</span><span class="n">${t}</span></div>`).join('');
+// Escenario
+$('five').innerHTML=five.map(([f,c,n,h])=>`<figure style="background:${V(c)}"><img data-img="${f}" alt="${n} en ${h}"><figcaption>${n}<b>${h}</b></figcaption></figure>`).join('');
+$('amb').innerHTML=amb.map(([f,c,n,h,p])=>`<figure style="background:${V(c)}"><img data-img="${f}" alt="Ambiente ${h}"><figcaption style="color:${c==='azul'?'var(--ink)':'var(--navy)'}"><span class="num">${n}</span><b>${h}</b>${p}</figcaption></figure>`).join('');
+
+// Equipos: cada uno con su id para el filtro
+const quitar=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const EQ=eq.map(([n,p,t,c])=>({id:quitar(n),n,p,t,c}));
+const TODOS=EQ.map(e=>e.id);
+const ALIAS={juan:'coordinacion'};
+const equiposDe=w=>{const ids=[];w.split(/,| y /).map(x=>quitar(x.trim())).forEach(x=>{if(x==='todos')TODOS.forEach(i=>ids.includes(i)||ids.push(i));else{const id=ALIAS[x]||x;if(TODOS.includes(id)&&!ids.includes(id))ids.push(id)}});return ids};
+
+// Montaje y la noche: hora de inicio y de fin de cada bloque (todas p. m.)
+const a24=h=>{const[a,b]=h.split(' ')[0].split(':').map(Number);return (a<12?a+12:a)*60+b};
+const fmt=m=>(Math.floor(m/60)%12||12)+':'+('0'+m%60).slice(-2);
+const B=[];
+mon.forEach(x=>B.push({x,el:'mon'}));prog.forEach(x=>B.push({x,el:'prog'}));
+B.forEach(o=>{o.s=a24(o.x[0]);o.r=equiposDe(o.x[2])});
+B.forEach(o=>{const sig=B.map(z=>z.s).filter(s=>s>o.s).sort((a,b)=>a-b)[0];o.e=/hasta las 11/.test(o.x[1])?23*60:(sig||o.s+30)});
+const D=new Date('2026-12-19T00:00:00-05:00').getTime();
+const block=(o,i)=>{const[t,ti,w,n,c,star]=o.x;return `<div class="b${c==='azul'?' light':''}${star?' star':''}" data-i="${i}" style="background:${V(c)}"><div class="t">${t}</div><div class="c"><h3>${ti}</h3><div class="who">${w.split(', ').map(x=>`<span>${x}</span>`).join('')}<span class="yo">Tú</span></div>${n?`<p>${n}</p>`:''}</div></div>`};
+$('mon').innerHTML=B.map((o,i)=>o.el==='mon'?block(o,i):'').join('');
+$('prog').innerHTML=B.map((o,i)=>o.el==='prog'?block(o,i):'').join('');
+
+// Revelación, Juan, comida y logística, equipos, reunión
+const st=([c,b,p],i)=>`<div class="st${c==='azul'?' light':''}" style="background:${V(c)}"><span class="big">${i+1}</span><b>${b}</b><span>${p}</span></div>`;
+$('steps').innerHTML=steps.map(st).join('');
+$('jl').innerHTML=jl.map(st).join('');
+$('est').innerHTML=est.map(([c,h,p])=>`<div class="tile"><div class="top" style="background:${V(c)}"><div class="big">${h}</div></div><div class="body">${p}</div></div>`).join('');
+$('log').innerHTML=log.map(([c,h,p])=>`<div class="tile"><div class="top" style="background:${V(c)}"><div class="big" style="font-size:20px">${h}</div></div><div class="body">${p}</div></div>`).join('');
+$('eq').innerHTML=EQ.map(e=>`<div class="tile${/definir/i.test(e.p)?' open':''}" data-r="${e.id}"><div class="top" style="background:${V(e.c)}"><div class="big">${e.n}</div><div class="p">${e.p}</div></div><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 $('dec').innerHTML=dec.map(d=>`<li><span>${d}</span></li>`).join('');
+
+// Tu equipo
+$('who').innerHTML='<button class="chip" type="button" aria-pressed="true" data-r="">Todos</button>'+EQ.map(e=>`<button class="chip" type="button" aria-pressed="false" data-r="${e.id}">${e.n}</button>`).join('');
+let picked='';
+function pick(id,keep){
+  picked=keep?id:((picked===id||!id)?'':id);
+  try{picked?localStorage.setItem('visionEquipoYo',picked):localStorage.removeItem('visionEquipoYo')}catch(e){}
+  document.body.classList.toggle('picked',!!picked);
+  document.querySelectorAll('#who .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===picked));
+  document.querySelectorAll('#eq .tile').forEach(t=>t.classList.toggle('me',t.dataset.r===picked));
+  document.querySelectorAll('.b[data-i]').forEach(el=>el.classList.toggle('me',!!picked&&B[+el.dataset.i].r.includes(picked)));
+  const box=$('mine');
+  if(!picked){box.classList.remove('show');box.innerHTML='';return}
+  const e=EQ.find(x=>x.id===picked), mios=B.filter(o=>o.r.includes(picked)).sort((a,b)=>a.s-b.s);
+  box.innerHTML=`<div class="top" style="background:${V(e.c)}"><div class="big">${e.n}</div><div class="p">${e.p}</div></div><div class="bd"><ul>${e.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="sm">Tus momentos</div><ol>${mios.map(o=>`<li><b>${o.x[0]}</b><span>${o.x[1]}</span></li>`).join('')}</ol></div>`;
+  box.classList.add('show');
+}
+$('who').addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(c)pick(c.dataset.r||'')});
+try{const s=localStorage.getItem('visionEquipoYo');if(s&&TODOS.includes(s))pick(s,true)}catch(e){}
+
+// Ahora
+const dur=ms=>{let m=Math.round(ms/60000);const d=Math.floor(m/1440),h=Math.floor(m%1440/60);m%=60;return d?d+(d===1?' día ':' días ')+h+' h':(h?h+' h ':'')+m+' min'};
+function tick(){
+  const now=Date.now(),min=(now-D)/60000,cur=[];
+  B.forEach((o,i)=>{if(min>=o.s&&min<o.e)cur.push(i)});
+  document.querySelectorAll('.b[data-i]').forEach(el=>{const i=+el.dataset.i,o=B[i];el.classList.toggle('cur',cur.includes(i));el.classList.toggle('past',min>=o.e)});
+  const ini=Math.min(...B.map(o=>o.s)),fin=Math.max(...B.map(o=>o.e));
+  if(min<ini){$('nowLab').textContent='Sábado 19 de diciembre';$('nowT').textContent='Faltan '+dur((ini-min)*60000);$('nowD').textContent='para que llegue el equipo al Auditorio Fundación Batuta (3:00 p. m.).';$('nowN').innerHTML='Montaje desde las 3:00, ensayo a las 5:00, todo el equipo junto a las <b>5:40</b> y puertas a las <b>6:00 p. m.</b>'}
+  else if(cur.length){const o=B[cur[cur.length-1]],n=B.filter(z=>z.s>=o.e).sort((a,b)=>a.s-b.s)[0];$('nowLab').textContent='Ahora · hasta las '+fmt(o.e)+' p. m.';$('nowT').textContent=o.x[1];$('nowD').textContent=o.x[2];$('nowN').innerHTML=n?'Sigue: <b>'+esc(n.x[1])+'</b> a las '+n.x[0]+' p. m. · '+esc(n.x[2]):'Último momento del día.'}
+  else if(min>=fin){$('nowLab').textContent='Terminó';$('nowT').textContent='¡Gracias, equipo!';$('nowD').textContent='Mejor juntos.';$('nowN').textContent=''}
+}
+tick();setInterval(tick,30000);
+
 // Las imágenes del escenario no están en la web pública: llegan solo con la clave del equipo.
 const clave=(()=>{try{return sessionStorage.getItem('casaClave')||localStorage.getItem('equipoClave')||''}catch(e){return ''}})();
 const ya={};
