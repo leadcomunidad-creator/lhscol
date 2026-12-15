@@ -145,6 +145,8 @@ img[data-img]:not([src]){background:var(--g2);aspect-ratio:16/10}
 .ck input:checked::after{content:'';width:7px;height:13px;border:solid var(--navy);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .ck input:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
 .ck label{cursor:pointer}
+.ck input:disabled{opacity:.45;cursor:default}
+#ckSum .av{color:var(--mostaza);font-weight:600}
 .ck .q{font-weight:600;font-size:16px;color:var(--blanco);line-height:1.35}
 .ck .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .ck .meta span{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(243,239,230,.09)}
@@ -203,7 +205,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   <section class="reveal" id="chequeo">
     <div class="eyebrow">Pendientes de la reunión del 14</div>
     <h2>Lista de <em>chequeo</em></h2>
-    <p class="intro">Lo que quedó por hacer, con quién lo hace y para cuándo. Marca la casilla cuando esté hecho.</p>
+    <p class="intro">Lo que quedó por hacer, con quién lo hace y para cuándo. Marca la casilla cuando esté hecho: todo el equipo lo ve.</p>
     <div class="ck-sum" id="ckSum" data-r="todos"></div>
     <div id="ck"></div>
   </section>
@@ -216,9 +218,9 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
       <div><b>5:00<small>p. m.</small></b><span>Prueba de sonido y ensayo</span></div>
       <div><b>5:40<small>p. m.</small></b><span>Todo el equipo junto</span></div>
       <div><b>6:00<small>p. m.</small></b><span>Abren puertas</span></div>
-      <div><b>9:00<small>p. m.</small></b><span>Desmontaje hasta las 11:00</span></div>
+      <div><b>9:00<small>p. m.</small></b><span>Desmontaje · hora y media máximo</span></div>
     </div>
-    <div class="strip" id="strip" data-r="todos" role="img" aria-label="Sábado 19 de 3:00 a 11:00 p. m.: montaje, noche y desmontaje"></div>
+    <div class="strip" id="strip" data-r="todos" role="img" aria-label="Sábado 19 de 3:00 a 10:30 p. m.: montaje, noche y desmontaje"></div>
     <div class="ticks" id="ticks" data-r="todos"></div>
     <div class="grp" id="g-mon">Montaje · desde las 3:00</div>
     <ol class="tl" id="tl-mon"></ol>
@@ -256,7 +258,7 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
   <section class="reveal" id="comida">
     <div class="eyebrow">8:30 a 9:00 p. m.</div>
     <h2>Comida y <em>logística</em></h2>
-    <p class="intro">Después del cierre. Informal: se come en el lobby o afuera, por eso son bowls. Tres estaciones con escaneo, con los mismos colores de la boleta; cada una entrega una sola vez.</p>
+    <p class="intro">Después del cierre, en el lugar de Coffee. Tres puntos con escaneo (ingreso, comida y granizado), con los mismos colores de la boleta; cada uno se marca una sola vez.</p>
     <div class="cards" id="est"></div>
     <div class="cards" id="log" style="margin-top:12px"></div>
   </section>
@@ -276,7 +278,8 @@ footer p{color:var(--g5);font-size:13px;margin-top:14px}
 
   <section class="reveal" id="definir">
     <div class="eyebrow">Pendiente</div>
-    <h2>Lo que hay que <em>definir</em></h2>
+    <h2>Lo que sigue <em>abierto</em></h2>
+    <p class="intro">Todo lo demás quedó definido en la reunión del 14 y ya está en este plan.</p>
     <ol class="pr" id="dec"></ol>
   </section>
 
@@ -293,55 +296,56 @@ const $=id=>document.getElementById(id);
 const V=n=>`var(--${n})`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const tl=[[180,'montaje','3:00','Montaje'],[30,'puertas','6:00','Puertas'],[40,'unplugged','6:30','Intro y unplugged'],[30,'mensaje','7:10','Mensaje'],[7,'lila','7:40','Canción'],[8,'azul','7:47','Revela'],[35,'color','7:55','Cierre y conteo'],[30,'crema','8:30','Comida'],[120,'montaje','9:00 a 11:00','Desmontaje']];
-const five=[['u1_lavanda','lila','Canción 1','Lavanda'],['u2_turquesa','turq','Canción 2','Turquesa'],['u3_verde','verde','Canción 3','Verde'],['u4_oro','oro','Canción 4','Oro'],['u5_coral','coral','Canción 5','Coral'],['u1_lavanda','lila','Canción 6','Lavanda otra vez · entra Juan']];
-const amb=[['a3_mensaje','mensaje','02','Mensaje','Enseñanza inicial de la temporada 2027. Luz clara, enfoque y esperanza.'],['a2_revelacion','azul','03','Revelación','La temporada se revela: «Los colores de su presencia», el video 2027 y, al final, Juan explica un poco el diseño.'],['cierre_multicolor','color','04','Cierre con todos los colores','Oración de gratitud y por las peticiones, tres canciones alegres, conteo de fin de año con brindis y pirotecnia, y una última canción.']];
+const tl=[[180,'montaje','3:00','Montaje'],[30,'puertas','6:00','Puertas'],[40,'unplugged','6:30','Intro y unplugged'],[30,'mensaje','7:10','Mensaje'],[7,'lila','7:40','Canción'],[8,'azul','7:47','Revela'],[35,'color','7:55','Cierre y conteo'],[30,'crema','8:30','Comida'],[90,'montaje','9:00 a 10:30','Desmontaje']];
+const five=[['u1_lavanda','lila','1 · Muéstrame el camino','Lavanda'],['u2_turquesa','turq','2 · Esfera celeste','Turquesa'],['u3_verde','verde','3 · Lo que necesito · acústica','Verde'],['u4_oro','oro','4 · Inagotable · acústica, se graba','Oro'],['u5_coral','coral','5 · En el nombre de Jesús','Coral'],['u1_lavanda','lila','6 · Ímpetu · entra Juan','Lavanda otra vez']];
+const amb=[['a3_mensaje','mensaje','02','Mensaje','Enseñanza inicial de la temporada 2027. Luz clara, enfoque y esperanza.'],['a2_revelacion','azul','03','Revelación','La temporada se revela: «Los colores de su presencia», el video 2027 y, al final, Juan explica un poco el diseño.'],['cierre_multicolor','color','04','Cierre con todos los colores','Oración de gratitud y por las peticiones, Goliat, Alaba y Espíritu Santo, conteo de fin de año con brindis y pirotecnia, y «Dices de mí».']];
 const mon=[
- ['3:00','Luces, sonido y escenografía, todo a la vez','Media, Welcome','Media: todas las luces, el sonido y la pantalla. Los PAR de techo ya están puestos en el auditorio. Gerardo trae los cuadros LED, las torres con sus luces y la barra LED curva de piso. Welcome, con Lili: consigue y monta la sala del escenario (sofá, sillas, pouf, mesa, alfombra) y la llena con matas y detalles; el diseño de esa zona es de la esposa de Juan. Music: instrumentos.','montaje'],
- ['3:00','Estaciones','Coffee, Welcome','Estación de café y aguas saborizadas (uno o dos sabores) a cargo de Coffee; Welcome solo ayuda a armarla. También bowls, granizado y la mesa de ingreso con celulares y lista impresa.','verde'],
- ['4:15','Programar los ambientes','Media','El video de intro, las seis canciones (lavanda, turquesa, verde, oro, coral y lavanda otra vez), el mensaje, la revelación y el cierre con todos los colores, en ese orden. Probar neblina y pirotecnia electrónica con el conteo.','unplugged'],
- ['5:00','Prueba de sonido y ensayo general','Music, Media, Juan','Sonido del unplugged y del formato completo (saxo, batería, eléctrica), video de intro, video del conteo y cambios de luz en orden, con el video de la revelación (sin tocar el botón). Music y Media ensayan la grabación en vivo de las dos canciones.','lila'],
+ ['3:00','Luces, sonido y escenografía, todo a la vez','Media, Welcome, Music','Se entra a Batuta a las 3:00; antes no es posible. Media: todas las luces, el sonido y la pantalla. Los PAR de techo ya están puestos en el auditorio. Gerardo trae los cuadros LED, las torres con sus luces y la barra LED curva de piso. La sala del escenario (sofá, sillas, pouf, mesa, alfombra, matas y detalles) la consigue Lili y Welcome ayuda a montarla; el diseño lo dirige la esposa de Juan. Music: instrumentos; puede llevar sillas de barra. Los paneles van en los pasillos, no en los salones, para dejar libre el auditorio.','montaje'],
+ ['3:00','Estaciones','Coffee, Welcome','En las dos mesas del lobby, con los libros: café en termo y aguas saborizadas en un tanque con hielo (por ejemplo, agua con limón). Las arma Coffee y Welcome ayuda. En el lugar de Coffee: la mesa de la comida y la máquina de granizado. En la entrada: la mesa de ingreso con celulares y lista impresa.','verde'],
+ ['4:00','Tomas de apoyo para la grabación','Media, Music','Mauro, que graba solo, necesita de 4:00 a 5:40 para las tomas de apoyo, con el sonido y las luces ya montados. Los horarios los cuadran Media, Music y Mauro.','coral',0,'5:40'],
+ ['4:15','Programar los ambientes','Media','El video de intro, las seis canciones (lavanda, turquesa, verde, oro, coral y lavanda otra vez), el mensaje, la revelación y el cierre con todos los colores, en ese orden. Con los videos que manda Juan, preparar las luces para que caigan con los golpes. Probar la neblina y la señal de la pirotecnia en el cero del conteo.','unplugged'],
+ ['5:00','Prueba de sonido y ensayo general','Music, Media, Juan','Sonido del unplugged y del formato completo (saxo, batería, eléctrica), video de intro, video del conteo y cambios de luz en orden, con el video de la revelación (sin tocar el botón). Music y Media ensayan la grabación en vivo de Inagotable y Alaba. Media prueba las letras con sus fondos.','lila'],
  ['5:40','Equipo completo','Todos','Oración, repaso del programa, claves y cámaras listas, cada quien en su punto.','mostaza'],
- ['9:00','Desmontaje hasta las 11:00','Welcome, Media, todos','Primero basura y estaciones, luego sala e instrumentos; Media baja luces y sonido. Confirmar con Batuta hasta qué hora.','montaje'],
+ ['9:00','Desmontaje','Welcome, Media, todos','Dura lo que tome, entre una hora y hora y media. Primero basura y estaciones, luego sala e instrumentos; Media baja luces y sonido.','montaje'],
 ];
 const prog=[
- ['6:00','Abren puertas','Welcome, Media','Welcome escanea cada boleta (Ingreso). Café y aguas saborizadas libres. Música de fondo, entre ambiental y alegre. En pantalla, un video de 30 minutos que hace Canales: la línea de vida en bucle con frases, anuncios, versículos y saludos que van apareciendo, al estilo de Noche Blanca (sin revelar la temporada). El escenario, con luz constante entre blanco y azul noche, neblina y todo perfectamente ubicado.','puertas'],
- ['6:30','Video de intro con cuenta regresiva','Media','De 1 a 2 minutos, sin voz: solo letras y música. Cuenta regresiva y frases del camino recorrido: en 2025 vivimos El Buen Camino, en 2026 Mayor que mi realidad… y hoy… (textos por escribir con Juan, sin revelar la temporada). Al terminar entra Music con la canción 1. Lo diseña Canales.','unplugged',1],
- ['6:32','01 · Unplugged: seis canciones, un color cada una','Music, Media','Formato íntimo, la banda en la sala central: tres cantantes, guitarra acústica, caja, piano y bajo; cuatro canciones con pista y dos sin pista. Entre canción y canción, conversaciones cortas a cargo de Music. Cada canción enciende el escenario en un color: lavanda, turquesa, verde, oro, coral y otra vez lavanda en la sexta. Juan entra durante la sexta canción. Las letras van en pantalla con fondo del mismo color de la iluminación de cada canción. Se graban en vivo dos canciones de esta tanda: Music avisa al público en el momento y Media graba; si sale bien, queda, y si no, se sigue. No cambia el programa.','unplugged',1],
- ['7:08','Video: lo vivido en 2026','Media','2 minutos con fotos de la comunidad durante el año. Va cuando ya están todos adentro, justo antes del mensaje de Juan: primero celebramos lo vivido. Lo hace Canales.','unplugged',1],
- ['7:10','02 · Mensaje','Juan','Juan, desde la sala del escenario. Se quedan algunos de Music y suben algunos del equipo a sentarse con él: no es un conversatorio, son público con Juan en el escenario. Enseñanza inicial de la temporada 2027; sale del documento maestro 2027 (todavía no existe), aquí solo se marca su lugar. Termina llevando a la revelación.','mensaje',1],
- ['7:40','«Los colores de su presencia»','Music','Una canción más producida: a la banda del unplugged se suman saxo, batería y guitarra eléctrica. Lleva a la revelación.','lila',1],
- ['7:47','03 · Revelación de la temporada','Media, Juan','Con un video de unos 2:30 minutos que cierra con el nombre de la temporada. Ese mismo video será el intro de las prédicas de Juan en 2027. Lo hace Canales (muestra: el intro de Mayor que mi realidad). Ver «La revelación, paso a paso».','azul',1],
-['7:50','Juan explica un poco el diseño','Juan','Después del video: qué significa el diseño de la temporada.','azul'],
- ['7:55','04 · Cierre: oración','Juan, Coordinación','Oración de gratitud por el año 2026 y por las peticiones de 2027 que cada uno trae escritas (pieza que se envía antes del evento).','color',1],
- ['8:05','Tres canciones muy alegres','Music, Media','Con toda la banda y pista. Las luces con todos los colores.','color',1],
- ['8:20','Conteo de fin de año, brindis y pirotecnia','Coordinación, Media, Welcome','Video del conteo regresivo, que termina en «¡Feliz año!», el nombre de la temporada y «Nos vemos el 24 de enero de 2027». Brindis y pirotecnia electrónica justo en el cero. Todos gritan «¡Feliz año!».','color',1],
- ['8:22','Última canción, muy alegre','Music','Después del «¡Feliz año!», toda la banda. En pantalla se queda el final del video del conteo hasta la salida.','color',1],
- ['8:30','Comida','Welcome, Coffee','Algo informal: se entrega en un salón o arriba a la salida (se decide en la reunión) y la gente come de pie en el lobby o afuera; por eso son bowls. Bowl (los hace Teckel), bebida y granizado de colores, con la calcomanía del isotipo de la V en el vaso y en la tapa del bowl.','crema'],
- ['8:30','Zona info: pines y stickers','Welcome','Antes de la salida, venta de pines y stickers de la temporada.','lila'],
+ ['6:00','Abren puertas','Welcome, Media, Coffee','Fila al ingreso: Welcome escanea cada boleta. En el lobby, café en termo y aguas saborizadas; Coffee no vende nada. Música de fondo alegre, como en Noche Blanca. En pantalla, el video de 30 minutos (ya está hecho), sin anuncios de «faltan 5 minutos». Welcome baja a la gente desde las 6:15 o 6:20: a las 6:30 todos están sentados. El escenario, con luz constante entre blanco y azul noche y neblina.','puertas'],
+ ['6:30','Video de intro con cuenta regresiva','Media','Se apagan las luces. Dura 2 minutos, con sonido, y reemplaza el video institucional de LHS. Media lo pega al de 30 minutos para que corra sin cortes. Los textos los hace Juan. No hay video de cultura. Apenas termina, Music arranca.','unplugged',1],
+ ['6:32','01 · Unplugged: seis canciones, un color cada una','Music, Media','Music arranca de una con «Muéstrame el camino» y saluda después. El orden: Muéstrame el camino (lavanda), Esfera celeste (turquesa), Lo que necesito (verde), Inagotable (oro), En el nombre de Jesús (coral) e Ímpetu (lavanda otra vez). Las dos del medio van acústicas; las dos primeras y las dos últimas, con pista. Tres cantantes, guitarra acústica, caja, piano y bajo, en la sala central. Entre canciones, conversaciones cortas a cargo de Music. Juan entra en la sexta. Las letras van con fondo del color de cada canción. Inagotable se graba en vivo, en una sola toma: si algo falla, se sigue.','unplugged',1],
+ ['7:08','Video: lo vivido en 2026','Media','2 minutos con fotos de la comunidad durante el año, cuando ya están todos adentro: primero celebramos lo vivido. Juan se lo manda a Media.','unplugged',1],
+ ['7:10','02 · Mensaje','Juan, Music','Juan, desde la sala del escenario. Lo acompañan como público algunas personas a las que él les escribe; no es un conversatorio. Music puede cubrir el piano mientras otros se cambian. Enseñanza inicial de la temporada 2027. Termina llevando a la revelación.','mensaje',1],
+ ['7:40','«Los colores de su presencia»','Music','Una canción más producida: a la banda del unplugged se suman saxo, batería y guitarra eléctrica. Juan les da la entrada; ya está montado. Lleva a la revelación.','lila',1],
+ ['7:47','03 · Revelación de la temporada','Media, Juan','Con un video de unos 2:30 minutos que cierra con el nombre de la temporada. Lo hace Juan y será también el intro de sus prédicas en 2027. Ver «La revelación, paso a paso».','azul',1],
+ ['7:50','Juan explica un poco el diseño','Juan','Después del video: qué significa el diseño de la temporada.','azul'],
+ ['7:55','04 · Cierre: oración','Juan, Coordinación','Oración de gratitud por el año 2026 y por las peticiones de 2027, que cada uno escribe antes en el formulario que le manda Juan.','color',1],
+ ['8:05','Goliat, Alaba y Espíritu Santo','Music, Media','Las tres canciones alegres, con toda la banda y pista. Las luces con todos los colores. Alaba se graba en vivo, en una sola toma.','color',1],
+ ['8:20','Conteo de fin de año, brindis y pirotecnia','Coordinación, Media, Welcome','Video del conteo, de 30 a 1. En el cero sale «¡Feliz año!», todos lo gritan, se encienden los volcancitos y se brinda con champañitas que reparte Welcome. Son 30 segundos hasta que entra la última canción.','color',1],
+ ['8:21','Última canción: «Dices de mí»','Music, Media','Entra 30 segundos después del «¡Feliz año!», con toda la banda. En pantalla queda «¡Feliz año! Nos vemos el 24 de enero de 2027» hasta la salida. Al cerrar, Music anuncia dónde se reclama la comida.','color',1],
+ ['8:30','Comida','Coffee, Welcome','En el lugar de Coffee, en una mesa, con la fila de siempre; ahí mismo el granizado. Todos salen por el mismo lado y Welcome los guía. Bowl (los hace Teckel), bebida y granizado de colores. Se come de pie, en el lobby o afuera.','crema'],
+ ['8:30','Zona info: pines y stickers','Welcome','Salen a la venta en la salida. Antes quedan guardados, porque revelan la temporada.','lila'],
  ['9:00','Fin','Todos','Salida ordenada. Empieza el desmontaje.','montaje'],
 ];
-const steps=[['mensaje','Juan cierra el mensaje','Con la frase que lleva a 2027.'],['lila','«Los colores de su presencia»','Music con saxo, batería y guitarra eléctrica sumados a la banda.'],['azul','El video de la temporada','Luz azul y neblina. Unos 2:30 minutos que terminan con el nombre de la temporada. Será el intro de las prédicas de 2027.'],['azul','«Revelar la temporada»','Cuando sale el nombre de la temporada, Juan toca el botón en Panel → Puerta. El logo llega a cada boleta.'],['oro','Juan explica el diseño','Un poco de lo que significa el diseño de la temporada.'],['color','Cierre con todos los colores','Todas las luces en los cinco colores; empieza el cierre con la acción de gracias.']];
-const jl=[['lila','El mensaje','La enseñanza inicial de 2027, desde la sala del escenario. Termina llevando a la revelación.'],['turq','El diseño, en corto','Lo que explica a las 7:50, después del video de la temporada.'],['verde','La oración del cierre','A las 7:55: gratitud por 2026 y las peticiones de 2027.'],['mostaza','Quiénes van en la sala','Los que se sientan con él en el escenario. Se define hoy.'],['coral','Textos del intro de 6:30','Las frases del camino recorrido, con Canales.'],['azul','Video de la temporada','Aprobar el guion, escoger la canción y grabar su voz.']];
-const est=[['turq','Ingreso','En la puerta, de 6:00 en adelante.'],['mostaza','Bowl y bebida','Adultos: bowl con la calcomanía del isotipo en la tapa. Niños: la inscripción los cuenta de 2 a 15 años. De 2 a 11, Cajita Feliz de McDonald’s; de 12 a 15, bowl. Lo dice la boleta de cada niño (la marca Kids).'],['coral','Granizado','De colores, igual para todos, con la calcomanía del isotipo en el vaso.']];
-const log=[['lila','Zona info antes de la salida','Venta de pines y stickers de la temporada desde las 8:30 (ya se mandaron a hacer). La arma Welcome.'],['coral','Detalle para los inscritos','Fondos de pantalla de la temporada para el celular (ya existen en la identidad 2027). Llegan en la boleta de cada persona cuando Juan toca «Revelar»: «Tu regalo», para descargarlos.'],['lila','Siempre','Estación de café y aguas saborizadas (uno o dos sabores), a cargo de Coffee.'],['verde','Dónde se entrega y dónde se come','Se entrega en un salón o arriba a la salida (se decide en la reunión). Se come informal, en el lobby o afuera: por eso son bowls. Canecas y servilletas a mano en esos dos lugares.'],['turq','Calcomanías','El isotipo de la V a color en un círculo azul noche, de 3 cm (una sola medida). Va pegada en cada vaso de granizado y encima de cada tapa de bowl. Se piden 400 (200 vasos y 200 tapas) a la litografía, que ya dijo que sí; los archivos están en la carpeta PARA_LITOGRAFIA_CALCOMANIA_VASOS_BOWLS. Las pega Welcome o Coffee antes de las 8:30.'],['mostaza','Sin boleta','Si está en la app es porque pagó. Quien llega sin boleta da su nombre: Welcome lo busca en la app y lo marca, y listo. Igual en la comida y el granizado. Si no está en la app, no entra.'],['coral','Antes del sábado','Clave de voluntarios, cámaras y señal probadas, pruebas desmarcadas, lista impresa y bowls contados por menú. Probar que en la app de voluntarios se busca un nombre y se marca sin QR (nadie lo ha probado).']];
+const steps=[['mensaje','Juan cierra el mensaje','Con la frase que lleva a 2027.'],['lila','«Los colores de su presencia»','Juan les da la entrada. Music, con saxo, batería y guitarra eléctrica sumados a la banda.'],['azul','El video de la temporada','Luz azul y neblina. Unos 2:30 minutos que terminan con el nombre de la temporada. Será el intro de las prédicas de 2027.'],['azul','«Revelar la temporada»','Cuando sale el nombre de la temporada, Juan toca el botón en Panel → Puerta. El logo llega a cada boleta.'],['oro','Juan explica el diseño','Un poco de lo que significa el diseño de la temporada.'],['color','Cierre con todos los colores','Todas las luces en los cinco colores; empieza el cierre con la acción de gracias.']];
+const jl=[['lila','El mensaje','La enseñanza inicial de 2027, desde la sala del escenario. Termina llevando a la revelación.'],['turq','El diseño, en corto','Lo que explica a las 7:50, después del video de la temporada.'],['verde','La oración del cierre','A las 7:55: gratitud por 2026 y las peticiones de 2027.'],['mostaza','Quiénes lo acompañan en la sala','Les escribe a algunos para que estén con él en el escenario, como público.'],['coral','Los cuatro videos para Media','El intro, lo vivido en 2026, la temporada y el conteo. Los manda antes para que War prepare las luces con los golpes.'],['azul','El video del conteo','De 30 a 1. Ya hay una versión preaprobada; faltan sus últimos ajustes.'],['lila','Las peticiones','Un formulario para quienes tienen boleta, uno o dos días antes.'],['turq','El mensaje a los inscritos','Un audio o un mensaje: que lleguen antes, qué van a vivir y la programación.'],['verde','El brindis','Hablar con Carlos la compra de las champañitas y las copitas.']];
+const est=[['turq','Ingreso','En la puerta, de 6:00 en adelante.'],['mostaza','Bowl y bebida','Adultos: bowl con la calcomanía en la tapa. Niños: la inscripción los cuenta de 2 a 15 años. De 2 a 11, Cajita Feliz de McDonald’s; de 12 a 15, bowl. Lo dice la boleta de cada niño (la marca Kids).'],['coral','Granizado','De colores, igual para todos, con la calcomanía en el vaso.']];
+const log=[['verde','Dónde se entrega y dónde se come','En el lugar de Coffee, en una mesa, con la fila de siempre; ahí mismo el granizado, porque hay luz para las máquinas. Todos salen por el mismo lado: Music anuncia y Welcome guía. Se come de pie, en el lobby o afuera. Canecas y servilletas a mano.'],['lila','Café y aguas','En las dos mesas del lobby, con los libros: café en termo y aguas saborizadas. Coffee no vende nada esa noche.'],['coral','Granizado','El proveedor trae los vasos y un operario para la máquina. Nata cuadra con él la hora. Coffee entrega.'],['turq','Calcomanías','De 3 cm, una en cada vaso de granizado y una encima de cada tapa de bowl. Las pega Coffee antes de las 8:30.'],['mostaza','Sin boleta','Si está en la app es porque pagó. Quien llega sin boleta da su nombre: Welcome lo busca en la app y lo marca, y listo. Igual en la comida y el granizado. Si no está en la app, no entra. A quien diga «pagué y no me llegó la boleta» lo atiende Carlos.'],['lila','Zona info en la salida','Venta de pines y stickers desde las 8:30. Antes quedan guardados, porque revelan la temporada. La arma Welcome.'],['coral','Detalle para los inscritos','Fondos de pantalla de la temporada para el celular. Llegan en la boleta de cada persona cuando Juan toca «Revelar»: «Tu regalo», para descargarlos.'],['turq','Grabación en vivo','Inagotable y Alaba: una sola toma de cada una, en mezcla estéreo, que después se masteriza. Si algo falla, se sigue.'],['verde','Ropa','Fotografía y cámaras van de negro. Para los demás, el color sugerido es opcional.'],['mostaza','Paneles','Van en los pasillos, no en los salones, para dejar libre el auditorio. Hay que revisar que quepan bien.'],['coral','Comida para los de afuera','Se suman los dos músicos invitados. Si hay alguien más, avisarle a Juan.'],['lila','Inscripciones','Cierran el jueves 17 de diciembre a las 11:59 p. m.'],['mostaza','Antes del sábado','Clave de voluntarios, cámaras y señal probadas, pruebas desmarcadas, lista impresa y bowls contados por menú. Probar que en la app de voluntarios se busca un nombre y se marca sin QR (nadie lo ha probado).']];
 const eq=[
- ['Coordinación','Juan y Lili',['Juan: encargado del mensaje y de todo lo que conlleva (ver «Lo que Juan tiene listo»)','Juan toca «Revelar» en Panel → Puerta cuando sale el nombre de la temporada','Decide si el programa se corre'],'lila'],
- ['Administración','Juan, Lili y Carlos',['PENDIENTE, que no se pase: el mensaje a todos los inscritos antes del sábado, definido y diseñado muy bien. Lleva el programa de la noche (sin revelar la temporada), la pieza de peticiones y el color: si no tienes el color que te salió, usa cualquiera de los cinco','Revisar pagos y cuentas'],'mostaza'],
- ['Welcome','Julian y Laura Juliana',['Conseguir y montar la sala del escenario con Lili (diseño de la esposa de Juan), con matas y detalles que la llenen','Control de ingreso: escanear cada boleta. Sin boleta: buscar el nombre en la app y marcarlo. Si no está en la app, no entra','Entregar todo con la boleta escaneada o con el nombre buscado en la app','Repartir la comida junto con Coffee','Ayudar a Coffee a armar la estación de café y aguas','Armar la zona info con pines y calcomanías para el final'],'turq'],
- ['Media','War, Danna, Camilo y Camila',['Todo el montaje de luces y sonido','Coordinar con Gerardo, proveedor de las luces adicionales y la pirotecnia','Programar los ambientes y operar luces y neblina','Pirotecnia electrónica en el cero del conteo','De 6:00 a 6:30: música de fondo, el video de ingreso de 30 minutos y escenario en blanco y azul noche con neblina','Video de intro a las 6:30, video de lo vivido en 2026 antes del mensaje y video de la temporada','El video del conteo, que termina en «¡Feliz año!» y se queda en pantalla hasta la salida','Letras de las canciones en pantalla, con fondo del color de la iluminación de cada canción (fondos e instrucciones en la carpeta PARA_MEDIA_FONDOS_LETRAS)','Fotos de todo el evento, algunos clips y grabar el mensaje','Grabar en vivo dos canciones del unplugged, coordinado con Music'],'coral'],
- ['Music','Esteban y Dani',['Prueba de sonido a las 5:00 (unplugged y formato completo)','Unplugged de seis canciones: tres cantantes, guitarra acústica, caja, piano y bajo; cuatro con pista y dos sin pista','Conversaciones cortas entre canciones','Grabación en vivo de dos canciones del unplugged: avisar al público en el momento; coordinarla con Media','«Los colores de su presencia» con saxo, batería y guitarra eléctrica','Algunos se quedan en la sala durante el mensaje','Cierre: tres canciones muy alegres con toda la banda y pista, y una última después del conteo'],'lila'],
- ['Coffee','Johnatan y Natalia',['Estación de café y aguas saborizadas (uno o dos sabores) toda la noche; Welcome ayuda a armarla','Granizados de colores con la calcomanía del isotipo','Que la comida (bowls, bebidas y Cajitas Felices) esté en el lugar a tiempo','Johnatan es el enlace con Teckel, que hace los bowls (ya está hablado): avisarles el número dos días antes, el jueves 17','Repartir la comida junto con Welcome'],'verde'],
- ['Kids','Carlos y Yuli',['Definir la programación de los niños para toda la noche (son pocos niños)','Esta semana, apenas cierren inscripciones: confirmar por WhatsApp la edad de cada niño inscrito y marcar su boleta en el panel: Cajita Feliz (2 a 11 años) o Bowl (12 a 15). Coffee entrega lo que diga la boleta','Ese día no hay Kids normal: contratar recreacionistas y cuidadores de niños','Conseguir las Cajitas Felices','Entregarles su Cajita Feliz al final'],'mostaza'],
+ ['Coordinación','Juan y Lili',['Juan: encargado del mensaje y de todo lo que conlleva (ver «Lo que Juan tiene listo»)','Juan toca «Revelar» en Panel → Puerta cuando sale el nombre de la temporada','Lili consigue la sala del escenario, con ayuda de Welcome','Decide si el programa se corre'],'lila'],
+ ['Administración','Juan, Lili y Carlos',['El mensaje a todos los inscritos antes del sábado, que no se pase: que lleguen antes, qué van a vivir, la programación (sin revelar la temporada), el formulario de peticiones y el color: si no tienes el que te salió, usa cualquiera de los cinco','Comprar el brindis: champañitas y copitas (lo hablan Juan y Carlos)','Carlos no cobra en la puerta: atiende a quien diga «pagué y no me llegó la boleta»','Revisar pagos y cuentas'],'mostaza'],
+ ['Welcome','Julian y Laura Juliana',['Ayudarle a Lili a conseguir y montar la sala del escenario, con matas y detalles que la llenen','Control de ingreso: escanear cada boleta. Sin boleta: buscar el nombre en la app y marcarlo. Si no está en la app, no entra','Bajar a la gente desde las 6:15 o 6:20: a las 6:30 todos sentados','Ayudar a Coffee a armar las mesas de café y aguas','Repartir el brindis en el conteo','Guiar a todos a la comida y repartirla junto con Coffee','Armar la zona info; pines y stickers guardados hasta la salida'],'turq'],
+ ['Media','War, Danna, Camilo y Camila',['Todo el montaje de luces y sonido','Coordinar con Gerardo las luces adicionales y la pirotecnia (ya está cotizado): él lleva los detonadores y los cartuchos para interiores','Programar los ambientes y operar luces y neblina','De 6:00 a 6:30: música de fondo alegre y el video de 30 minutos, con el intro pegado para que corra sin cortes','Los cuatro videos que manda Juan: intro, lo vivido en 2026, la temporada y el conteo','Encender la pirotecnia en el «¡Feliz año!» del conteo, si Batuta da el permiso','Letras de las canciones en ProPresenter, con el fondo del color de cada canción: probar los fondos antes','Coordinar con Music y Mauro las tomas de apoyo y la grabación de Inagotable y Alaba','Fotos de todo el evento, algunos clips y grabar el mensaje. Fotografía y cámaras, de negro'],'coral'],
+ ['Music','Esteban y Dani',['Prueba de sonido a las 5:00 (unplugged y formato completo)','Reunirse con Mauro y darle el guion de quién canta qué','Decir qué necesitan en la sala; pueden llevar sillas de barra','Unplugged: arrancar de una con «Muéstrame el camino» y saludar después; conversaciones cortas entre canciones','Grabar en vivo Inagotable y Alaba, una sola toma de cada una','Cubrir el piano en el mensaje mientras otros se cambian','«Los colores de su presencia» con saxo, batería y guitarra eléctrica: Juan les da la entrada','Cierre: Goliat, Alaba y Espíritu Santo; después del conteo, «Dices de mí»','Anunciar dónde se reclama la comida'],'lila'],
+ ['Coffee','Johnatan y Natalia',['Café en termo y aguas saborizadas en las dos mesas del lobby; Welcome ayuda a armarlas. No se vende nada','La comida se entrega en el lugar de Coffee, en una mesa, con la fila de siempre, junto con Welcome','Granizado ahí mismo: el proveedor trae los vasos y un operario; Nata cuadra la hora con él','Pegar las calcomanías en los vasos y en las tapas antes de las 8:30','Johnatan es el enlace con Teckel, que hace los bowls: les escribe el martes 15 y les da el número final el jueves 17','Entregarle a cada niño lo que diga su boleta'],'verde'],
+ ['Kids','Carlos y Yuli',['Sí hay recreación: Picardía la hace solo con 20 niños o más; si no, buscar otra opción y proponérsela a Juan','Cuando cierren las inscripciones (jueves 17, 11:59 p. m.): confirmar por WhatsApp la edad de cada niño y marcar su boleta en el panel: Cajita Feliz (2 a 11 años) o Bowl (12 a 15)','Carlos consigue las Cajitas Felices','Entregarles su Cajita Feliz al final'],'mostaza'],
 ];
-const dec=['Contarle a Media hoy: las letras van en ProPresenter sobre un fondo del color de cada canción (los fondos y las instrucciones están listos en la carpeta PARA_MEDIA_FONDOS_LETRAS) e instalar la letra Outfit en ese computador','Entrada a Batuta antes de las 3:00 y hasta qué hora se puede desmontar','Pirotecnia electrónica y luces adicionales: Media cotiza con Gerardo; permiso de Batuta','Brindis: con qué se brinda, quién lo reparte y en qué momento','Pieza de peticiones 2027 que se envía antes del evento (la diseña Canales)','Las tres canciones alegres y la última','Sala del escenario: qué muebles, matas y detalles consigue Welcome con Lili','Las seis canciones del unplugged','Quiénes de Music y del equipo se quedan en la sala del escenario durante el mensaje','Cómo entran saxo, batería y eléctrica para «Los colores de su presencia» sin cortar el final del mensaje','Textos del video de intro (2025, 2026, hoy…)','Video de la temporada (2:30): guion con Juan, a partir del intro de Mayor que mi realidad','Dónde se entrega la comida (un salón o arriba a la salida)','Video del conteo regresivo, que termina en «¡Feliz año!»: lo diseña Canales'];
+const dec=['El permiso de Batuta para la pirotecnia. Lo demás ya está: cotizada con Gerardo, que lleva los detonadores y los cartuchos para interiores','La compra del brindis: la hablan Juan y Carlos. Ya se sabe que son champañitas con copitas pequeñas y que las reparte Welcome','Qué necesita Music en la sala del escenario: lo dicen Esteban y Dani','Quiénes acompañan a Juan en la sala durante el mensaje: él les escribe','La recreación de los niños si son menos de 20: Kids le propone otra opción a Juan','Probar en ProPresenter los fondos de las letras'];
 
 // A quién le toca cada punto de la revelación, comida y logística, lo de Juan y lo que se define
 const R_STEPS=['coordinacion','music','media','coordinacion','coordinacion','media music'];
 const R_EST=['welcome','coffee welcome kids','coffee welcome'];
-const R_LOG=['welcome','coordinacion administracion','coffee welcome','welcome coffee','welcome coffee','welcome','welcome media administracion coffee'];
-const R_JL=['coordinacion','coordinacion','coordinacion','coordinacion music','coordinacion media','coordinacion media'];
-const R_DEC=['media','coordinacion','media coordinacion','coordinacion welcome coffee','administracion coordinacion','music','welcome coordinacion','music','music coordinacion','music','coordinacion media','coordinacion media','coffee welcome coordinacion','media'];
+const R_LOG=['welcome coffee music','coffee welcome','coffee','coffee','welcome coffee administracion kids','welcome','coordinacion administracion','music media','todos','welcome','todos','todos','welcome media administracion coffee'];
+const R_JL=['coordinacion','coordinacion','coordinacion','coordinacion music','coordinacion media','coordinacion media','coordinacion administracion','coordinacion administracion','coordinacion administracion'];
+const R_DEC=['media coordinacion','coordinacion administracion welcome','music welcome','coordinacion music','kids coordinacion','media'];
 
 // Equipos: cada uno con su id para el filtro
 const quitar=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -355,17 +359,17 @@ const ac=c=>`class="ac" style="--c:${V(c)}"`;
 const a24=h=>{const[a,b]=h.split(' ')[0].split(':').map(Number);return (a<12?a+12:a)*60+b};
 const fmt=m=>(Math.floor(m/60)%12||12)+':'+('0'+m%60).slice(-2);
 const B=[];
-mon.forEach(x=>B.push({x,el:/hasta las 11/.test(x[1])?'des':'mon'}));prog.forEach(x=>B.push({x,el:'prog'}));
+mon.forEach(x=>B.push({x,el:x[1]==='Desmontaje'?'des':'mon'}));prog.forEach(x=>B.push({x,el:'prog'}));
 B.forEach(o=>{o.s=a24(o.x[0]);o.r=equiposDe(o.x[2])});
-B.forEach(o=>{const sig=B.map(z=>z.s).filter(s=>s>o.s).sort((a,b)=>a-b)[0];o.e=o.el==='des'?23*60:(sig||o.s+30)});
+B.forEach(o=>{const sig=B.map(z=>z.s).filter(s=>s>o.s).sort((a,b)=>a-b)[0];o.e=o.x[6]?a24(o.x[6]):o.el==='des'?22.5*60:(sig||o.s+30)});
 const D=new Date('2026-12-19T00:00:00-05:00').getTime();
 const dura=d=>d<120?d+' min':(Math.round(d/6)/10+' h').replace('.',',');
 const row=(o,i)=>{const[t,ti,w,n,c]=o.x;return `<li data-i="${i}" data-r="${o.r.join(' ')}"><div class="h"><span ${ac(c)}>${t}</span><small>${dura(o.e-o.s)}</small></div><div><div class="m">${ti}</div><div class="w">${w.split(', ').map(x=>`<span data-p="${equiposDe(x).join(' ')}">${x[0].toUpperCase()+x.slice(1)}</span>`).join('')}</div>${n?`<p>${n}</p>`:''}</div></li>`};
 ['mon','prog','des'].forEach(g=>{$('tl-'+g).innerHTML=B.map((o,i)=>o.el===g?row(o,i):'').join('')});
 // Franja del día
-const t0=15*60,t1=23*60;
+const t0=15*60,t1=22.5*60;
 $('strip').innerHTML=tl.map(([f,c,h,t])=>`<div style="flex:${f};background:${V(c)}" title="${h} · ${t}"></div>`).join('');
-$('ticks').innerHTML=['3:00','6:00','7:10','8:30','11:00'].map(h=>`<span style="left:${(a24(h)-t0)/(t1-t0)*100}%">${h}</span>`).join('');
+$('ticks').innerHTML=['3:00','6:00','7:10','8:30','10:30'].map(h=>`<span style="left:${(a24(h)-t0)/(t1-t0)*100}%">${h}</span>`).join('');
 
 // Escenario
 $('five').innerHTML=five.map(([f,c,n,h])=>`<figure><img data-img="${f}" alt="${n} en ${h}"><figcaption>${n}<b ${ac(c)}>${h}</b></figcaption></figure>`).join('');
@@ -384,12 +388,12 @@ $('dec').innerHTML=dec.map((d,i)=>`<li data-r="${R_DEC[i]}"><span class="n">${St
 // Lista de chequeo: pendientes de la reunión del 14-12 (fuente: REUNIONES/2026-12-14_LO_QUE_SE_DEFINIO.md)
 // [id, momento, tarea, quién, para cuándo, equipos]. «Por definir» = la reunión no le puso dueño o fecha.
 const CK=[
- ['fondos','antes','Mandarle a Media los fondos de las letras y el instructivo de ProPresenter','Juan','Lunes 14','coordinacion media'],
+ ['fondos','antes','Mandarle a Media los fondos de las letras y el instructivo de ProPresenter','Juan','Quedó para el lunes 14','coordinacion media'],
  ['probar-fondos','antes','Probar los fondos de las letras en ProPresenter','Media','Antes del sábado','media'],
- ['videos-media','antes','Mandarle a Media los videos (intro, lo vivido en 2026, la temporada y el conteo) para preparar las luces','Juan','Antes del sábado','coordinacion media'],
+ ['videos-media','antes','Mandarle a Media los cuatro videos (intro, lo vivido en 2026, la temporada y el conteo) para preparar las luces','Juan','Antes del sábado','coordinacion media'],
  ['video-intro','antes','Textos del video de intro','Juan','Antes del sábado','coordinacion'],
  ['video-temporada','antes','Video de la temporada','Juan','Antes del sábado','coordinacion'],
- ['video-conteo','antes','Video del conteo que termina en «¡Feliz año!»','Juan','Antes del sábado','coordinacion'],
+ ['video-conteo','antes','Video del conteo, de 30 a 1: últimos ajustes y visto bueno','Juan','Antes del sábado','coordinacion'],
  ['peticiones','antes','Formulario de peticiones para los inscritos','Juan','Uno o dos días antes','coordinacion'],
  ['mensaje-inscritos','antes','Mensaje a los inscritos: que lleguen antes, qué van a vivir y la programación','Juan','Antes del sábado','coordinacion administracion'],
  ['acompanan','antes','Escribirles a los que acompañan a Juan en la sala durante el mensaje','Juan','Por definir','coordinacion'],
@@ -401,7 +405,7 @@ const CK=[
  ['mauro','antes','Reunión con Mauro y el guion de quién canta qué','Music','Martes 15','music'],
  ['sala-music','antes','Decir qué necesita Music en la sala (por ejemplo, sillas de barra)','Music','Por definir','music welcome'],
  ['sala','antes','Conseguir la sala del escenario: muebles, matas y detalles','Lili, con Welcome','Antes del sábado','coordinacion welcome'],
- ['edades','antes','Confirmar la edad de cada niño (Cajita Feliz o bowl)','Kids','Cuando cierren las inscripciones','kids'],
+ ['edades','antes','Confirmar la edad de cada niño (Cajita Feliz o bowl)','Kids','Cuando cierren las inscripciones: jueves 17, 11:59 p. m.','kids'],
  ['recreacion','antes','Recreación de los niños: Picardía solo si son 20 o más; si no, proponerle a Juan otra opción','Kids','Por definir','kids'],
  ['cajitas','antes','Conseguir las Cajitas Felices','Carlos (Kids)','Antes del sábado','kids'],
  ['granizado','antes','Granizado: acordar con el proveedor la hora y la entrega','Coffee (Nata)','Por definir','coffee'],
@@ -413,20 +417,28 @@ const CK=[
  ['negro','sabado','Fotografía y cámaras vestidos de negro','Media','Sábado','media'],
  ['pegar-videos','sabado','Pegar el video de intro al de 30 minutos para que corra sin cortes','Media','Antes de las 6:00','media'],
  ['calcomanias','sabado','Pegar las calcomanías en los vasos del granizado y las tapas de los bowls','Coffee','Antes de las 8:30','coffee'],
- ['bajar','sabado','Bajar a la gente al auditorio','Welcome','Desde las 6:15','welcome'],
+ ['bajar','sabado','Bajar a la gente al auditorio','Welcome','Desde las 6:15 o 6:20','welcome'],
  ['sin-boleta','sabado','Atender a quien diga «pagué y no me llegó la boleta»','Carlos','Toda la noche','administracion kids'],
  ['repartir-brindis','sabado','Repartir el brindis','Welcome','En el conteo','welcome'],
  ['anunciar-comida','sabado','Anunciar dónde se reclama la comida','Music','Al cerrar con «Dices de mí»','music'],
  ['pines','sabado','Pines y stickers guardados hasta la salida','Welcome','Hasta las 8:30','welcome'],
 ];
-const CK_KEY='visionChequeo';
-const ckLeer=()=>{try{return JSON.parse(localStorage.getItem(CK_KEY)||'{}')}catch(e){return {}}};
+// Compartida: lo que alguien marca lo ve todo el equipo (/api/equipo/chequeo, con la clave del equipo)
+const clave=(()=>{try{return sessionStorage.getItem('casaClave')||localStorage.getItem('equipoClave')||''}catch(e){return ''}})();
+const ckApi=body=>fetch('/api/equipo/chequeo',{method:body?'POST':'GET',cache:'no-store',headers:{'x-equipo-key':encodeURIComponent(clave),...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}).then(async r=>{const j=await r.json();if(!r.ok||!j.ok)throw 0;return j});
+let ckHechas=null,ckAviso='',ckVez=0;const ckEnvio=new Set();
 const ckItem=([id,,q,w,c,r])=>`<li data-r="${r}" data-id="${id}"><input type="checkbox" id="ck-${id}" aria-label="Hecho: ${esc(q)}"><label for="ck-${id}"><div class="q">${q}</div><div class="meta"><span class="${w==='Por definir'?'pd':''}">${w==='Por definir'?'Quién: por definir':w}</span><span class="${c==='Por definir'?'pd':'cu'}">${c==='Por definir'?'Cuándo: por definir':c}</span></div></label></li>`;
 $('ck').innerHTML=[['antes','Antes del sábado'],['sabado','El sábado']].map(([g,n])=>`<div class="ck-grp" data-g="${g}">${n}</div><ol class="ck" data-g="${g}">${CK.filter(x=>x[1]===g).map(ckItem).join('')}</ol>`).join('');
-function ckPintar(){const s=ckLeer();document.querySelectorAll('#ck li').forEach(li=>{const on=!!s[li.dataset.id];li.classList.toggle('ok',on);li.querySelector('input').checked=on});
-  const vis=[...document.querySelectorAll('#ck li')].filter(li=>!li.hidden);$('ckSum').innerHTML=`<b>${vis.filter(li=>li.classList.contains('ok')).length} de ${vis.length}</b> hechas${picked?' de tu equipo':''}. Se guardan en este celular.`;
+function ckPintar(){document.querySelectorAll('#ck li').forEach(li=>{const id=li.dataset.id,on=!!ckHechas&&ckHechas.has(id),c=li.querySelector('input');li.classList.toggle('ok',on);c.checked=on;c.disabled=!ckHechas||ckEnvio.has(id)});
+  const vis=[...document.querySelectorAll('#ck li')].filter(li=>!li.hidden);
+  $('ckSum').innerHTML=(ckHechas?`<b>${vis.filter(li=>li.classList.contains('ok')).length} de ${vis.length}</b> hechas${picked?' de tu equipo':''}. Lo que marques lo ve todo el equipo.`:(ckAviso?'':'Cargando la lista…'))+(ckAviso?` <span class="av">${ckAviso}</span>`:'');
   document.querySelectorAll('#ck .ck-grp').forEach(g=>{g.hidden=![...document.querySelectorAll(`#ck ol[data-g="${g.dataset.g}"] li`)].some(li=>!li.hidden)})}
-$('ck').addEventListener('change',ev=>{const li=ev.target.closest('li');if(!li)return;const s=ckLeer();ev.target.checked?s[li.dataset.id]=1:delete s[li.dataset.id];try{localStorage.setItem(CK_KEY,JSON.stringify(s))}catch(e){}ckPintar()});
+async function ckTraer(){const v=ckVez;try{const j=await ckApi();if(v!==ckVez||ckEnvio.size)return;ckHechas=new Set(j.hechas);ckAviso=''}catch(e){if(v!==ckVez)return;ckAviso=ckHechas?'Sin conexión: puede que no esté al día.':'No se pudo cargar la lista. Revisa tu conexión.'}ckPintar()}
+$('ck').addEventListener('change',async ev=>{const li=ev.target.closest('li');if(!li||!ckHechas)return;const id=li.dataset.id,hecho=ev.target.checked;
+  const poner=h=>h?ckHechas.add(id):ckHechas.delete(id);ckVez++;ckEnvio.add(id);poner(hecho);ckAviso='';ckPintar();
+  try{await ckApi({id,hecho})}catch(e){poner(!hecho);ckAviso='No se guardó. Revisa tu conexión y vuelve a marcarla.'}
+  ckVez++;ckEnvio.delete(id);ckPintar()});
+ckTraer();setInterval(()=>{if(!document.hidden)ckTraer()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ckTraer()});
 
 // Tu equipo: al tocarlo, en toda la página queda solo lo suyo
 $('who').innerHTML='<button class="chip" type="button" aria-pressed="true" data-r="">Todos</button>'+EQ.map(e=>`<button class="chip" type="button" aria-pressed="false" data-r="${e.id}">${e.n}</button>`).join('');
@@ -467,7 +479,6 @@ function tick(){
 tick();setInterval(tick,30000);
 
 // Las imágenes del escenario no están en la web pública: llegan solo con la clave del equipo.
-const clave=(()=>{try{return sessionStorage.getItem('casaClave')||localStorage.getItem('equipoClave')||''}catch(e){return ''}})();
 const ya={};
 const traer=n=>ya[n]||(ya[n]=fetch('/api/equipo/img/vision-'+n,{headers:{'x-equipo-key':encodeURIComponent(clave)}}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)));
 document.querySelectorAll('img[data-img]').forEach(i=>traer(i.dataset.img).then(u=>{i.src=u}).catch(()=>{}));

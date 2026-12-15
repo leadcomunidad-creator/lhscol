@@ -7,11 +7,24 @@
 //     Al equipo solo le llega lo suyo: eventos (plan e ingreso) y enseñanzas, sin la temporada que aún es secreta.
 //   GET /api/equipo/exp/:id  expediente que aún no está publicado en la web de la temporada (mismo almacén, clave "exp/<id>").
 //   GET /api/equipo/img/:id  imagen privada del equipo (p. ej. renders del escenario de Visión), mismo almacén, clave "img/<id>" (JPEG).
+//   GET  /api/equipo/chequeo  { hechas: [id…] }  lista de chequeo de Visión 2027, compartida por todo el equipo.
+//   POST /api/equipo/chequeo  { id, hecho }      marca o desmarca una tarea. Solo acepta los id de CHEQUEO.
+//     Cada tarea hecha es su propia clave, "chequeo/vision/<id>": si dos personas marcan a la vez, no se pisan.
 
 import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-export const config = { path: ['/api/equipo', '/api/equipo/casa', '/api/equipo/exp/*', '/api/equipo/img/*'] };
+export const config = { path: ['/api/equipo', '/api/equipo/casa', '/api/equipo/exp/*', '/api/equipo/img/*', '/api/equipo/chequeo'] };
+
+// Los mismos id de la constante CK en equipo/vision/index.html (una prueba revisa que coincidan).
+export const CHEQUEO = [
+  'fondos', 'probar-fondos', 'videos-media', 'video-intro', 'video-temporada', 'video-conteo', 'peticiones', 'mensaje-inscritos',
+  'acompanan', 'brindis', 'permiso', 'gerardo', 'musica-fondo', 'tomas', 'mauro', 'sala-music',
+  'sala', 'edades', 'recreacion', 'cajitas', 'granizado', 'teckel', 'extras', 'revisar-plan',
+  'paneles', 'llegar', 'negro', 'pegar-videos', 'calcomanias', 'bajar', 'sin-boleta', 'repartir-brindis',
+  'anunciar-comida', 'pines'
+];
+const CK = 'chequeo/vision/';
 
 const store = () => globalThis.__casaTestStore || getStore({ name: 'casa-lhscol', consistency: 'strong' });
 
@@ -31,13 +44,14 @@ function rolDe(req) {
 }
 
 export default async (req) => {
-  if (req.method !== 'GET') return json({ ok: false, message: 'Método no permitido.' }, 405);
+  const path = new URL(req.url).pathname.replace(/\/$/, '');
+  if (req.method !== 'GET' && !(req.method === 'POST' && path === '/api/equipo/chequeo')) return json({ ok: false, message: 'Método no permitido.' }, 405);
   const rol = rolDe(req);
   if (!rol) {
     await new Promise((r) => setTimeout(r, 600)); // frena los intentos al azar
     return json({ ok: false, message: 'Clave incorrecta.' }, 401);
   }
-  const path = new URL(req.url).pathname.replace(/\/$/, '');
+  if (path === '/api/equipo/chequeo') return chequeo(req);
   if (path === '/api/equipo') return json({ ok: true, rol });
   const exp = /^\/api\/equipo\/exp\/([a-z0-9-]{1,40})$/.exec(path);
   if (exp) {
@@ -60,6 +74,24 @@ export default async (req) => {
     return json({ ok: false, message: 'Algo falló. Intenta de nuevo.' }, 500);
   }
 };
+
+async function chequeo(req) {
+  try {
+    if (req.method === 'POST') {
+      let b = null;
+      try { b = JSON.parse((await req.text()).slice(0, 500)); } catch { /* mal formado */ }
+      if (!b || !CHEQUEO.includes(b.id) || typeof b.hecho !== 'boolean') return json({ ok: false, message: 'Esa tarea no está en la lista.' }, 400);
+      if (b.hecho) await store().setJSON(CK + b.id, { hecho: new Date().toISOString() });
+      else await store().delete(CK + b.id);
+      return json({ ok: true, id: b.id, hecho: b.hecho });
+    }
+    const { blobs } = await store().list({ prefix: CK });
+    const hay = new Set(blobs.map((x) => x.key.slice(CK.length)));
+    return json({ ok: true, hechas: CHEQUEO.filter((id) => hay.has(id)) });
+  } catch {
+    return json({ ok: false, message: 'Algo falló. Intenta de nuevo.' }, 500);
+  }
+}
 
 // Lo que ve el equipo: eventos con sus cosas de equipo y la biblioteca. Nada más.
 export function soloEquipo(casa) {
