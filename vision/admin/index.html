@@ -205,6 +205,11 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       <p class="note">Inscripciones aprobadas que quedaron debiendo. Tienen boletas, pero falta parte del pago. Cuando paguen el resto, toca “Registrar abono”.</p>
       <div class="list" id="debtList"></div>
     </div>
+    <div class="card hidden" id="favorCard" style="margin-top:16px">
+      <h2>Saldos a favor</h2>
+      <p class="note">Dinero recibido que ya no está cubriendo cupos: inscripciones anuladas o a las que se les quitó a alguien. <b>Trasladar</b> lo pasa a otra inscripción (por ejemplo, a quien quedó debiendo). <b>Devolver</b> lo saca del conteo cuando se le reintegra a la persona.</p>
+      <div class="list" id="favorList"></div>
+    </div>
     <div class="card hidden" id="sendCard" style="margin-top:16px">
       <h2>Boletas por enviar</h2>
       <p class="note">Pagos aprobados a los que todavía no se les ha enviado el mensaje con las boletas. “Enviar boletas” abre WhatsApp con el mensaje listo; después toca “Ya lo envié”.</p>
@@ -231,6 +236,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       <button class="chip" data-f="sinenviar" aria-pressed="false">Boletas sin enviar</button>
       <button class="chip" data-f="saldo" aria-pressed="false">Con saldo</button>
       <button class="chip" data-f="cortesia" aria-pressed="false">Sin cobro</button>
+      <button class="chip" data-f="favor" aria-pressed="false">A favor</button>
       <button class="chip" data-f="espera" aria-pressed="false">Lista de espera</button>
       <button class="chip" data-f="todos" aria-pressed="false">Todos</button>
       <span style="flex:1"></span>
@@ -245,7 +251,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
         <label class="f">Adultos (uno por línea: Nombre Apellido)<textarea id="mAdults" rows="3" required></textarea></label>
         <label class="f">Niños (uno por línea: Nombre Apellido, edad)<textarea id="mKids" rows="3" placeholder="Sara Gómez, 7"></textarea></label>
         <label class="f">WhatsApp del responsable<input id="mPhone" type="tel" inputmode="tel" required maxlength="20"></label>
-        <label class="f">Cobro<select id="mKind"><option value="full">Pagó completo</option><option value="partial">Abonó una parte (queda debiendo)</option><option value="free">Sin cobro (cortesía)</option></select></label>
+        <label class="f">Cobro<select id="mKind"><option value="full">Pagó completo</option><option value="partial">Abonó una parte (queda debiendo)</option><option value="later">Paga después (se le aparta el cupo)</option><option value="free">Sin cobro (cortesía)</option></select></label>
         <label class="f" id="mAmountWrap">Valor recibido (vacío = precio completo)<input id="mAmount" type="number" min="0" step="1" inputmode="numeric"></label>
         <label class="f" id="mMethodWrap">Cómo pagó<select id="mMethod"><option value="transferencia">Transferencia</option><option value="efectivo">Efectivo</option></select></label>
         <label class="f hidden" id="mWhyWrap">Por qué sin cobro<input id="mWhy" maxlength="80" placeholder="Personal técnico"></label>
@@ -446,10 +452,17 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   function people(g){ var a = 0, n = 0; g.attendees.forEach(function(x){ x.type === 'child' ? n++ : a++; }); return a + (a === 1 ? ' adulto' : ' adultos') + (n ? ' y ' + n + (n === 1 ? ' niño' : ' niños') : ''); }
   // Saldo de un grupo aprobado (igual que el servidor). Positivo = debe; negativo = pagó de más.
   function bal(g){ return g.eff === 'aprobado' && !g.courtesy && g.approvedAmount != null ? g.expected - g.approvedAmount : 0; }
+  // Saldo a favor (igual que el servidor): anulada o sin cobro, todo lo recibido; aprobada, lo que pagó de más.
+  function creditOf(g){
+    if (g.approvedAmount == null || g.approvedAmount <= 0) return 0;
+    if (g.status === 'cancelado' || g.courtesy) return g.approvedAmount;
+    return g.status === 'aprobado' ? Math.max(0, g.approvedAmount - g.expected) : 0;
+  }
+  function day(iso){ return new Date(iso).toLocaleDateString('es-CO',{day:'numeric',month:'short',timeZone:'America/Bogota'}); }
   function payTags(g){
-    var d = bal(g);
+    var d = bal(g); if (d < 0) d = 0; var f = creditOf(g);
     return (g.courtesy ? '<span class="tag">Sin cobro' + (g.courtesyWhy && g.courtesyWhy !== 'Sin cobro' ? ' · ' + esc(g.courtesyWhy) : '') + '</span>' : '') +
-      (d > 0 ? '<span class="tag warn">Debe ' + money(d) + '</span>' : d < 0 ? '<span class="tag">A favor ' + money(-d) + '</span>' : '');
+      (d > 0 ? '<span class="tag warn">Debe ' + money(d) + '</span>' : '') + (f > 0 ? '<span class="tag warn">A favor ' + money(f) + '</span>' : '');
   }
   var LABEL = {reservado:'Sin comprobante', revision:'En revisión', aprobado:'Aprobado', rechazado:'Rechazado', incompleto:'Incompleto', vencido:'Vencido', cancelado:'Anulado'};
   var TAGC = {reservado:'', revision:'warn', aprobado:'ok', rechazado:'bad', incompleto:'bad', vencido:'bad', cancelado:'bad'};
@@ -553,7 +566,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       '<div class="stat"><b>' + c.confirmados + '</b><span>Personas confirmadas (con boleta)</span></div>' +
       '<div class="stat"><b>' + (c.revision||0) + '</b><span>Personas en revisión · ' + money(c.esperado) + '</span></div>' +
       '<div class="stat"><b>' + openPeople + '</b><span>Personas sin comprobante · ' + (c.reservado||0) + ' con cupo apartado</span></div>' +
-      '<div class="stat"><b>' + money(c.recaudo) + '</b><span>Recaudo aprobado</span></div>' +
+      '<div class="stat"><b>' + money(c.recaudo) + '</b><span>Recaudo (dinero recibido)</span></div>' +
       '<div class="stat"><b>' + money(c.saldo || 0) + '</b><span>Saldo por cobrar · ' + (c.gruposConSaldo || 0) + (c.gruposConSaldo === 1 ? ' inscripción' : ' inscripciones') + '</span></div>' +
       '<div class="stat"><b>' + c.ocupados + ' / ' + E.capacity + '</b><span>Aforo ocupado (privado)</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
     $('doorStats').innerHTML =
@@ -613,6 +626,13 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
         '<div class="meta">' + people(g) + ' · valor ' + money(g.expected) + ' · recibido ' + money(g.approvedAmount) + ' · ' + phoneFmt(g.phone) + '</div></div>' +
         '<div class="acts"><button class="b okb" type="button" data-act="payment">Registrar abono</button><button class="b" type="button" data-act="edit">Ver y editar</button></div></div>';
     }).join('');
+    var fav = E.groups.filter(function(g){ return creditOf(g) > 0; });
+    $('favorCard').classList.toggle('hidden', !fav.length);
+    $('favorList').innerHTML = fav.map(function(g){
+      return '<div class="item" data-g="' + g.id + '"><div class="who"><b>' + esc(g.responsible) + '</b><span class="tags"><span class="tag warn">A favor ' + money(creditOf(g)) + '</span>' + (g.eff === 'cancelado' ? '<span class="tag bad">Anulada</span>' : '') + '</span>' +
+        '<div class="meta">' + people(g) + ' · valor ' + money(g.expected) + ' · recibido ' + money(g.approvedAmount) + ' · ' + phoneFmt(g.phone) + '</div></div>' +
+        '<div class="acts"><button class="b okb" type="button" data-act="transfer">Trasladar</button><button class="b" type="button" data-act="refund">Devolver</button><button class="b" type="button" data-act="edit">Ver y editar</button></div></div>';
+    }).join('');
     var send = E.groups.filter(function(g){ return g.eff === 'aprobado' && !g.sentAt; });
     $('sendCard').classList.toggle('hidden', !send.length);
     $('sendList').innerHTML = send.map(sendItem).join('');
@@ -668,6 +688,17 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     if (act === 'delete' && confirm('¿Eliminar la inscripción de ' + g.responsible + ' (' + people(g) + ')? Sale de todas las listas.')) groupAction(g, 'delete').then(function(x){ if (x) toast('Inscripción eliminada.'); });
     if (act === 'edit') openEdit(g);
     if (act === 'payment') openPayment(g);
+    if (act === 'transfer') openMoney(g, 'transfer');
+    if (act === 'refund') openMoney(g, 'refund');
+    if (act === 'tocourtesy') {
+      var why2 = prompt('¿Por qué va sin cobro? (por ejemplo: Familia de Juan, Invitados de Juan, Personal técnico)');
+      if (why2 === null) return;
+      groupAction(g, 'courtesy', {courtesyWhy: why2}).then(function(ng){
+        if (!ng) return;
+        toast('Quedó sin cobro, con boletas.' + (creditOf(ng) > 0 ? ' Lo que había pagado (' + money(creditOf(ng)) + ') quedó a favor para devolver o trasladar.' : ''));
+        openEdit(E.groups.find(function(x){ return x.id === ng.id; }) || ng);
+      });
+    }
     if (act === 'rmperson') {
       var p = g.attendees.find(function(x){ return x.id === t.dataset.a; });
       var after = g.courtesy ? 0 : g.expected - (p.type === 'child' ? E.prices.child : E.prices.adult);
@@ -766,9 +797,17 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     if (g.removedPeople && g.removedPeople.length) h += '<p class="meta">Quitados del grupo: ' + g.removedPeople.map(function(a){ return esc(a.firstName + ' ' + a.lastName) + ' (' + new Date(a.removedAt).toLocaleDateString('es-CO',{day:'numeric',month:'short',timeZone:'America/Bogota'}) + (a.reason ? ', ' + esc(a.reason) : '') + ')'; }).join(' · ') + '</p>';
     var d = bal(g);
     if (g.courtesy) h += '<p class="meta"><b>Sin cobro</b>' + (g.courtesyWhy ? ' · ' + esc(g.courtesyWhy) : '') + '. Cuenta en cupos y comida.</p>';
-    else if (g.eff === 'aprobado') h += '<p class="meta">' + (d > 0 ? '<b>Debe ' + money(d) + '</b>' : d < 0 ? '<b>Saldo a favor ' + money(-d) + '</b> (pagó de más)' : 'Pagado completo') +
+    else if (g.eff === 'aprobado') h += '<p class="meta">' + (d > 0 ? '<b>Debe ' + money(d) + '</b>' : d < 0 ? 'Pagó de más' : 'Pagado completo') +
       (g.payments && g.payments.length ? ' · abonos: ' + g.payments.map(function(x){ return money(x.amount) + ' (' + esc(x.method) + ', ' + new Date(x.at).toLocaleDateString('es-CO',{day:'numeric',month:'short',timeZone:'America/Bogota'}) + ')'; }).join(', ') : '') +
       '</p>' + (d > 0 ? '<div class="row-btns"><button class="b okb" type="button" data-act="payment">Registrar abono</button></div>' : '');
+    var fv = creditOf(g);
+    if (fv > 0) h += '<p class="meta"><b>Saldo a favor ' + money(fv) + '</b>: se puede trasladar a otra inscripción o devolver.</p><div class="row-btns"><button class="b okb" type="button" data-act="transfer">Trasladar a otra inscripción</button><button class="b" type="button" data-act="refund">Devolver dinero</button></div>';
+    var hist = [];
+    (g.payments || []).forEach(function(x){ if (x.method === 'traslado') hist.push('recibió ' + money(x.amount) + ' trasladado de ' + esc(x.fromName || '') + ' (' + day(x.at) + ')'); });
+    (g.transfersOut || []).forEach(function(x){ hist.push('trasladó ' + money(x.amount) + ' a ' + esc(x.toName || '') + ' (' + day(x.at) + ')'); });
+    (g.refunds || []).forEach(function(x){ hist.push((x.method === 'ninguno' ? 'corregido ' : 'devuelto ') + money(x.amount) + (x.method !== 'ninguno' ? ' por ' + esc(x.method) : '') + ' · ' + esc(x.reason) + ' (' + day(x.at) + ')'); });
+    if (hist.length) h += '<p class="meta">Movimientos: ' + hist.join(' · ') + '</p>';
+    if (!g.courtesy && g.eff !== 'cancelado') h += '<div class="row-btns"><button class="b" type="button" data-act="tocourtesy">Pasar a sin cobro</button></div>';
     h += '<p class="meta">Valor ' + money(g.expected) + (g.approvedAmount != null ? ' · recibido ' + money(g.approvedAmount) + ' (no cambia al editar)' : '') + (g.payMethod ? ' · ' + esc(g.payMethod) : '') +
       (g.review ? '<br>Última revisión: ' + esc(g.review.by || '') + ' · ' + new Date(g.review.at).toLocaleString('es-CO',{timeZone:'America/Bogota'}) + (g.review.reason ? ' · ' + esc(g.review.reason) : '') : '') +
       '<br><a href="' + esc(gLink(g)) + '" target="_blank" rel="noopener">Abrir el enlace de la inscripción</a></p>';
@@ -789,11 +828,43 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     $('edTitle').textContent = 'Abono · ' + g.responsible;
     $('edit').classList.remove('hidden'); $('edit').scrollTop = 0;
   }
+  function openMoney(g, mode){
+    var f = creditOf(g), h = '<p class="meta" style="margin-top:0">' + people(g) + ' · <b>a favor ' + money(f) + '</b></p><div class="grid">';
+    if (mode === 'transfer') {
+      var dest = E.groups.filter(function(x){ return x.id !== g.id && x.eff === 'aprobado' && !x.courtesy; })
+        .sort(function(a,b){ return (bal(b) > 0) - (bal(a) > 0) || a.responsible.localeCompare(b.responsible, 'es'); });
+      h += '<label class="f" style="grid-column:1/-1">¿A qué inscripción pasa el dinero?<select name="to" required><option value="">Escoger…</option>' + dest.map(function(x){
+        return '<option value="' + x.id + '">' + esc(x.responsible) + ' · ' + people(x) + (bal(x) > 0 ? ' · debe ' + money(bal(x)) : '') + '</option>'; }).join('') + '</select></label>' +
+        '<label class="f">Valor a trasladar<input name="amount" type="number" min="1" step="1" inputmode="numeric" required value="' + f + '"></label>';
+    } else {
+      h += '<label class="f">Valor a devolver<input name="amount" type="number" min="1" step="1" inputmode="numeric" required value="' + f + '"></label>' +
+        '<label class="f">Cómo se devuelve<select name="method"><option value="transferencia">Transferencia</option><option value="efectivo">Efectivo</option><option value="ninguno">No hubo dinero (corregir un error)</option></select></label>' +
+        '<label class="f" style="grid-column:1/-1">Motivo<input name="reason" maxlength="200" required placeholder="Calamidad doméstica / decisión del equipo"></label>';
+    }
+    h += '</div><div class="msg" id="edMsg"></div><div class="row-btns"><button class="b pri" type="submit">' + (mode === 'transfer' ? 'Trasladar' : 'Guardar devolución') + '</button><button class="b" type="button" id="edClose">Cerrar</button></div>';
+    $('edForm').dataset.g = g.id; $('edForm').dataset.mode = mode; $('edForm').innerHTML = h;
+    $('edTitle').textContent = (mode === 'transfer' ? 'Trasladar · ' : 'Devolver · ') + g.responsible;
+    $('edit').classList.remove('hidden'); $('edit').scrollTop = 0;
+    if (mode === 'transfer') $('edForm').querySelector('[name=to]').addEventListener('change', function(){
+      var x = E.groups.find(function(y){ return y.id === this.value; }, this), a = $('edForm').querySelector('[name=amount]');
+      if (x && bal(x) > 0) a.value = Math.min(f, bal(x));
+    });
+  }
   function closeEdit(){ $('edit').classList.add('hidden'); $('edForm').innerHTML = ''; delete $('edForm').dataset.mode; }
   $('edForm').addEventListener('change', function(e){ if (e.target.name === 'type') e.target.closest('fieldset').querySelector('[name=age]').parentNode.classList.toggle('hidden', e.target.value !== 'child'); });
   $('edForm').addEventListener('click', function(e){ if (e.target.id === 'edClose') closeEdit(); });
   $('edForm').addEventListener('submit', function(e){
     e.preventDefault();
+    if (this.dataset.mode === 'transfer' || this.dataset.mode === 'refund') {
+      var mf = this, mode = mf.dataset.mode, q = function(n){ var el = mf.querySelector('[name=' + n + ']'); return el ? el.value : ''; };
+      var body = {groupId: mf.dataset.g, action: mode, by: who, amount: q('amount')};
+      if (mode === 'transfer') body.toGroupId = q('to'); else { body.method = q('method'); body.reason = q('reason'); }
+      api('/admin/group', {method:'POST', body: body}).then(function(r){
+        if (!r.ok) { var m = $('edMsg'); m.className = 'msg show bad'; m.textContent = r.message; return; }
+        closeEdit(); toast(mode === 'transfer' ? 'Dinero trasladado.' : 'Devolución guardada: salió del conteo.'); reload();
+      });
+      return;
+    }
     if (this.dataset.mode === 'payment') {
       var pf = this;
       api('/admin/group', {method:'POST', body:{groupId: pf.dataset.g, action: 'payment', by: who, amount: pf.querySelector('[name=amount]').value, method: pf.querySelector('[name=method]').value}}).then(function(r){
@@ -822,6 +893,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       if (filter === 'sinenviar') return g.eff === 'aprobado' && !g.sentAt;
       if (filter === 'saldo') return bal(g) > 0;
       if (filter === 'cortesia') return !!g.courtesy && g.eff !== 'cancelado';
+      if (filter === 'favor') return creditOf(g) > 0;
       return g.eff === filter;
     }).sort(function(a,b){ return b.createdAt.localeCompare(a.createdAt); });
     if (!rows.length) { $('list').innerHTML = '<div class="empty">No hay inscripciones en esta lista.</div>'; return; }
@@ -955,8 +1027,11 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   function manUi(){
     var k = $('mKind').value;
     $('mAmountWrap').classList.toggle('hidden', k === 'free'); $('mMethodWrap').classList.toggle('hidden', k === 'free'); $('mWhyWrap').classList.toggle('hidden', k !== 'free');
+    $('mAmountWrap').classList.toggle('hidden', k === 'free' || k === 'later');
     $('mAmountWrap').firstChild.textContent = k === 'partial' ? 'Valor abonado' : 'Valor recibido (vacío = precio completo)';
     $('mAmount').required = k === 'partial';
+    $('mMethodWrap').firstChild.textContent = k === 'later' ? 'Cómo va a pagar' : 'Cómo pagó';
+    if (k === 'later') $('mMethod').value = 'efectivo';
   }
   $('mKind').addEventListener('change', manUi);
   $('manForm').addEventListener('submit', function(e){
@@ -965,7 +1040,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     var kids = lines($('mKids').value).map(function(l){ var mm = l.match(/^(.*?)[,\s]+(\d{1,2})\s*(años)?$/i) || [l, l, '']; var p = mm[1].trim().split(' '); return {firstName: p.shift(), lastName: p.join(' '), age: +mm[2]}; });
     var body = {adults: adults, children: kids, phone: $('mPhone').value, by: who};
     if (k === 'free') { body.courtesy = true; body.courtesyWhy = $('mWhy').value; }
-    else { body.payMethod = $('mMethod').value; body.amount = $('mAmount').value; }
+    else { body.payMethod = $('mMethod').value; body.amount = k === 'later' ? 0 : $('mAmount').value; }
     api('/admin/add', {method:'POST', body: body}).then(function(r){
       m.className = 'msg show ' + (r.ok ? 'good' : 'bad');
       if (!r.ok) { m.textContent = r.message; return; }
@@ -993,9 +1068,11 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       '<div class="stat"><b>' + c.adultos + '</b><span>Adultos</span></div>' +
       '<div class="stat"><b>' + c.ninos + '</b><span>Niños</span></div>' +
       '<div class="stat"><b>' + c.grupos + '</b><span>Grupos (pagos aprobados)</span></div>' +
-      '<div class="stat"><b>' + money(c.recaudo) + '</b><span>Recaudo aprobado</span></div>' +
+      '<div class="stat"><b>' + money(c.recaudo) + '</b><span>Recaudo (dinero recibido)</span></div>' +
       '<div class="stat"><b>' + money(c.esperado) + '</b><span>En revisión</span></div>' +
       '<div class="stat"><b>' + money(c.saldo || 0) + '</b><span>Saldo por cobrar (' + (c.gruposConSaldo || 0) + ')</span></div>' +
+      (c.aFavor ? '<div class="stat"><b>' + money(c.aFavor) + '</b><span>Saldos a favor por devolver o trasladar (' + c.gruposAFavor + ')</span></div>' : '') +
+      (c.devuelto ? '<div class="stat"><b>' + money(c.devuelto) + '</b><span>Devuelto</span></div>' : '') +
       (c.cortesias ? '<div class="stat"><b>' + c.cortesias + '</b><span>Personas sin cobro (incluidas en confirmadas)</span></div>' : '') +
       (c.llegaron ? '<div class="stat"><b>' + c.llegaron + '</b><span>Llegaron</span></div>' : '');
     var byDay = {};
@@ -1022,14 +1099,17 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     var items = ((E.caja && E.caja.items) || []).filter(function(x){ return !x.deletedAt; });
     var t = {items: items, banco: 0, efectivo: 0, entradas: 0, diferencias: 0, gastos: 0, presupuesto: 0, pendiente: 0};
     // Efectivo de la puerta y cortesías no entran al bolsillo
-    t.saldo = 0;
+    t.saldo = 0; t.devBanco = 0; t.devEfectivo = 0; t.aFavor = 0;
     E.groups.forEach(function(g){
-      if (g.eff !== 'aprobado' || g.courtesy || g.payMethod === 'cortesia') return;
       if (bal(g) > 0) t.saldo += bal(g);
-      // Cada abono cuenta por su propio medio de pago; lo demás, por el medio del primer pago.
-      var extra = 0;
-      (g.payments || []).forEach(function(p){ extra += p.amount; if (p.method === 'efectivo') t.efectivo += p.amount; else t.banco += p.amount; });
-      var base = (g.approvedAmount || 0) - extra;
+      t.aFavor += creditOf(g);
+      if (g.approvedAmount == null || (g.eff !== 'aprobado' && g.eff !== 'cancelado')) return;
+      // Cada abono cuenta por su propio medio de pago; el primer pago, por el medio de la inscripción.
+      // Los traslados no son dinero nuevo: solo pasan de una inscripción a otra.
+      var sum = function(l){ return (l || []).reduce(function(s, x){ return s + x.amount; }, 0); };
+      var base = g.approvedAmount - sum(g.payments) + sum(g.refunds) + sum(g.transfersOut);
+      (g.payments || []).forEach(function(p){ if (p.method === 'traslado') return; if (p.method === 'efectivo') t.efectivo += p.amount; else t.banco += p.amount; });
+      (g.refunds || []).forEach(function(r){ if (r.method === 'ninguno') base -= r.amount; else if (r.method === 'efectivo') t.devEfectivo += r.amount; else t.devBanco += r.amount; });
       if (g.payMethod === 'efectivo') t.efectivo += base; else t.banco += base;
     });
     items.forEach(function(x){
@@ -1037,7 +1117,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       else if (x.type === 'diferencia') t.diferencias += x.amount;
       else { t.gastos += x.amount; t.presupuesto += x.budget; t.pendiente += Math.max(0, x.budget - x.amount); }
     });
-    t.debe = t.banco + t.entradas - t.diferencias - t.gastos;
+    t.debe = t.banco - t.devBanco + t.entradas - t.diferencias - t.gastos;
     return t;
   }
   function signed(n){ return (n < 0 ? '−' : '') + money(Math.abs(n)); }
@@ -1047,10 +1127,10 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     var t = cajaTotals();
     var row = function(k, v){ return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; };
     $('cjHave').textContent = signed(t.debe);
-    $('cjSum').innerHTML = row('Pagos aprobados por banco', money(t.banco)) + row('Entradas', money(t.entradas)) +
+    $('cjSum').innerHTML = row('Pagos recibidos por banco', money(t.banco)) + (t.devBanco ? row('Menos devoluciones por banco', '−' + money(t.devBanco)) : '') + row('Entradas', money(t.entradas)) +
       row('Menos diferencias', '−' + money(t.diferencias)) + row('Menos gastos pagados', '−' + money(t.gastos)) +
       row('<b>Presupuesto total de gastos</b>', money(t.presupuesto)) + row('Falta por pagar del presupuesto', money(t.pendiente)) +
-      row('<b>Quedaría después de pagar todo</b>', '<b>' + signed(t.debe - t.pendiente) + '</b>') + row('Efectivo de la puerta (aparte)', money(t.efectivo)) + row('Saldos por cobrar (aún no han entrado)', money(t.saldo));
+      row('<b>Quedaría después de pagar todo</b>', '<b>' + signed(t.debe - t.pendiente) + '</b>') + row('Efectivo de la puerta (aparte)', money(t.efectivo - t.devEfectivo)) + row('Saldos por cobrar (aún no han entrado)', money(t.saldo)) + row('Saldos a favor (por devolver o trasladar; ya están en el bolsillo)', money(t.aFavor));
     var h = ((E.caja && E.caja.arqueos) || []).slice(-8).reverse();
     $('cjHist').innerHTML = h.length ? '<tr><th>Fecha</th><th>Debía haber</th><th>Había</th><th>Resultado</th></tr>' + h.map(function(a){ return '<tr><td>' + stamp(a.at) + ' · ' + esc(a.by) + '</td><td>' + signed(a.expected) + '</td><td>' + money(a.real) + '</td><td>' + gap(a) + '</td></tr>'; }).join('') : '';
     $('cjList').innerHTML = t.items.length ? t.items.map(function(x){
@@ -1087,7 +1167,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   });
   $('cjCsv').addEventListener('click', function(){
     var t = cajaTotals(), safe = function(v){ v = String(v==null?'':v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
-    var rows = [['Tipo','Concepto','Presupuestado','Valor','Anotó']].concat([['Ingreso','Pagos aprobados por banco','',t.banco,'']])
+    var rows = [['Tipo','Concepto','Presupuestado','Valor','Anotó']].concat([['Ingreso','Pagos recibidos por banco','',t.banco,''], ['Salida','Devoluciones por banco','',t.devBanco ? -t.devBanco : 0,'']])
       .concat(t.items.map(function(x){ return [CJ[x.type], x.concept, x.type === 'gasto' ? x.budget : '', x.amount, x.by]; })).concat([['Total','Debe haber en el bolsillo','',t.debe,'']]);
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(function(r){ return r.map(safe).join(','); }).join('\r\n')], {type:'text/csv;charset=utf-8'})); a.download = 'vision-' + E.id + '-caja.csv'; a.click();
   });

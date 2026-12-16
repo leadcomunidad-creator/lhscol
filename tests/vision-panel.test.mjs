@@ -39,7 +39,7 @@ const add = (body) => call('/admin/add', { method: 'POST', headers: K, body: { p
 
 test('preparación: inscripciones abiertas hasta 2099 y aforo de prueba', async () => {
   await call('/event');
-  const r = await call('/admin/edition', { method: 'POST', headers: K, body: { date: '2026-12-19', time: '18:00', endTime: '21:00', venue: 'Auditorio de prueba', priceAdult: 75000, priceChild: 40000, closeAt: '2099-12-31T23:59', capacity: 20 } });
+  const r = await call('/admin/edition', { method: 'POST', headers: K, body: { date: '2026-12-19', time: '18:00', endTime: '21:00', venue: 'Auditorio de prueba', priceAdult: 75000, priceChild: 40000, closeAt: '2099-12-31T23:59', capacity: 60 } });
   assert.equal(r.ok, true, r.message);
   assert.equal((await call('/event')).state, 'open');
 });
@@ -207,7 +207,115 @@ test('aprobar en Pagos con menos plata deja el saldo pendiente; un grupo sin apr
   assert.equal((await counts()).saldo - before.saldo, 0);
 });
 
+test('caso 1 de Juan: la persona sola anula y el de la familia quita a un hijo; los 115.000 pasan a quien quedó debiendo', async () => {
+  const before = await counts();
+  const sola = await add({ payMethod: 'transferencia', adults: [{ firstName: 'Teo', lastName: 'Sola' }] });
+  const familia = await add({ payMethod: 'transferencia', adults: [{ firstName: 'Uriel', lastName: 'Fam' }, { firstName: 'Vera', lastName: 'Fam' }], children: [{ firstName: 'Wil', lastName: 'Fam', age: 6 }, { firstName: 'Xime', lastName: 'Fam', age: 9 }] });
+  // Quien pidió pagar después: adulto con su hijo, sin abono (paga después).
+  const nuevo = await add({ payMethod: 'efectivo', amount: 0, adults: [{ firstName: 'Yago', lastName: 'Nuevo' }], children: [{ firstName: 'Zoe', lastName: 'Nuevo', age: 7 }] });
+  assert.equal(nuevo.group.expected, 115000);
+  assert.equal(nuevo.group.approvedAmount, 0);
+  let c = await counts();
+  assert.equal(c.recaudo - before.recaudo, 75000 + 230000);
+  assert.equal(c.saldo - before.saldo, 115000);
+
+  // 1. La persona sola no va: se anula su inscripción y sus 75.000 quedan a favor (siguen en la cuenta).
+  await act(sola.group.id, 'cancel', { reason: 'Cede su cupo' });
+  // 2. Se quita al hijo que no va: 40.000 a favor.
+  const q = await act(familia.group.id, 'removePerson', { attendeeId: familia.group.attendees[3].id });
+  assert.equal(q.group.expected, 190000);
+  c = await counts();
+  assert.equal(c.aFavor - before.aFavor, 115000);
+  assert.equal(c.recaudo - before.recaudo, 305000, 'anular no hace desaparecer la plata que sigue en la cuenta');
+  assert.equal(c.confirmados - before.confirmados, 3 + 2, 'cupos y comida: familia de 3 + el nuevo con su hijo');
+
+  // Validaciones del traslado.
+  assert.equal((await act(sola.group.id, 'transfer', { toGroupId: nuevo.group.id, amount: 80000 })).error, 'amount');
+  assert.equal((await act(sola.group.id, 'transfer', { toGroupId: 'nadie', amount: 1000 })).error, 'to');
+  assert.equal((await act(sola.group.id, 'transfer', { toGroupId: sola.group.id, amount: 1000 })).error, 'to');
+  assert.equal((await act(nuevo.group.id, 'transfer', { toGroupId: sola.group.id, amount: 1000 })).error, 'to', 'no se traslada a una anulada');
+
+  // 3. Traslados: 75.000 + 40.000 al nuevo, que queda a paz y salvo.
+  const t1 = await act(sola.group.id, 'transfer', { toGroupId: nuevo.group.id, amount: 75000 });
+  assert.equal(t1.ok, true, t1.message);
+  const t2 = await act(familia.group.id, 'transfer', { toGroupId: nuevo.group.id, amount: 40000 });
+  assert.equal(t2.ok, true, t2.message);
+  const g = (await overview()).groups.find((x) => x.id === nuevo.group.id);
+  assert.equal(g.approvedAmount, 115000);
+  assert.deepEqual(g.payments.map((p) => [p.method, p.amount, p.fromName]), [['traslado', 75000, 'Teo Sola'], ['traslado', 40000, 'Uriel Fam']]);
+  c = await counts();
+  assert.equal(c.saldo - before.saldo, 0, 'ya nadie debe');
+  assert.equal(c.aFavor - before.aFavor, 0, 'no queda nada a favor');
+  assert.equal(c.recaudo - before.recaudo, 305000, 'el traslado no es dinero nuevo: no se cuenta dos veces');
+  assert.equal((await act(sola.group.id, 'transfer', { toGroupId: nuevo.group.id, amount: 1 })).error, 'amount', 'no se traslada dos veces');
+});
+
+test('devoluciones: sacan el dinero del conteo, piden motivo y no pasan de lo que hay a favor', async () => {
+  const before = await counts();
+  const r = await add({ payMethod: 'transferencia', adults: [{ firstName: 'Ada', lastName: 'Calamidad' }, { firstName: 'Bea', lastName: 'Calamidad' }] });
+  // Con todo el valor cubriendo cupos no hay nada para devolver.
+  assert.equal((await act(r.group.id, 'refund', { amount: 1000, reason: 'x' })).error, 'amount');
+  await act(r.group.id, 'cancel', { reason: 'Calamidad doméstica' });
+  assert.equal((await act(r.group.id, 'refund', { amount: 150000 })).error, 'reason');
+  assert.equal((await act(r.group.id, 'refund', { amount: 150001, reason: 'Calamidad' })).error, 'amount');
+  const d = await act(r.group.id, 'refund', { amount: 150000, method: 'transferencia', reason: 'Calamidad doméstica' });
+  assert.equal(d.ok, true, d.message);
+  assert.equal(d.group.approvedAmount, 0);
+  assert.equal(d.group.refunds[0].reason, 'Calamidad doméstica');
+  const c = await counts();
+  assert.equal(c.recaudo - before.recaudo, 0, 'sale del conteo');
+  assert.equal(c.devuelto - before.devuelto, 150000);
+  assert.equal(c.aFavor - before.aFavor, 0);
+  assert.equal(c.confirmados - before.confirmados, 0, 'libera cupos y comida');
+  // Devolución parcial por decisión del equipo, después de quitar a una persona.
+  const p = await add({ payMethod: 'efectivo', adults: [{ firstName: 'Ciro', lastName: 'Parte' }, { firstName: 'Dani', lastName: 'Parte' }] });
+  await act(p.group.id, 'removePerson', { attendeeId: p.group.attendees[1].id });
+  const d2 = await act(p.group.id, 'refund', { amount: 75000, method: 'efectivo', reason: 'Decisión del equipo' });
+  assert.equal(d2.group.approvedAmount, 75000);
+  assert.equal(d2.group.status, 'aprobado');
+});
+
+test('pasar a sin cobro una inscripción que ya existe (por ejemplo, la familia de Juan inscrita por el formulario)', async () => {
+  const reg = await call('/register', { method: 'POST', body: { phone: '3005550000', mesa: 'Aún no asiste a una Mesa', consent: true, guardian: true, startedAt: Date.now() - 5000,
+    adults: [{ firstName: 'Ema', lastName: 'Casa' }, { firstName: 'Fer', lastName: 'Casa' }], children: [{ firstName: 'Gala', lastName: 'Casa', age: 10 }] } });
+  assert.equal(reg.ok, true, reg.message);
+  const g = (await overview()).groups.find((x) => x.token === reg.token);
+  const before = await counts();
+  const r = await act(g.id, 'courtesy', { courtesyWhy: 'Familia de Juan' });
+  assert.equal(r.ok, true, r.message);
+  assert.equal(r.group.status, 'aprobado');
+  assert.equal(r.group.courtesy, true);
+  assert.equal(r.group.expected, 0);
+  assert.ok(r.group.attendees.every((a) => a.ticket && a.ticket.code), 'quedan con boletas');
+  assert.equal((await call('/t/' + r.group.attendees[2].ticket.token)).valid, true);
+  const c = await counts();
+  assert.equal(c.confirmados - before.confirmados, 3, 'entran a la comida');
+  assert.equal(c.cortesias - before.cortesias, 3);
+  assert.equal(c.recaudo - before.recaudo, 0);
+  // Si alguien ya había pagado y pasa a sin cobro, lo pagado queda a favor para devolver o trasladar.
+  const paid = await add({ payMethod: 'transferencia', adults: [{ firstName: 'Hilda', lastName: 'Invitada' }] });
+  const r2 = await act(paid.group.id, 'courtesy', { courtesyWhy: 'Invitados de Juan' });
+  assert.equal(r2.group.approvedAmount, 75000);
+  assert.equal((await counts()).aFavor - c.aFavor, 75000);
+  // Una anulada no se pasa a sin cobro sin reabrirla.
+  await act(paid.group.id, 'cancel');
+  assert.equal((await act(paid.group.id, 'courtesy')).error, 'cancelled');
+});
+
+test('la cortesía vieja de la puerta (guardaba el precio completo) se corrige sola', async () => {
+  const key = 'v:edition/2027';
+  const raw = JSON.parse(data.get(key).s);
+  raw.rev = 6;
+  raw.groups.push({ id: 'viejo1', token: 'tokviejo', responsible: 'Puerta Vieja', phone: '573001112233', mesa: '', attendees: [{ id: 'pv1', type: 'adult', firstName: 'Puerta', lastName: 'Vieja', attended: true }],
+    expected: 75000, status: 'aprobado', approvedAmount: 75000, payMethod: 'cortesia', holdUntil: null, proofs: [], createdAt: new Date().toISOString(), source: 'puerta' });
+  data.set(key, { s: JSON.stringify(raw) });
+  const g = (await overview()).groups.find((x) => x.id === 'viejo1');
+  assert.equal(g.courtesy, true);
+  assert.equal(g.approvedAmount, 0);
+  assert.equal(g.expected, 0);
+});
+
 test('los saldos y cortesías no salen en las páginas públicas', async () => {
   const pub = JSON.stringify(await call('/event')) + JSON.stringify(await call('/equipo'));
-  assert.ok(!/saldo|courtesy|cortesias|payments|removedPeople/.test(pub));
+  assert.ok(!/saldo|courtesy|cortesias|payments|removedPeople|refunds|transfers|aFavor/.test(pub));
 });

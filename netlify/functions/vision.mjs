@@ -24,7 +24,8 @@
 //   POST /api/vision/admin/edition             Guardar la configuración de la edición
 //   POST /api/vision/admin/qr                  Subir el QR de pago (imagen)
 //   POST /api/vision/admin/group               Aprobar, rechazar, marcar incompleto, anular o reabrir;
-//                                              también quitar a una persona del grupo (removePerson) y registrar un abono (payment)
+//                                              también quitar a una persona del grupo (removePerson), registrar un abono (payment),
+//                                              trasladar dinero a otra inscripción (transfer), devolver dinero (refund) y pasar a sin cobro (courtesy)
 //   POST /api/vision/admin/flags               Marcar mensajes enviados (boletas, recordatorio, es hoy)
 //   POST /api/vision/admin/followup            Anotar qué respondió quien no ha subido el comprobante
 //   POST /api/vision/admin/checkin             Llegada por código de boleta o por persona
@@ -182,6 +183,11 @@ function migrate(e) {
     for (const r of (e.equipo && e.equipo.roles) || []) if (r && Array.isArray(r.tasks)) r.tasks = r.tasks.map((x) => x === 'Una comida y dos bebidas por persona' ? 'Comida tipo bowl y bebida por persona' : x);
     e.rev = 6;
   }
+  // 16-12-2026: la «Cortesía» de la puerta guardaba el precio completo como recibido. Pasa a sin cobro.
+  if ((e.rev || 0) < 7) {
+    for (const g of e.groups) if (g.payMethod === 'cortesia' && !g.courtesy && !(g.payments || []).length) { g.courtesy = true; g.courtesyWhy = 'Cortesía'; g.expected = 0; g.approvedAmount = 0; }
+    e.rev = 7;
+  }
   assignColors(e);
   return e;
 }
@@ -247,15 +253,19 @@ const seats = (g) => g.attendees.length;
 function counts(e, now = Date.now()) {
   const c = { grupos: 0, personas: 0, adultos: 0, ninos: 0, reservado: 0, revision: 0, aprobado: 0, rechazado: 0, incompleto: 0, vencido: 0, cancelado: 0,
     ocupados: 0, confirmados: 0, llegaron: 0, comida: 0, comidaNinos: 0, granizado: 0, recaudo: 0, esperado: 0, boletasSinEnviar: 0,
-    saldo: 0, gruposConSaldo: 0, cortesias: 0 };
+    saldo: 0, gruposConSaldo: 0, cortesias: 0, aFavor: 0, gruposAFavor: 0, devuelto: 0 };
   for (const g of e.groups) {
     const st = effStatus(g, now);
+    // Dinero: lo recibido que se conserva (también en anuladas que aún no se han devuelto ni trasladado).
+    if (g.approvedAmount != null && !g.deletedAt && (st === 'aprobado' || st === 'cancelado')) c.recaudo += g.approvedAmount;
+    const favor = creditOf(g);
+    if (favor > 0 && !g.deletedAt) { c.aFavor += favor; c.gruposAFavor++; }
+    for (const r of g.refunds || []) if (r.method !== 'ninguno') c.devuelto += r.amount;
     c[st] = (c[st] || 0) + seats(g);
     if (HOLDS.has(st)) c.ocupados += seats(g);
     if (st === 'aprobado') {
       c.grupos++;
       c.confirmados += seats(g);
-      c.recaudo += g.approvedAmount || 0;
       const debe = balanceOf(g);
       if (debe > 0) { c.saldo += debe; c.gruposConSaldo++; }
       if (g.courtesy) c.cortesias += seats(g);
@@ -296,6 +306,14 @@ const isCourtesy = (b) => b.courtesy === true || clean(b.payMethod, 30) === 'cor
 // Saldo pendiente de un grupo aprobado: lo que falta para completar su valor. Negativo = pagó de más (saldo a favor).
 const balanceOf = (g) => (g.status !== 'aprobado' || g.courtesy || g.approvedAmount == null ? 0 : g.expected - g.approvedAmount);
 const PAY_METHODS = ['transferencia', 'efectivo', 'qr', 'llave'];
+// Saldo a favor: dinero recibido que ya no está cubriendo cupos y se puede devolver o trasladar a otra inscripción.
+// Anulada o sin cobro: todo lo recibido. Aprobada: lo que pagó de más (por ejemplo, después de quitar a una persona).
+function creditOf(g) {
+  if (g.approvedAmount == null || g.approvedAmount <= 0) return 0;
+  if (g.status === 'cancelado' || g.courtesy) return g.approvedAmount;
+  if (g.status === 'aprobado') return Math.max(0, g.approvedAmount - g.expected);
+  return 0;
+}
 
 // ───────── almacenamiento ─────────
 const store = () => globalThis.__visionTestStore || getStore({ name: 'vision-lhscol', consistency: 'strong' });
@@ -710,12 +728,49 @@ async function adminGroup(req) {
       const method = PAY_METHODS.includes(clean(b.method, 30)) ? clean(b.method, 30) : 'transferencia';
       g.approvedAmount = (g.approvedAmount || 0) + amount;
       (g.payments ||= []).push({ amount, method, by, at: nowIso() });
+    } else if (action === 'transfer') {
+      // Traslado de un saldo a favor a otra inscripción (por ejemplo, alguien que ya no va le cede su pago a otra persona).
+      // No es dinero nuevo: sale de una y entra a la otra, y Caja no cambia.
+      const to = e.groups.find((x) => x.id === clean(b.toGroupId, 20) && !x.deletedAt);
+      if (!to || to.id === g.id) throw new HttpError(404, 'to', 'Escoge la inscripción que recibe el dinero.');
+      if (effStatus(to) !== 'aprobado' || to.courtesy) throw new HttpError(409, 'to', 'La inscripción que recibe debe estar aprobada y no ser sin cobro. Si aún no existe, inscríbela a mano con «Paga después».');
+      const amount = int(b.amount, 0, 0, 10000000);
+      if (amount <= 0) throw new HttpError(400, 'amount', 'Escribe el valor a trasladar, en pesos y sin puntos.');
+      if (amount > creditOf(g)) throw new HttpError(409, 'amount', `Solo hay ${creditOf(g).toLocaleString('es-CO')} a favor para trasladar.`);
+      const at = nowIso();
+      g.approvedAmount -= amount;
+      (g.transfersOut ||= []).push({ amount, toGroupId: to.id, toName: to.responsible, by, at });
+      to.approvedAmount = (to.approvedAmount || 0) + amount;
+      (to.payments ||= []).push({ amount, method: 'traslado', fromGroupId: g.id, fromName: g.responsible, by, at });
+      (to.log ||= []).push({ action: 'transferIn', by, at, amount, fromGroupId: g.id });
+    } else if (action === 'refund') {
+      // Devolución (calamidad, fuerza mayor o decisión del equipo). «ninguno» corrige un pago que nunca entró.
+      const amount = int(b.amount, 0, 0, 10000000);
+      if (amount <= 0) throw new HttpError(400, 'amount', 'Escribe el valor a devolver, en pesos y sin puntos.');
+      if (amount > creditOf(g)) throw new HttpError(409, 'amount', `Solo hay ${creditOf(g).toLocaleString('es-CO')} a favor para devolver. Si quiere devolver todo, primero anule la inscripción o quite a las personas.`);
+      const reason = clean(b.reason, 200);
+      if (!reason) throw new HttpError(400, 'reason', 'Escribe el motivo de la devolución.');
+      const method = ['transferencia', 'efectivo', 'ninguno'].includes(clean(b.method, 30)) ? clean(b.method, 30) : 'transferencia';
+      g.approvedAmount -= amount;
+      (g.refunds ||= []).push({ amount, method, reason, by, at: nowIso() });
+    } else if (action === 'courtesy') {
+      // Pasa una inscripción que ya existe a sin cobro: conserva sus boletas (o las emite) y deja de deber.
+      if (st === 'cancelado') throw new HttpError(409, 'cancelled', 'Esta inscripción está anulada. Reábrela primero.');
+      g.courtesy = true;
+      g.courtesyWhy = clean(b.courtesyWhy, 80) || 'Sin cobro';
+      g.expected = 0;
+      if (g.approvedAmount == null) g.approvedAmount = 0;
+      if (st !== 'aprobado') {
+        g.status = 'aprobado'; g.holdUntil = null; g.needsAttention = false;
+        g.review = { by, at: nowIso(), action: 'courtesy' };
+        issued = issueTickets(e, g);
+      }
     } else if (action === 'note') {
       g.note = clean(b.note, 300);
     } else {
       throw new HttpError(400, 'action', 'Acción no válida.');
     }
-    (g.log ||= []).push({ action, by, at: nowIso(), ...(b.reason ? { reason: clean(b.reason, 200) } : {}), ...(action === 'payment' ? { amount: g.payments.at(-1).amount } : {}), ...(action === 'removePerson' ? { attendeeId: clean(b.attendeeId, 20) } : {}) });
+    (g.log ||= []).push({ action, by, at: nowIso(), ...(b.reason ? { reason: clean(b.reason, 200) } : {}), ...(action === 'payment' || action === 'refund' || action === 'transfer' ? { amount: int(b.amount, 0, 0, 10000000) } : {}), ...(action === 'removePerson' ? { attendeeId: clean(b.attendeeId, 20) } : {}) });
     return { value: e, result: { g, issued } };
   });
   await Promise.all(res.issued.map((a) => store().setJSON(tokenKey(a.ticket.token), { type: 'ticket', editionId: idx.currentId, groupId: res.g.id, attendeeId: a.id })));
