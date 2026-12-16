@@ -23,11 +23,13 @@
 //   GET  /api/vision/admin/proof/:groupId/:n   Ver un comprobante
 //   POST /api/vision/admin/edition             Guardar la configuración de la edición
 //   POST /api/vision/admin/qr                  Subir el QR de pago (imagen)
-//   POST /api/vision/admin/group               Aprobar, rechazar, marcar incompleto, anular o reabrir
+//   POST /api/vision/admin/group               Aprobar, rechazar, marcar incompleto, anular o reabrir;
+//                                              también quitar a una persona del grupo (removePerson), registrar un abono (payment),
+//                                              trasladar dinero a otra inscripción (transfer), devolver dinero (refund) y pasar a sin cobro (courtesy)
 //   POST /api/vision/admin/flags               Marcar mensajes enviados (boletas, recordatorio, es hoy)
 //   POST /api/vision/admin/followup            Anotar qué respondió quien no ha subido el comprobante
 //   POST /api/vision/admin/checkin             Llegada por código de boleta o por persona
-//   POST /api/vision/admin/add                 Inscribir en la puerta o a mano (queda aprobado)
+//   POST /api/vision/admin/add                 Inscribir en la puerta o a mano (queda aprobado; con abono parcial o sin cobro)
 //   POST /api/vision/admin/waitlist            Marcar avisado o quitar de la lista de espera
 //   POST /api/vision/admin/equipo              Guardar plan y equipos, o la hora real de inicio
 //   POST /api/vision/admin/revelar             Mostrar (o volver a ocultar) el nombre de la temporada en las boletas.
@@ -181,6 +183,11 @@ function migrate(e) {
     for (const r of (e.equipo && e.equipo.roles) || []) if (r && Array.isArray(r.tasks)) r.tasks = r.tasks.map((x) => x === 'Una comida y dos bebidas por persona' ? 'Comida tipo bowl y bebida por persona' : x);
     e.rev = 6;
   }
+  // 16-12-2026: la «Cortesía» de la puerta guardaba el precio completo como recibido. Pasa a sin cobro.
+  if ((e.rev || 0) < 7) {
+    for (const g of e.groups) if (g.payMethod === 'cortesia' && !g.courtesy && !(g.payments || []).length) { g.courtesy = true; g.courtesyWhy = 'Cortesía'; g.expected = 0; g.approvedAmount = 0; }
+    e.rev = 7;
+  }
   assignColors(e);
   return e;
 }
@@ -245,15 +252,23 @@ const seats = (g) => g.attendees.length;
 
 function counts(e, now = Date.now()) {
   const c = { grupos: 0, personas: 0, adultos: 0, ninos: 0, reservado: 0, revision: 0, aprobado: 0, rechazado: 0, incompleto: 0, vencido: 0, cancelado: 0,
-    ocupados: 0, confirmados: 0, llegaron: 0, comida: 0, comidaNinos: 0, granizado: 0, recaudo: 0, esperado: 0, boletasSinEnviar: 0 };
+    ocupados: 0, confirmados: 0, llegaron: 0, comida: 0, comidaNinos: 0, granizado: 0, recaudo: 0, esperado: 0, boletasSinEnviar: 0,
+    saldo: 0, gruposConSaldo: 0, cortesias: 0, aFavor: 0, gruposAFavor: 0, devuelto: 0 };
   for (const g of e.groups) {
     const st = effStatus(g, now);
+    // Dinero: lo recibido que se conserva (también en anuladas que aún no se han devuelto ni trasladado).
+    if (g.approvedAmount != null && !g.deletedAt && (st === 'aprobado' || st === 'cancelado')) c.recaudo += g.approvedAmount;
+    const favor = creditOf(g);
+    if (favor > 0 && !g.deletedAt) { c.aFavor += favor; c.gruposAFavor++; }
+    for (const r of g.refunds || []) if (r.method !== 'ninguno') c.devuelto += r.amount;
     c[st] = (c[st] || 0) + seats(g);
     if (HOLDS.has(st)) c.ocupados += seats(g);
     if (st === 'aprobado') {
       c.grupos++;
       c.confirmados += seats(g);
-      c.recaudo += g.approvedAmount || 0;
+      const debe = balanceOf(g);
+      if (debe > 0) { c.saldo += debe; c.gruposConSaldo++; }
+      if (g.courtesy) c.cortesias += seats(g);
       for (const a of g.attendees) {
         if (a.type === 'child') c.ninos++; else c.adultos++;
         if (a.attended) c.llegaron++;
@@ -286,6 +301,19 @@ function publicEdition(e) {
 
 function priceOf(e, type) { return type === 'child' ? Number(e.prices.child) : Number(e.prices.adult); }
 const expectedOf = (e, attendees) => attendees.reduce((s, a) => s + priceOf(e, a.type), 0);
+// Sin cobro (cortesía: personal técnico, invitados): cuenta en cupos y comida, pero su valor es cero.
+const isCourtesy = (b) => b.courtesy === true || clean(b.payMethod, 30) === 'cortesia';
+// Saldo pendiente de un grupo aprobado: lo que falta para completar su valor. Negativo = pagó de más (saldo a favor).
+const balanceOf = (g) => (g.status !== 'aprobado' || g.courtesy || g.approvedAmount == null ? 0 : g.expected - g.approvedAmount);
+const PAY_METHODS = ['transferencia', 'efectivo', 'qr', 'llave'];
+// Saldo a favor: dinero recibido que ya no está cubriendo cupos y se puede devolver o trasladar a otra inscripción.
+// Anulada o sin cobro: todo lo recibido. Aprobada: lo que pagó de más (por ejemplo, después de quitar a una persona).
+function creditOf(g) {
+  if (g.approvedAmount == null || g.approvedAmount <= 0) return 0;
+  if (g.status === 'cancelado' || g.courtesy) return g.approvedAmount;
+  if (g.status === 'aprobado') return Math.max(0, g.approvedAmount - g.expected);
+  return 0;
+}
 
 // ───────── almacenamiento ─────────
 const store = () => globalThis.__visionTestStore || getStore({ name: 'vision-lhscol', consistency: 'strong' });
@@ -591,7 +619,7 @@ async function adminSaveQr(req) {
 }
 
 function issueTickets(e, g) {
-  const used = new Set(e.groups.flatMap((o) => o.attendees.map((a) => a.ticket?.code).filter(Boolean)));
+  const used = new Set(e.groups.flatMap((o) => [...o.attendees, ...(o.removedPeople || [])].map((a) => a.ticket?.code).filter(Boolean)));
   const issued = [];
   for (const a of g.attendees) {
     if (a.ticket) continue;
@@ -620,7 +648,7 @@ async function adminGroup(req) {
       if (st === 'aprobado') return { skipWrite: true, result: { g, issued } };
       if (st === 'cancelado') throw new HttpError(409, 'cancelled', 'Esta inscripción está anulada. Reábrela primero.');
       const amount = b.amount === undefined || b.amount === '' ? g.expected : int(b.amount, g.expected, 0, 10000000);
-      if (amount < g.expected && b.allowLess !== true) throw new HttpError(409, 'amount', `El monto recibido (${amount.toLocaleString('es-CO')}) es menor que el esperado (${g.expected.toLocaleString('es-CO')}). Márcalo como incompleto o confirma que lo apruebas así.`);
+      if (amount < g.expected && b.allowLess !== true) throw new HttpError(409, 'amount', `El monto recibido (${amount.toLocaleString('es-CO')}) es menor que el esperado (${g.expected.toLocaleString('es-CO')}). Márcalo como incompleto, o apruébalo así y quedará debiendo ${(g.expected - amount).toLocaleString('es-CO')} (el saldo se ve en Pagos).`);
       if (st === 'vencido' || g.needsAttention) {
         const others = counts({ ...e, groups: e.groups.filter((o) => o.id !== g.id) }).ocupados;
         if (others + seats(g) > e.capacity && b.overCapacity !== true) throw new HttpError(409, 'capacity', 'No queda cupo para este grupo. Si igual lo quieres aprobar, confirma que se pasa del aforo.');
@@ -674,13 +702,75 @@ async function adminGroup(req) {
       g.phone = phone;
       g.mesa = mesa || (b.mesa ? g.mesa : '');
       // Lo ya pagado no se recalcula.
-      if (typesChanged && g.approvedAmount == null) g.expected = expectedOf(e, next);
+      if (typesChanged && g.approvedAmount == null && !g.courtesy) g.expected = expectedOf(e, next);
+    } else if (action === 'removePerson') {
+      // Quita a una sola persona del grupo: su boleta deja de servir, se liberan su cupo y su comida y se recalcula el valor.
+      // La persona no se destruye: queda guardada en removedPeople.
+      const i = g.attendees.findIndex((a) => a.id === clean(b.attendeeId, 20));
+      if (i < 0) throw new HttpError(404, 'not_found', 'Esa persona ya no está en la inscripción.');
+      const a = g.attendees[i];
+      if (g.attendees.length === 1) throw new HttpError(409, 'last', 'Es la única persona de la inscripción. Para quitarla, anula la inscripción completa.');
+      const rest = g.attendees.filter((x) => x.id !== a.id);
+      if (!rest.some((x) => x.type === 'adult')) throw new HttpError(409, 'adult', 'Debe quedar al menos un adulto en la inscripción.');
+      if (a.attended || a.served?.comida || a.served?.granizado) throw new HttpError(409, 'served', `${a.firstName} ${a.lastName} ya entró o ya recibió comida: no se puede quitar.`);
+      const before = g.expected;
+      g.attendees = rest;
+      (g.removedPeople ||= []).push({ ...a, removedAt: nowIso(), removedBy: by, ...(b.reason ? { reason: clean(b.reason, 200) } : {}) });
+      g.responsible = rest[0].firstName + ' ' + rest[0].lastName;
+      g.expected = g.courtesy ? 0 : expectedOf(e, rest);
+      g.removedNote = `Se quitó a ${a.firstName} ${a.lastName}: el valor pasó de ${before.toLocaleString('es-CO')} a ${g.expected.toLocaleString('es-CO')}.`;
+    } else if (action === 'payment') {
+      // Abono a un grupo aprobado que quedó debiendo. Suma a lo recibido y queda en el historial de abonos.
+      if (st !== 'aprobado') throw new HttpError(409, 'state', 'Solo se registran abonos de inscripciones aprobadas. Si aún no está aprobada, apruébala con el valor recibido.');
+      if (g.courtesy) throw new HttpError(409, 'courtesy', 'Esta inscripción es sin cobro.');
+      const amount = int(b.amount, 0, 0, 10000000);
+      if (amount <= 0) throw new HttpError(400, 'amount', 'Escribe el valor del abono, en pesos y sin puntos.');
+      const method = PAY_METHODS.includes(clean(b.method, 30)) ? clean(b.method, 30) : 'transferencia';
+      g.approvedAmount = (g.approvedAmount || 0) + amount;
+      (g.payments ||= []).push({ amount, method, by, at: nowIso() });
+    } else if (action === 'transfer') {
+      // Traslado de un saldo a favor a otra inscripción (por ejemplo, alguien que ya no va le cede su pago a otra persona).
+      // No es dinero nuevo: sale de una y entra a la otra, y Caja no cambia.
+      const to = e.groups.find((x) => x.id === clean(b.toGroupId, 20) && !x.deletedAt);
+      if (!to || to.id === g.id) throw new HttpError(404, 'to', 'Escoge la inscripción que recibe el dinero.');
+      if (effStatus(to) !== 'aprobado' || to.courtesy) throw new HttpError(409, 'to', 'La inscripción que recibe debe estar aprobada y no ser sin cobro. Si aún no existe, inscríbela a mano con «Paga después».');
+      const amount = int(b.amount, 0, 0, 10000000);
+      if (amount <= 0) throw new HttpError(400, 'amount', 'Escribe el valor a trasladar, en pesos y sin puntos.');
+      if (amount > creditOf(g)) throw new HttpError(409, 'amount', `Solo hay ${creditOf(g).toLocaleString('es-CO')} a favor para trasladar.`);
+      const at = nowIso();
+      g.approvedAmount -= amount;
+      (g.transfersOut ||= []).push({ amount, toGroupId: to.id, toName: to.responsible, by, at });
+      to.approvedAmount = (to.approvedAmount || 0) + amount;
+      (to.payments ||= []).push({ amount, method: 'traslado', fromGroupId: g.id, fromName: g.responsible, by, at });
+      (to.log ||= []).push({ action: 'transferIn', by, at, amount, fromGroupId: g.id });
+    } else if (action === 'refund') {
+      // Devolución (calamidad, fuerza mayor o decisión del equipo). «ninguno» corrige un pago que nunca entró.
+      const amount = int(b.amount, 0, 0, 10000000);
+      if (amount <= 0) throw new HttpError(400, 'amount', 'Escribe el valor a devolver, en pesos y sin puntos.');
+      if (amount > creditOf(g)) throw new HttpError(409, 'amount', `Solo hay ${creditOf(g).toLocaleString('es-CO')} a favor para devolver. Si quiere devolver todo, primero anule la inscripción o quite a las personas.`);
+      const reason = clean(b.reason, 200);
+      if (!reason) throw new HttpError(400, 'reason', 'Escribe el motivo de la devolución.');
+      const method = ['transferencia', 'efectivo', 'ninguno'].includes(clean(b.method, 30)) ? clean(b.method, 30) : 'transferencia';
+      g.approvedAmount -= amount;
+      (g.refunds ||= []).push({ amount, method, reason, by, at: nowIso() });
+    } else if (action === 'courtesy') {
+      // Pasa una inscripción que ya existe a sin cobro: conserva sus boletas (o las emite) y deja de deber.
+      if (st === 'cancelado') throw new HttpError(409, 'cancelled', 'Esta inscripción está anulada. Reábrela primero.');
+      g.courtesy = true;
+      g.courtesyWhy = clean(b.courtesyWhy, 80) || 'Sin cobro';
+      g.expected = 0;
+      if (g.approvedAmount == null) g.approvedAmount = 0;
+      if (st !== 'aprobado') {
+        g.status = 'aprobado'; g.holdUntil = null; g.needsAttention = false;
+        g.review = { by, at: nowIso(), action: 'courtesy' };
+        issued = issueTickets(e, g);
+      }
     } else if (action === 'note') {
       g.note = clean(b.note, 300);
     } else {
       throw new HttpError(400, 'action', 'Acción no válida.');
     }
-    (g.log ||= []).push({ action, by, at: nowIso(), ...(b.reason ? { reason: clean(b.reason, 200) } : {}) });
+    (g.log ||= []).push({ action, by, at: nowIso(), ...(b.reason ? { reason: clean(b.reason, 200) } : {}), ...(action === 'payment' || action === 'refund' || action === 'transfer' ? { amount: int(b.amount, 0, 0, 10000000) } : {}), ...(action === 'removePerson' ? { attendeeId: clean(b.attendeeId, 20) } : {}) });
     return { value: e, result: { g, issued } };
   });
   await Promise.all(res.issued.map((a) => store().setJSON(tokenKey(a.ticket.token), { type: 'ticket', editionId: idx.currentId, groupId: res.g.id, attendeeId: a.id })));
@@ -739,7 +829,7 @@ async function adminCheckin(req) {
     a.attended = value; a.attendedAt = value ? nowIso() : null;
     return { value: e, result: { g, a, already } };
   });
-  return json({ ok: true, already: res.already, attendee: { id: res.a.id, name: res.a.firstName + ' ' + res.a.lastName, type: res.a.type, age: res.a.age, code: res.a.ticket?.code, attended: res.a.attended, attendedAt: res.a.attendedAt }, group: { id: res.g.id, responsible: res.g.responsible, size: res.g.attendees.length, arrived: res.g.attendees.filter((x) => x.attended).length } });
+  return json({ ok: true, already: res.already, attendee: { id: res.a.id, name: res.a.firstName + ' ' + res.a.lastName, type: res.a.type, age: res.a.age, code: res.a.ticket?.code, attended: res.a.attended, attendedAt: res.a.attendedAt }, group: { id: res.g.id, responsible: res.g.responsible, size: res.g.attendees.length, arrived: res.g.attendees.filter((x) => x.attended).length, balance: Math.max(0, balanceOf(res.g)) } });
 }
 
 async function adminAdd(req) {
@@ -751,13 +841,15 @@ async function adminAdd(req) {
   const mesa = [NO_MESA, ...mesas].find((m) => plain(m) === plain(b.mesa)) || '';
   const res = await mutate(editionKey(idx.currentId), (e) => {
     const attendees = parseAttendees({ ...e, maxGroup: 20 }, b);
-    const expected = expectedOf(e, attendees);
+    const courtesy = isCourtesy(b);
+    const expected = courtesy ? 0 : expectedOf(e, attendees);
     const g = {
       id: token(6), token: token(16),
       responsible: attendees[0].firstName + ' ' + attendees[0].lastName,
       phone, mesa, attendees, expected,
-      status: 'aprobado', approvedAmount: b.amount === undefined || b.amount === '' ? expected : int(b.amount, expected, 0, 10000000),
-      payMethod: clean(b.payMethod, 30) || 'puerta',
+      status: 'aprobado', approvedAmount: courtesy ? 0 : b.amount === undefined || b.amount === '' ? expected : int(b.amount, expected, 0, 10000000),
+      payMethod: courtesy ? 'cortesia' : clean(b.payMethod, 30) || 'puerta',
+      ...(courtesy ? { courtesy: true, courtesyWhy: clean(b.courtesyWhy, 80) || 'Sin cobro' } : {}),
       holdUntil: null, proofs: [], consent: { at: nowIso(), guardian: true, byTeam: true },
       createdAt: nowIso(), source: b.atDoor ? 'puerta' : 'equipo',
       review: { by: clean(b.by, 40) || 'equipo', at: nowIso(), action: 'approve' },
