@@ -512,13 +512,14 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   // Lo urgente primero. «Todos sentados» = media hora después de abrir puertas.
   function fTimePlus(min){ return new Date(Date.parse(E.startsAt) + min * 60000).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit',timeZone:'America/Bogota'}); }
   function msgRemind(g){
-    var t = 'Hola ' + first(g.responsible) + ', ¡ya casi! Te esperamos en *Visión 2027* el ' + fDate().toLowerCase().replace(',', '') + ' en ' + E.venue + (E.city ? ', ' + E.city : '') + '.\n\n';
-    t += '*Llegada:* las puertas abren a las ' + fTime() + ' y a las ' + fTimePlus(30) + ' empezamos, todos sentados. Llega con tiempo.\n\n';
-    t += '*Trae tu boleta:* cada persona presenta la suya en la entrada, en el celular. Aquí están las de tu grupo (' + people(g) + '):\n' + gLink(g) + '\n\n';
+    var t = 'Hola ' + first(g.responsible) + ', ¡ya casi es Visión!\n\n';
+    t += 'Te esperamos en *Visión 2027* el ' + fDate().toLowerCase().replace(',', '') + ' a las ' + fTime() + ' en ' + E.venue + (E.city ? ', ' + E.city : '') + '.\n\n';
+    t += '*Llegada:* las puertas se abren a las ' + fTime() + ' y a las ' + fTimePlus(30) + ' empezamos puntuales. Por favor, llega con tiempo: en el lobby tendremos café y agua saborizada para conversar un rato y empezar todos a la hora.\n\n';
+    t += '*Trae tu boleta:* cada persona presenta la suya en el celular. Con ella recibe el ingreso, la comida y el granizado. Aquí están las de tu grupo (' + people(g) + '):\n' + gLink(g) + '\n\n';
     if (bal(g) > 0) t += 'Queda un saldo pendiente de ' + money(bal(g)) + '. Escríbenos para completarlo antes del sábado.\n\n';
-    t += '*Qué incluye la noche:* música en vivo, el mensaje, la revelación de la Temporada 2027 y un cierre de fin de año para celebrar juntos.' + (E.includes ? ' ' + E.includes : '') + '\n\n';
-    t += '*Trae tus peticiones para 2027:* escríbelas en casa y tráelas en la mano. Esa noche oramos juntos por ellas. Son tuyas: no se entregan, te las llevas de vuelta a casa.\n\n';
-    return t + 'Tu color de vestuario está en tu boleta; si no lo tienes, usa cualquiera de los cinco. Es opcional.\n\n¡Te esperamos!';
+    t += '*Qué incluye la noche:* música en vivo, el mensaje, la revelación de la Temporada 2027 y un cierre de fin de año para celebrar juntos.' + (E.includes ? ' ' + E.includes : '') + ' Y café y agua saborizada, todo lo que quieras.\n\n';
+    t += '*Trae tus peticiones para 2027:* en el mismo enlace de tus boletas está la hoja. Puedes llenarla ahí mismo o descargarla e imprimirla. Tráela en la mano: esa noche oramos juntos por ellas y te las llevas de vuelta a casa.\n\n';
+    return t + 'Tu color de vestuario está en tu boleta; si no lo tienes, usa cualquiera de los cinco. Es opcional.\n\nSerá una gran noche. ¡Te esperamos!';
   }
   function msgHoy(g){
     return '¡Hola ' + first(g.responsible) + '! *Hoy es Visión 2027.* Te esperamos a las ' + fTime() + ' en ' + E.venue + '.\n\nTen a mano las boletas de tu grupo:\n' + gLink(g) + '\n\n¡Nos vemos esta noche!';

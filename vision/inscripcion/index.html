@@ -96,7 +96,7 @@ ul.ppl{list-style:none;padding:0;margin:1.2rem 0 1.6rem}
 ul.ppl li{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 0;border-bottom:1px solid var(--g2);color:var(--azul)}
 ul.ppl li span{color:var(--texto);font-size:15px}
 ul.ppl li a{flex:none;font-size:14px;font-weight:600;color:#fff;background:var(--azul);text-decoration:none;padding:.45rem .8rem;border-radius:4px}
-.ok{width:96px;height:96px;margin:1.4rem 0 .6rem}
+svg.ok{width:96px;height:96px;margin:1.4rem 0 .6rem}
 .ok circle{fill:none;stroke:var(--azul);stroke-opacity:.25;stroke-width:3}
 .ok path{fill:none;stroke:var(--azul);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .7s .25s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -183,6 +183,22 @@ body.negro .drop{border-color:rgba(242,237,228,.5);border-radius:12px}
 body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{stroke:#A3CC72}
 .seal .sb{width:64px;height:auto;background:none}
 
+/* Peticiones 2027 (16-12-2026): se llenan aquí, se guardan solo en el celular (nunca se envían) */
+.pet{margin:0 0 1.8rem;padding:1.3rem 1.1rem 1rem;border:1px solid var(--g2);border-radius:16px;background:var(--g1)}
+.pet .pt{font:800 1.9rem/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:var(--azul)}.pet .pt span{display:block;color:#E6B24C}
+.pet .pl{font-size:15.5px;line-height:1.45;margin:.7rem 0 1rem;color:var(--azul)}
+.pet label{font-weight:500;color:var(--azul);margin-bottom:.8rem}.pet label i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em;vertical-align:-.05em}
+.pet textarea{width:100%;min-height:4.4em;resize:vertical;font:400 1rem/1.4 'Outfit',sans-serif;background:var(--fondo);color:var(--azul);border:1px solid var(--g2);border-radius:10px;padding:.7rem .8rem}
+.pet textarea:focus{border-color:var(--azul);outline:none}
+.pet .pn{font-size:14px;color:var(--texto);margin:.2rem 0 1rem}
+.pet a.link{text-align:center}
+#petSheet{display:none}
+@media print{body>*:not(#petSheet){display:none!important}#petSheet{display:block!important;color:#1B2145;font-family:'Outfit',sans-serif;padding:8mm 10mm}
+#petSheet .nm{font:800 22pt/.9 'Bricolage Grotesque',sans-serif;text-transform:uppercase;letter-spacing:-.04em}#petSheet .nm b{display:block;font-size:.62em}
+#petSheet h1{font:800 34pt/.92 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:8mm 0 4mm}#petSheet h1 span{display:block;color:#B9821B}
+#petSheet .ar{margin-top:6mm;break-inside:avoid}#petSheet .lb{font-weight:600;font-size:13pt}#petSheet .lb i{display:inline-block;width:10pt;height:10pt;border-radius:50%;margin-right:6pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#petSheet .tx{white-space:pre-wrap;font-size:12pt;line-height:1.45;margin:2mm 0 0 16pt;min-height:16mm;border-bottom:.3mm solid #aab}
+#petSheet .pie{margin-top:8mm;font-size:12pt;font-weight:600}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ok path{stroke-dashoffset:0}.wm{clip-path:none!important}.hero>*{opacity:1!important}}
 </style>
 </head>
@@ -256,6 +272,15 @@ body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{strok
   <h2 id="sTitle">Solicitud recibida</h2>
   <p class="lead" id="sText"></p>
   <ul class="ppl" id="list"></ul>
+  <div class="pet hidden" id="pet">
+    <h3 class="pt">Mis peticiones <span>para 2027</span></h3>
+    <p class="pl">Escríbelas aquí o en papel, y tráelas en la mano el sábado 19: esa noche oramos juntos por ellas. Son tuyas: no se entregan y te las llevas de vuelta a casa.</p>
+    <div id="petF"></div>
+    <p class="pn">Lo que escribas aquí se guarda solo en este celular. No nos llega a nosotros.</p>
+    <button class="btn" type="button" id="petSave">Guardar o imprimir lo que escribí</button>
+    <a class="btn ghost" href="/assets/vision/peticiones-2027.pdf" download="Peticiones-2027.pdf">Descargar la hoja para imprimir</a>
+    <a class="link" href="/assets/vision/peticiones-2027-celular.png" download="Peticiones-2027.png">Descargar la imagen para el celular</a>
+  </div>
   <div id="sBtns">
     <a class="btn wa" id="saveWa" href="#" target="_blank" rel="noopener">Guardar mi enlace en WhatsApp</a>
     <a class="btn ghost" id="gcal" href="#" target="_blank" rel="noopener">Agregar a Google Calendar</a>
@@ -537,8 +562,32 @@ body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{strok
     $('#saveWa').href = 'https://wa.me/?text=' + encodeURIComponent('Mi inscripción a Visión 2027 (LHSCOL). Aquí veo mi estado y mis boletas: ' + link(gToken));
     $('#saveWa').classList.toggle('hidden', s === 'cancelado');
     $('#gcal').href = gcal(); $('#gcal').classList.toggle('hidden', s === 'cancelado');
+    petInit(ok);
     go(5);
   }
+  // ── Peticiones 2027: solo en este celular (localStorage), nunca se envían al servidor
+  var PET = [['#97A4E6','Por mí'],['#6CC0C4','Por mi familia'],['#A3CC72','Por mi trabajo, mis estudios y mis sueños'],['#E6B24C','Por alguien que llevo en el corazón'],['#FF7F57','Lo que quiero ver en 2027']];
+  function petKey(){ return 'vision-peticiones-' + gToken; }
+  function petGet(){ try { return JSON.parse(localStorage.getItem(petKey())) || []; } catch(e){ return []; } }
+  function petInit(show){
+    $('#pet').classList.toggle('hidden', !show);
+    if (!show || $('#petF').children.length) return;
+    var v = petGet();
+    $('#petF').innerHTML = PET.map(function(p, i){ return '<label><span><i style="background:' + p[0] + '"></i>' + p[1] + '</span><textarea data-i="' + i + '" rows="2" maxlength="600">' + esc(v[i] || '') + '</textarea></label>'; }).join('');
+    $('#petF').addEventListener('input', function(){
+      var all = Array.prototype.map.call(document.querySelectorAll('#petF textarea'), function(t){ return t.value; });
+      try { localStorage.setItem(petKey(), JSON.stringify(all)); } catch(e){}
+    });
+  }
+  $('#petSave').addEventListener('click', function(){
+    var v = Array.prototype.map.call(document.querySelectorAll('#petF textarea'), function(t){ return t.value; });
+    var d = document.getElementById('petSheet');
+    if (!d) { d = document.createElement('div'); d.id = 'petSheet'; document.body.appendChild(d); }
+    d.innerHTML = '<div class="nm">Visión<b>2027</b></div><h1>Mis peticiones <span>para 2027</span></h1>' +
+      PET.map(function(p, i){ return '<div class="ar"><div class="lb"><i style="background:' + p[0] + '"></i>' + p[1] + '</div><div class="tx">' + esc(v[i] || '') + '</div></div>'; }).join('') +
+      '<p class="pie">Tráelas en la mano el sábado 19. Son tuyas: te las llevas de vuelta a casa.</p>';
+    window.print();
+  });
   $('#copyLink').addEventListener('click', function(){
     var t = link(gToken), b = this;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = '¡Enlace copiado!'; setTimeout(function(){ b.textContent = 'Copiar mi enlace'; }, 2000); }).catch(function(){ prompt('Copia tu enlace:', t); });
