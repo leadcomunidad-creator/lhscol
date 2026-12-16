@@ -27,9 +27,10 @@ const remind = (g) => ctx.msgRemind({ responsible: 'Ana Prueba', token: 'tok123'
 
 test('Recordar: lo urgente primero (fecha, llegada a las 6:00 y sentados a las 6:30)', () => {
   const m = remind();
-  assert.match(m, /^Hola Ana, ¡ya casi! Te esperamos en \*Visión 2027\* el sábado 19 de diciembre en Auditorio Fundación Batuta, Manizales\./);
-  assert.match(m, /puertas abren a las 6:00\sp\.\sm\./);
-  assert.match(m, /a las 6:30\sp\.\sm\. empezamos, todos sentados/);
+  assert.match(m, /^Hola Ana, ¡ya casi es Visión!\n\nTe esperamos en \*Visión 2027\* el sábado 19 de diciembre a las 6:00\sp\.\sm\. en Auditorio Fundación Batuta, Manizales\./);
+  assert.match(m, /puertas se abren a las 6:00\sp\.\sm\./);
+  assert.match(m, /y a las 6:30\sp\.\sm\. empezamos puntuales\./);
+  assert.match(m, /café y agua saborizada/);
   assert.ok(m.indexOf('Llegada') < m.indexOf('boleta') && m.indexOf('boleta') < m.indexOf('Qué incluye'));
 });
 
@@ -39,8 +40,9 @@ test('Recordar: boleta con el enlace del grupo, qué incluye y peticiones 2027',
   assert.ok(m.includes('(1 adulto y 1 niño):\nhttps://lhscolweb.netlify.app/vision/?g=tok123'));
   assert.ok(m.includes('Incluye comida tipo bowl, bebida y granizado.'), 'lo que incluye se dice igual que en todas partes');
   assert.match(m, /\*Trae tus peticiones para 2027:\*/);
+  assert.match(m, /en el mismo enlace de tus boletas está la hoja/);
   assert.match(m, /te las llevas de vuelta a casa/);
-  assert.match(m, /¡Te esperamos!$/);
+  assert.match(m, /Será una gran noche\. ¡Te esperamos!$/);
 });
 
 test('Recordar: sin emojis ni cifras privadas; el saldo solo sale si el grupo debe', () => {
@@ -49,4 +51,13 @@ test('Recordar: sin emojis ni cifras privadas; el saldo solo sale si el grupo de
   assert.ok(!m.includes('$'), 'sin precios si no debe nada');
   const debe = remind({ approvedAmount: 75000 });
   assert.ok(debe.includes('Queda un saldo pendiente de $40.000.'));
+});
+
+test('página de boletas: el sello «Pago aprobado» no toma el tamaño del ícono y la hoja de peticiones no se envía', () => {
+  const p = readFileSync(new URL('../vision/inscripcion/index.html', import.meta.url), 'utf8');
+  assert.ok(p.includes('svg.ok{width:96px'), 'el tamaño del ícono no debe aplicarse a .badge.ok');
+  assert.ok(!/(^|[^.\w])\.ok\{width/m.test(p.replace('svg.ok{width', '')), 'no debe quedar .ok{width suelto');
+  assert.ok(p.includes('id="pet"') && p.includes('/assets/vision/peticiones-2027.pdf') && p.includes('/assets/vision/peticiones-2027-celular.png'));
+  const petJs = p.slice(p.indexOf('// ── Peticiones 2027'), p.indexOf("$('#copyLink')"));
+  assert.ok(petJs.includes('localStorage') && !/api\(|fetch\(/.test(petJs), 'las peticiones se guardan solo en el celular');
 });
