@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1B2145">
-<title>Año · La casita</title>
+<title>Año · La Casita</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@300;400;600;800&display=swap">
@@ -13,8 +13,6 @@ header,main,footer{max-width:1240px;margin:auto;padding:0 18px}
 header{padding-top:28px}
 h1{font:800 clamp(38px,7vw,76px)/.95 "Bricolage Grotesque",Outfit,sans-serif;margin:0;letter-spacing:-.01em}
 h1 small{display:block;font:300 clamp(15px,2vw,19px)/1.3 Outfit,sans-serif;letter-spacing:.02em;color:var(--mut);margin-bottom:10px}
-#fondo{position:fixed;z-index:-1;right:-14vmin;bottom:-12vmin;width:min(118vmin,980px);pointer-events:none}
-#fondo svg{display:block;width:100%;height:auto;stroke:#F2EDE4;opacity:.085}
 .vida{display:block;width:100%;height:auto;margin:22px 0 26px;overflow:visible}
 .vida path{stroke-dasharray:1;stroke-dashoffset:1;animation:traza 1.6s cubic-bezier(.6,0,.2,1) forwards}
 .vida path:nth-child(2){animation-delay:.9s;animation-duration:.25s}.vida path:nth-child(3){animation-delay:1.1s;animation-duration:.25s}
@@ -119,15 +117,67 @@ footer{color:var(--mut);font-size:13px;padding-bottom:calc(110px + env(safe-area
 @media(prefers-reduced-motion:reduce){#hoja{transition:none}.vida path{animation:none;stroke-dashoffset:0}}
 .dentro .casita{display:none}.dentro header{padding-top:clamp(26px,4vw,44px)}.dentro footer{padding-bottom:18px}
 .pie-lhs{background:#141833;border-top:1px solid rgba(242,237,228,.08);color:rgba(242,237,228,.55);font:13px/1.5 Outfit,system-ui,sans-serif}.pie-lhs .w{max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:22px clamp(18px,4vw,48px) calc(22px + env(safe-area-inset-bottom))}.pie-lhs p{margin:0}.pie-lhs a{color:inherit;text-decoration:none}.pie-lhs a:hover{color:#F2EDE4}.pie-lhs .cor{color:#FF7F57}.pie-lhs .llave{display:inline-flex;vertical-align:-3px;padding:4px;margin:-4px}.pie-lhs .llave svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (max-width:899px){.pie-lhs .w{flex-direction:column;align-items:flex-start}.dentro .pie-lhs .w{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
+
+/* ===== Común a La Casita, Año y Publicaciones (observaciones del 17-12) ===== */
+*{scrollbar-width:none}
+::-webkit-scrollbar{display:none;width:0;height:0}
+:root{--bh:330px;--ancho:1200px;--pieh:46px}
+@media (max-width:620px){:root{--bh:300px}}
+.bandaw{container-type:inline-size}
+.banda{position:relative;overflow:hidden;box-sizing:border-box;height:var(--bh);background:var(--c);color:#1B2145;padding:clamp(24px,3.4cqi,40px) max(clamp(18px,4cqi,48px),calc((100% - var(--ancho))/2)) 0}
+.banda .cap{position:relative;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.banda h1{position:relative;margin:8px 0 0;max-width:none;font:800 clamp(34px,5.6cqi,72px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;color:#1B2145}
+.banda p.sub{position:relative;max-width:620px;margin:12px 0 0;font-size:clamp(15px,1.5cqi,18px);line-height:1.45;opacity:.85;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.banda .fx{position:absolute;right:max(-20px,calc((100% - var(--ancho))/2 - 60px));top:50%;transform:translateY(-58%);width:clamp(180px,30cqi,400px);height:auto;fill:none;stroke:#1B2145;opacity:.13;stroke-width:1.4}
+.banda .der{position:absolute;right:max(clamp(18px,4cqi,48px),calc((100% - var(--ancho))/2));top:clamp(24px,3.4cqi,40px)}
+.banda .vida{position:absolute;left:0;right:0;bottom:18px;margin:0;height:78px;display:flex;align-items:center}
+.banda .vida i{height:7px;border-radius:0}
+.banda .vida i.a{flex:1}.banda .vida i.b{flex:3.2}
+.banda .vida svg{height:78px;width:auto;flex:none;overflow:visible}
+.banda .vida svg path{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+/* La línea se dibuja como en Año y después el latido gira sus cinco colores */
+.banda .vida i.a{transform-origin:left;animation:vidaA .55s cubic-bezier(.6,0,.2,1) both}
+.banda .vida svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:traza .2s linear forwards,giro 10s linear infinite}
+.banda .vida svg path:nth-child(1){animation-delay:.55s,2.4s}
+.banda .vida svg path:nth-child(2){animation-delay:.62s,2.4s}
+.banda .vida svg path:nth-child(3){animation-delay:.8s,0.4s}
+.banda .vida svg path:nth-child(4){animation-delay:1s,-1.6s}
+.banda .vida svg path:nth-child(5){animation-delay:1.2s,-3.6s}
+.banda .vida i.b{transform-origin:left;animation:vidaA .8s cubic-bezier(.2,.7,.2,1) 1.4s both}
+@keyframes vidaA{from{transform:scaleX(0)}}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes giro{0%,100%{stroke:var(--v1)}20%{stroke:var(--v2)}40%{stroke:var(--v3)}60%{stroke:var(--v4)}80%{stroke:var(--v5)}}
+.banda .vida svg path:nth-child(1),.banda .vida svg path:nth-child(2){animation-name:traza,giro}
+@media (max-width:700px){
+ .banda .der{top:20px;right:16px}
+ .banda .anillo{width:76px!important;height:76px!important}
+ .banda .anillo span{width:58px!important;height:58px!important;font-size:19px!important}
+ .banda .anillo span small{font-size:8px!important}
+ .banda:has(.der) h1,.banda:has(.der) .cap{padding-right:86px}
+ .banda .vida,.banda .vida svg{height:60px}.banda .vida i{height:5px}
+ .banda p.sub{-webkit-line-clamp:3}
+}
+@media (prefers-reduced-motion:reduce){.banda .vida *{animation:none!important;stroke-dashoffset:0!important;transform:none!important}}
+#fondo{position:fixed;z-index:0;right:-14vmin;bottom:-12vmin;width:min(118vmin,980px);pointer-events:none}
+#fondo svg{display:block;width:100%;height:auto;stroke:#F2EDE4;opacity:.085}
+.pie-lhs .w{padding:12px clamp(18px,4vw,48px)!important;max-width:none}
+@media (min-width:900px){
+ .pie-lhs{position:fixed!important;z-index:25;left:0;right:0;bottom:0;margin:0}
+ body{padding-bottom:var(--pieh)}
+}
+
+header,main{max-width:calc(var(--ancho) + 2*clamp(18px,4vw,48px));padding:0 clamp(18px,4vw,48px)}
+header{padding-top:clamp(22px,3vw,34px)}
+.banda .casitaB{position:relative;display:inline-block;margin-bottom:6px;color:#1B2145;opacity:.7;font-weight:600;text-decoration:none}
+.dentro .banda .casitaB{display:none}
+.dentro .pie-lhs{display:none}.dentro body{padding-bottom:0}
+@media (min-width:900px){.dentro body{padding-bottom:0}}
 </style><script>if(window.self!==window.top&&/dentro=1/.test(location.search)){document.documentElement.classList.add('dentro');var b=document.createElement('base');b.target='_top';document.head.appendChild(b)}</script></head><body>
 <div id="aviso" hidden></div>
 <div id="fondo"><svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg></div>
+<div class="bandaw"><section class="banda" style="--c:#F2EDE4"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><a class="casitaB" href="/admin/">‹ La Casita</a><div class="cap">Lo que viene en 2027</div><h1>Cronograma del año 2027</h1><p class="sub">Todo el calendario en una vista. Toque un día para ver el detalle, marcar lo hecho y abrir el evento.</p><div class="vida" style="--v1:#97A4E6;--v2:#6CC0C4;--v3:#A3CC72;--v4:#E6B24C;--v5:#FF7F57"><i class="a" style="background:#97A4E6"></i><svg viewBox="-6 -8 126 141" aria-hidden="true"><path pathLength="1" d="M-6 60H0" stroke="#97A4E6"/><path pathLength="1" d="M0 60L24 10" stroke="#6CC0C4"/><path pathLength="1" d="M24 10L57 125" stroke="#A3CC72"/><path pathLength="1" d="M57 125L97 0" stroke="#E6B24C"/><path pathLength="1" d="M97 0L114 60H126" stroke="#FF7F57"/></svg><i class="b" style="background:#FF7F57"></i></div></section></div>
 <header>
-<a class="casita" href="/admin/">‹ La casita</a>
-<h1>Cronograma del año 2027</h1>
-<svg class="vida" viewBox="0 20 1200 175" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 105L896 105" stroke="#97A4E6"/><path pathLength="1" d="M896 105L920 55" stroke="#6CC0C4"/><path pathLength="1" d="M920 55L953 170" stroke="#A3CC72"/><path pathLength="1" d="M953 170L993 45" stroke="#E6B24C"/><path pathLength="1" d="M993 45L1010 105L1190 105" stroke="#FF7F57"/></svg>
 <div class="rol" id="rol" hidden>Ver como: <button data-r="juan" aria-pressed="true">Juan</button><button data-r="equipo" aria-pressed="false">Equipo</button></div>
-<p class="sub">Todo el calendario en una vista. Toque un día para ver el detalle, marcar lo hecho y abrir el evento.</p>
 <section class="serie"><h2>Las series del año</h2><p>Cada color es una serie. Debajo, los domingos en que predica Juan.</p>
 <div class="cinta" id="cinta"></div><div class="mesesc"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div><div class="cintal" id="cintal"></div></section>
 <div class="cifras" id="cifras"></div>
@@ -152,7 +202,7 @@ footer{color:var(--mut);font-size:13px;padding-bottom:calc(110px + env(safe-area
 </section>
 </div></main>
 <footer id="pie"></footer>
-<div class="pie-lhs"><div class="w"><p>© <span class="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p><p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://www.instagram.com/lhscol/" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="La casita"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a></p></div></div><script>document.querySelectorAll('.anioPie').forEach(function(x){x.textContent=new Date().getFullYear()})</script>
+<div class="pie-lhs"><div class="w"><p>© <span class="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p><p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://www.instagram.com/lhscol/" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="La Casita"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a></p></div></div><script>document.querySelectorAll('.anioPie').forEach(function(x){x.textContent=new Date().getFullYear()})</script>
 <section id="evento" hidden aria-label="Evento"><div class="in" id="evc"></div></section>
 <div id="hoja" role="dialog" aria-label="Detalle del día"><button class="x" id="cerrar" aria-label="Cerrar">×</button><div id="hc"></div></div>
 <script>
@@ -212,7 +262,7 @@ function pinta(){
   return `<section class="mes"><h2>${nm}<small>${dom?dom+' dom · '+jj+' Juan':''}</small></h2><div class="g">${'DLMMJVS'.split('').map(x=>`<span>${x}</span>`).join('')}${c}</div></section>`;
  }).join('');
 }
-let rol=ROL;if(ROL==='juan')document.getElementById('rol').hidden=false;else document.body.classList.add('equipo');
+let rol=ROL;const verQ=new URLSearchParams(location.search).get('ver'),dentroQ=document.documentElement.classList.contains('dentro');if(ROL==='juan')document.getElementById('rol').hidden=dentroQ;else document.body.classList.add('equipo');
 const colorDe=x=>x.tipo==='domingo'?(x.predica==='J'&&B[x.bloque]?B[x.bloque].color:col.sunday):col[x.tipo];
 function titulo(x){
  if(x.tipo!=='domingo')return x.nombre;
@@ -223,6 +273,7 @@ function titulo(x){
 const EVS=D.dias.filter(x=>x.cosas).sort((a,b)=>a.fecha<b.fecha?-1:1);
 const rolb=document.getElementById('rol');
 rolb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rol=b.dataset.r;rolb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.body.classList.toggle('equipo',rol==='equipo');if(rol==='equipo'&&filtro==='pend'){filtro='todo';fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='todo'))}hoja.classList.remove('abierta');pinta()});
+if(ROL==='juan'&&dentroQ&&verQ==='equipo')setTimeout(()=>{const be=rolb.querySelector('[data-r=equipo]');if(be)be.click();},0);
 const evs=document.getElementById('evento'),evc=document.getElementById('evc');
 function abreEvento(id){
  const i=EVS.findIndex(x=>x.id===id),x=EVS[i];if(!x)return;
@@ -282,10 +333,10 @@ document.body.classList.remove('cargando');
   }).catch(()=>decir('Falta la muestra local (_muestra/cronograma.json).'));
   return;
  }
- if(!clave){decir('Para ver el cronograma, entre primero a <a href="/admin/">La casita</a> con su clave.');return}
+ if(!clave){decir('Para ver el cronograma, entre primero a <a href="/admin/">La Casita</a> con su clave.');return}
  const hd={'x-equipo-key':encodeURIComponent(clave)};
  fetch('/api/cronograma',{headers:hd,cache:'no-store'}).then(r=>r.json().then(d=>({s:r.status,d}))).then(({s,d})=>{
-  if(s===401){try{sessionStorage.removeItem('casaClave')}catch(e){}decir('La clave ya no sirve. Entre de nuevo por <a href="/admin/">La casita</a>.');return}
+  if(s===401){try{sessionStorage.removeItem('casaClave')}catch(e){}decir('La clave ya no sirve. Entre de nuevo por <a href="/admin/">La Casita</a>.');return}
   if(!d.ok){decir(d.message||'No se pudo cargar el cronograma.');return}
   iniciar(d.cron,d.hechos,d.rol,(k,on)=>fetch('/api/cronograma/hecho',{method:'POST',headers:{...hd,'content-type':'application/json'},body:JSON.stringify({id:k,hecho:on})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>x.hechos));
  }).catch(()=>decir('No se pudo cargar el cronograma. Revise la conexión.'));

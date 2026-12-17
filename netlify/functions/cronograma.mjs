@@ -1,4 +1,4 @@
-// CRONOGRAMA DEL AÑO: la sábana de 2027 dentro de La casita (/admin/ano/). La ven Juan y el equipo.
+// CRONOGRAMA DEL AÑO: la sábana de 2027 dentro de La Casita (/admin/ano/). La ven Juan y el equipo.
 // Sale de un archivo de Canales, 03_PROGRAMACION/CRONOGRAMA_2027/CRONOGRAMA_2027.json (lo arma generar_sabana.py
 // a partir del cronograma), que se sube aquí con generar_sabana.py --subir. No vive en el repositorio (es público).
 // La clave va en la cabecera x-equipo-key, como en /api/equipo:
