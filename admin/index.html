@@ -21,9 +21,14 @@
 <meta property="og:image:alt" content="La Casita de LHSCOL">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/casa/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="La Casita"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script>try{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!sessionStorage.getItem('casaClave')&&localStorage.getItem('casaClaveApp')){var k=localStorage.getItem('casaClaveApp');['casaClave','vision.admin','vision.staff','mesa.admin','genKey'].forEach(function(n){sessionStorage.setItem(n,k)})}}catch(e){}</script>
 <script>try{if(sessionStorage.getItem('casaClave')||localStorage.getItem('equipoClave'))document.documentElement.classList.add('con-clave')}catch(e){}</script>
 <style>
 
@@ -52,6 +57,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #lado .marca b{font:800 26px/1 "Bricolage Grotesque",sans-serif;white-space:nowrap}
 #lado .marca small{display:block;font-size:12px;color:var(--mut);letter-spacing:.14em;margin-top:4px}
 #lado nav{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+/* Espacio para la sombra del elegido: que no se corte a la derecha ni abajo */
+#lado nav{padding:2px 6px 8px 0;margin-right:-6px}
 #lado .grupo{color:var(--mut);padding:16px 12px 6px;white-space:nowrap}
 #lado a.it{position:relative;display:flex;align-items:center;gap:14px;padding:10px 12px;margin:2px 0;border-radius:14px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;color:rgba(242,237,228,.82);transition:background .2s,color .2s}
 #lado a.it:hover{background:rgba(242,237,228,.06);color:var(--crema)}
@@ -581,6 +588,16 @@ body.cerrado #lado .vercomo span{display:none}body.cerrado #lado .vercomo{flex-d
 .viendo{position:fixed;z-index:26;top:10px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:var(--s2);color:var(--noche);font-size:13px;font-weight:700;box-shadow:3px 3px 0 var(--crema)}
 @media (min-width:900px){.viendo{left:calc(50% + 128px)}body.cerrado .viendo{left:calc(50% + 42px)}}
 @media (max-width:899px){.viendo{top:auto;bottom:calc(96px + env(safe-area-inset-bottom))}}
+
+/* Línea de vida: un solo trazo continuo; cada tramo toma su color en el vértice y los colores giran juntos */
+.vida svg.vl{display:block;width:100%!important;height:100%!important;flex:1 1 auto!important;overflow:visible}
+.vida svg.vl path{fill:none;stroke-linecap:butt;stroke-linejoin:round;animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}
+.banda .vida svg.vl path{stroke-dasharray:1;stroke-dashoffset:1;animation:trazaV 1.5s cubic-bezier(.55,0,.25,1) .15s forwards!important}
+.banda .vida svg.vl.ya path{animation:none!important;stroke-dashoffset:0}
+.banda .vida svg.vl stop{animation:giroS 10s linear infinite}
+@keyframes trazaV{to{stroke-dashoffset:0}}
+@keyframes giroS{0%,16%,100%{stop-color:var(--v1)}20%,36%{stop-color:var(--v2)}40%,56%{stop-color:var(--v3)}60%,76%{stop-color:var(--v4)}80%,96%{stop-color:var(--v5)}}
+@media (prefers-reduced-motion:reduce){.banda .vida svg.vl path,.banda .vida svg.vl stop{animation:none!important;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -680,8 +697,8 @@ body.cerrado #lado .vercomo span{display:none}body.cerrado #lado .vercomo{flex-d
   function vColores(fondo){ var r = fondo === '#F2EDE4' ? '#1B2145' : '#F2EDE4'; return VIDA.map(function(x){ return x === fondo ? r : x; }); }
   function giroVars(fondo){ var c = vColores(fondo); return c.slice(0, 5).map(function(x, i){ return '--v' + (i + 1) + ':' + x; }).join(';'); }
   function vida(fondo){
-    var c = vColores(fondo), fin = c[4] || '#F2EDE4';
-    return '<i class="a" style="background:' + c[0] + '"></i><svg viewBox="-6 -8 126 141" aria-hidden="true"><path pathLength="1" d="M-6 60H0" stroke="' + c[0] + '"/><path pathLength="1" d="M0 60L24 10" stroke="' + c[1] + '"/><path pathLength="1" d="M24 10L57 125" stroke="' + c[2] + '"/><path pathLength="1" d="M57 125L97 0" stroke="' + c[3] + '"/><path pathLength="1" d="M97 0L114 60H126" stroke="' + fin + '"/></svg><i class="b" style="background:' + fin + '"></i>';
+    var c = vColores(fondo);
+    return '<svg class="vl" data-c="' + c.slice(0, 5).join(',') + '" aria-hidden="true"></svg>';
   }
   var TABS_JUAN = ['hoy','ano','eventos','proyectos'];
   // Con el plan cargado, Hoy reúne Agenda y Proyectos: esas dos salen del menú.
@@ -725,7 +742,7 @@ body.cerrado #lado .vercomo span{display:none}body.cerrado #lado .vercomo{flex-d
       rol = rolReal = r.rol;
       try {
         if (rol === 'equipo') { localStorage.setItem('equipoClave', clave); sessionStorage.removeItem('casaClave'); sessionStorage.setItem('vision.staff', clave); }
-        else { localStorage.removeItem('equipoClave'); sessionStorage.setItem('casaClave', clave); ['vision.admin','vision.staff','mesa.admin','genKey'].forEach(function(k){ sessionStorage.setItem(k, clave); }); if (!localStorage.getItem('vision.who')) localStorage.setItem('vision.who', 'Juan'); }
+        else { localStorage.removeItem('equipoClave'); sessionStorage.setItem('casaClave', clave); ['vision.admin','vision.staff','mesa.admin','genKey'].forEach(function(k){ sessionStorage.setItem(k, clave); }); if (!localStorage.getItem('vision.who')) localStorage.setItem('vision.who', 'Juan'); if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) localStorage.setItem('casaClaveApp', clave); }
       } catch(e){}
       var h = {'x-admin-key': clave, 'x-equipo-key': encodeURIComponent(clave)};
       var pc = LOCAL ? getJSON('_muestra/casa.json') : getJSON('/api/equipo/casa', h);
@@ -745,14 +762,14 @@ body.cerrado #lado .vercomo span{display:none}body.cerrado #lado .vercomo{flex-d
   }
   function mal(m){
     document.documentElement.classList.remove('con-clave');
-    try { localStorage.removeItem('equipoClave'); sessionStorage.removeItem('casaClave'); } catch(e){}
+    try { localStorage.removeItem('equipoClave'); sessionStorage.removeItem('casaClave'); localStorage.removeItem('casaClaveApp'); } catch(e){}
     clave = ''; code = ''; pinVer(); $('msg').textContent = m;
     $('login').hidden = false; $('app').hidden = true;
     $('pin').classList.remove('err'); void $('pin').offsetWidth; $('pin').classList.add('err');
   }
   document.querySelectorAll('.salir').forEach(function(b){ b.addEventListener('click', function(){
-    try { sessionStorage.removeItem('casaClave'); localStorage.removeItem('equipoClave'); sessionStorage.removeItem('vision.staff'); } catch(e){}
-    location.href = volverA;
+    try { sessionStorage.removeItem('casaClave'); localStorage.removeItem('equipoClave'); localStorage.removeItem('casaClaveApp'); sessionStorage.removeItem('vision.staff'); } catch(e){}
+    location.href = '/';
   }); });
   function abrir(){
     $('login').hidden = true; $('app').hidden = false;
@@ -1348,6 +1365,36 @@ body.cerrado #lado .vercomo span{display:none}body.cerrado #lado .vercomo{flex-d
   }
 
   if (clave) entrar();
+})();
+</script>
+<script>
+/* Línea de vida de un solo trazo: se arma al tamaño de su caja (recta, latido y recta en un mismo camino). */
+(function(){
+  var n = 0, ro = window.ResizeObserver ? new ResizeObserver(function(){ armar(); }) : null;
+  function armar(){
+    Array.prototype.forEach.call(document.querySelectorAll('svg.vl[data-c]'), function(sv){
+      var caja = sv.parentNode, W = caja.clientWidth, H = caja.clientHeight, c = sv.getAttribute('data-c').split(',');
+      if (ro && !sv._obs) { sv._obs = 1; ro.observe(caja); }
+      if (!W || !H || c.length < 5 || (sv._w === W && sv._h === H)) return;
+      if (sv._w) sv.classList.add('ya');
+      sv._w = W; sv._h = H;
+      var s = H / 141, x0 = Math.round((W - 126 * s) / 4.2);
+      function X(v){ return x0 + (v + 6) * s; } function Y(v){ return (v + 8) * s; }
+      var y = Y(60), P = [[0, y], [X(0), y], [X(24), Y(10)], [X(57), Y(125)], [X(97), Y(0)], [X(114), y], [W, y]];
+      var corte = [0, X(0), X(24), X(57), X(97), W], id = 'vl' + (++n) + Math.random().toString(36).slice(2, 6), st = '';
+      for (var i = 0; i < 5; i++) {
+        var a = (corte[i] / W * 100).toFixed(3), b = (corte[i + 1] / W * 100).toFixed(3), d = 'animation-delay:' + (-2 * i) + 's';
+        st += '<stop offset="' + a + '%" stop-color="' + c[i] + '" style="' + d + '"/><stop offset="' + b + '%" stop-color="' + c[i] + '" style="' + d + '"/>';
+      }
+      sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      sv.innerHTML = '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="0">' + st + '</linearGradient></defs>' +
+        '<path pathLength="1" d="M' + P.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + '" style="stroke:url(#' + id + ');stroke-width:' + (13 * s).toFixed(2) + 'px"/>';
+    });
+  }
+  window.armarVidas = armar;
+  new MutationObserver(function(){ requestAnimationFrame(armar); }).observe(document.documentElement, {childList:true, subtree:true});
+  window.addEventListener('resize', armar);
+  if (document.readyState !== 'loading') armar(); else document.addEventListener('DOMContentLoaded', armar);
 })();
 </script>
 </body>
