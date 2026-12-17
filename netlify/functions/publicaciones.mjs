@@ -1,4 +1,4 @@
-// PUBLICACIONES: lo que sale cada día en historias, WhatsApp General y feed (La casita, /admin/publicaciones/).
+// PUBLICACIONES: lo que sale cada día en historias, WhatsApp General y feed (La Casita, /admin/publicaciones/).
 // Sale de un archivo de Canales, 03_PROGRAMACION/PUBLICACIONES.json, que se sube aquí con publicar_plan.py --publicaciones.
 // Ni el archivo ni las imágenes viven en el repositorio (es público): todo está en el almacén privado y pide la clave.
 // Todo pide la cabecera x-admin-key: la clave del panel (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY) o la de Juan (JUAN_CLAVE).
