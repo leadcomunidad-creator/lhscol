@@ -265,6 +265,37 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
 .pestanas{padding:2px 8px 8px 2px;margin-left:-2px}
 .pestanas button[aria-pressed=true]{background:#FF7F57!important;color:#1B2145!important;box-shadow:3px 3px 0 #F2EDE4}
 .wrap,.banda{position:relative;z-index:1}
+
+/* ===== Calendario por semanas (17-12) ===== */
+.cal{margin:0 0 8px}
+.cal h2{font:800 clamp(22px,2.6vw,30px)/1.1 "Bricolage Grotesque",sans-serif;margin:22px 0 12px;color:#F2EDE4}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.sem .dc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;background:#232a55;border-radius:16px;padding:10px 10px 12px;min-height:150px;border:2px solid transparent;color:#F2EDE4;font:inherit;cursor:pointer}
+.sem .dc.hoy{border-color:#FF7F57}.sem .dc.vacio{opacity:.45;cursor:default}.sem .dc.sel{background:#2f3870;box-shadow:4px 4px 0 #F2EDE4}
+.sem .dc h4{margin:0 0 8px;display:flex;align-items:baseline;gap:6px;font:800 30px/1 "Bricolage Grotesque",sans-serif}
+.sem .dc h4 small{font:600 12px Outfit,sans-serif;color:#9aa0c3;letter-spacing:.1em;text-transform:uppercase}
+.ch{display:block;margin:0 0 5px;padding:5px 8px;border-radius:9px;background:var(--k);color:#1B2145;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch b{font-weight:800;margin-right:4px}.ch.ok{opacity:.45;text-decoration:line-through}.ch.falta{background:none;color:#F2EDE4;outline:1.5px dashed rgba(242,237,228,.5);outline-offset:-1.5px}
+.ley{display:flex;gap:16px;flex-wrap:wrap;color:#9aa0c3;font-size:14px;margin:12px 0 0}.ley i{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--k);margin-right:6px;vertical-align:-1px}
+.antes{margin:14px 0 0;padding:8px 16px;border-radius:999px;background:#232a55;color:#F2EDE4;font-weight:600;font-size:14px}
+.detalle{margin-top:34px;scroll-margin-top:12px}
+.detalle>h2{font:800 clamp(24px,3vw,34px)/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 4px;color:#F2EDE4}
+.detalle>h2 small{font:400 15px Outfit,sans-serif;color:#9aa0c3;margin-left:10px}
+@media (max-width:700px){
+ .sem{gap:4px}.sem .dc{min-height:0;padding:8px 2px 10px;text-align:center;border-radius:12px}
+ .sem .dc h4{justify-content:center;font-size:20px;flex-direction:column;align-items:center;gap:2px}
+ .sem .dc .ch{display:inline-block;width:8px;height:8px;padding:0;margin:1px;border-radius:50%;font-size:0;vertical-align:middle}
+}
+/* Pieza con la imagen a la izquierda y el texto y los botones al lado (computador y tablet horizontal) */
+.ancho .tarjetas{grid-template-columns:repeat(auto-fill,minmax(430px,1fr))!important}
+.ancho .pub{display:grid!important;grid-template-columns:minmax(140px,180px) minmax(0,1fr);grid-auto-rows:min-content;column-gap:16px;align-content:start;padding:12px!important}
+.ancho .pub .fila{display:contents!important}
+.ancho .pub .mini,.ancho .pub .tira{grid-column:1;grid-row:1/span 8;border-radius:12px!important;align-self:start}
+.ancho .pub .tira{display:grid!important;grid-template-columns:1fr 1fr;gap:4px}
+.ancho .pub .info,.ancho .pub .texto,.ancho .pub .acciones,.ancho .pub .lote-info,.ancho .pub .pubok{grid-column:2}
+.ancho .pub .info{padding:0!important}
+.ancho .pub .texto,.ancho .pub .acciones,.ancho .pub .lote-info{margin:10px 0 0!important}
+.ancho .pub .pubok{border-top:0!important;padding:10px 0 0!important;margin-top:4px!important}
 </style>
 <script>if(window.self!==window.top&&/dentro=1/.test(location.search)){document.documentElement.classList.add('dentro');var b=document.createElement('base');b.target='_top';document.head.appendChild(b)}</script></head>
 <body>
@@ -384,30 +415,66 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
   }
 
   $('pestanas').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !pub) return; pest = b.dataset.p; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); pintar(); });
+  // Calendario: semanas de lunes a domingo; cada pieza en su día, con su color y su momento. Al tocar un día, abajo salen sus piezas en orden.
+  var sel = null, verAntes = false;
+  var COLD = {historia:'#97A4E6', feed:'#6CC0C4', whatsapp:'#A3CC72'}, MOC = {manana:'Mañ', mediodia:'Med', noche:'Noc'}, ORD = {manana:0, mediodia:1, noche:2};
+  var DCORTO = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  function sumarD(f, n){ var d = fd(f); d.setDate(d.getDate() + n); return iso(d); }
+  function lunesD(f){ return sumarD(f, -((fd(f).getDay() + 6) % 7)); }
+  function semanaH(l0, porF){
+    var h = '<div class="sem">';
+    for (var i = 0; i < 7; i++) {
+      var f = sumarD(l0, i), d = porF[f], l = d ? lista(d) : [];
+      l = l.slice().sort(function(a, b){ return (ORD[a.momento] == null ? 3 : ORD[a.momento]) - (ORD[b.momento] == null ? 3 : ORD[b.momento]); });
+      h += '<button type="button" class="dc' + (f === HOY ? ' hoy' : '') + (f === sel ? ' sel' : '') + (l.length ? '' : ' vacio') + '"' + (l.length ? ' data-sel="' + f + '"' : ' tabindex="-1"') + ' aria-label="' + DIAS[fd(f).getDay()] + ' ' + fd(f).getDate() + ': ' + l.length + ' publicaciones">' +
+        '<h4>' + fd(f).getDate() + '<small>' + DCORTO[fd(f).getDay()] + '</small></h4>' + l.map(function(p){
+          return '<span class="ch' + (p.estado === 'falta' ? ' falta' : '') + (hechos[p.id] ? ' ok' : '') + '" style="--k:' + (COLD[p.donde || 'historia'] || '#97A4E6') + '"><b>' + (MOC[p.momento] || 'Día') + '</b>' + esc(p.titulo) + '</span>';
+        }).join('') + '</button>';
+    }
+    return h + '</div>';
+  }
   function pintar(){
-    var dias = (pub.dias || []).slice().sort(function(a, b){ return a.fecha < b.fecha ? -1 : 1; });
-    var vienen = dias.filter(function(d){ return d.fecha >= HOY; }), pasados = dias.filter(function(d){ return d.fecha < HOY; });
+    var dias = (pub.dias || []).slice().sort(function(a, b){ return a.fecha < b.fecha ? -1 : 1; }), porF = {};
+    dias.forEach(function(d){ porF[d.fecha] = d; });
+    var conPiezas = dias.filter(function(d){ return lista(d).length; });
+    if (!sel || !porF[sel] || !lista(porF[sel]).length) {
+      var h0 = conPiezas.filter(function(d){ return d.fecha === HOY; })[0] || conPiezas.filter(function(d){ return d.fecha > HOY; })[0] || conPiezas[conPiezas.length - 1];
+      sel = h0 ? h0.fecha : null;
+    }
     var h = '';
-    if (!vienen.length) h += '<div class="vacio">No hay publicaciones cargadas desde hoy.</div>';
+    if (!dias.length) h = '<div class="vacio">No hay publicaciones cargadas.</div>';
     else {
-      var primero = vienen[0], esHoy = primero.fecha === HOY;
-      h += dia(primero, true, esHoy);
-      var resto = vienen.slice(1);
-      if (resto.length) h += '<div class="otros">' + resto.map(function(d){ return dia(d, false, false); }).join('') + '</div>';
+      var ult = dias[dias.length - 1].fecha, ini = lunesD(HOY), prim = lunesD(dias[0].fecha);
+      if (verAntes || ult < ini) ini = prim;
+      h += '<div class="cal">';
+      for (var l0 = ini; l0 <= ult; l0 = sumarD(l0, 7)) {
+        var fin = sumarD(l0, 6);
+        h += '<h2>Semana del ' + fd(l0).getDate() + (fd(l0).getMonth() !== fd(fin).getMonth() ? ' de ' + MESES[fd(l0).getMonth()] : '') + ' al ' + fd(fin).getDate() + ' de ' + MESES[fd(fin).getMonth()] + '</h2>' + semanaH(l0, porF);
+      }
+      h += '<div class="ley"><span><i style="--k:#97A4E6"></i>Historia</span><span><i style="--k:#6CC0C4"></i>Feed</span><span><i style="--k:#A3CC72"></i>WhatsApp General</span><span><i style="--k:transparent;box-shadow:inset 0 0 0 2px #FF7F57"></i>Hoy</span></div>';
+      if (!verAntes && prim < lunesD(HOY)) h += '<button type="button" class="antes" data-antes>Ver las semanas anteriores</button>';
+      h += '</div>';
+      if (sel) {
+        var d = porF[sel], f = fd(sel), l = lista(d);
+        h += '<section class="detalle" id="detalle"><h2>' + (sel === HOY ? 'Hoy · ' : '') + DIAS[f.getDay()].replace(/^./, function(c){ return c.toUpperCase(); }) + ' ' + f.getDate() + ' de ' + MESES[f.getMonth()] + '<small>' + resumen(l) + '</small></h2>' +
+          (d.nota ? '<p class="dnota">' + esc(d.nota) + '</p>' : '') + momentos(l) + '</section>';
+      }
     }
     var sf = dePest(pub.sin_fecha || []);
     if (sf.length) h += '<p class="grupo">Sin fecha todavía</p><div class="tarjetas sinfecha">' + sf.map(tarjeta).join('') + '</div>';
-    if (pasados.length) h += '<p class="grupo">Días anteriores</p><div class="otros" style="margin-top:0">' + pasados.reverse().map(function(d){ return dia(d, false, false); }).join('') + '</div>';
     $('dias').innerHTML = h;
     $('pie').hidden = false;
     contar();
-    Array.prototype.forEach.call(document.querySelectorAll('details.dia'), function(dt){
-      if (dt.open) miniaturas(dt);
-      dt.addEventListener('toggle', function(){ if (dt.open) miniaturas(dt); });
-    });
     miniaturas(document);
   }
-
+  $('dias').addEventListener('click', function(e){
+    var b = e.target.closest('[data-sel]');
+    if (b) { sel = b.getAttribute('data-sel'); pintar(); var dt = $('detalle'); if (dt) dt.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if (e.target.closest('[data-antes]')) { verAntes = true; pintar(); }
+  });
+  // En computador y tablet horizontal la imagen va al lado del texto; en celular y tablet vertical, arriba.
+  function anchoV(){ var w = window.innerWidth; try { if (window.top !== window) w = window.top.innerWidth; } catch(e){} document.documentElement.classList.toggle('ancho', w >= 900); }
+  anchoV(); window.addEventListener('resize', anchoV); try { if (window.top !== window) window.top.addEventListener('resize', anchoV); } catch(e){}
   // Las miniaturas se piden con la clave (no son públicas) y solo las de los días abiertos.
   function miniaturas(raiz){
     Array.prototype.forEach.call(raiz.querySelectorAll('img[data-k]:not([data-ya])'), function(img){
