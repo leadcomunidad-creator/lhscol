@@ -6,15 +6,19 @@
 //     No vive en el repositorio (es público): se carga en Netlify Blobs, almacén "casa-lhscol", clave "actual".
 //     Al equipo solo le llega lo suyo: eventos (plan e ingreso) y enseñanzas, sin la temporada que aún es secreta.
 //   GET /api/equipo/exp/:id  expediente que aún no está publicado en la web de la temporada (mismo almacén, clave "exp/<id>").
+//     Si el expediente trae lector con voz (window.VOZ, molde 2027), sus audios van en el mismo almacén, "exp/<id>/audio/<archivo>.mp3".
+//     Al entregar el expediente se le cambia la carpeta de los audios por una dirección firmada que vence en 12 horas:
+//   GET /api/equipo/voz/:id/:vence.:firma/:archivo.mp3   un audio del lector. No pide la clave (el audio no puede mandar cabeceras):
+//     la firma solo la da quien ya abrió el expediente con la clave, y solo sirve para ese expediente.
 //   GET /api/equipo/img/:id  imagen privada del equipo (p. ej. renders del escenario de Visión), mismo almacén, clave "img/<id>" (JPEG).
 //   GET  /api/equipo/chequeo  { hechas: [id…] }  lista de chequeo de Visión 2027, compartida por todo el equipo.
 //   POST /api/equipo/chequeo  { id, hecho }      marca o desmarca una tarea. Solo acepta los id de CHEQUEO.
 //     Cada tarea hecha es su propia clave, "chequeo/vision/<id>": si dos personas marcan a la vez, no se pisan.
 
 import { getStore } from '@netlify/blobs';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-export const config = { path: ['/api/equipo', '/api/equipo/casa', '/api/equipo/exp/*', '/api/equipo/img/*', '/api/equipo/chequeo'] };
+export const config = { path: ['/api/equipo', '/api/equipo/casa', '/api/equipo/exp/*', '/api/equipo/voz/*', '/api/equipo/img/*', '/api/equipo/chequeo'] };
 
 // Los mismos id de la constante CK en equipo/vision/index.html (una prueba revisa que coincidan).
 export const CHEQUEO = [
@@ -43,9 +47,50 @@ function rolDe(req) {
   return null;
 }
 
+// Firma de los audios: sale de las claves que ya existen (si cambian, las direcciones viejas dejan de servir).
+const VOZ_HORAS = 12;
+const AUDIO = /^[0-9a-f]{8}-[0-9a-f]{1,6}\.mp3$/;
+const secreto = () => createHash('sha256').update('exp-voz|' + (process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '') + '|' + (process.env.JUAN_CLAVE || '')).digest();
+const firmar = (id, vence) => createHmac('sha256', secreto()).update(id + '.' + vence).digest('hex').slice(0, 32);
+export function carpetaVoz(origen, id, ahora = Date.now()) {
+  const vence = Math.floor(ahora / 1000) + VOZ_HORAS * 3600;
+  return `${origen}/api/equipo/voz/${id}/${vence}.${firmar(id, vence)}/`;
+}
+function firmaValida(id, token, ahora = Date.now()) {
+  const m = /^(\d{10})\.([0-9a-f]{32})$/.exec(token || '');
+  if (!m || +m[1] < Math.floor(ahora / 1000) || +m[1] > Math.floor(ahora / 1000) + VOZ_HORAS * 3600 + 60) return false;
+  const a = Buffer.from(firmar(id, m[1])), b = Buffer.from(m[2]);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+// El expediente se arma con window.VOZ = { carpeta: 'audio/', … }: aquí se cambia la carpeta por la dirección firmada.
+function conVoz(html, origen, id) {
+  if (!/window\.VOZ\s*=/.test(html)) return html;
+  const s = `<script>if(window.VOZ)window.VOZ.carpeta=${JSON.stringify(carpetaVoz(origen, id))};</script>`;
+  return html.includes('</head>') ? html.replace('</head>', s + '</head>') : s + html;
+}
+async function audio(req, id, token, archivo) {
+  if (!firmaValida(id, token)) {
+    await new Promise((r) => setTimeout(r, 600));
+    return json({ ok: false, message: 'Dirección vencida. Vuelve a abrir el expediente.' }, 403);
+  }
+  const r = await store().getWithMetadata(`exp/${id}/audio/${archivo}`, { type: 'arrayBuffer' }).catch(() => null);
+  if (!r) return json({ ok: false, message: 'Audio no encontrado.' }, 404);
+  const todo = new Uint8Array(r.data), n = todo.length;
+  const h = { 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=86400', 'x-content-type-options': 'nosniff' };
+  const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (rg && (rg[1] || rg[2])) {
+    let ini = rg[1] ? +rg[1] : Math.max(0, n - +rg[2]), fin = rg[1] && rg[2] ? Math.min(+rg[2], n - 1) : n - 1;
+    if (ini >= n || ini > fin) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${n}` } });
+    return new Response(todo.slice(ini, fin + 1), { status: 206, headers: { ...h, 'content-range': `bytes ${ini}-${fin}/${n}`, 'content-length': String(fin - ini + 1) } });
+  }
+  return new Response(todo, { headers: { ...h, 'content-length': String(n) } });
+}
+
 export default async (req) => {
   const path = new URL(req.url).pathname.replace(/\/$/, '');
   if (req.method !== 'GET' && !(req.method === 'POST' && path === '/api/equipo/chequeo')) return json({ ok: false, message: 'Método no permitido.' }, 405);
+  const voz = /^\/api\/equipo\/voz\/([a-z0-9-]{1,40})\/([^/]{1,60})\/([^/]{1,40})$/.exec(path);
+  if (voz) return AUDIO.test(voz[3]) ? audio(req, voz[1], voz[2], voz[3]) : json({ ok: false, message: 'Audio no válido.' }, 400);
   const rol = rolDe(req);
   if (!rol) {
     await new Promise((r) => setTimeout(r, 600)); // frena los intentos al azar
@@ -57,7 +102,7 @@ export default async (req) => {
   if (exp) {
     const r = await store().getWithMetadata('exp/' + exp[1], { type: 'text' }).catch(() => null);
     if (!r) return json({ ok: false, message: 'Expediente no encontrado.' }, 404);
-    return new Response(r.data, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
+    return new Response(conVoz(r.data, new URL(req.url).origin, exp[1]), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
   }
   const img = /^\/api\/equipo\/img\/([a-z0-9_-]{1,60})$/.exec(path);
   if (img) {
