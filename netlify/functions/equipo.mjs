@@ -51,28 +51,38 @@ function rolDe(req) {
 const VOZ_HORAS = 12;
 const AUDIO = /^[0-9a-f]{8}-[0-9a-f]{1,6}\.mp3$/;
 const secreto = () => createHash('sha256').update('exp-voz|' + (process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '') + '|' + (process.env.JUAN_CLAVE || '')).digest();
-const firmar = (id, vence) => createHmac('sha256', secreto()).update(id + '.' + vence).digest('hex').slice(0, 32);
-export function carpetaVoz(origen, id, ahora = Date.now()) {
-  const vence = Math.floor(ahora / 1000) + VOZ_HORAS * 3600;
-  return `${origen}/api/equipo/voz/${id}/${vence}.${firmar(id, vence)}/`;
+// La firma lleva quién abrió el expediente (j = Juan, e = equipo): la del equipo solo sirve para sus expedientes.
+const firmar = (id, vence, r) => createHmac('sha256', secreto()).update(id + '.' + vence + '.' + r).digest('hex').slice(0, 32);
+export function carpetaVoz(origen, id, ahora = Date.now(), rol = 'juan') {
+  const vence = Math.floor(ahora / 1000) + VOZ_HORAS * 3600, r = rol === 'juan' ? 'j' : 'e';
+  return `${origen}/api/equipo/voz/${id}/${vence}.${r}.${firmar(id, vence, r)}/`;
 }
+// Devuelve 'j' o 'e' si la firma sirve; si no, null.
 function firmaValida(id, token, ahora = Date.now()) {
-  const m = /^(\d{10})\.([0-9a-f]{32})$/.exec(token || '');
-  if (!m || +m[1] < Math.floor(ahora / 1000) || +m[1] > Math.floor(ahora / 1000) + VOZ_HORAS * 3600 + 60) return false;
-  const a = Buffer.from(firmar(id, m[1])), b = Buffer.from(m[2]);
-  return a.length === b.length && timingSafeEqual(a, b);
+  const m = /^(\d{10})\.([je])\.([0-9a-f]{32})$/.exec(token || '');
+  if (!m || +m[1] < Math.floor(ahora / 1000) || +m[1] > Math.floor(ahora / 1000) + VOZ_HORAS * 3600 + 60) return null;
+  const a = Buffer.from(firmar(id, m[1], m[2])), b = Buffer.from(m[3]);
+  return a.length === b.length && timingSafeEqual(a, b) ? m[2] : null;
 }
+// Expedientes que el equipo puede abrir: solo los que una cosa de equipo (staff) de algún evento enlaza.
+async function delEquipo(id) {
+  const r = await store().getWithMetadata('actual', { type: 'json' }).catch(() => null);
+  return !!(r && r.data && (r.data.eventos || []).some((e) => (e.cosas || []).some((c) => c.staff && c.exp === id)));
+}
+const soloJuanResp = () => json({ ok: false, message: 'Esto es solo para Juan.' }, 403);
 // El expediente se arma con window.VOZ = { carpeta: 'audio/', … }: aquí se cambia la carpeta por la dirección firmada.
-function conVoz(html, origen, id) {
+function conVoz(html, origen, id, rol) {
   if (!/window\.VOZ\s*=/.test(html)) return html;
-  const s = `<script>if(window.VOZ)window.VOZ.carpeta=${JSON.stringify(carpetaVoz(origen, id))};</script>`;
+  const s = `<script>if(window.VOZ)window.VOZ.carpeta=${JSON.stringify(carpetaVoz(origen, id, Date.now(), rol))};</script>`;
   return html.includes('</head>') ? html.replace('</head>', s + '</head>') : s + html;
 }
 async function audio(req, id, token, archivo) {
-  if (!firmaValida(id, token)) {
+  const quien = firmaValida(id, token);
+  if (!quien) {
     await new Promise((r) => setTimeout(r, 600));
     return json({ ok: false, message: 'Dirección vencida. Vuelve a abrir el expediente.' }, 403);
   }
+  if (quien === 'e' && !(await delEquipo(id))) return soloJuanResp();
   const r = await store().getWithMetadata(`exp/${id}/audio/${archivo}`, { type: 'arrayBuffer' }).catch(() => null);
   if (!r) return json({ ok: false, message: 'Audio no encontrado.' }, 404);
   const todo = new Uint8Array(r.data), n = todo.length;
@@ -100,9 +110,10 @@ export default async (req) => {
   if (path === '/api/equipo') return json({ ok: true, rol });
   const exp = /^\/api\/equipo\/exp\/([a-z0-9-]{1,40})$/.exec(path);
   if (exp) {
+    if (rol !== 'juan' && !(await delEquipo(exp[1]))) return soloJuanResp();
     const r = await store().getWithMetadata('exp/' + exp[1], { type: 'text' }).catch(() => null);
     if (!r) return json({ ok: false, message: 'Expediente no encontrado.' }, 404);
-    return new Response(conVoz(r.data, new URL(req.url).origin, exp[1]), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
+    return new Response(conVoz(r.data, new URL(req.url).origin, exp[1], rol), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
   }
   const img = /^\/api\/equipo\/img\/([a-z0-9_-]{1,60})$/.exec(path);
   if (img) {
@@ -138,14 +149,17 @@ async function chequeo(req) {
   }
 }
 
-// Lo que ve el equipo: eventos con sus cosas de equipo y la biblioteca. Nada más.
+// Lo que ve el equipo: eventos con sus cosas de equipo y la biblioteca, sin lo que es solo de Juan. Nada más.
 export function soloEquipo(casa) {
   const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Bogota' });
   const eventos = (casa.eventos || []).map((e) => {
     const { pendiente, ...resto } = e; // las notas internas no salen
     return { ...resto, cosas: (e.cosas || []).filter((c) => c.staff) };
   });
+  // Mensajes: fuera lo marcado solo para Juan; los expedientes privados (expPriv) no se le muestran al equipo.
+  const mensajes = (ms) => ms && ms.filter((m) => !m.soloJuan).map(({ expPriv, ...m }) => m);
   const temporadas = (casa.temporadas || []).map((t) =>
-    t.revela && t.revela > hoy ? { anio: t.anio, n: 'Se revela pronto', eje: '', estado: t.estado, productos: [] } : t);
+    t.revela && t.revela > hoy ? { anio: t.anio, n: 'Se revela pronto', eje: '', estado: t.estado, productos: [] }
+      : (t.mensajes ? { ...t, mensajes: mensajes(t.mensajes) } : t));
   return { eventos, temporadas, fechas: [], identidad: null, mapa: [], rutina: null, canales: [], paneles: [] };
 }

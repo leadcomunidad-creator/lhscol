@@ -49,7 +49,9 @@ test('el equipo solo recibe lo suyo, sin notas internas ni la temporada secreta'
 
 test('el expediente privado solo abre con clave', async () => {
   assert.equal((await call('1234', '/api/equipo/exp/navidad')).status, 401);
-  const r = await call('8080', '/api/equipo/exp/navidad');
+  // Ninguna cosa de equipo enlaza «navidad»: el equipo no lo abre; Juan sí.
+  assert.equal((await call('8080', '/api/equipo/exp/navidad')).status, 403);
+  const r = await call('9090', '/api/equipo/exp/navidad');
   assert.equal(r.status, 200);
   assert.equal(await r.text(), '<h1>EXP</h1>');
   assert.equal((await call('9090', '/api/equipo/exp/otro')).status, 404);
