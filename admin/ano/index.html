@@ -117,7 +117,9 @@ footer{color:var(--mut);font-size:13px;padding-bottom:calc(110px + env(safe-area
 .pill.eq{border-color:#F2EDE4;color:var(--ink)}
 .evnota{color:var(--mut);font-size:14px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){#hoja{transition:none}.vida path{animation:none;stroke-dashoffset:0}}
-</style></head><body>
+.dentro .casita{display:none}.dentro header{padding-top:clamp(26px,4vw,44px)}.dentro footer{padding-bottom:18px}
+.pie-lhs{background:#141833;border-top:1px solid rgba(242,237,228,.08);color:rgba(242,237,228,.55);font:13px/1.5 Outfit,system-ui,sans-serif}.pie-lhs .w{max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:22px clamp(18px,4vw,48px) calc(22px + env(safe-area-inset-bottom))}.pie-lhs p{margin:0}.pie-lhs a{color:inherit;text-decoration:none}.pie-lhs a:hover{color:#F2EDE4}.pie-lhs .cor{color:#FF7F57}.pie-lhs .llave{display:inline-flex;vertical-align:-3px;padding:4px;margin:-4px}.pie-lhs .llave svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (max-width:899px){.pie-lhs .w{flex-direction:column;align-items:flex-start}.dentro .pie-lhs .w{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
+</style><script>if(window.self!==window.top&&/dentro=1/.test(location.search)){document.documentElement.classList.add('dentro');var b=document.createElement('base');b.target='_top';document.head.appendChild(b)}</script></head><body>
 <div id="aviso" hidden></div>
 <div id="fondo"><svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg></div>
 <header>
@@ -150,6 +152,7 @@ footer{color:var(--mut);font-size:13px;padding-bottom:calc(110px + env(safe-area
 </section>
 </div></main>
 <footer id="pie"></footer>
+<div class="pie-lhs"><div class="w"><p>© <span class="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p><p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://www.instagram.com/lhscol/" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="La casita"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a></p></div></div><script>document.querySelectorAll('.anioPie').forEach(function(x){x.textContent=new Date().getFullYear()})</script>
 <section id="evento" hidden aria-label="Evento"><div class="in" id="evc"></div></section>
 <div id="hoja" role="dialog" aria-label="Detalle del día"><button class="x" id="cerrar" aria-label="Cerrar">×</button><div id="hc"></div></div>
 <script>

@@ -9,22 +9,28 @@
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Publicaciones: solo lo que sale cada día (historias, WhatsApp General y feed). Colores de La casita. */
-:root{color-scheme:dark;--bg:#0A0A0A;--g1:#141414;--g2:#1c1c1c;--g3:#2a2a2a;--ink:#EDE9DE;--mut:#9a9a96;--oro:#C8B273;--ok:#8FBF7A;--alto:#E0786A;
+:root{color-scheme:dark;--bg:#1B2145;--g1:#232a55;--g2:#2d3567;--g3:#3d467d;--ink:#F2EDE4;--mut:#9aa0c3;--oro:#FF7F57;--ok:#8FBF7A;--alto:#E0786A;
   --ig:#D97757;--wa:#6FCF8E;--feed:#6CC0C4}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
-.wrap{max-width:520px;margin:0 auto;padding:18px 16px calc(64px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px calc(64px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 header .t{flex:1}
 .volver{font-size:14px;color:var(--mut);display:inline-block;margin-bottom:6px;text-decoration:none;padding:4px 0}
-h1{margin:0;font:400 38px/1.05 'Playfair Display',serif;color:#fff}
+h1{margin:0;font:800 clamp(40px,7vw,64px)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:#F2EDE4}
+.dentro .volver{display:none}
+.dentro .wrap{padding-top:clamp(26px,4vw,44px)}
+.pestanas{display:flex;gap:8px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.pestanas button{flex:none;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--g3);font-weight:600;font-size:14.5px;color:var(--ink)}
+.pestanas button[aria-pressed=true]{background:var(--oro);border-color:var(--oro);color:#1B2145;box-shadow:3px 3px 0 #F2EDE4}
+.pie-lhs{background:#141833;border-top:1px solid rgba(242,237,228,.08);color:rgba(242,237,228,.55);font:13px/1.5 Outfit,system-ui,sans-serif}.pie-lhs .w{max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:22px clamp(18px,4vw,48px) calc(22px + env(safe-area-inset-bottom))}.pie-lhs p{margin:0}.pie-lhs a{color:inherit;text-decoration:none}.pie-lhs a:hover{color:#F2EDE4}.pie-lhs .cor{color:#FF7F57}.pie-lhs .llave{display:inline-flex;vertical-align:-3px;padding:4px;margin:-4px}.pie-lhs .llave svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (max-width:899px){.pie-lhs .w{flex-direction:column;align-items:flex-start}.dentro .pie-lhs .w{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
 header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .anillo{--p:0;width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--oro) calc(var(--p)*1%),var(--g3) 0)}
 .anillo span{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1.05;text-align:center}
@@ -36,7 +42,7 @@ header p{margin:4px 0 0;color:var(--mut);font-size:15px}
 details.dia{border-radius:20px;background:var(--g1);margin-bottom:10px;overflow:hidden}
 details.dia>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
 details.dia>summary::-webkit-details-marker{display:none}
-.dn{font:400 30px/1 'Playfair Display',serif;color:#fff;width:40px;text-align:center}
+.dn{font:400 30px/1 'Bricolage Grotesque',sans-serif;color:#fff;width:40px;text-align:center}
 .dt{flex:1}.dt b{display:block;font-weight:700}.dt span{font-size:13px;color:var(--mut)}
 .dt .falta{color:var(--alto);font-weight:700}
 .flecha{width:22px;height:22px;transition:transform .2s;opacity:.6;flex:none}
@@ -49,9 +55,9 @@ details.hoy .cuerpo{padding:0}
 .dnota{font-size:14px;color:var(--oro);margin:12px 0 0}
 
 /* Momentos */
-.mom{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:400 22px/1 'Playfair Display',serif;color:#fff}
+.mom{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:400 22px/1 'Bricolage Grotesque',sans-serif;color:#fff}
 .mom svg{width:22px;height:22px;stroke:var(--oro);flex:none}
-.mom small{font:500 13px 'DM Sans',sans-serif;color:var(--mut);margin-left:auto}
+.mom small{font:500 13px Outfit,sans-serif;color:var(--mut);margin-left:auto}
 
 /* Tarjeta de publicación */
 .tarjetas{display:grid;gap:12px}
@@ -76,7 +82,7 @@ details:not(.hoy) .pub{background:#202020}
 .b-sec{background:var(--g3);color:var(--ink)}.b-sec svg{stroke:var(--ink)}
 .sticker{font-size:13px;line-height:1.4;border:1px solid #3a3424;background:#1d1a12;border-radius:12px;padding:8px 10px;color:#d9cfae}
 .sticker b{color:var(--oro);display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
-.sticker code{font:600 13px 'DM Sans',sans-serif;color:#fff;overflow-wrap:anywhere}
+.sticker code{font:600 13px Outfit,sans-serif;color:#fff;overflow-wrap:anywhere}
 .texto{margin-top:10px;background:#111;border-radius:12px;padding:10px 12px;font-size:15px;white-space:pre-line;color:var(--ink);border-left:3px solid var(--c);overflow-wrap:anywhere}
 .texto .tt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;display:block;margin-bottom:4px}
 .acciones{display:flex;gap:8px;margin-top:10px}
@@ -94,7 +100,7 @@ details:not(.hoy) .pub{background:#202020}
 .tira{display:flex;gap:4px;border-radius:12px;overflow:hidden}
 .tira span{flex:1;aspect-ratio:9/16;background:#000;position:relative}
 .tira.feed span,.tira.whatsapp span{aspect-ratio:4/5}
-.tira em{position:absolute;inset:0;display:grid;place-items:center;font:700 20px 'DM Sans',sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.55)}
+.tira em{position:absolute;inset:0;display:grid;place-items:center;font:700 20px Outfit,sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.55)}
 .lote-info{margin-top:10px}
 
 /* Falta */
@@ -146,7 +152,7 @@ details:not(.hoy) .pub{background:#202020}
   .tarjetas.sinfecha{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
-</head>
+<script>if(window.self!==window.top&&/dentro=1/.test(location.search)){document.documentElement.classList.add('dentro');var b=document.createElement('base');b.target='_top';document.head.appendChild(b)}</script></head>
 <body>
 <div class="wrap">
   <header>
@@ -157,9 +163,11 @@ details:not(.hoy) .pub{background:#202020}
     </div>
     <div class="anillo" id="anillo" hidden><span id="cuenta"></span></div>
   </header>
+  <div class="pestanas" id="pestanas" role="group" aria-label="Qué ver"><button type="button" data-p="todo" aria-pressed="true">Todo</button><button type="button" data-p="historia" aria-pressed="false">Historias</button><button type="button" data-p="feed" aria-pressed="false">Feed</button><button type="button" data-p="whatsapp" aria-pressed="false">WhatsApp</button></div>
   <div id="dias"><div class="vacio">Cargando…</div></div>
   <p class="pie" id="pie" hidden>Solo publicaciones. Las tareas y los proyectos están en sus propias páginas.</p>
 </div>
+<div class="pie-lhs"><div class="w"><p>© <span class="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p><p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://www.instagram.com/lhscol/" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="La casita"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a></p></div></div><script>document.querySelectorAll('.anioPie').forEach(function(x){x.textContent=new Date().getFullYear()})</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -241,7 +249,10 @@ details:not(.hoy) .pub{background:#202020}
   }
   function hora(s){ var d = new Date(s); return isNaN(d) ? '' : d.toLocaleTimeString('es-CO', {hour:'numeric', minute:'2-digit'}); }
 
-  function lista(d){ return d.publicaciones || []; }
+  var pest = 'todo'; // pestaña: todo, historia, feed o whatsapp
+  function todas(d){ return d.publicaciones || []; }
+  function dePest(l){ return pest === 'todo' ? l : l.filter(function(p){ return (p.donde || 'historia') === pest; }); }
+  function lista(d){ return dePest(todas(d)); }
   function resumen(l){
     var f = l.filter(function(p){ return p.estado === 'falta'; }).length, n = l.length;
     return n + (n === 1 ? ' publicación' : ' publicaciones') + (f ? ' · <span class="falta">' + f + (f === 1 ? ' falta' : ' faltan') + '</span>' : '');
@@ -263,6 +274,7 @@ details:not(.hoy) .pub{background:#202020}
       '<div class="cuerpo">' + (d.nota ? '<p class="dnota">' + esc(d.nota) + '</p>' : '') + momentos(l) + '</div></details>';
   }
 
+  $('pestanas').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !pub) return; pest = b.dataset.p; this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); pintar(); });
   function pintar(){
     var dias = (pub.dias || []).slice().sort(function(a, b){ return a.fecha < b.fecha ? -1 : 1; });
     var vienen = dias.filter(function(d){ return d.fecha >= HOY; }), pasados = dias.filter(function(d){ return d.fecha < HOY; });
@@ -274,7 +286,8 @@ details:not(.hoy) .pub{background:#202020}
       var resto = vienen.slice(1);
       if (resto.length) h += '<div class="otros">' + resto.map(function(d){ return dia(d, false, false); }).join('') + '</div>';
     }
-    if ((pub.sin_fecha || []).length) h += '<p class="grupo">Sin fecha todavía</p><div class="tarjetas sinfecha">' + pub.sin_fecha.map(tarjeta).join('') + '</div>';
+    var sf = dePest(pub.sin_fecha || []);
+    if (sf.length) h += '<p class="grupo">Sin fecha todavía</p><div class="tarjetas sinfecha">' + sf.map(tarjeta).join('') + '</div>';
     if (pasados.length) h += '<p class="grupo">Días anteriores</p><div class="otros" style="margin-top:0">' + pasados.reverse().map(function(d){ return dia(d, false, false); }).join('') + '</div>';
     $('dias').innerHTML = h;
     $('pie').hidden = false;
@@ -303,7 +316,7 @@ details:not(.hoy) .pub{background:#202020}
   function contar(){
     var d = (pub.dias || []).filter(function(x){ return x.fecha === HOY; })[0];
     if (!d) { $('anillo').hidden = true; return; }
-    var l = lista(d).filter(function(p){ return p.estado !== 'falta'; }), n = l.filter(function(p){ return hechos[p.id]; }).length;
+    var l = todas(d).filter(function(p){ return p.estado !== 'falta'; }), n = l.filter(function(p){ return hechos[p.id]; }).length;
     $('anillo').hidden = !l.length;
     $('cuenta').innerHTML = n + '/' + l.length + '<small>hoy</small>';
     $('anillo').style.setProperty('--p', l.length ? Math.round(n * 100 / l.length) : 0);
@@ -319,7 +332,7 @@ details:not(.hoy) .pub{background:#202020}
     return Promise.resolve();
   }
   function buscar(id){
-    var todas = (pub.dias || []).reduce(function(a, d){ return a.concat(lista(d)); }, []).concat(pub.sin_fecha || []);
+    var todas = (pub.dias || []).reduce(function(a, d){ return a.concat(d.publicaciones || []); }, []).concat(pub.sin_fecha || []);
     return todas.filter(function(p){ return p.id === id; })[0];
   }
 
