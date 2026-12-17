@@ -172,10 +172,52 @@ header{padding-top:clamp(22px,3vw,34px)}
 .dentro .banda .casitaB{display:none}
 .dentro .pie-lhs{display:none}.dentro body{padding-bottom:0}
 @media (min-width:900px){.dentro body{padding-bottom:0}}
+
+/* Línea de vida: un solo trazo continuo; cada tramo toma su color en el vértice y los colores giran juntos */
+.vida svg.vl{display:block;width:100%!important;height:100%!important;flex:1 1 auto!important;overflow:visible}
+.vida svg.vl path{fill:none;stroke-linecap:butt;stroke-linejoin:round;animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}
+.banda .vida svg.vl path{stroke-dasharray:1;stroke-dashoffset:1;animation:trazaV 1.5s cubic-bezier(.55,0,.25,1) .15s forwards!important}
+.banda .vida svg.vl.ya path{animation:none!important;stroke-dashoffset:0}
+.banda .vida svg.vl stop{animation:giroS 10s linear infinite}
+@keyframes trazaV{to{stroke-dashoffset:0}}
+@keyframes giroS{0%,16%,100%{stop-color:var(--v1)}20%,36%{stop-color:var(--v2)}40%,56%{stop-color:var(--v3)}60%,76%{stop-color:var(--v4)}80%,96%{stop-color:var(--v5)}}
+@media (prefers-reduced-motion:reduce){.banda .vida svg.vl path,.banda .vida svg.vl stop{animation:none!important;stroke-dashoffset:0}}
+
+/* Página de cada domingo y evento, con el diseño del detalle de un evento de La Casita (17-12) */
+#evento .in{max-width:none;margin:0;padding:0}
+#evento .banda .fxv{position:absolute;right:max(-30px,calc((100% - var(--ancho))/2 - 60px));top:50%;transform:translateY(-58%);width:clamp(170px,26cqi,340px);opacity:.14;stroke:#1B2145}
+#evento .banda .fxv svg,#evento .ficha .fxv svg{display:block;width:100%;height:auto}
+#evento .banda.osc,#evento .banda.osc h1{color:#F2EDE4}#evento .banda.osc{box-shadow:inset 0 -2px 0 rgba(242,237,228,.15)}#evento .banda.osc .fxv{stroke:#F2EDE4}
+#evento .banda .vida{position:absolute;left:0;right:0;bottom:18px;margin:0;height:78px;display:flex;align-items:center}
+.evw{max-width:var(--ancho);margin:0 auto;padding:clamp(20px,3vw,32px) clamp(18px,4vw,48px) 80px}
+.evw .evnav{margin-bottom:22px}
+.det{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;align-items:start}
+@media (max-width:1100px){.det{grid-template-columns:1fr}.det .ficha{max-width:520px}}
+.det .ficha{position:relative;overflow:hidden;background:var(--k);color:#1B2145;border-radius:24px;padding:24px 24px 0;box-shadow:7px 7px 0 #F2EDE4}
+.det .ficha.osc{color:#F2EDE4;box-shadow:7px 7px 0 #F2EDE4,inset 0 0 0 2px rgba(242,237,228,.25)}
+.det .ficha .fxv{position:absolute;right:-30px;top:-34px;width:200px;opacity:.16;stroke:#1B2145}.det .ficha.osc .fxv{stroke:#F2EDE4}
+.capas{position:relative;font:800 96px/.85 "Bricolage Grotesque",sans-serif;color:#F2EDE4;text-shadow:.04em .04em 0 #97A4E6,.08em .08em 0 #6CC0C4,.12em .12em 0 #A3CC72,.16em .16em 0 #E6B24C,.2em .2em 0 #FF7F57}
+.capas.n{color:#1B2145;text-shadow:.04em .04em 0 #F2EDE4,.08em .08em 0 #6CC0C4,.12em .12em 0 #A3CC72,.16em .16em 0 #E6B24C,.2em .2em 0 #FF7F57}
+.det .capf{position:relative;margin-top:16px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+#evento .det .ficha h3{position:relative;font:800 34px/1 "Bricolage Grotesque",sans-serif;margin:16px 0 6px}
+.det .ficha .qe{position:relative;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.det .ficha .dat{position:relative;font-weight:600;opacity:.8;margin-top:6px}
+.det .ficha .vida{position:relative;margin:22px -24px 0;height:40px;display:flex;align-items:center}
+.det h2{font:800 clamp(26px,3vw,34px)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 16px;letter-spacing:-.01em;color:#F2EDE4}
+.pasos2{display:grid;gap:12px}
+.paso{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-radius:18px;background:#F2EDE4;color:#1B2145}
+.paso .nn{width:42px;height:42px;border-radius:50%;background:var(--k);display:grid;place-items:center;font:800 20px/1 "Bricolage Grotesque",sans-serif}
+.paso b{font-size:17px}.paso small{display:block;color:#5a6088;font-size:14px}
+.pill2{display:inline-flex;white-space:nowrap;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(27,33,69,.1)}
+@media (max-width:620px){.paso{gap:12px;padding:14px}.paso .nn{width:36px;height:36px;font-size:17px}.paso b{font-size:16px}.pill2{font-size:11px;padding:3px 8px}#evento .banda .vida{height:60px}}
+/* Dentro de La Casita en el celular la barra de abajo flota encima: la hoja y la página del evento le dejan espacio */
+@media (max-width:999px){.dentro #hoja{padding-bottom:calc(26px + 86px + env(safe-area-inset-bottom))}.dentro .evw{padding-bottom:150px}}
+#evento .banda p.sub,#evento .banda .cap{color:inherit}
+#hoja .que{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#555;margin:2px 0 4px}
 </style><script>if(window.self!==window.top&&/dentro=1/.test(location.search)){document.documentElement.classList.add('dentro');var b=document.createElement('base');b.target='_top';document.head.appendChild(b)}</script></head><body>
 <div id="aviso" hidden></div>
 <div id="fondo"><svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg></div>
-<div class="bandaw"><section class="banda" style="--c:#F2EDE4"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><a class="casitaB" href="/admin/">‹ La Casita</a><div class="cap">Lo que viene en 2027</div><h1>Cronograma del año 2027</h1><p class="sub">Todo el calendario en una vista. Toque un día para ver el detalle, marcar lo hecho y abrir el evento.</p><div class="vida" style="--v1:#97A4E6;--v2:#6CC0C4;--v3:#A3CC72;--v4:#E6B24C;--v5:#FF7F57"><i class="a" style="background:#97A4E6"></i><svg viewBox="-6 -8 126 141" aria-hidden="true"><path pathLength="1" d="M-6 60H0" stroke="#97A4E6"/><path pathLength="1" d="M0 60L24 10" stroke="#6CC0C4"/><path pathLength="1" d="M24 10L57 125" stroke="#A3CC72"/><path pathLength="1" d="M57 125L97 0" stroke="#E6B24C"/><path pathLength="1" d="M97 0L114 60H126" stroke="#FF7F57"/></svg><i class="b" style="background:#FF7F57"></i></div></section></div>
+<div class="bandaw"><section class="banda" style="--c:#F2EDE4"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><a class="casitaB" href="/admin/">‹ La Casita</a><div class="cap">Lo que viene en 2027</div><h1>Cronograma del año 2027</h1><p class="sub">Todo el calendario en una vista. Toque un día para ver el detalle, marcar lo hecho y abrir el evento.</p><div class="vida" style="--v1:#97A4E6;--v2:#6CC0C4;--v3:#A3CC72;--v4:#E6B24C;--v5:#FF7F57"><svg class="vl" data-c="#97A4E6,#6CC0C4,#A3CC72,#E6B24C,#FF7F57" aria-hidden="true"></svg></div></section></div>
 <header>
 <div class="rol" id="rol" hidden>Ver como: <button data-r="juan" aria-pressed="true">Juan</button><button data-r="equipo" aria-pressed="false">Equipo</button></div>
 <section class="serie"><h2>Las series del año</h2><p>Cada color es una serie. Debajo, los domingos en que predica Juan.</p>
@@ -264,7 +306,19 @@ function pinta(){
 }
 let rol=ROL;const verQ=new URLSearchParams(location.search).get('ver'),dentroQ=document.documentElement.classList.contains('dentro');if(ROL==='juan')document.getElementById('rol').hidden=dentroQ;else document.body.classList.add('equipo');
 const colorDe=x=>x.tipo==='domingo'?(x.predica==='J'&&B[x.bloque]?B[x.bloque].color:col.sunday):col[x.tipo];
+// Domingos de Juan en orden: la prédica que todavía no tiene nombre se llama «Prédica N». El nombre sale de los datos (x.titulo).
+const PN={};D.dias.filter(x=>x.tipo==='domingo'&&x.experiencia&&x.predica==='J').sort((a,b)=>a.fecha<b.fecha?-1:1).forEach((x,i)=>PN[x.id]=i+1);
+function nombreP(x){return x.titulo||('Prédica '+PN[x.id])}
+function queEs(x){
+ if(x.tipo!=='domingo')return {mesa:'Todos a la Mesa',oxigeno:'Oxígeno',noche_blanca:'Evento',vision:'Evento',offsite:'Offsite del equipo'}[x.tipo]||'';
+ const b=B[x.bloque];
+ if(x.bloque==='INTRO')return 'Introducción del año';
+ if(x.bloque==='CIERRE')return 'Cierre del año';
+ if(x.bloque==='COMODIN'||x.etiqueta==='comodín')return 'Especial';
+ return b?b.nombre+(x.n?' · prédica '+x.n:'')+(x.cierra?' · cierra la serie':'')+(x.etiqueta==='Mensaje de Pascua'?' · Mensaje de Pascua':''):'';
+}
 function titulo(x){
+ if(x.tipo==='domingo'&&x.experiencia&&x.predica==='J')return nombreP(x);
  if(x.tipo!=='domingo')return x.nombre;
  if(!x.experiencia)return 'Sin experiencia';
  const b=B[x.bloque];
@@ -279,11 +333,19 @@ function abreEvento(id){
  const i=EVS.findIndex(x=>x.id===id),x=EVS[i];if(!x)return;
  const dt=new Date(x.fecha+'T12:00'),cs=x.cosas.filter(c=>rol==='juan'||c.equipo);
  const sub=x.tipo==='domingo'?['Sunday',x.predica==='J'?'predica Juan':'predica otro','8:00 y 10:00 a. m.']:[x.hora,x.tipo==='offsite'?'hasta el lunes '+ +x.hasta.slice(8)+' · '+(x.detalle||''):'',x.predica==='J'?'predica Juan':''];
- evc.innerHTML=`<div class="evnav"><button id="volver">‹ Volver al cronograma</button><span style="display:flex;gap:8px"><button id="ant" ${i?'':'disabled'}>‹ Anterior</button><button id="sig" ${i<EVS.length-1?'':'disabled'}>Siguiente ›</button></span></div>
- <div class="evh${NOCHE(colorDe(x))?' noche':''}" style="--k:${colorDe(x)}"><div class="vv"><svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg></div><div class="eb">${DIA[dt.getDay()]} ${dt.getDate()} de ${MES[dt.getMonth()].toLowerCase()} de 2027</div><h2>${esc(titulo(x))}</h2><div class="dat">${esc(sub.filter(Boolean).join(' · '))}</div><svg class="mini" viewBox="0 20 420 175" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 105L236 105" stroke="#97A4E6"/><path pathLength="1" d="M236 105L260 55" stroke="#6CC0C4"/><path pathLength="1" d="M260 55L293 170" stroke="#A3CC72"/><path pathLength="1" d="M293 170L333 45" stroke="#E6B24C"/><path pathLength="1" d="M333 45L350 105L410 105" stroke="#FF7F57"/></svg></div>
- <h3>${rol==='equipo'?'Para el equipo':'Todo el evento, en orden'}</h3>
- ${cs.map((c,n)=>`<div class="cosa${NOCHE(colorDe(x))?' noche':''}" style="--k:${colorDe(x)}"><span class="n">${n+1}</span><b>${esc(c.n)}</b>${rol==='juan'&&c.equipo?'<span class="pill eq">También el equipo</span>':''}<span class="pill">Por crear</span></div>`).join('')}
- <p class="evnota">Cada cosa se abre aquí cuando exista, como en Visión y Noche Blanca.</p>`;
+ const k=colorDe(x),osc=NOCHE(k),VC=['#97A4E6','#6CC0C4','#A3CC72','#E6B24C','#FF7F57'].map(c=>c.toUpperCase()===String(k).toUpperCase()?(k.toUpperCase()==='#F2EDE4'?'#1B2145':'#F2EDE4'):c);
+ const hoyB=new Date(new Date().toLocaleDateString('sv-SE',{timeZone:'America/Bogota'})+'T12:00'),faltan=Math.round((dt-hoyB)/864e5);
+ const cuando=faltan===0?'hoy':faltan===1?'mañana':faltan>1?'en '+faltan+' días':'ya pasó';
+ const nom=titulo(x),qe=x.tipo==='domingo'&&x.experiencia&&x.predica==='J'?queEs(x):queEs(x);
+ const datos=sub.filter(Boolean).join(' · ');
+ const vida=(h)=>`<div class="vida" style="${VC.map((c,n)=>'--v'+(n+1)+':'+c).join(';')}${h?';height:'+h+'px':''}"><svg class="vl" data-c="${VC.join(',')}" aria-hidden="true"></svg></div>`;
+ const V5='<svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg>';
+ evc.innerHTML=`<div class="bandaw"><section class="banda${osc?' osc':''}" style="--c:${k}"><div class="fxv">${V5}</div><div class="cap">${DIA[dt.getDay()]} ${dt.getDate()} de ${MES[dt.getMonth()].toLowerCase()} · ${cuando}</div><h1>${esc(nom)}</h1><p class="sub">${esc([qe,datos].filter(Boolean).join(' · '))}</p>${vida()}</section></div>
+ <div class="evw"><div class="evnav"><button id="volver">‹ Volver al cronograma</button><span style="display:flex;gap:8px"><button id="ant" ${i?'':'disabled'}>‹ Anterior</button><button id="sig" ${i<EVS.length-1?'':'disabled'}>Siguiente ›</button></span></div>
+ <div class="det"><div class="ficha${osc?' osc':''}" style="--k:${k}"><div class="fxv">${V5}</div><div class="capas${osc?'':' n'}">${dt.getDate()}</div><div class="capf">${MES[dt.getMonth()]} · ${DIA[dt.getDay()]}</div><h3>${esc(nom)}</h3>${qe?`<div class="qe">${esc(qe)}</div>`:''}<div class="dat">${esc(datos)}</div>${vida(40)}</div>
+ <div><h2>${rol==='equipo'?'Para el equipo':'Todo el evento, en orden'}</h2><div class="pasos2">
+ ${cs.map((c,n)=>`<div class="paso" style="--k:${k}"><span class="nn"${osc?' style="color:#F2EDE4"':''}>${n+1}</span><span><b>${esc(c.n)}</b><small>Por crear · se abre aquí cuando exista</small></span>${rol==='juan'&&c.equipo?'<span class="pill2">También el equipo</span>':'<span></span>'}</div>`).join('')}
+ </div><p class="evnota">Cada cosa se abre aquí cuando exista, como en Visión y Noche Blanca.</p></div></div></div>`;
  evs.hidden=false;evs.scrollTop=0;hoja.classList.remove('abierta');
  evc.querySelector('#volver').onclick=()=>{evs.hidden=true};
  const a=evc.querySelector('#ant'),s=evc.querySelector('#sig');
@@ -305,7 +367,8 @@ function abre(f){
   else{t=x.nombre;p=esc([x.hora,x.tipo==='offsite'?'Hasta el lunes '+ +x.hasta.slice(8)+' · '+(x.detalle||''):'',x.predica==='J'?'Predica Juan':''].filter(Boolean).join(' · '))}
   const pasos=x.pasos&&rol==='juan'?`<ul>${x.pasos.map((s,i)=>`<li><label><input type="checkbox" data-k="${x.id}#${i}" ${marcas[x.id+'#'+i]?'checked':''}>${esc(s)}</label></li>`).join('')}</ul>`:'';
   const abrir=x.cosas?`<button class="abrir" data-ev="${x.id}">Abrir el evento <span>›</span></button>`:'';
-  return `<h3>${esc(t)}</h3>${tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}<p>${p}</p>${pasos}${abrir}`;
+  const qe=x.tipo==='domingo'&&x.experiencia&&x.predica==='J'?`<div class="que">${esc(queEs(x))}</div>`:'';
+  return `<h3>${esc(t)}</h3>${qe}${tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}<p>${p}</p>${pasos}${abrir}`;
  }).join('<hr style="border:0;border-top:2px solid #12110F;margin:18px 0 4px">');
  hoja.classList.add('abierta');
 }
@@ -341,4 +404,34 @@ document.body.classList.remove('cargando');
   iniciar(d.cron,d.hechos,d.rol,(k,on)=>fetch('/api/cronograma/hecho',{method:'POST',headers:{...hd,'content-type':'application/json'},body:JSON.stringify({id:k,hecho:on})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>x.hechos));
  }).catch(()=>decir('No se pudo cargar el cronograma. Revise la conexión.'));
 })();
-</script></body></html>
+</script><script>
+/* Línea de vida de un solo trazo: se arma al tamaño de su caja (recta, latido y recta en un mismo camino). */
+(function(){
+  var n = 0, ro = window.ResizeObserver ? new ResizeObserver(function(){ armar(); }) : null;
+  function armar(){
+    Array.prototype.forEach.call(document.querySelectorAll('svg.vl[data-c]'), function(sv){
+      var caja = sv.parentNode, W = caja.clientWidth, H = caja.clientHeight, c = sv.getAttribute('data-c').split(',');
+      if (ro && !sv._obs) { sv._obs = 1; ro.observe(caja); }
+      if (!W || !H || c.length < 5 || (sv._w === W && sv._h === H)) return;
+      if (sv._w) sv.classList.add('ya');
+      sv._w = W; sv._h = H;
+      var s = H / 141, x0 = Math.round((W - 126 * s) / 4.2);
+      function X(v){ return x0 + (v + 6) * s; } function Y(v){ return (v + 8) * s; }
+      var y = Y(60), P = [[0, y], [X(0), y], [X(24), Y(10)], [X(57), Y(125)], [X(97), Y(0)], [X(114), y], [W, y]];
+      var corte = [0, X(0), X(24), X(57), X(97), W], id = 'vl' + (++n) + Math.random().toString(36).slice(2, 6), st = '';
+      for (var i = 0; i < 5; i++) {
+        var a = (corte[i] / W * 100).toFixed(3), b = (corte[i + 1] / W * 100).toFixed(3), d = 'animation-delay:' + (-2 * i) + 's';
+        st += '<stop offset="' + a + '%" stop-color="' + c[i] + '" style="' + d + '"/><stop offset="' + b + '%" stop-color="' + c[i] + '" style="' + d + '"/>';
+      }
+      sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      sv.innerHTML = '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="0">' + st + '</linearGradient></defs>' +
+        '<path pathLength="1" d="M' + P.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + '" style="stroke:url(#' + id + ');stroke-width:' + (13 * s).toFixed(2) + 'px"/>';
+    });
+  }
+  window.armarVidas = armar;
+  new MutationObserver(function(){ requestAnimationFrame(armar); }).observe(document.documentElement, {childList:true, subtree:true});
+  window.addEventListener('resize', armar);
+  if (document.readyState !== 'loading') armar(); else document.addEventListener('DOMContentLoaded', armar);
+})();
+</script>
+</body></html>

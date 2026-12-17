@@ -1,0 +1,33 @@
+{
+  "id": "/admin/",
+  "name": "La Casita",
+  "short_name": "La Casita",
+  "description": "La Casita de LHSCOL: el día a día de Juan y del equipo.",
+  "lang": "es-CO",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#1B2145",
+  "theme_color": "#1B2145",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/assets/casa/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/casa/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/casa/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
