@@ -44,6 +44,7 @@ button[disabled]{opacity:.5}
 .result.bad{background:#d9382b;color:#fff}
 .group{background:#232A57;border:1px solid #363E72;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .group h2{font-size:13px;font-weight:600;color:var(--tx)}
+.group h2 .cel{font-size:12px;font-weight:500;opacity:.8}
 .p{display:flex;align-items:center;gap:10px;border-top:1px solid #363E72;padding-top:8px}
 .p div{flex:1;min-width:0}
 .p b{font-weight:600}
@@ -83,7 +84,7 @@ h1,h2,h3{font-weight:800!important;letter-spacing:-.035em}.vbeat{display:block;w
       <div id="result" aria-live="assertive"></div>
       <div id="groups" class="wrap"></div>
       <form class="row" id="codeForm"><input id="code" placeholder="VIS27-XXXX-XXXX" autocapitalize="characters" autocomplete="off" aria-label="Código de la boleta"><button type="submit">Registrar</button></form>
-      <input id="q" type="search" placeholder="Sin boleta: buscar por nombre" aria-label="Buscar por nombre" maxlength="60">
+      <input id="q" type="search" placeholder="Sin boleta: nombre o celular" aria-label="Buscar por nombre o por celular (desde los últimos 4 dígitos)" maxlength="60">
     </div>
   </div>
 </div>
@@ -150,10 +151,10 @@ h1,h2,h3{font-weight:800!important;letter-spacing:-.035em}.vbeat{display:block;w
   function renderGroups(){
     $('groups').innerHTML = shown.map(function(g){
       var pend = g.valid ? g.attendees.filter(function(p){ return !p.served[station]; }) : [];
-      return '<section class="group"><h2>Grupo de ' + esc(g.responsible) + (g.valid ? '' : ' · PAGO NO APROBADO') + '</h2>' +
+      return '<section class="group"><h2>Grupo de ' + esc(g.responsible) + (g.phoneHint ? ' <small class="cel">· cel. ' + esc(g.phoneHint) + '</small>' : '') + (g.valid ? '' : ' · PAGO NO APROBADO') + '</h2>' +
         g.attendees.map(function(p){ return person(g, p); }).join('') +
         (pend.length > 1 ? '<button type="button" data-g="' + g.id + '" data-all>' + VERB[station][0] + ' a los ' + pend.length + ' que faltan (solo si están aquí)</button>' : '') + '</section>';
-    }).join('') || (searching ? '<p class="note">No aparece. Envía a la persona a la mesa de inscripción.</p>' : '');
+    }).join('') || (searching ? '<p class="note">No está inscrito. Avisa a Carlos.</p>' : '');
   }
   function scan(code){
     if (busy) return;
@@ -201,12 +202,14 @@ h1,h2,h3{font-weight:800!important;letter-spacing:-.035em}.vbeat{display:block;w
     qT = setTimeout(function(){
       var q = $('q').value.trim();
       $('result').innerHTML = '';
-      if (q.length < 3) { shown = []; searching = false; return renderGroups(); }
+      // Celular: desde los últimos 4 dígitos. Nombre: desde 3 letras. El número nunca se muestra completo.
+      var num = /^[\d\s+()-]+$/.test(q);
+      if (num ? q.replace(/\D/g, '').length < 4 : q.length < 3) { shown = []; searching = false; return renderGroups(); }
       api('/search', {q: q}).then(function(r){
         if (q !== $('q').value.trim()) return;
         if (!r.ok) return result('bad', 'No se pudo buscar', r.message);
         shown = r.groups; searching = true; renderGroups();
-        if (r.more) $('groups').insertAdjacentHTML('beforeend', '<p class="note">Hay más resultados: escribe el nombre completo.</p>');
+        if (r.more) $('groups').insertAdjacentHTML('beforeend', '<p class="note">Hay más resultados: escribe el nombre completo o más dígitos del celular.</p>');
       });
     }, 400);
   });

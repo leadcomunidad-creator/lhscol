@@ -395,6 +395,15 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
         <div class="msg" id="evMsg"></div>
       </form>
     </div>
+    <div class="card" id="giftCard">
+      <h2>Regalo · solo para quienes ingresaron</h2>
+      <p class="note">En la boleta de cada persona con <b>ingreso registrado</b> aparece el botón <b>«Tu regalo»</b>, que abre este enlace. A quien no ingresó no le aparece nada. Se prende después de revelar la temporada.</p>
+      <p class="note" id="gState"></p>
+      <label class="f">Enlace de descarga (carpeta de Drive)<input id="gUrl" type="url" maxlength="500" placeholder="https://drive.google.com/…" autocomplete="off"></label>
+      <label class="f" style="margin-top:10px">Mensaje de gratitud por WhatsApp (sin emojis; <b>[ENLACE]</b> se cambia por el enlace)<textarea id="gMsg" rows="7" maxlength="1200"></textarea></label>
+      <div class="row-btns"><button class="b" type="button" id="gSave">Guardar enlace y mensaje</button><button class="b pri" type="button" id="gOn">Prender el regalo</button><button class="b" type="button" id="gSend" disabled>Enviar gratitud</button></div>
+      <div class="msg" id="gMsgBox"></div>
+    </div>
     <div class="card">
       <h2>Voluntarios · ingreso y entregas</h2>
       <p class="note">Con esta clave los voluntarios escanean boletas y marcan <b>ingreso, comida con bebida y granizado</b> en <b>lhscolweb.netlify.app/vision/entregas</b>. No ven pagos, teléfonos ni valores. Compártela solo con ellos.</p>
@@ -1190,15 +1199,20 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     recordar: {label:'Recordar', pick:function(g){ return g.eff === 'aprobado' && !g.remindedAt; }, msg:msgRemind, flag:'remindedAt'},
     hoy: {label:'Es hoy', pick:function(g){ return g.eff === 'aprobado' && !g.hoyAt; }, msg:msgHoy, flag:'hoyAt', today:true},
     comprobante: {label:'Pedir comprobante', pick:toAsk, msg:msgPay, flag:'payAskedAt'},
-    espera: {label:'Avisar a la lista de espera', wait:true}
+    espera: {label:'Avisar a la lista de espera', wait:true},
+    gracias: {label:'Gratitud y regalo', pick:function(g){ return g.eff === 'aprobado' && !g.graciasAt && g.attendees.some(function(a){ return a.attended; }); }, msg:msgGracias, flag:'graciasAt', gift:true}
   };
+  // Solo a quienes ingresaron: un mensaje por grupo, al WhatsApp del responsable.
+  function giftReady(){ return !!(E && E.gift && E.gift.on && E.gift.url && giftText()); }
+  function giftText(){ return (E.gift && E.gift.message) || E.giftDefault || ''; }
+  function msgGracias(){ return giftText().split('[ENLACE]').join(E.gift.url); }
   function chainList(k){
     if (KINDS[k].wait) return (E.waitlist || []).filter(function(w){ return !w.removed && !w.notifiedAt; });
     return E.groups.filter(KINDS[k].pick).sort(function(a,b){ return a.createdAt.localeCompare(b.createdAt); });
   }
   function renderChainBtns(){
     if (!E) return;
-    $('chainBtns').innerHTML = Object.keys(KINDS).filter(function(k){ return !KINDS[k].today || isToday(); }).map(function(k){
+    $('chainBtns').innerHTML = Object.keys(KINDS).filter(function(k){ return (!KINDS[k].today || isToday()) && (!KINDS[k].gift || giftReady()); }).map(function(k){
       var n = chainList(k).length; return '<button class="b' + (n ? ' pri' : '') + '" type="button" data-chain="' + k + '"' + (n ? '' : ' disabled') + '>' + KINDS[k].label + ' · ' + n + '</button>';
     }).join('');
   }
@@ -1264,6 +1278,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     var map = {eDate:E.date, eTime:E.time, eEnd:E.endTime, eVenue:E.venue, eCity:E.city, eAddr:E.address, eMaps:E.mapsUrl, eTag:E.tagline, eIncl:E.includes, eRefund:E.refundText, eHigh:E.highlights, eTheme:E.theme, eAdult:E.prices.adult, eChild:E.prices.child,
       eClose:close, eMax:E.maxGroup, eCap:E.capacity, eHold:E.holdMinutes, eCorr:E.correctionHours, eStatus:E.status};
     Object.keys(map).forEach(function(k){ $(k).value = map[k] == null ? '' : map[k]; });
+    renderGift();
     $('skState').textContent = E.hasStaffKey ? 'Hay una clave activa. Por seguridad no se muestra: si la olvidan, guarda una nueva.' : 'Todavía no hay clave: la pantalla de voluntarios está cerrada.';
   }
   $('evForm').addEventListener('submit', function(e){
@@ -1283,6 +1298,29 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       if (r.ok) { $('skKey').value = ''; document.activeElement.blur(); reload(); }
     });
   }
+  function renderGift(){
+    var g = E.gift || {}, n = chainList('gracias').length;
+    if (!$('giftCard').contains(document.activeElement)) { $('gUrl').value = g.url || ''; $('gMsg').value = giftText(); }
+    $('gOn').textContent = g.on ? 'Apagar el regalo' : 'Prender el regalo';
+    $('gOn').className = 'b' + (g.on ? '' : ' pri');
+    $('gState').innerHTML = g.on ? '<b>Prendido</b> desde ' + new Date(g.onAt).toLocaleString('es-CO', {weekday:'long', hour:'numeric', minute:'2-digit', timeZone:'America/Bogota'}) + '. Ya se ve en las boletas de quienes ingresaron.'
+      : !E.revealedAt ? 'Apagado. Se puede prender cuando la temporada ya esté revelada (Panel → Puerta).' : 'Apagado: nadie ve el botón todavía.';
+    $('gSend').disabled = !giftReady() || !n;
+    $('gSend').textContent = 'Enviar gratitud · ' + n + (n === 1 ? ' grupo' : ' grupos');
+  }
+  function giftSend(body, ok){
+    api('/admin/regalo', {method:'POST', body: body}).then(function(r){
+      var m = $('gMsgBox'); m.className = 'msg show ' + (r.ok ? 'good' : 'bad'); m.textContent = r.ok ? ok : r.message;
+      if (r.ok) { document.activeElement.blur(); reload(); }
+    });
+  }
+  $('gSave').addEventListener('click', function(){ giftSend({url: $('gUrl').value.trim(), message: $('gMsg').value}, 'Guardado.'); });
+  $('gOn').addEventListener('click', function(){
+    var on = !(E.gift && E.gift.on);
+    if (on && !confirm('¿Prender el regalo? Aparece en la boleta de todos los que ingresaron.')) return;
+    giftSend({on: on}, on ? 'Regalo prendido: ya aparece en las boletas de quienes ingresaron.' : 'Regalo apagado.');
+  });
+  $('gSend').addEventListener('click', function(){ startChain('gracias'); });
   $('skForm').addEventListener('submit', function(e){ e.preventDefault(); saveStaffKey($('skKey').value.trim()); });
   $('skOff').addEventListener('click', function(){ if (confirm('¿Quitar la clave? Los voluntarios dejarán de poder entrar.')) saveStaffKey(''); });
 })();
