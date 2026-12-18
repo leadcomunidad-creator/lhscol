@@ -400,7 +400,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       <p class="note">En la boleta de cada persona con <b>ingreso registrado</b> aparece el botón <b>«Tu regalo»</b>, que abre este enlace. A quien no ingresó no le aparece nada. Se prende después de revelar la temporada.</p>
       <p class="note" id="gState"></p>
       <label class="f">Enlace de descarga (carpeta de Drive)<input id="gUrl" type="url" maxlength="500" placeholder="https://drive.google.com/…" autocomplete="off"></label>
-      <label class="f" style="margin-top:10px">Mensaje de gratitud por WhatsApp (sin emojis; <b>[ENLACE]</b> se cambia por el enlace)<textarea id="gMsg" rows="7" maxlength="1200"></textarea></label>
+      <label class="f" style="margin-top:10px">Mensaje de gratitud por WhatsApp (sin emojis; donde dice [ENLACE] va el enlace)<textarea id="gMsg" rows="7" maxlength="1200"></textarea></label>
       <div class="row-btns"><button class="b" type="button" id="gSave">Guardar enlace y mensaje</button><button class="b pri" type="button" id="gOn">Prender el regalo</button><button class="b" type="button" id="gSend" disabled>Enviar gratitud</button></div>
       <div class="msg" id="gMsgBox"></div>
     </div>
@@ -1303,7 +1303,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     if (!$('giftCard').contains(document.activeElement)) { $('gUrl').value = g.url || ''; $('gMsg').value = giftText(); }
     $('gOn').textContent = g.on ? 'Apagar el regalo' : 'Prender el regalo';
     $('gOn').className = 'b' + (g.on ? '' : ' pri');
-    $('gState').innerHTML = g.on ? '<b>Prendido</b> desde ' + new Date(g.onAt).toLocaleString('es-CO', {weekday:'long', hour:'numeric', minute:'2-digit', timeZone:'America/Bogota'}) + '. Ya se ve en las boletas de quienes ingresaron.'
+    $('gState').innerHTML = g.on ? '<b>Prendido</b> desde ' + new Date(g.onAt).toLocaleString('es-CO', {weekday:'long', hour:'numeric', minute:'2-digit', timeZone:'America/Bogota'}) + ' · ya se ve en las boletas de quienes ingresaron.'
       : !E.revealedAt ? 'Apagado. Se puede prender cuando la temporada ya esté revelada (Panel → Puerta).' : 'Apagado: nadie ve el botón todavía.';
     $('gSend').disabled = !giftReady() || !n;
     $('gSend').textContent = 'Enviar gratitud · ' + n + (n === 1 ? ' grupo' : ' grupos');
