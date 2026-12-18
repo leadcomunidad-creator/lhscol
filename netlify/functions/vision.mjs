@@ -37,8 +37,9 @@
 //   GET  /api/vision/temporada/logo            Logo de la temporada (almacén, clave "temporada/logo"); 404 hasta que se revela.
 //   POST /api/vision/admin/staffkey            Crear, cambiar o quitar la clave de voluntarios
 //   POST /api/vision/admin/caja                Gastos, diferencias, entradas y arqueos (privado)
-//   POST /api/vision/admin/regalo              Regalo para quienes ingresaron: interruptor, enlace de descarga y mensaje de gratitud.
-//                                              El mensaje se guarda en el almacén; el texto de base toma el nombre de VISION_TEMPORADA.
+//   POST /api/vision/admin/regalo              Regalo para quienes ingresaron: enlace de descarga y mensaje de gratitud (privados).
+//                                              Con los dos guardados, el panel muestra «Enviar regalo» en los grupos con ingreso.
+//                                              El texto de base toma el nombre de VISION_TEMPORADA y solo después de revelarla.
 
 import { getStore } from '@netlify/blobs';
 import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
@@ -522,14 +523,11 @@ async function ticketView(t) {
   const a = g?.attendees.find((x) => x.id === ref.attendeeId);
   if (!a || !a.ticket || a.ticket.token !== clean(t, 40)) throw new HttpError(404, 'not_found', 'Esta boleta no existe o fue anulada.');
   const valid = effStatus(g) === 'aprobado';
-  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, served: servedOf(a), group: g.responsible, temporada: temporadaOf(e), gift: giftOf(e, g, a), edition: publicEdition(e) });
+  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, served: servedOf(a), group: g.responsible, temporada: temporadaOf(e), edition: publicEdition(e) });
 }
 
 // Nombre de la temporada: solo después de que el panel lo revela esa noche.
 const temporadaOf = (e) => (e && e.revealedAt && process.env.VISION_TEMPORADA ? clean(process.env.VISION_TEMPORADA, 80) : null);
-
-// Regalo: solo para quien tiene registrado el ingreso, y solo cuando el panel lo prende (después de la revelación).
-const giftOf = (e, g, a) => (e?.gift?.on && e.gift.url && a.attended && effStatus(g) === 'aprobado' ? e.gift.url : null);
 
 const STATIONS = ['ingreso', 'comida', 'granizado'];
 const servedOf = (a) => ({ ingreso: !!a.attended, comida: !!a.served?.comida, granizado: !!a.served?.granizado });
@@ -558,7 +556,7 @@ function adminEdition(full) {
   const now = Date.now();
   const { staffKeyHash, ...e } = full;
   const groups = e.groups.filter((g) => !g.deletedAt).map((g) => ({ ...g, eff: effStatus(g, now) }));
-  return { ...e, hasStaffKey: !!staffKeyHash, giftDefault: giftDefault(), groups, state: publicState(e, now), counts: counts(e, now), startsAt: startDate(e).toISOString() };
+  return { ...e, hasStaffKey: !!staffKeyHash, giftDefault: giftDefault(e), groups, state: publicState(e, now), counts: counts(e, now), startsAt: startDate(e).toISOString() };
 }
 
 async function adminOverview() {
@@ -965,10 +963,11 @@ async function adminEquipo(req) {
 }
 
 // ───────── regalo para quienes ingresaron ─────────
-// El texto de base no lleva el nombre de la temporada: lo toma de VISION_TEMPORADA (Netlify) y solo lo ve el panel.
-// [ENLACE] se cambia por el enlace de descarga al armar cada mensaje.
-function giftDefault() {
-  const n = process.env.VISION_TEMPORADA ? clean(process.env.VISION_TEMPORADA, 80) : '';
+// El texto de base no lleva el nombre de la temporada: lo toma de VISION_TEMPORADA (Netlify), solo después de
+// revelarla, y solo lo ve el panel. [ENLACE] se cambia por el enlace de descarga al armar cada mensaje.
+// Nada del regalo va en la boleta: se envía por WhatsApp desde el panel (decisión de Juan, 17-12-2026).
+function giftDefault(e) {
+  const n = e?.revealedAt ? temporadaOf(e) || '' : '';
   return ['Gracias por estar anoche en Visión 2027.',
     'Celebramos lo vivido y descubrimos lo que viene: la Temporada 2027' + (n ? ', «' + n + '».' : '.'),
     'Te dejamos un regalo: los fondos de pantalla de la temporada para tu celular.',
@@ -980,7 +979,7 @@ async function adminRegalo(req) {
   const b = await req.json().catch(() => ({}));
   const idx = await ensureIndex();
   const gift = await mutate(editionKey(idx.currentId), (e) => {
-    const g = e.gift || { on: false, url: '', message: '' };
+    const g = e.gift || { url: '', message: '' };
     if ('url' in b) {
       const url = String(b.url ?? '').trim().slice(0, 500);
       if (url && !/^https:\/\/\S+$/.test(url)) throw new HttpError(400, 'url', 'El enlace debe empezar por https:// y no llevar espacios.');
@@ -990,11 +989,6 @@ async function adminRegalo(req) {
       const message = String(b.message ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 1200);
       if (message && !message.includes('[ENLACE]')) throw new HttpError(400, 'message', 'El mensaje debe llevar [ENLACE] donde va el enlace de descarga.');
       g.message = message;
-    }
-    if ('on' in b) {
-      if (b.on && !g.url) throw new HttpError(400, 'url', 'Primero guarda el enlace de descarga.');
-      if (b.on && !e.revealedAt) throw new HttpError(400, 'reveal', 'Primero revela la temporada (Panel → Puerta).');
-      g.on = !!b.on; g.onAt = g.on ? nowIso() : null;
     }
     g.updatedAt = nowIso();
     e.gift = g;

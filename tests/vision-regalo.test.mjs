@@ -40,43 +40,31 @@ async function call(path, { method = 'GET', body, raw, headers = {} } = {}) {
 const S = { 'x-staff-key': encodeURIComponent('montaña-2027') };
 const ov = async () => (await call('/admin/overview', { headers: K })).edition;
 
-test('regalo: solo después de revelar, solo con el panel y solo para quien ingresó', async () => {
+test('regalo: enlace y mensaje privados, solo con la clave del panel, y nada en la boleta', async () => {
   process.env.VISION_TEMPORADA = 'Nombre de prueba';
   await call('/admin/staffkey', { method: 'POST', headers: K, body: { key: 'montaña-2027' } });
-  const add = await call('/admin/add', { method: 'POST', headers: K, body: { phone: '3157778899', adults: [{ firstName: 'Lucía', lastName: 'Mora' }, { firstName: 'Iván', lastName: 'Mora' }], children: [] } });
-  const [lucia, ivan] = add.group.attendees;
-  assert.equal((await call('/staff/scan', { method: 'POST', headers: S, body: { code: lucia.ticket.code, station: 'ingreso', by: 'Ana' } })).result, 'ok');
+  const add = await call('/admin/add', { method: 'POST', headers: K, body: { phone: '3157778899', adults: [{ firstName: 'Lucía', lastName: 'Mora' }], children: [] } });
+  const lucia = add.group.attendees[0];
+  await call('/staff/scan', { method: 'POST', headers: S, body: { code: lucia.ticket.code, station: 'ingreso', by: 'Ana' } });
   const URL_ = 'https://drive.google.com/drive/folders/prueba';
-  // Sin clave del panel no se toca.
-  assert.equal((await call('/admin/regalo', { method: 'POST', body: { on: true } })).code, 401);
-  // Enlace y mensaje: validan.
+  assert.equal((await call('/admin/regalo', { method: 'POST', body: { url: URL_ } })).code, 401);
   assert.equal((await call('/admin/regalo', { method: 'POST', headers: K, body: { url: 'http://x' } })).error, 'url');
   assert.equal((await call('/admin/regalo', { method: 'POST', headers: K, body: { message: 'Gracias, sin enlace' } })).error, 'message');
-  assert.equal((await call('/admin/regalo', { method: 'POST', headers: K, body: { on: true } })).error, 'url');
-  assert.equal((await call('/admin/regalo', { method: 'POST', headers: K, body: { url: URL_ } })).ok, true);
-  // No se prende antes de la revelación.
-  assert.equal((await call('/admin/regalo', { method: 'POST', headers: K, body: { on: true } })).error, 'reveal');
-  assert.equal((await call('/t/' + lucia.ticket.token)).gift, null);
-  await call('/admin/revelar', { method: 'POST', headers: K, body: { on: true } });
-  // Revelada pero con el regalo apagado: nadie lo ve.
-  assert.equal((await call('/t/' + lucia.ticket.token)).gift, null);
-  assert.equal((await call('/admin/regalo', { method: 'POST', headers: K, body: { on: true } })).gift.on, true);
-  assert.equal((await call('/t/' + lucia.ticket.token)).gift, URL_);   // ingresó
-  assert.equal((await call('/t/' + ivan.ticket.token)).gift, null);    // no ingresó
-  // El enlace y el mensaje no salen por la API pública.
-  const pub = JSON.stringify(await call('/event'));
-  assert.ok(!pub.includes('drive.google') && !pub.includes('gift'));
-  // Apagado otra vez: desaparece.
-  await call('/admin/regalo', { method: 'POST', headers: K, body: { on: false } });
-  assert.equal((await call('/t/' + lucia.ticket.token)).gift, null);
-  // Grupo anulado: aunque haya ingresado, no recibe regalo.
-  await call('/admin/regalo', { method: 'POST', headers: K, body: { on: true } });
-  await call('/admin/group', { method: 'POST', headers: K, body: { groupId: add.group.id, action: 'cancel' } });
-  assert.equal((await call('/t/' + lucia.ticket.token)).gift ?? null, null);
+  const r = await call('/admin/regalo', { method: 'POST', headers: K, body: { url: URL_, message: 'Gracias.\nDescárgalos aquí: [ENLACE]' } });
+  assert.equal(r.gift.url, URL_);
+  assert.equal((await ov()).gift.message, 'Gracias.\nDescárgalos aquí: [ENLACE]');
+  // Ni la página pública ni la boleta llevan el enlace o el mensaje.
+  for (const x of [await call('/event'), await call('/t/' + lucia.ticket.token)]) {
+    const j = JSON.stringify(x); assert.ok(!j.includes('drive.google') && !j.includes('gift') && !j.includes('Gracias.'), j.slice(0, 80));
+  }
 });
 
-test('regalo: el mensaje de gratitud toma el nombre de Netlify, se puede cambiar y se marca enviado', async () => {
+test('regalo: el texto de base toma el nombre de Netlify solo después de revelar, se puede cambiar y se marca enviado', async () => {
   process.env.VISION_TEMPORADA = 'Nombre de prueba';
+  // Antes de revelar, el texto de base no lleva el nombre ni en el panel.
+  await call('/admin/revelar', { method: 'POST', headers: K, body: { on: false } });
+  assert.ok(!(await ov()).giftDefault.includes('Nombre de prueba'));
+  await call('/admin/revelar', { method: 'POST', headers: K, body: { on: true } });
   const e = await ov();
   assert.match(e.giftDefault, /«Nombre de prueba»/);
   assert.match(e.giftDefault, /\[ENLACE\]/);
@@ -116,4 +104,13 @@ test('pantalla de voluntarios: textos de la búsqueda', () => {
   assert.ok(html.includes('Sin boleta: nombre o celular'));
   assert.ok(html.includes('No está inscrito. Avisa a Carlos.'));
   assert.ok(!html.includes('mesa de inscripción'));
+});
+
+test('panel: «Enviar regalo» solo en grupos con ingreso y con enlace y mensaje guardados', async () => {
+  const html = readFileSync(new URL('../vision/admin/index.html', import.meta.url), 'utf8');
+  assert.match(html, /giftReady\(\) && wentIn\(g\)/);
+  assert.match(html, /function giftReady\(\)\{ return !!\(E && E\.gift && E\.gift\.url && E\.gift\.message\); \}/);
+  assert.match(html, /function wentIn\(g\)\{ return g\.eff === 'aprobado' && g\.attendees\.some\(function\(a\)\{ return a\.attended; \}\); \}/);
+  const boleta = readFileSync(new URL('../vision/boleta/index.html', import.meta.url), 'utf8');
+  assert.ok(!/regalo|gift/i.test(boleta), 'nada del regalo en la boleta');
 });
