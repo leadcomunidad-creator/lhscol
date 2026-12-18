@@ -58,6 +58,8 @@ test('página de boletas: el sello «Pago aprobado» no toma el tamaño del íco
   assert.ok(p.includes('svg.ok{width:96px'), 'el tamaño del ícono no debe aplicarse a .badge.ok');
   assert.ok(!/(^|[^.\w])\.ok\{width/m.test(p.replace('svg.ok{width', '')), 'no debe quedar .ok{width suelto');
   assert.ok(p.includes('id="pet"') && p.includes('/assets/vision/peticiones-2027.pdf') && p.includes('/assets/vision/peticiones-2027-celular.png'));
+  assert.equal(p.split('sean dadas a conocer sus peticiones delante de Dios.').length - 1, 2, 'el versículo guía la hoja en pantalla y la que se imprime');
+  assert.ok(p.includes('Filipenses 4:6 · NBLA'));
   const petJs = p.slice(p.indexOf('// ── Peticiones 2027'), p.indexOf("$('#copyLink')"));
   assert.ok(petJs.includes('localStorage') && !/api\(|fetch\(/.test(petJs), 'las peticiones se guardan solo en el celular');
 });

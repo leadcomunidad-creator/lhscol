@@ -186,6 +186,7 @@ body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{strok
 /* Peticiones 2027 (16-12-2026): se llenan aquí, se guardan solo en el celular (nunca se envían) */
 .pet{margin:0 0 1.8rem;padding:1.3rem 1.1rem 1rem;border:1px solid var(--g2);border-radius:16px;background:var(--g1)}
 .pet .pt{font:800 1.9rem/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:var(--azul)}.pet .pt span{display:block;color:#E6B24C}
+.pet .pv{margin:.9rem 0 0;font-size:17px;line-height:1.42;color:var(--azul)}.pet .pv b{font-weight:700}.pet .pv cite{display:block;margin-top:.35rem;font-style:normal;font-weight:600;font-size:14px;color:var(--azul)}
 .pet .pl{font-size:15.5px;line-height:1.45;margin:.7rem 0 1rem;color:var(--azul)}
 .pet label{font-weight:500;color:var(--azul);margin-bottom:.8rem}.pet label i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em;vertical-align:-.05em}
 .pet textarea{width:100%;min-height:4.4em;resize:vertical;font:400 1rem/1.4 'Outfit',sans-serif;background:var(--fondo);color:var(--azul);border:1px solid var(--g2);border-radius:10px;padding:.7rem .8rem}
@@ -196,6 +197,7 @@ body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{strok
 @media print{body>*:not(#petSheet){display:none!important}#petSheet{display:block!important;color:#1B2145;font-family:'Outfit',sans-serif;padding:8mm 10mm}
 #petSheet .nm{font:800 22pt/.9 'Bricolage Grotesque',sans-serif;text-transform:uppercase;letter-spacing:-.04em}#petSheet .nm b{display:block;font-size:.62em}
 #petSheet h1{font:800 34pt/.92 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:8mm 0 4mm}#petSheet h1 span{display:block;color:#B9821B}
+#petSheet .pv{font-size:13pt;line-height:1.4;margin:0 0 2mm}#petSheet .pv span{display:block;font-weight:600;font-size:11pt;color:#B9821B}
 #petSheet .ar{margin-top:6mm;break-inside:avoid}#petSheet .lb{font-weight:600;font-size:13pt}#petSheet .lb i{display:inline-block;width:10pt;height:10pt;border-radius:50%;margin-right:6pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #petSheet .tx{white-space:pre-wrap;font-size:12pt;line-height:1.45;margin:2mm 0 0 16pt;min-height:16mm;border-bottom:.3mm solid #aab}
 #petSheet .pie{margin-top:8mm;font-size:12pt;font-weight:600}}
@@ -274,12 +276,13 @@ body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{strok
   <ul class="ppl" id="list"></ul>
   <div class="pet hidden" id="pet">
     <h3 class="pt">Mis peticiones <span>para 2027</span></h3>
+    <blockquote class="pv">«Por nada estén afanosos; antes bien, en todo, mediante oración y súplica con acción de gracias, <b>sean dadas a conocer sus peticiones delante de Dios.</b>» <cite>Filipenses 4:6 · NBLA</cite></blockquote>
     <p class="pl">Escríbelas aquí o en papel, y tráelas en la mano el sábado 19: esa noche oramos juntos por ellas. Son tuyas: no se entregan y te las llevas de vuelta a casa.</p>
     <div id="petF"></div>
     <p class="pn">Lo que escribas aquí se guarda solo en este celular. No nos llega a nosotros.</p>
     <button class="btn" type="button" id="petSave">Guardar o imprimir lo que escribí</button>
-    <a class="btn ghost" href="/assets/vision/peticiones-2027.pdf" download="Peticiones-2027.pdf">Descargar la hoja para imprimir</a>
-    <a class="link" href="/assets/vision/peticiones-2027-celular.png" download="Peticiones-2027.png">Descargar la imagen para el celular</a>
+    <a class="btn ghost" href="/assets/vision/peticiones-2027.pdf?v=2" download="Peticiones-2027.pdf">Descargar la hoja para imprimir</a>
+    <a class="link" href="/assets/vision/peticiones-2027-celular.png?v=2" download="Peticiones-2027.png">Descargar la imagen para el celular</a>
   </div>
   <div id="sBtns">
     <a class="btn wa" id="saveWa" href="#" target="_blank" rel="noopener">Guardar mi enlace en WhatsApp</a>
@@ -584,6 +587,7 @@ body.negro .ok circle{stroke:#A3CC72;stroke-opacity:.4}body.negro .ok path{strok
     var d = document.getElementById('petSheet');
     if (!d) { d = document.createElement('div'); d.id = 'petSheet'; document.body.appendChild(d); }
     d.innerHTML = '<div class="nm">Visión<b>2027</b></div><h1>Mis peticiones <span>para 2027</span></h1>' +
+      '<p class="pv">«Por nada estén afanosos; antes bien, en todo, mediante oración y súplica con acción de gracias, <b>sean dadas a conocer sus peticiones delante de Dios.</b>» <span>Filipenses 4:6 · NBLA</span></p>' +
       PET.map(function(p, i){ return '<div class="ar"><div class="lb"><i style="background:' + p[0] + '"></i>' + p[1] + '</div><div class="tx">' + esc(v[i] || '') + '</div></div>'; }).join('') +
       '<p class="pie">Tráelas en la mano el sábado 19. Son tuyas: te las llevas de vuelta a casa.</p>';
     window.print();
