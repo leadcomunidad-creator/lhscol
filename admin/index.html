@@ -22,9 +22,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="La Casita">
 <meta name="twitter:image" content="https://lhscolweb.netlify.app/assets/casa/app/og-la-casita.png">
+<script>/* si una página de adentro manda a entrar, se entra en toda la ventana */if(window.self!==window.top){try{window.top.location.href=location.href}catch(e){}}</script>
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
 <link rel="manifest" href="/admin/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/assets/casa/app/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/casa/app/apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="La Casita"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -321,6 +322,8 @@ body.cerrado #contenido{margin-left:84px}
 /* ===== La Casita real: lo que la maqueta no dibuja ===== */
 #contenido.marco .pie-lhs{display:none}
 #marco{display:block;width:100%;height:100vh;height:100dvh;border:0;background:var(--noche)}
+.volverM{display:flex;align-items:center;height:44px;padding:0 clamp(18px,4vw,48px);font-weight:600;font-size:15px;color:var(--mut);text-decoration:none;background:var(--noche)}
+.volverM:hover{color:var(--crema)}
 .cuerpo{width:100%}
 .lnk{color:var(--k);font-weight:600;text-decoration:none}
 .vacio{padding:34px;border-radius:20px;background:var(--noche2);color:var(--mut);text-align:center}
@@ -335,8 +338,9 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 .color{border:0;cursor:pointer;color:inherit;font:inherit}
 
 /* Entrada con clave */
-.login{position:fixed;inset:0;z-index:60;background:var(--noche);display:grid;place-items:center;padding:24px;overflow:auto}
-.login .caja{position:relative;z-index:1;width:min(420px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.login{position:fixed;inset:0;z-index:60;background:var(--noche);display:flex;flex-direction:column;align-items:center;padding:24px;overflow:auto;overflow-x:hidden}
+.login[hidden]{display:none}
+.login .caja{position:relative;z-index:1;flex:none;margin:auto 0;width:min(420px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
 .login img{width:110px;height:110px}
 .login h1{font:800 clamp(52px,12vw,84px)/.9 "Bricolage Grotesque",sans-serif;margin:18px 0 6px;letter-spacing:-.02em}
 .login p{color:var(--mut);margin:0 0 22px}
@@ -351,9 +355,9 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;margin-top:26px}
 .pad button{height:56px;border-radius:16px;background:var(--noche2);font:600 22px Outfit,sans-serif}
 .pad button:active{background:var(--crema);color:var(--noche)}
-.login .vidaE{position:fixed;left:0;right:0;bottom:12vh;margin:0;pointer-events:none}
-@media (max-height:820px){.login .vidaE{bottom:3vh}}
-@media (max-height:740px){.login .vidaE{display:none}}
+/* la línea va debajo de «Volver», en su propio renglón: no se cruzan en ninguna pantalla */
+.login .vidaE{position:relative;flex:none;width:100vw;margin:26px -24px 0;pointer-events:none}
+@media (max-height:780px){.login .vidaE{display:none}}
 
 /* Hoy de Juan (tablero del plan) con las piezas de la maqueta */
 .tb{--juan:#E6B24C;--claude:#FF7F57;--equipo:#6CC0C4;--ok:#A3CC72;--alto:#FF7F57;--do:#E6B24C;--g5:var(--mut)}
@@ -507,10 +511,15 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 
 
 /* ===== Hoy de Juan · maqueta 3b (17-12) ===== */
-.hoy3 .urg1{display:flex;width:100%;gap:14px;align-items:center;text-align:left;background:var(--s5);color:var(--noche);border-radius:999px;padding:12px 22px;font-size:16px;font-weight:600;box-shadow:5px 5px 0 var(--crema);margin:0 0 30px}
-.hoy3 .urg1 b{flex:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.hoy3 .urg1 span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hoy3 .urg1.ab{border-radius:22px;align-items:flex-start}.hoy3 .urg1.ab span{white-space:normal}
+/* Lo urgente: renglones cortos y numerados */
+.hoy3 .urg3{background:var(--s5);color:var(--noche);border-radius:22px;padding:18px 20px 12px;box-shadow:6px 6px 0 var(--crema);margin:0 0 32px}
+.hoy3 .urg3 h2{margin:0 0 10px;color:var(--noche);font:700 12px/1 Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hoy3 .urg3 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.hoy3 .urg3 li>*{display:flex;gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;background:rgba(27,33,69,.09);color:inherit;text-decoration:none}
+.hoy3 .urg3 li>a:hover{background:rgba(27,33,69,.16)}
+.hoy3 .urg3 i{flex:none;width:1em;font:800 28px/1 "Bricolage Grotesque",sans-serif}
+.hoy3 .urg3 span{flex:1;min-width:0}.hoy3 .urg3 b{display:block;font-size:17px;line-height:1.25}.hoy3 .urg3 small{display:block;font-size:14px;line-height:1.35;margin-top:2px}
+.hoy3 .urg3 em{font-style:normal;font-size:22px}
 .hoy3 .mosaico{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .hoy3 .hoyc{background:var(--crema);color:var(--noche);border-radius:24px;padding:22px 24px;box-shadow:7px 7px 0 var(--s4)}
 .hoy3 .hoyc h2{color:var(--noche);margin:0 0 4px}.hoy3 .hoyc h2 small{color:#5b6190}
@@ -558,7 +567,6 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 .hoy3 .panelab .cerrar{position:absolute;top:18px;right:18px;padding:7px 14px;border-radius:999px;background:var(--crema);color:var(--noche);font-weight:700;font-size:13px;z-index:1}
 @media (max-width:900px){.hoy3 .mosaico{grid-template-columns:1fr}}
 @media (max-width:620px){
- .hoy3 .urg1{border-radius:18px;flex-direction:column;align-items:flex-start;gap:4px}.hoy3 .urg1 span{white-space:normal}
  .hoy3 .hoyc{padding:18px 16px}
  .hoy3 .lado5{grid-template-rows:auto;grid-template-areas:"esp esp" "sem tra" "vie vie" "fre fre";gap:12px}
  .hoy3 .cu{padding:16px}.hoy3 .esp .num{font-size:92px}.hoy3 .cu .num{font-size:58px}.hoy3 .cu h3{font-size:17px}.hoy3 .cu p{font-size:12.5px}
@@ -594,6 +602,9 @@ body.cerrado #lado .vercomo span{display:none}body.cerrado #lado .vercomo{flex-d
 /* Con la franja, Año y Publicaciones (en marco) le restan su alto */
 body.vequipo #marco{height:calc(100dvh - 36px)}
 
+#contenido.conv #marco{height:calc(100dvh - 44px)!important}
+@media (min-width:900px){#contenido.conv #marco{height:calc(100dvh - 44px - var(--pieh))!important}body.vequipo #contenido.conv #marco{height:calc(100dvh - 80px - var(--pieh))!important}}
+
 /* Línea de vida: un solo trazo continuo; cada tramo toma su color en el vértice y los colores giran juntos */
 .vida svg.vl{display:block;width:100%!important;height:100%!important;flex:1 1 auto!important;overflow:visible}
 .vida svg.vl path{fill:none;stroke-linecap:butt;stroke-linejoin:round;animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}
@@ -609,7 +620,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
 
 <section class="login" id="login">
   <div class="caja">
-    <img src="/assets/vision/logo-lhscol-dorado.png" alt="LHSCOL">
+    <img src="/assets/casa/app/casita.svg" alt="La Casita">
     <h1>La Casita</h1>
     <p>Escribe tu clave de 4 dígitos</p>
     <div class="pin" id="pin" aria-label="Clave"><span></span><span></span><span></span><span></span></div>
@@ -625,7 +636,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
 <div id="fondo"><svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg></div>
 
 <aside id="lado" aria-label="Menú">
- <a class="marca" href="#hoy"><img src="/assets/vision/logo-lhscol-dorado.png" alt=""><div><b>La Casita</b><small id="quien">JUAN</small></div></a>
+ <a class="marca" href="#hoy"><img src="/assets/casa/app/casita.svg" alt=""><div><b>La Casita</b><small id="quien">JUAN</small></div></a>
  <nav id="nav"></nav>
  <div class="vercomo" id="verComo" hidden><span>Ver como</span><button type="button" data-v="juan" aria-pressed="true">Juan</button><button type="button" data-v="equipo" aria-pressed="false">Equipo</button></div>
  <div class="pie"><div class="quien">Entró como <b id="quienN">Juan</b></div>
@@ -687,6 +698,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     proyectos:'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/>',
     lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
   });
+  I.inscripciones = I.ticket;
   ['doc','info','candado','corazon','mesa','abajo','ticket','play'].forEach(function(k){ if (!I[k]) I[k] = I.ensenanzas; });
   function ic(k, cl){ return '<svg class="' + (cl == null ? 'i' : cl) + '" viewBox="0 0 24 24" aria-hidden="true">' + (I[k] || '') + '</svg>'; }
 
@@ -697,7 +709,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     {sep:'La casa'}, {k:'paneles', n:'Paneles'}, {k:'equipo', n:'Equipo'}
   ];
   // Cada espacio toma un color de la línea de vida (Año va en crema, como su página).
-  var COLOR = {hoy:'#E6B24C', ano:'#F2EDE4', publicaciones:'#FF7F57', agenda:'#6CC0C4', proyectos:'#A3CC72', eventos:'#6CC0C4', ensenanzas:'#97A4E6', identidad:'#FF7F57', canales:'#A3CC72', mapa:'#97A4E6', paneles:'#E6B24C', equipo:'#6CC0C4'};
+  var COLOR = {hoy:'#E6B24C', ano:'#F2EDE4', publicaciones:'#FF7F57', agenda:'#6CC0C4', proyectos:'#A3CC72', eventos:'#6CC0C4', ensenanzas:'#97A4E6', identidad:'#FF7F57', canales:'#A3CC72', mapa:'#97A4E6', paneles:'#E6B24C', equipo:'#6CC0C4', inscripciones:'#E6B24C'};
   var VIDA = ['#97A4E6','#6CC0C4','#A3CC72','#E6B24C','#FF7F57'];
   function vColores(fondo){ var r = fondo === '#F2EDE4' ? '#1B2145' : '#F2EDE4'; return VIDA.map(function(x){ return x === fondo ? r : x; }); }
   function giroVars(fondo){ var c = vColores(fondo); return c.slice(0, 5).map(function(x, i){ return '--v' + (i + 1) + ':' + x; }).join(';'); }
@@ -708,6 +720,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   var TABS_JUAN = ['hoy','ano','eventos','proyectos'];
   // Con el plan cargado, Hoy reúne Agenda y Proyectos: esas dos salen del menú.
   function secciones(){
+    if (rolReal === 'carlos') return [{k:'hoy', n:'Inicio'}, {k:'inscripciones', n:'Inscripciones', marco:'/vision/admin/'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'eventos', n:'Eventos'}, {k:'ensenanzas', n:'Enseñanzas'}];
     if (rol === 'equipo') return [{k:'hoy', n:'Inicio'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'eventos', n:'Eventos'}, {k:'ensenanzas', n:'Enseñanzas'}];
     return plan ? SEC.filter(function(x){ return x.k !== 'agenda' && x.k !== 'proyectos'; }) : SEC;
   }
@@ -740,14 +753,14 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
 
   function getJSON(url, h){ return fetch(url, {headers:h || {}, cache:'no-store'}).then(function(r){ return r.json(); }); }
   function entrar(){
-    var q = LOCAL ? Promise.resolve({ok:true, rol: clave === '1111' ? 'equipo' : 'juan'}) // solo en el computador: 1111 = equipo
+    var q = LOCAL ? Promise.resolve({ok:true, rol: clave === '1111' ? 'equipo' : clave === '3333' ? 'carlos' : 'juan'}) // solo en el computador: 1111 = equipo, 3333 = Carlos
                   : getJSON('/api/equipo', {'x-equipo-key': encodeURIComponent(clave)});
     q.then(function(r){
       if (!r || !r.ok) { mal(r && r.message ? r.message : 'Clave incorrecta.'); return; }
       rol = rolReal = r.rol;
       try {
         if (rol === 'equipo') { localStorage.setItem('equipoClave', clave); sessionStorage.removeItem('casaClave'); sessionStorage.setItem('vision.staff', clave); }
-        else { localStorage.removeItem('equipoClave'); sessionStorage.setItem('casaClave', clave); ['vision.admin','vision.staff','mesa.admin','genKey'].forEach(function(k){ sessionStorage.setItem(k, clave); }); if (!localStorage.getItem('vision.who')) localStorage.setItem('vision.who', 'Juan'); if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) localStorage.setItem('casaClaveApp', clave); }
+        else { localStorage.removeItem('equipoClave'); sessionStorage.setItem('casaClave', clave); ['vision.admin','vision.staff','mesa.admin','genKey'].forEach(function(k){ sessionStorage.setItem(k, clave); }); if (rol === 'carlos') localStorage.setItem('vision.who', 'Carlos'); else if (!localStorage.getItem('vision.who')) localStorage.setItem('vision.who', 'Juan'); if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) localStorage.setItem('casaClaveApp', clave); }
       } catch(e){}
       var h = {'x-admin-key': clave, 'x-equipo-key': encodeURIComponent(clave)};
       var pc = LOCAL ? getJSON('_muestra/casa.json') : getJSON('/api/equipo/casa', h);
@@ -757,13 +770,41 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
       var pp = rol !== 'juan' ? Promise.resolve(null) : LOCAL
         ? getJSON('_muestra/plan.json').then(function(d){ var x = {}; try { x = JSON.parse(localStorage.getItem('planHechos') || '{}'); } catch(e){} return {ok:true, plan:d, hechos:x}; })
         : getJSON('/api/plan', {'x-admin-key': clave});
-      return Promise.all([pc.catch(function(){ return null; }), ps.catch(function(){ return null; }), pp.catch(function(){ return null; })]).then(function(v){
+      var pu = rol !== 'juan' ? Promise.resolve(null) : traerPub();
+      return Promise.all([pc.catch(function(){ return null; }), ps.catch(function(){ return null; }), pp.catch(function(){ return null; }), pu.catch(function(){ return null; })]).then(function(v){
         casa = casaReal = v[0] && (v[0].casa || v[0]);
         if (v[1] && v[1].ok) { semana = v[1].datos; hechos = v[1].hechos || {}; }
-        if (v[2] && v[2].ok && v[2].plan) { plan = v[2].plan; ph = v[2].hechos || {}; }
+        if (v[2] && v[2].ok && v[2].plan) { plan = v[2].plan; ph = v[2].hechos || {}; unirPub(v[3]); }
         abrir();
       });
     }).catch(function(){ mal('Sin conexión. Intenta de nuevo.'); });
+  }
+  // Lo que se publica sale de Publicaciones, también en Hoy: una sola lista y una sola marca.
+  // El día que Publicaciones tiene historias, feed o WhatsApp, esas reemplazan a las del plan.
+  var pubIds = {};
+  function traerPub(){
+    return LOCAL ? getJSON('publicaciones/_muestra/publicaciones.json').then(function(d){ var x = {}; try { x = JSON.parse(localStorage.getItem('pubHechos') || '{}'); } catch(e){} return {ok:true, pub:d, hechos:x}; })
+                 : getJSON('/api/publicaciones', {'x-admin-key': clave});
+  }
+  function unirPub(r){
+    if (!plan || !r || !r.ok || !r.pub) return;
+    Object.keys(pubIds).forEach(function(k){ delete ph[k]; }); pubIds = {};
+    var T = {historia:'ig', whatsapp:'wa', feed:'feed'}, N = {historia:'Historia', whatsapp:'WhatsApp General', feed:'Feed'};
+    (r.pub.dias || []).forEach(function(d){
+      var ps = d.publicaciones || []; if (!ps.length) return;
+      var hay = {}; ps.forEach(function(p){ hay[T[p.donde || 'historia']] = 1; });
+      var dia = (plan.dias || (plan.dias = [])).filter(function(x){ return x.fecha === d.fecha; })[0];
+      if (!dia) { dia = {fecha:d.fecha, items:[]}; plan.dias.push(dia); }
+      dia.items = (dia.items || []).filter(function(i){ return !i.pub && !(i.quien === 'juan' && hay[tipoDe(i)]); }).concat(ps.map(function(p){
+        pubIds[p.id] = 1; if ((r.hechos || {})[p.id]) ph[p.id] = r.hechos[p.id];
+        return {id:p.id, pub:1, quien:'juan', tipo:T[p.donde || 'historia'], momento:p.momento, titulo:N[p.donde || 'historia'] + ': ' + p.titulo, nota:p.falta || '', texto:p.texto || '', frente:'canales'};
+      }));
+    });
+    plan.dias.sort(function(a, b){ return a.fecha < b.fecha ? -1 : 1; });
+  }
+  function refrescarPub(){
+    if (rolReal !== 'juan' || !plan) return;
+    traerPub().then(function(r){ unirPub(r); if (ruta().s === 'hoy') { var y = window.scrollY; pintar(); window.scrollTo(0, y); } }).catch(function(){});
   }
   function mal(m){
     document.documentElement.classList.remove('con-clave');
@@ -778,8 +819,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   }); });
   function abrir(){
     $('login').hidden = true; $('app').hidden = false;
-    $('quien').textContent = rol === 'equipo' ? 'EQUIPO' : 'JUAN';
-    $('quienN').textContent = rol === 'equipo' ? 'Equipo' : 'Juan';
+    $('quienN').textContent = rolReal === 'carlos' ? 'Carlos' : rol === 'equipo' ? 'Equipo' : 'Juan';
     ['verComo','verComo2'].forEach(function(id){ $(id).hidden = rolReal !== 'juan'; });
     var v = 'juan'; try { v = sessionStorage.getItem('casitaVer') || 'juan'; } catch(e){}
     ponerVista(v, true);
@@ -800,12 +840,12 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   }
   function ponerVista(v, inicio){
     verComo = rolReal === 'juan' && v === 'equipo' ? 'equipo' : 'juan';
-    rol = rolReal === 'juan' ? verComo : rolReal;
+    rol = rolReal === 'juan' ? verComo : 'equipo'; // Carlos ve lo del equipo y, aparte, Inscripciones
     casa = rolReal === 'juan' && verComo === 'equipo' ? vistaEquipo(casaReal) : casaReal;
     try { sessionStorage.setItem('casitaVer', verComo); } catch(e){}
     document.querySelectorAll('.vercomo button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === verComo); });
     $('viendo').hidden = !(rolReal === 'juan' && verComo === 'equipo'); document.body.classList.toggle('vequipo', !$('viendo').hidden);
-    $('quien').textContent = rol === 'equipo' ? 'EQUIPO' : 'JUAN';
+    $('quien').textContent = rolReal === 'carlos' ? 'CARLOS' : rol === 'equipo' ? 'EQUIPO' : 'JUAN';
     if (!inicio && !secciones().some(function(x){ return x.k === ruta().s; })) { location.hash = 'hoy'; return; }
     pintar();
   }
@@ -845,13 +885,21 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   function pintar(){
     if ($('app').hidden) return;
     document.querySelectorAll('.anioPie2').forEach(function(x){ x.textContent = new Date().getFullYear(); });
-    var r = ruta();
+    var r = ruta(), veo = r.s === 'ver' ? paginaDe(r.id) : null, de = veo ? (decodeURIComponent(location.hash.split('/')[2] || '') || 'hoy') : '';
+    if (veo) r = {s: de.split('/')[0], id: ''};
     if (!secciones().some(function(x){ return x.k === r.s; })) r = {s:'hoy', id:''};
     var sx = secciones().filter(function(x){ return x.k === r.s; })[0];
     menu(r.s);
     document.body.style.setProperty('--k', COLOR[r.s] || '#E6B24C');
     document.title = (sx ? sx.n : 'Hoy') + ' · La Casita';
-    $('contenido').classList.toggle('marco', !!(sx && sx.marco));
+    $('contenido').classList.toggle('marco', !!(veo || (sx && sx.marco)));
+    $('contenido').classList.toggle('conv', !!veo);
+    if (veo) { // Plan del equipo, inscripciones, ingresos y demás páginas propias: se ven dentro de La Casita
+      var ev = de.split('/')[0] === 'eventos' && casa ? casa.eventos.filter(function(e){ return e.id === de.split('/')[1]; })[0] : null;
+      $('vista').innerHTML = '<a class="volverM" href="#' + esc(de) + '">‹ ' + esc(ev ? ev.n : sx ? sx.n : 'Inicio') + '</a><iframe id="marco" data-k="ver" title="Página de La Casita" allow="camera; clipboard-write" src="' + esc(veo) + '"></iframe>';
+      document.title = 'La Casita'; window.scrollTo(0, 0);
+      return;
+    }
     if (sx && sx.marco) { // Año y Publicaciones son páginas aparte: se ven dentro de La Casita, con el mismo menú
       var mf = $('marco');
       var mk = r.s + (verComo === 'equipo' ? '-e' : '');
@@ -866,7 +914,19 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     enlazar();
     window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', pintar);
+  window.addEventListener('hashchange', function(){ pintar(); if (ruta().s === 'hoy') refrescarPub(); });
+  // Solo se abre adentro una página de esta misma web (nunca La Casita dentro de sí misma).
+  function paginaDe(x){
+    try { var u = new URL(decodeURIComponent(x), location.origin); return u.origin === location.origin && !/^\/admin\/?$/.test(u.pathname) && /^\/(vision|equipo|mesa|generosidad)\//.test(u.pathname) ? u.pathname + u.search + u.hash : null; } catch(e){ return null; }
+  }
+  $('vista').addEventListener('click', function(e){
+    var a = e.target.closest('a[href]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.target === '_blank' || a.getAttribute('href').charAt(0) === '#') return;
+    var p = a.origin === location.origin && paginaDe(encodeURIComponent(a.pathname + a.search + a.hash));
+    if (!p) return;
+    e.preventDefault();
+    location.hash = 'ver/' + encodeURIComponent(p) + '/' + encodeURIComponent(location.hash.replace(/^#\/?/, '') || 'hoy');
+  });
 
   // Banda de color de cada espacio: título grande, dibujo del espacio y la línea de vida.
   var BANDA = '';
@@ -1263,8 +1323,11 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     var hora = new Date().getHours(), saludo = hora < 12 ? 'Buenos días' : hora < 19 ? 'Buenas tardes' : 'Buenas noches';
     var h = '<div class="tb hoy3">' + head(cap(larga(hoy)), saludo + ', Juan', 'Lo que se mueve hoy en La HouSe.', '<div class="anillo" style="--p:' + pct + '" aria-label="Hoy: ' + hechosHoy + ' de ' + its.length + ' hechas"><span>' + hechosHoy + '/' + its.length + '<small>HECHO</small></span></div>');
     var S = secTablero(), tbp = plan.tablero || {};
-    // Lo urgente, en una línea (se abre al tocarla)
-    if (tbp.intro) h += '<button type="button" class="urg1' + (tb.urgAb ? ' ab' : '') + '" data-urg><b>Lo urgente</b><span>' + esc(cap(String(tbp.intro).replace(/^LO URGENTE( YA)?:\s*/i, ''))) + '</span></button>';
+    // Renglones cortos: tablero.urgente = [{t:'qué', d:'detalle corto', ir:'enlace'}]
+    var ug = (tbp.urgente || []).filter(function(x){ return !x.hasta || x.hasta >= hoy; }).slice(0, 4);
+    if (ug.length) h += '<section class="urg3" aria-label="Lo urgente"><h2>Lo urgente</h2><ol>' + ug.map(function(x, i){
+      var c = '<i>' + (i + 1) + '</i><span><b>' + esc(x.t) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</span>';
+      return '<li>' + (x.ir ? '<a href="' + esc(x.ir) + '">' + c + '<em>›</em></a>' : '<div>' + c + '</div>') + '</li>'; }).join('') + '</ol></section>';
     // Hoy: la agenda del día
     var deJuan = its.filter(function(i){ return i.quien === 'juan'; }), otros = its.filter(function(i){ return i.quien !== 'juan'; });
     var ag = ['manana','mediodia','noche','dia'].map(function(m){
@@ -1304,9 +1367,9 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     if (espera && (plan.esperando || []).some(function(e){ return e.id === espera; })) cambios.push([espera, v]);
     cambios.forEach(function(c){ if (c[1]) ph[c[0]] = ph[c[0]] || new Date().toISOString(); else delete ph[c[0]]; });
     var y = window.scrollY; pintar(); window.scrollTo(0, y);
-    if (LOCAL) { try { localStorage.setItem('planHechos', JSON.stringify(ph)); } catch(e){} return; }
+    if (LOCAL) { try { var a = {}, b = {}; Object.keys(ph).forEach(function(k){ (pubIds[k] ? b : a)[k] = ph[k]; }); localStorage.setItem('planHechos', JSON.stringify(a)); localStorage.setItem('pubHechos', JSON.stringify(b)); } catch(e){} return; }
     cambios.forEach(function(c){
-      fetch('/api/plan/hecho', {method:'POST', headers:{'content-type':'application/json', 'x-admin-key': clave}, body: JSON.stringify({id:c[0], hecho:c[1]})})
+      fetch(pubIds[c[0]] ? '/api/publicaciones/hecho' : '/api/plan/hecho', {method:'POST', headers:{'content-type':'application/json', 'x-admin-key': clave}, body: JSON.stringify({id:c[0], hecho:c[1]})})
         .then(function(r){ if (!r.ok) throw 0; }).catch(function(){ aviso('No se guardó. Revisa la conexión y vuelve a tocar.'); });
     });
   }
@@ -1332,7 +1395,6 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     var v = $('vista');
     v.querySelectorAll('[data-ph]').forEach(function(b){ b.onclick = function(){ marcarPlan(b.dataset.ph, !ph[b.dataset.ph], b.dataset.espera); }; });
     v.querySelectorAll('[data-ab]').forEach(function(b){ b.onclick = function(){ var k = b.dataset.ab; tb.ab = tb.ab === k ? '' : k; if (k === 'esp') tb.todo = true; var y = window.scrollY; pintar(); window.scrollTo(0, y); var p = $('panelab'); if (p && tb.ab) p.scrollIntoView({behavior:'smooth', block:'start'}); }; });
-    v.querySelectorAll('[data-urg]').forEach(function(b){ b.onclick = function(){ tb.urgAb = !tb.urgAb; b.classList.toggle('ab', tb.urgAb); }; });
     v.querySelectorAll('[data-esptodo]').forEach(function(b){ b.onclick = function(){ tb.todo = !tb.todo; var y = window.scrollY; pintar(); window.scrollTo(0, y); }; });
     v.querySelectorAll('[data-sem]').forEach(function(b){ b.onclick = function(){ tb.sem += +b.dataset.sem; tb.dia = null; var y = window.scrollY; pintar(); window.scrollTo(0, y); }; });
     v.querySelectorAll('[data-dia]').forEach(function(b){ b.onclick = function(){ tb.dia = b.dataset.dia; var y = window.scrollY; pintar(); window.scrollTo(0, y); }; });

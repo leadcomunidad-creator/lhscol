@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 process.env.VISION_ADMIN_KEY = 'clave-de-prueba';
 process.env.JUAN_CLAVE = '9090';
 process.env.EQUIPO_CLAVE = '8080';
+process.env.CARLOS_CLAVE = '7070';
 const CASA = {
   eventos: [{ id: 'a', n: 'Evento', f: '2099-01-01', pendiente: 'nota interna', cosas: [{ k: 'plan', staff: true }, { k: 'inscripciones' }] }],
   temporadas: [{ anio: 2026, n: 'Pública' }, { anio: 2099, n: 'Secreta', revela: '2099-01-01', estado: 'Pronto' }],
@@ -100,5 +101,11 @@ test('las tareas de la página y las de la función son las mismas', async () =>
   const html = await readFile(new URL('../equipo/vision/index.html', import.meta.url), 'utf8');
   const ids = [...html.matchAll(/^ \['([a-z-]+)','(?:antes|sabado)',/gm)].map((m) => m[1]);
   assert.deepEqual(ids, CHEQUEO);
-  assert.equal(new Set(ids).size, 36);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('Carlos entra con su clave y de La Casita recibe solo lo del equipo', async () => {
+  assert.equal((await (await call('7070')).json()).rol, 'carlos');
+  const c = (await (await call('7070', '/api/equipo/casa')).json()).casa;
+  assert.deepEqual(c, (await (await call('8080', '/api/equipo/casa')).json()).casa);
 });

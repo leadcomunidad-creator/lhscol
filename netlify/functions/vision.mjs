@@ -540,14 +540,21 @@ async function getQr() {
 }
 
 // ───────── administración ─────────
-// También entra la clave corta de Juan (JUAN_CLAVE, 4 dígitos).
-async function checkAdmin(req) {
+// También entra la clave corta de Juan (JUAN_CLAVE, 4 dígitos) y la de Carlos (CARLOS_CLAVE), que lleva las finanzas:
+// él ve y mueve inscripciones, pagos, puerta, informe y caja, pero no cambia el evento, el equipo, las claves ni revela la temporada.
+const CARLOS = new Set(['overview', 'proof', 'group', 'flags', 'followup', 'checkin', 'add', 'waitlist', 'caja']);
+async function checkAdmin(req, ruta) {
   const expected = process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '';
   const corta = process.env.JUAN_CLAVE || '';
   if (expected.length < 8 && corta.length < 4) throw new HttpError(503, 'not_configured', 'Falta configurar la contraseña del panel (VISION_ADMIN_KEY) en Netlify.');
   const a = createHash('sha256').update(req.headers.get('x-admin-key') || '').digest();
   const ok = (k, min) => k.length >= min && timingSafeEqual(a, createHash('sha256').update(k).digest());
-  if (ok(expected, 8) || ok(corta, 4)) return;
+  if (ok(expected, 8) || ok(corta, 4)) return 'juan';
+  const carlos = process.env.CARLOS_CLAVE || '';
+  if (carlos !== (process.env.EQUIPO_CLAVE || '') && ok(carlos, 4)) {
+    if (!CARLOS.has(ruta)) throw new HttpError(403, 'forbidden', 'Esto solo lo cambia Juan.');
+    return 'carlos';
+  }
   await new Promise((r) => setTimeout(r, 600));
   throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
 }
@@ -559,11 +566,11 @@ function adminEdition(full) {
   return { ...e, hasStaffKey: !!staffKeyHash, giftDefault: giftDefault(e), groups, state: publicState(e, now), counts: counts(e, now), startsAt: startDate(e).toISOString() };
 }
 
-async function adminOverview() {
+async function adminOverview(rol) {
   const idx = await ensureIndex();
   const e = (await read(editionKey(idx.currentId))).data;
   const mesas = await getMesas();
-  return json({ ok: true, currentId: idx.currentId, editions: idx.editions, edition: e ? adminEdition(e) : null, mesas, noMesa: NO_MESA });
+  return json({ ok: true, rol, currentId: idx.currentId, editions: idx.editions, edition: e ? adminEdition(e) : null, mesas, noMesa: NO_MESA });
 }
 
 async function adminProof(gid, n) {
@@ -1067,7 +1074,7 @@ async function checkStaff(req) {
   const admin = process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '';
   if (e && admin.length >= 8 && given && sameHash(hashKey(given), hashKey(admin))) return e;
   // Claves cortas: la de Juan (JUAN_CLAVE) y la del equipo (EQUIPO_CLAVE) también sirven para escanear.
-  for (const k of [process.env.JUAN_CLAVE || '', process.env.EQUIPO_CLAVE || '']) if (e && k.length >= 4 && given && sameHash(hashKey(given), hashKey(k))) return e;
+  for (const k of [process.env.JUAN_CLAVE || '', process.env.EQUIPO_CLAVE || '', process.env.CARLOS_CLAVE || '']) if (e && k.length >= 4 && given && sameHash(hashKey(given), hashKey(k))) return e;
   if (!e?.staffKeyHash) throw new HttpError(503, 'not_configured', 'Todavía no hay clave de voluntarios. Pídela a quien coordina.');
   if (!given || !sameHash(hashKey(given), e.staffKeyHash)) {
     await new Promise((r) => setTimeout(r, 400)); // frena los intentos al azar
@@ -1180,8 +1187,8 @@ export default async (req, context) => {
       if (parts[1] === 'mark' && m === 'POST') return await staffMark(req);
     }
     if (parts[0] === 'admin') {
-      await checkAdmin(req);
-      if (parts[1] === 'overview' && m === 'GET') return await adminOverview();
+      const rol = await checkAdmin(req, parts[1]);
+      if (parts[1] === 'overview' && m === 'GET') return await adminOverview(rol);
       if (parts[1] === 'proof' && parts[2] && m === 'GET') return await adminProof(parts[2], parts[3]);
       if (parts[1] === 'edition' && m === 'POST') return await adminSaveEdition(req);
       if (parts[1] === 'qr' && m === 'POST') return await adminSaveQr(req);
