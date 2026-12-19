@@ -28,7 +28,7 @@ function rolDe(req) {
   const g = h(given);
   const ok = (k, min) => k.length >= min && timingSafeEqual(h(k), g);
   if (ok(process.env.JUAN_CLAVE || '', 4) || ok(process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '', 8)) return 'juan';
-  if (ok(process.env.EQUIPO_CLAVE || '', 4)) return 'equipo';
+  if (ok(process.env.EQUIPO_CLAVE || '', 4) || ok(process.env.CARLOS_CLAVE || '', 4)) return 'equipo';
   return null;
 }
 

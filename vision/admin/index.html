@@ -159,6 +159,10 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   .pay .pv{min-height:160px;max-height:260px}
 }
 .card h2,.edit h2,.chart h2,.chain h3,.pay .amt,.big{font-weight:800!important;letter-spacing:-.035em}.vbeat{display:block;width:min(300px,70%);height:auto;margin:10px auto 0;overflow:visible}.vbeat path{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.vname{display:block;text-align:center;font:800 clamp(56px,16vw,92px)/.84 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;text-transform:uppercase;color:#F2EDE4}.vname b{display:block;font-size:.62em;font-weight:800}
+/* Carlos: inscripciones y caja; el evento, el equipo y revelar son de Juan */
+.carlos [data-tab=eq],.carlos [data-tab=ev],.carlos #revCard{display:none!important}
+/* Dentro de La Casita se sale por el menú de La Casita */
+.dentro #logout{display:none}
 </style>
 </head>
 <body>
@@ -555,7 +559,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   $('logout').addEventListener('click', function(){ try { sessionStorage.removeItem('vision.admin'); sessionStorage.removeItem('vision.staff'); } catch(e){} location.reload(); });
   if (key) enter();
 
-  function set(r){ data = r; E = r.edition; render(); }
+  function set(r){ data = r; E = r.edition; if (r.rol) document.documentElement.classList.toggle('carlos', r.rol === 'carlos'); render(); }
   function reload(){ return api('/admin/overview').then(function(r){ if (!r.ok) return toast(r.message); set(r); }); }
   setInterval(function(){ if (!document.hidden && data && !chainOn && !$('t-ev').contains(document.activeElement) && !$('t-eq').contains(document.activeElement) && !$('t-cj').contains(document.activeElement) && !cjEditing && !document.querySelector('.pay input:focus, select:focus') && !$('t-door').contains(document.activeElement)) reload(); }, 30000);
 

@@ -1,6 +1,7 @@
 // LA CASA: dice quién entra según la clave de 4 dígitos (cabecera x-equipo-key).
 //   JUAN_CLAVE o la clave del panel (VISION_ADMIN_KEY / MESA_ADMIN_KEY) → { rol: 'juan' }   toda la casa
 //   EQUIPO_CLAVE                                                         → { rol: 'equipo' } solo la habitación Equipo
+//   CARLOS_CLAVE                                                         → { rol: 'carlos' } lo del equipo y, aparte, las inscripciones y la caja de Visión (vision.mjs)
 //   GET /api/equipo        quién entra
 //   GET /api/equipo/casa   lo que hay dentro de La casa (proyectos de la web, biblioteca, identidad, mapa…).
 //     No vive en el repositorio (es público): se carga en Netlify Blobs, almacén "casa-lhscol", clave "actual".
@@ -44,6 +45,7 @@ function rolDe(req) {
   const ok = (k, min) => k.length >= min && timingSafeEqual(h(k), g);
   if (ok(process.env.JUAN_CLAVE || '', 4) || ok(process.env.VISION_ADMIN_KEY || process.env.MESA_ADMIN_KEY || '', 8)) return 'juan';
   if (ok(process.env.EQUIPO_CLAVE || '', 4)) return 'equipo';
+  if (ok(process.env.CARLOS_CLAVE || '', 4)) return 'carlos';
   return null;
 }
 

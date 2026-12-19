@@ -12,6 +12,8 @@
     '.vnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(27,33,69,.96);border-top:1px solid #363E72}' +
     '.vnav a,.vnav button{flex:1 1 auto;max-width:170px;text-align:center;white-space:nowrap;font:700 12.5px "DM Sans",system-ui,sans-serif;color:#C9C7D6;background:none;border:0;border-radius:12px;padding:13px 6px;text-decoration:none;cursor:pointer}' +
     '.vnav a[aria-current=page]{background:#E6B24C;color:#1B2145}.vnav .in{color:#E6B24C;border:1px solid rgba(230,178,76,.5)}' +
+    // Dentro de La Casita el menú de abajo es el de La Casita: este va arriba, sin «Inicio» ni «Salir»
+    '.vnav.arriba{position:static;justify-content:flex-start;gap:6px;padding:8px clamp(12px,4vw,40px);background:none;border:0;border-bottom:1px solid #363E72;margin-bottom:12px}.vnav.arriba a{flex:none;padding:9px 16px;border-radius:999px}.vnav.arriba a:first-child,.vnav.arriba button{display:none}' +
     '.vlog{position:fixed;inset:0;z-index:50;background:#1B2145;display:flex;align-items:center;justify-content:center;padding:18px}' +
     '.vlog form{position:relative;width:100%;max-width:380px;background:#232A57;border:1px solid #424A80;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;color:#F2EDE4;font:400 15px/1.45 "DM Sans",system-ui,sans-serif}' +
     '.vlog h2{font:800 28px/1.05 "Bricolage Grotesque",sans-serif;color:#E6B24C;margin:0}.vlog p{margin:0;color:#C9C7D6}' +
@@ -21,7 +23,8 @@
 
   var nav = document.createElement('nav');
   nav.className = 'vnav'; nav.setAttribute('aria-label', 'Secciones del equipo');
-  document.body.appendChild(nav);
+  var dentro = window.self !== window.top;
+  if (dentro) { nav.className += ' arriba'; document.body.insertBefore(nav, document.body.firstChild); } else document.body.appendChild(nav);
   function link(href, label, id){ return '<a href="' + href + '"' + (here === id ? ' aria-current="page"' : '') + '>' + label + '</a>'; }
   var drawn = null;
   function draw(){
