@@ -381,7 +381,9 @@ async function personPrefill(t) {
 }
 
 // ───────── administración ─────────
-function checkAdmin(req) {
+// Carlos (CARLOS_CLAVE) ve y mueve inscritos; las sesiones, las Mesas y el equipo solo los cambia Juan.
+const CARLOS = ['GET overview', 'GET session', 'GET history', 'GET mesas', 'POST reg', 'POST add'];
+function checkAdmin(req, ruta) {
   const expected = process.env.MESA_ADMIN_KEY || '';
   const corta = process.env.JUAN_CLAVE || '';
   if (expected.length < 8 && corta.length < 4) throw new HttpError(503, 'not_configured', 'Falta configurar la contraseña del panel (MESA_ADMIN_KEY) en Netlify.');
@@ -390,6 +392,11 @@ function checkAdmin(req) {
   const same = (k, min = 8) => k.length >= min && timingSafeEqual(a, createHash('sha256').update(k).digest());
   // Una sola clave: también entra la del panel de Visión (la misma de La casa) y la clave corta de Juan (JUAN_CLAVE).
   const okMesa = same(expected), okVision = same(process.env.VISION_ADMIN_KEY || ''), okJuan = same(corta, 4);
+  const carlos = process.env.CARLOS_CLAVE || '';
+  if (!okMesa && !okVision && !okJuan && carlos !== (process.env.EQUIPO_CLAVE || '') && same(carlos, 4)) {
+    if (!CARLOS.includes(req.method + ' ' + ruta)) throw new HttpError(403, 'forbidden', 'Esto solo lo cambia Juan.');
+    return 'carlos';
+  }
   if (!okMesa && !okVision && !okJuan) throw new HttpError(401, 'unauthorized', 'Contraseña incorrecta.');
 }
 
@@ -399,7 +406,7 @@ function adminSession(s, mesas) {
   return { ...s, regs, startsAt: startDate(s).toISOString(), state: publicState(s), counts: counts(s) };
 }
 
-async function adminOverview() {
+async function adminOverview(rol) {
   const idx = await ensureIndex();
   const sessions = [];
   for (const id of idx.sessions) {
@@ -409,7 +416,7 @@ async function adminOverview() {
   sessions.sort((a, b) => b.id.localeCompare(a.id));
   const current = idx.currentId ? (await read(sessionKey(idx.currentId))).data : null;
   const [mesas, grupos] = await Promise.all([getMesas(), getGrupos()]);
-  return json({ ok: true, currentId: idx.currentId, sessions, mesas, grupos, noMesa: NO_MESA, current: current ? adminSession(current, mesas) : null });
+  return json({ ok: true, rol, currentId: idx.currentId, sessions, mesas, grupos, noMesa: NO_MESA, current: current ? adminSession(current, mesas) : null });
 }
 
 async function adminGetSession(id) {
@@ -590,8 +597,8 @@ export default async (req, context) => {
     }
     if (parts[0] === 'p' && parts[1] && m === 'GET') return await personPrefill(parts[1]);
     if (parts[0] === 'admin') {
-      checkAdmin(req);
-      if (parts[1] === 'overview' && m === 'GET') return await adminOverview();
+      const rol = checkAdmin(req, parts[1]) || 'juan';
+      if (parts[1] === 'overview' && m === 'GET') return await adminOverview(rol);
       if (parts[1] === 'session' && parts[2] && m === 'GET') return await adminGetSession(parts[2]);
       if (parts[1] === 'session' && m === 'POST') return await adminSaveSession(req);
       if (parts[1] === 'reg' && m === 'POST') return await adminUpdateReg(req);

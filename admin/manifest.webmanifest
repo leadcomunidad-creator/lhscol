@@ -1,8 +1,8 @@
 {
   "id": "/admin/",
-  "name": "La Casita",
-  "short_name": "La Casita",
-  "description": "La Casita de LHSCOL: el día a día de Juan y del equipo.",
+  "name": "Staff LHSCOL",
+  "short_name": "Staff",
+  "description": "Staff de LHSCOL: el día a día de Juan y del equipo.",
   "lang": "es-CO",
   "start_url": "/admin/",
   "scope": "/admin/",

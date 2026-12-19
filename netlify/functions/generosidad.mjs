@@ -61,6 +61,9 @@ async function checkKey(req) {
   const given = h(req.headers.get('x-admin-key') || '');
   const ok = (k, min) => k.length >= min && timingSafeEqual(h(k), given);
   if (ok(expected, 8) || ok(corta, 4)) return null;
+  // Carlos lleva las finanzas: revisa los aportes con su clave.
+  const carlos = process.env.CARLOS_CLAVE || '';
+  if (carlos !== (process.env.EQUIPO_CLAVE || '') && ok(carlos, 4)) return null;
   await new Promise((r) => setTimeout(r, 600)); // frena los intentos al azar
   return fail(401, 'Contraseña incorrecta.');
 }

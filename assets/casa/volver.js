@@ -5,7 +5,7 @@
   document.documentElement.classList.add('dentro');
   // En el celular, el menú de La Casita flota abajo: se deja espacio para que no tape lo último de la página.
   var css = document.createElement('style');
-  css.textContent = '@media (max-width:899px){.dentro body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important}.dentro .toast{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important}}';
+  css.textContent = '.dentro #logout,.dentro #salir{display:none !important}@media (max-width:899px){.dentro body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important}.dentro .toast{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important}}';
   document.head.appendChild(css);
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]');

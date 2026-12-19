@@ -20,9 +20,9 @@ const { default: handler, carpetaVoz } = await import('../netlify/functions/equi
 const call = (ruta, h = {}) => handler(new Request('https://casa.test' + ruta, { headers: h }));
 const conClave = (k) => ({ 'x-equipo-key': k });
 
-test('el expediente sale con la carpeta de audios firmada (Juan y equipo); sin clave, nada', async () => {
+test('el expediente sale con la carpeta de audios firmada y solo para Juan; sin clave, nada', async () => {
   assert.equal((await call('/api/equipo/exp/vision')).status, 401);
-  for (const k of ['9090', '8080']) {
+  for (const k of ['9090']) {
     const html = await (await call('/api/equipo/exp/vision', conClave(k))).text();
     assert.match(html, /window\.VOZ\.carpeta="https:\/\/casa\.test\/api\/equipo\/voz\/vision\/\d{10}\.[je]\.[0-9a-f]{32}\/"/);
     assert.ok(html.indexOf('window.VOZ={') < html.indexOf('window.VOZ.carpeta='), 'el cambio va después de VOZ');
@@ -63,17 +63,15 @@ test('solo se piden audios con nombre de huella', async () => {
   assert.equal((await call(base + 'actual')).status, 400);
 });
 
-test('equipo: solo abre los expedientes de sus cosas; lo de Juan da 403 (también los audios)', async () => {
+test('equipo: no abre ningún expediente ni sus audios', async () => {
   assert.equal((await call('/api/equipo/exp/privado', conClave('8080'))).status, 403);
-  assert.equal((await call('/api/equipo/exp/vision', conClave('8080'))).status, 200);
+  assert.equal((await call('/api/equipo/exp/vision', conClave('8080'))).status, 403);
   const html = await (await call('/api/equipo/exp/privado', conClave('9090'))).text();
   assert.match(html, /SOLO JUAN/);
   const deEquipo = carpetaVoz('', 'privado', Date.now(), 'equipo');
   assert.equal((await call(deEquipo + 'a1b2c3d4-1f.mp3')).status, 403);
   assert.equal((await call(carpetaVoz('', 'privado') + 'a1b2c3d4-1f.mp3')).status, 200);
-  assert.equal((await call(carpetaVoz('', 'vision', Date.now(), 'equipo') + 'a1b2c3d4-1f.mp3')).status, 200);
-  const hEq = await (await call('/api/equipo/exp/vision', conClave('8080'))).text();
-  assert.match(hEq, /voz\/vision\/\d{10}\.e\./);
+  assert.equal((await call(carpetaVoz('', 'vision', Date.now(), 'equipo') + 'a1b2c3d4-1f.mp3')).status, 403);
 });
 
 test('equipo: la casa llega sin lo de Juan; Juan la recibe completa', async () => {

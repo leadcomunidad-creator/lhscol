@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1B2145">
-<title>Año · La Casita</title>
+<title>Año · Staff</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@300;400;600;800&display=swap">
@@ -220,7 +220,7 @@ header{padding-top:clamp(22px,3vw,34px)}
 </style><script>if(window.self!==window.top&&/dentro=1/.test(location.search)){document.documentElement.classList.add('dentro');var b=document.createElement('base');b.target='_top';document.head.appendChild(b)}</script></head><body>
 <div id="aviso" hidden></div>
 <div id="fondo"><svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg></div>
-<div class="bandaw"><section class="banda" style="--c:#F2EDE4"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><a class="casitaB" href="/admin/">‹ La Casita</a><div class="cap">Lo que viene en 2027</div><h1>Cronograma del año 2027</h1><p class="sub">Todo el calendario en una vista. Toque un día para ver el detalle, marcar lo hecho y abrir el evento.</p><div class="vida" style="--v1:#97A4E6;--v2:#6CC0C4;--v3:#A3CC72;--v4:#E6B24C;--v5:#FF7F57"><svg class="vl" data-c="#97A4E6,#6CC0C4,#A3CC72,#E6B24C,#FF7F57" aria-hidden="true"></svg></div></section></div>
+<div class="bandaw"><section class="banda" style="--c:#F2EDE4"><svg class="fx" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><a class="casitaB" href="/admin/">‹ Staff</a><div class="cap">Lo que viene en 2027</div><h1>Cronograma del año 2027</h1><p class="sub">Todo el calendario en una vista. Toque un día para ver el detalle, marcar lo hecho y abrir el evento.</p><div class="vida" style="--v1:#97A4E6;--v2:#6CC0C4;--v3:#A3CC72;--v4:#E6B24C;--v5:#FF7F57"><svg class="vl" data-c="#97A4E6,#6CC0C4,#A3CC72,#E6B24C,#FF7F57" aria-hidden="true"></svg></div></section></div>
 <header>
 <div class="rol" id="rol" hidden>Ver como: <button data-r="juan" aria-pressed="true">Juan</button><button data-r="equipo" aria-pressed="false">Equipo</button></div>
 <section class="serie"><h2>Las series del año</h2><p>Cada color es una serie. Debajo, los domingos en que predica Juan.</p>
@@ -247,7 +247,7 @@ header{padding-top:clamp(22px,3vw,34px)}
 </section>
 </div></main>
 <footer id="pie"></footer>
-<div class="pie-lhs"><div class="w"><p>© <span class="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p><p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://www.instagram.com/lhscol/" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="La Casita"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a></p></div></div><script>document.querySelectorAll('.anioPie').forEach(function(x){x.textContent=new Date().getFullYear()})</script>
+<div class="pie-lhs"><div class="w"><p>© <span class="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p><p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://www.instagram.com/lhscol/" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="Staff"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a></p></div></div><script>document.querySelectorAll('.anioPie').forEach(function(x){x.textContent=new Date().getFullYear()})</script>
 <section id="evento" hidden aria-label="Evento"><div class="in" id="evc"></div></section>
 <div id="hoja" role="dialog" aria-label="Detalle del día"><button class="x" id="cerrar" aria-label="Cerrar">×</button><div id="hc"></div></div>
 <script>
@@ -399,10 +399,10 @@ document.body.classList.remove('cargando');
   }).catch(()=>decir('Falta la muestra local (_muestra/cronograma.json).'));
   return;
  }
- if(!clave){decir('Para ver el cronograma, entre primero a <a href="/admin/">La Casita</a> con su clave.');return}
+ if(!clave){decir('Para ver el cronograma, entre primero a <a href="/admin/">Staff</a> con su clave.');return}
  const hd={'x-equipo-key':encodeURIComponent(clave)};
  fetch('/api/cronograma',{headers:hd,cache:'no-store'}).then(r=>r.json().then(d=>({s:r.status,d}))).then(({s,d})=>{
-  if(s===401){try{sessionStorage.removeItem('casaClave')}catch(e){}decir('La clave ya no sirve. Entre de nuevo por <a href="/admin/">La Casita</a>.');return}
+  if(s===401){try{sessionStorage.removeItem('casaClave')}catch(e){}decir('La clave ya no sirve. Entre de nuevo por <a href="/admin/">Staff</a>.');return}
   if(!d.ok){decir(d.message||'No se pudo cargar el cronograma.');return}
   iniciar(d.cron,d.hechos,d.rol,(k,on)=>fetch('/api/cronograma/hecho',{method:'POST',headers:{...hd,'content-type':'application/json'},body:JSON.stringify({id:k,hecho:on})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>x.hechos));
  }).catch(()=>decir('No se pudo cargar el cronograma. Revise la conexión.'));

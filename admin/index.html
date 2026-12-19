@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1B2145">
-<title>La Casita · LHSCOL</title>
+<title>Staff · LHSCOL</title>
 <meta name="description" content="Entra con tu clave de 4 dígitos.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LHSCOL">
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://lhscolweb.netlify.app/admin/">
-<meta property="og:title" content="La Casita">
-<meta property="og:description" content="La casa de LHSCOL para Juan y el equipo. Entra con tu clave.">
-<meta property="og:image" content="https://lhscolweb.netlify.app/assets/casa/app/og-la-casita.png">
-<meta property="og:image:secure_url" content="https://lhscolweb.netlify.app/assets/casa/app/og-la-casita.png">
+<meta property="og:title" content="Staff">
+<meta property="og:description" content="LHSCOL · Entra con tu clave.">
+<meta property="og:image" content="https://lhscolweb.netlify.app/assets/casa/app/og-staff.png">
+<meta property="og:image:secure_url" content="https://lhscolweb.netlify.app/assets/casa/app/og-staff.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La Casita de LHSCOL">
+<meta property="og:image:alt" content="Staff de LHSCOL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="La Casita">
-<meta name="twitter:image" content="https://lhscolweb.netlify.app/assets/casa/app/og-la-casita.png">
+<meta name="twitter:title" content="Staff">
+<meta name="twitter:image" content="https://lhscolweb.netlify.app/assets/casa/app/og-staff.png">
 <script>/* si una página de adentro manda a entrar, se entra en toda la ventana */if(window.self!==window.top){try{window.top.location.href=location.href}catch(e){}}</script>
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
 <link rel="manifest" href="/admin/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/casa/app/apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="La Casita"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Staff"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -576,7 +576,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
  .hoy3 .panelab{padding:18px 14px 6px}
 }
 
-/* La Casita: centrado, pie fijo junto al menú, Ver como */
+/* Centrado y pie fijo junto al menú */
 .cuerpo{box-sizing:border-box;max-width:calc(var(--ancho) + 2*clamp(18px,4vw,48px));margin-inline:auto}
 #vista{container-type:inline-size}
 @media (min-width:900px){
@@ -584,26 +584,14 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
  body.cerrado #contenido .pie-lhs{left:84px}
  #contenido.marco .pie-lhs{display:block}
  #marco{height:calc(100dvh - var(--pieh))!important}
- body.vequipo #marco{height:calc(100dvh - var(--pieh) - 36px)!important}
  body{padding-bottom:0}#contenido{padding-bottom:var(--pieh)}
 }
 @media (max-width:899px){#contenido.marco .pie-lhs{display:none}}
-.vercomo{display:flex;align-items:center;gap:4px;margin:0 0 10px;padding:4px;border-radius:999px;background:rgba(242,237,228,.06);font-size:13px;color:var(--mut);white-space:nowrap}
-.vercomo span{padding:0 6px 0 8px}
-.vercomo button{flex:1;padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px;color:var(--crema)}
-.vercomo button[aria-pressed=true]{background:var(--crema);color:var(--noche)}
-body.cerrado #lado .vercomo span{display:none}body.cerrado #lado .vercomo{flex-direction:column}
-#mas .vercomo{margin:14px 0 0}
 #mas .pie-mas{margin:16px 4px 0;font-size:12px;line-height:1.6;color:rgba(242,237,228,.5);text-align:center}
 #mas .pie-mas a{color:inherit;text-decoration:none}
-.viendo{position:sticky;top:0;z-index:25;display:flex;width:100%;align-items:center;justify-content:center;gap:10px;height:36px;padding:0 16px;border:0;background:var(--s2);color:var(--noche);font:600 13.5px/1 Outfit,sans-serif;cursor:pointer}
-.viendo[hidden]{display:none}
-.viendo b{font-weight:700}.viendo span{text-decoration:underline;text-underline-offset:3px}
-/* Con la franja, Año y Publicaciones (en marco) le restan su alto */
-body.vequipo #marco{height:calc(100dvh - 36px)}
 
 #contenido.conv #marco{height:calc(100dvh - 44px)!important}
-@media (min-width:900px){#contenido.conv #marco{height:calc(100dvh - 44px - var(--pieh))!important}body.vequipo #contenido.conv #marco{height:calc(100dvh - 80px - var(--pieh))!important}}
+@media (min-width:900px){#contenido.conv #marco{height:calc(100dvh - 44px - var(--pieh))!important}}
 
 /* Línea de vida: un solo trazo continuo; cada tramo toma su color en el vértice y los colores giran juntos */
 .vida svg.vl{display:block;width:100%!important;height:100%!important;flex:1 1 auto!important;overflow:visible}
@@ -620,8 +608,8 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
 
 <section class="login" id="login">
   <div class="caja">
-    <img src="/assets/casa/app/casita.svg" alt="La Casita">
-    <h1>La Casita</h1>
+    <img src="/assets/casa/app/casita.svg" alt="Staff">
+    <h1>Staff</h1>
     <p>Escribe tu clave de 4 dígitos</p>
     <div class="pin" id="pin" aria-label="Clave"><span></span><span></span><span></span><span></span></div>
     <div class="pad" id="pad"></div>
@@ -636,26 +624,24 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
 <div id="fondo"><svg viewBox="0 0 200 200" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30L100 180L186 30"/><path d="M34 30L100 145L166 30"/><path d="M54 30L100 110L146 30"/><path d="M74 30L100 75L126 30"/><path d="M94 30L100 40L106 30"/></svg></div>
 
 <aside id="lado" aria-label="Menú">
- <a class="marca" href="#hoy"><img src="/assets/casa/app/casita.svg" alt=""><div><b>La Casita</b><small id="quien">JUAN</small></div></a>
+ <a class="marca" href="#hoy"><img src="/assets/casa/app/casita.svg" alt=""><div><b>Staff</b><small id="quien">JUAN</small></div></a>
  <nav id="nav"></nav>
- <div class="vercomo" id="verComo" hidden><span>Ver como</span><button type="button" data-v="juan" aria-pressed="true">Juan</button><button type="button" data-v="equipo" aria-pressed="false">Equipo</button></div>
  <div class="pie"><div class="quien">Entró como <b id="quienN">Juan</b></div>
   <button class="btnico salir" type="button" title="Salir" aria-label="Salir"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg></button>
   <button class="btnico ocultar" id="ocultar" type="button" title="Ocultar el menú" aria-label="Ocultar el menú"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
 </aside>
 
 <div id="contenido">
- <button type="button" class="viendo" id="viendo" hidden><b>Viendo como el equipo</b><span>volver a Juan ›</span></button>
  <div id="vista"></div>
  <footer class="pie-lhs"><div class="w">
   <p>© <span id="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p>
-  <p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="La Casita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
+  <p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="Staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
  </div></footer>
 </div>
 
 <nav id="barra" aria-label="Menú"></nav>
 <button id="volverB" type="button" aria-label="Mostrar el menú"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div id="mas"><div class="hm"><div class="asa"></div><div class="rej" id="masRej"></div><div class="vercomo" id="verComo2" hidden><span>Ver como</span><button type="button" data-v="juan" aria-pressed="true">Juan</button><button type="button" data-v="equipo" aria-pressed="false">Equipo</button></div><button class="salir" type="button">Salir de La Casita</button><p class="pie-mas">© <span class="anioPie2">2026</span> LHSCOL · Manizales, Colombia. Hecho con ♥ en el Eje Cafetero.<br><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a></p></div></div>
+<div id="mas"><div class="hm"><div class="asa"></div><div class="rej" id="masRej"></div><button class="salir" type="button">Salir</button><p class="pie-mas">© <span class="anioPie2">2026</span> LHSCOL · Manizales, Colombia. Hecho con ♥ en el Eje Cafetero.<br><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a></p></div></div>
 
 
 </div>
@@ -664,7 +650,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var clave = '', rol = '', rolReal = '', verComo = 'juan', casaReal = null, semana = null, hechos = {}, casa = null;
+  var clave = '', rol = '', rolReal = '', semana = null, hechos = {}, casa = null;
   var plan = null, ph = {}, tb = {sem:null, todo:false, dia:null}; // plan único de La House y lo marcado
   var est = {proy:'juan', fase:0, q:'', tem:2026};
   try { clave = sessionStorage.getItem('casaClave') || localStorage.getItem('equipoClave') || ''; } catch(e){}
@@ -719,7 +705,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   var TABS_JUAN = ['hoy','ano','eventos','proyectos'];
   // Con el plan cargado, Hoy reúne Agenda y Proyectos: esas dos salen del menú.
   function secciones(){
-    if (rol === 'equipo') return [{k:'hoy', n:'Inicio'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'eventos', n:'Eventos'}, {k:'ensenanzas', n:'Enseñanzas'}];
+    if (rol === 'equipo') return [{sep:'Día a día'}, {k:'hoy', n:'Inicio'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'eventos', n:'Eventos'}, {sep:'Biblioteca'}, {k:'ensenanzas', n:'Enseñanzas'}].concat(rolReal === 'carlos' ? [{sep:'La casa'}, {k:'paneles', n:'Paneles'}] : []);
     return plan ? SEC.filter(function(x){ return x.k !== 'agenda' && x.k !== 'proyectos'; }) : SEC;
   }
   function tabsJuan(){ return plan ? ['hoy','ano','publicaciones','eventos'] : TABS_JUAN; }
@@ -770,7 +756,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
         : getJSON('/api/plan', {'x-admin-key': clave});
       var pu = rol !== 'juan' ? Promise.resolve(null) : traerPub();
       return Promise.all([pc.catch(function(){ return null; }), ps.catch(function(){ return null; }), pp.catch(function(){ return null; }), pu.catch(function(){ return null; })]).then(function(v){
-        casa = casaReal = v[0] && (v[0].casa || v[0]);
+        casa = v[0] && (v[0].casa || v[0]);
         if (v[1] && v[1].ok) { semana = v[1].datos; hechos = v[1].hechos || {}; }
         if (v[2] && v[2].ok && v[2].plan) { plan = v[2].plan; ph = v[2].hechos || {}; unirPub(v[3]); }
         abrir();
@@ -812,46 +798,17 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     $('pin').classList.remove('err'); void $('pin').offsetWidth; $('pin').classList.add('err');
   }
   document.querySelectorAll('.salir').forEach(function(b){ b.addEventListener('click', function(){
-    try { sessionStorage.removeItem('casaClave'); localStorage.removeItem('equipoClave'); localStorage.removeItem('casaClaveApp'); ['vision.staff','vision.admin','mesa.admin','genKey','casitaVer'].forEach(function(k){ sessionStorage.removeItem(k); }); } catch(e){}
+    try { sessionStorage.removeItem('casaClave'); localStorage.removeItem('equipoClave'); localStorage.removeItem('casaClaveApp'); ['vision.staff','vision.admin','mesa.admin','genKey'].forEach(function(k){ sessionStorage.removeItem(k); }); } catch(e){}
     location.replace('/admin/'); // al salir se vuelve a los números, no a la página
   }); });
   function abrir(){
     $('login').hidden = true; $('app').hidden = false;
-    $('quienN').textContent = rolReal === 'carlos' ? 'Carlos' : rol === 'equipo' ? 'Equipo' : 'Juan';
-    ['verComo','verComo2'].forEach(function(id){ $(id).hidden = rolReal !== 'juan'; });
-    var v = 'juan'; try { v = sessionStorage.getItem('casitaVer') || 'juan'; } catch(e){}
-    ponerVista(v, true);
-  }
-  // Ver como: solo cambia lo que se muestra. La clave y los permisos siguen siendo los de quien entró.
-  function vistaEquipo(c){
-    if (!c) return c;
-    var hoy = hoyISO();
-    return {
-      eventos: (c.eventos || []).map(function(e){ var x = Object.assign({}, e); delete x.pendiente; x.cosas = (e.cosas || []).filter(function(k){ return k.staff; }); return x; }),
-      temporadas: (c.temporadas || []).map(function(t){
-        if (t.revela && t.revela > hoy) return {anio:t.anio, n:'Se revela pronto', eje:'', estado:t.estado, productos:[]};
-        if (!t.mensajes) return t;
-        return Object.assign({}, t, {mensajes: t.mensajes.filter(function(m){ return !m.soloJuan; }).map(function(m){ var x = Object.assign({}, m); delete x.expPriv; return x; })});
-      }),
-      fechas: [], identidad: null, mapa: [], rutina: null, canales: [], paneles: []
-    };
-  }
-  function ponerVista(v, inicio){
-    verComo = rolReal === 'juan' && v === 'equipo' ? 'equipo' : 'juan';
-    rol = rolReal === 'juan' ? verComo : 'equipo'; // Carlos ve lo del equipo y, dentro de Visión, Inscripciones
-    casa = rolReal === 'juan' && verComo === 'equipo' ? vistaEquipo(casaReal) : casaReal;
-    try { sessionStorage.setItem('casitaVer', verComo); } catch(e){}
-    document.querySelectorAll('.vercomo button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === verComo); });
-    $('viendo').hidden = !(rolReal === 'juan' && verComo === 'equipo'); document.body.classList.toggle('vequipo', !$('viendo').hidden);
-    $('quien').textContent = rolReal === 'carlos' ? 'CARLOS' : rol === 'equipo' ? 'EQUIPO' : 'JUAN';
-    if (!inicio && !secciones().some(function(x){ return x.k === ruta().s; })) { location.hash = 'hoy'; return; }
+    rol = rolReal === 'juan' ? 'juan' : 'equipo'; // Carlos ve lo del equipo y, además, Inscripciones y Paneles
+    var nom = {juan:'Juan', carlos:'Carlos'}[rolReal] || 'Equipo';
+    $('quien').textContent = nom.toUpperCase(); $('quienN').textContent = nom;
     pintar();
   }
-
-  // La franja «Viendo como el equipo» siempre lleva de vuelta a la vista de Juan
-  $('viendo').addEventListener('click', function(){ ponerVista('juan'); });
   // Navegación
-  document.querySelectorAll('.vercomo').forEach(function(g){ g.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) { $('mas').classList.remove('abierto'); ponerVista(b.dataset.v); } }); });
   function ruta(){ var h = location.hash.replace(/^#\/?/, '').split('/'); return {s: h[0] || 'hoy', id: h[1] || ''}; }
   function enlace(x, s, cls){ return '<a href="#' + x.k + '" class="' + cls + (x.k === s ? ' on' : '') + '" style="--k:' + COLOR[x.k] + '" title="' + x.n + '"' + (x.k === s ? ' aria-current="page"' : '') + '>' + ic(x.k) + (cls === 'it' ? '<span>' + x.n + '</span><i class="pt"></i>' : cls === 'teja' ? ic(x.k, 'fx') + x.n : x.n) + '</a>'; }
   function menu(s){
@@ -889,25 +846,25 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     var sx = secciones().filter(function(x){ return x.k === r.s; })[0];
     menu(r.s);
     document.body.style.setProperty('--k', COLOR[r.s] || '#E6B24C');
-    document.title = (sx ? sx.n : 'Hoy') + ' · La Casita';
+    document.title = (sx ? sx.n : 'Hoy') + ' · Staff';
     $('contenido').classList.toggle('marco', !!(veo || (sx && sx.marco)));
     $('contenido').classList.toggle('conv', !!veo);
     if (veo) { // Plan del equipo, inscripciones, ingresos y demás páginas propias: se ven dentro de La Casita
       var ev = de.split('/')[0] === 'eventos' && casa ? casa.eventos.filter(function(e){ return e.id === de.split('/')[1]; })[0] : null;
-      $('vista').innerHTML = '<a class="volverM" href="#' + esc(de) + '">‹ ' + esc(ev ? ev.n : sx ? sx.n : 'Inicio') + '</a><iframe id="marco" data-k="ver" title="Página de La Casita" allow="camera; clipboard-write" src="' + esc(veo) + '"></iframe>';
-      document.title = 'La Casita'; window.scrollTo(0, 0);
+      $('vista').innerHTML = '<a class="volverM" href="#' + esc(de) + '">‹ ' + esc(ev ? ev.n : sx ? sx.n : 'Inicio') + '</a><iframe id="marco" data-k="ver" title="Página de Staff" allow="camera; clipboard-write" src="' + esc(veo) + '"></iframe>';
+      document.title = 'Staff'; window.scrollTo(0, 0);
       return;
     }
     if (sx && sx.marco) { // Año y Publicaciones son páginas aparte: se ven dentro de La Casita, con el mismo menú
       var mf = $('marco');
-      var mk = r.s + (verComo === 'equipo' ? '-e' : '');
-      if (!mf || mf.dataset.k !== mk) $('vista').innerHTML = '<iframe id="marco" data-k="' + mk + '" title="' + sx.n + '" src="' + sx.marco + '?dentro=1' + (verComo === 'equipo' ? '&ver=equipo' : '') + '"></iframe>';
+      var mk = r.s;
+      if (!mf || mf.dataset.k !== mk) $('vista').innerHTML = '<iframe id="marco" data-k="' + mk + '" title="' + sx.n + '" src="' + sx.marco + '?dentro=1' + '"></iframe>';
       window.scrollTo(0, 0);
       return;
     }
     BANDA = '';
     var v = {hoy:(plan && rol === 'juan') ? vTablero : vHoy, agenda:vAgenda, proyectos:vProyectos, eventos:vEventos, ensenanzas:vEnsenanzas, identidad:vIdentidad, canales:vCanales, mapa:vMapa, paneles:vPaneles, equipo:vEquipo}[r.s];
-    var cuerpo = casa ? v(r.id) : '<div class="vacio">No se pudo cargar la casa. Intenta de nuevo en un momento.</div>';
+    var cuerpo = casa ? v(r.id) : '<div class="vacio">No se pudo cargar. Intenta de nuevo en un momento.</div>';
     $('vista').innerHTML = '<div class="esp">' + BANDA + '<div class="cuerpo">' + cuerpo + '</div></div>';
     enlazar();
     window.scrollTo(0, 0);
@@ -995,7 +952,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   // INICIO DEL EQUIPO
   function vInicioEquipo(){
     var pr = proximos();
-    var h = head(cap(larga(hoyISO())), 'Hola, equipo', 'Lo que viene y el plan de cada evento.');
+    var h = head(cap(larga(hoyISO())), rolReal === 'carlos' ? 'Hola, Carlos' : 'Hola, equipo', 'Lo que viene y el plan de cada evento.');
     h += '<div class="sec"><h2>Lo que viene</h2><div class="evs">' + pr.slice(0, 3).map(tarjEv).join('') + '</div></div>';
     var cs = []; pr.forEach(function(e){ cosas(e).forEach(function(c){ cs.push([e, c]); }); });
     if (cs.length) h += '<div class="sec"><h2>Lo que tienes a la mano</h2><div class="pasos2">' + cs.map(function(x, i){ return paso(x[0], x[1], i + 1, true); }).join('') + '</div></div>';
@@ -1094,10 +1051,10 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     if (!ms.length) return h + '<div class="sec vacio">' + (t.anio >= 2027 ? 'Esta temporada empieza en enero. Aquí irán apareciendo sus mensajes.' : 'Los mensajes de esta temporada viven en su carpeta y en la app THE WAY.') + '</div>';
     var nExp = ms.filter(function(m){ return m.links.Expediente || m.expPriv; }).length, nVid = ms.filter(function(m){ return m.links.Video; }).length;
     var fases = ms.map(function(m){ return m.fase; }).filter(function(x, i, a){ return x && a.indexOf(x) === i; }).length;
-    h += '<div class="cifras sec" style="--k:#97A4E6"><div class="cifra"><b>' + ms.length + '</b>mensajes</div><div class="cifra" style="--k:#6CC0C4"><b>' + nExp + '</b>expedientes</div><div class="cifra" style="--k:#A3CC72"><b>' + nVid + '</b>videos</div><div class="cifra" style="--k:#FF7F57"><b>' + (fases || '—') + '</b>fases</div></div>';
+    h += '<div class="cifras sec" style="--k:#97A4E6"><div class="cifra"><b>' + ms.length + '</b>mensajes</div>' + (rol === 'juan' ? '<div class="cifra" style="--k:#6CC0C4"><b>' + nExp + '</b>expedientes</div>' : '') + '<div class="cifra" style="--k:#A3CC72"><b>' + nVid + '</b>videos</div><div class="cifra" style="--k:#FF7F57"><b>' + (fases || '—') + '</b>fases</div></div>';
     return h + '<div class="sec"><h2>Mensajes de ' + t.anio + '</h2>' + ms.map(function(m, i){ return [m, i + 1]; }).reverse().map(function(x){
       var m = x[0];
-      return '<div class="msg"><div class="nu capas">' + x[1] + '</div><div><div class="cap mut">' + esc((m.fase ? 'Fase ' + m.fase + ' · ' : '') + m.code) + '</div><h3>' + esc(m.t) + '</h3>' + (m.serie ? '<div class="s">' + esc(m.serie) + '</div>' : '') + '<div class="recs">' + RECS.map(function(k){
+      return '<div class="msg"><div class="nu capas">' + x[1] + '</div><div><div class="cap mut">' + esc((m.fase ? 'Fase ' + m.fase + ' · ' : '') + m.code) + '</div><h3>' + esc(m.t) + '</h3>' + (m.serie ? '<div class="s">' + esc(m.serie) + '</div>' : '') + '<div class="recs">' + RECS.filter(function(k){ return rol === 'juan' || k[0] !== 'Expediente'; }).map(function(k){
         var u = m.links[k[0]];
         if (k[0] === 'Expediente' && m.expPriv) return '<button type="button" class="rec" style="--k:' + k[2] + '" data-exp="' + esc(m.expPriv) + '" data-t="' + esc(m.t) + '">' + ic(k[1], '') + k[0] + '</button>';
         return u ? '<a class="rec" href="' + u + '" target="_blank" rel="noopener" style="--k:' + k[2] + '">' + ic(k[1], '') + k[0] + '</a>' : '<span class="rec off">' + ic(k[1], '') + k[0] + '</span>';
@@ -1154,7 +1111,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
 
   // EQUIPO: lo que ve el staff, visto por Juan
   function vEquipo(){
-    head('Lo que ve el equipo', 'Equipo', 'El equipo entra por esta misma puerta con su clave y ve solo esto: Inicio, Año, Eventos y Enseñanzas.');
+    head('Lo que ve el equipo', 'Equipo', 'El equipo entra por esta misma puerta con su clave y ve solo esto: Inicio, Año, Eventos y Enseñanzas, sin los expedientes.');
     var cs = []; proximos().forEach(function(e){ e.cosas.filter(function(c){ return c.staff; }).forEach(function(c){ cs.push([e, c]); }); });
     return '<div class="g2"><div class="hoja" style="--c:#6CC0C4"><h2 style="margin-bottom:8px">Su clave entra a todo</h2><p style="margin:0">La del equipo, solo a lo suyo. No ve su semana, ni proyectos, ni identidad, ni paneles, ni inscripciones, ni las casillas.</p></div>' +
       '<div><h2>Lo que tienen a la mano</h2><div class="pasos2">' + cs.map(function(x, i){ return paso(x[0], x[1], i + 1, true); }).join('') +

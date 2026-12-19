@@ -104,13 +104,27 @@ test('las tareas de la página y las de la función son las mismas', async () =>
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('Carlos entra con su clave: ve lo del equipo y, dentro de Visión, Inscripciones', async () => {
+test('Carlos: lo del equipo, Inscripciones dentro de cada evento y Paneles', async () => {
   assert.equal((await (await call('7070')).json()).rol, 'carlos');
-  const c = (await (await call('7070', '/api/equipo/casa')).json()).casa;
-  assert.deepEqual(c, (await (await call('8080', '/api/equipo/casa')).json()).casa);
-  CASA.eventos[0].cosas.push({ k: 'inscripciones', href: '/vision/admin/' });
-  const cosas = async (k) => (await (await call(k, '/api/equipo/casa')).json()).casa.eventos[0].cosas.map((x) => x.href || x.k);
-  assert.deepEqual(await cosas('7070'), ['plan', '/vision/admin/']);
-  assert.deepEqual(await cosas('8080'), ['plan']);
-  CASA.eventos[0].cosas.pop();
+  const casa = async (k) => (await (await call(k, '/api/equipo/casa')).json()).casa;
+  const c = await casa('7070'), e = await casa('8080');
+  assert.deepEqual(c.eventos[0].cosas.map((x) => x.k), ['plan', 'inscripciones']);
+  assert.deepEqual(e.eventos[0].cosas.map((x) => x.k), ['plan']);
+  assert.deepEqual(c.paneles, CASA.paneles); assert.deepEqual(e.paneles, []);
+  assert.equal(c.identidad, null); assert.equal(c.eventos[0].pendiente, undefined);
+});
+
+test('los expedientes son solo de Juan: ni enlaces ni acceso para el equipo o Carlos', async () => {
+  const antes = JSON.stringify(CASA);
+  CASA.eventos[0].cosas.push({ k: 'expediente', staff: true, exp: 'navidad' });
+  CASA.temporadas[0].mensajes = [{ code: 'M1', t: 'Uno', expPriv: 'navidad', links: { Video: 'v', Expediente: 'https://x/secreto' } }];
+  for (const k of ['7070', '8080']) {
+    const c = (await (await call(k, '/api/equipo/casa')).json()).casa;
+    assert.deepEqual(c.temporadas[0].mensajes[0].links, { Video: 'v' });
+    assert.ok(!/xpediente|navidad|expPriv/.test(JSON.stringify(c)));
+    assert.equal((await call(k, '/api/equipo/exp/navidad')).status, 403);
+  }
+  assert.ok((await (await call('9090', '/api/equipo/casa')).json()).casa.temporadas[0].mensajes[0].links.Expediente);
+  assert.equal((await call('9090', '/api/equipo/exp/navidad')).status, 200);
+  Object.assign(CASA, JSON.parse(antes));
 });
