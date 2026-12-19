@@ -1,7 +1,7 @@
 // LA CASA: dice quién entra según la clave de 4 dígitos (cabecera x-equipo-key).
 //   JUAN_CLAVE o la clave del panel (VISION_ADMIN_KEY / MESA_ADMIN_KEY) → { rol: 'juan' }   toda la casa
 //   EQUIPO_CLAVE                                                         → { rol: 'equipo' } solo la habitación Equipo
-//   CARLOS_CLAVE                                                         → { rol: 'carlos' } lo del equipo y, aparte, las inscripciones y la caja de Visión (vision.mjs)
+//   CARLOS_CLAVE                                                         → { rol: 'carlos' } lo del equipo, las inscripciones y los paneles
 //   GET /api/equipo        quién entra
 //   GET /api/equipo/casa   lo que hay dentro de La casa (proyectos de la web, biblioteca, identidad, mapa…).
 //     No vive en el repositorio (es público): se carga en Netlify Blobs, almacén "casa-lhscol", clave "actual".
@@ -66,11 +66,7 @@ function firmaValida(id, token, ahora = Date.now()) {
   const a = Buffer.from(firmar(id, m[1], m[2])), b = Buffer.from(m[3]);
   return a.length === b.length && timingSafeEqual(a, b) ? m[2] : null;
 }
-// Expedientes que el equipo puede abrir: solo los que una cosa de equipo (staff) de algún evento enlaza.
-async function delEquipo(id) {
-  const r = await store().getWithMetadata('actual', { type: 'json' }).catch(() => null);
-  return !!(r && r.data && (r.data.eventos || []).some((e) => (e.cosas || []).some((c) => c.staff && c.exp === id)));
-}
+// Los expedientes (y sus audios) son solo de Juan: ni el equipo ni Carlos los ven ni los abren.
 const soloJuanResp = () => json({ ok: false, message: 'Esto es solo para Juan.' }, 403);
 // El expediente se arma con window.VOZ = { carpeta: 'audio/', … }: aquí se cambia la carpeta por la dirección firmada.
 function conVoz(html, origen, id, rol) {
@@ -84,7 +80,7 @@ async function audio(req, id, token, archivo) {
     await new Promise((r) => setTimeout(r, 600));
     return json({ ok: false, message: 'Dirección vencida. Vuelve a abrir el expediente.' }, 403);
   }
-  if (quien === 'e' && !(await delEquipo(id))) return soloJuanResp();
+  if (quien === 'e') return soloJuanResp();
   const r = await store().getWithMetadata(`exp/${id}/audio/${archivo}`, { type: 'arrayBuffer' }).catch(() => null);
   if (!r) return json({ ok: false, message: 'Audio no encontrado.' }, 404);
   const todo = new Uint8Array(r.data), n = todo.length;
@@ -112,7 +108,7 @@ export default async (req) => {
   if (path === '/api/equipo') return json({ ok: true, rol });
   const exp = /^\/api\/equipo\/exp\/([a-z0-9-]{1,40})$/.exec(path);
   if (exp) {
-    if (rol !== 'juan' && !(await delEquipo(exp[1]))) return soloJuanResp();
+    if (rol !== 'juan') return soloJuanResp();
     const r = await store().getWithMetadata('exp/' + exp[1], { type: 'text' }).catch(() => null);
     if (!r) return json({ ok: false, message: 'Expediente no encontrado.' }, 404);
     return new Response(conVoz(r.data, new URL(req.url).origin, exp[1], rol), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
@@ -127,7 +123,7 @@ export default async (req) => {
   try {
     const r = await store().getWithMetadata('actual', { type: 'json' });
     if (!r) return json({ ok: false, message: 'Todavía no hay datos de La casa.' }, 404);
-    return json({ ok: true, rol, casa: rol === 'juan' ? r.data : soloEquipo(rol === 'carlos' ? conInscripciones(r.data) : r.data) });
+    return json({ ok: true, rol, casa: rol === 'juan' ? r.data : rol === 'carlos' ? deCarlos(r.data) : soloEquipo(r.data) });
   } catch {
     return json({ ok: false, message: 'Algo falló. Intenta de nuevo.' }, 500);
   }
@@ -151,18 +147,18 @@ async function chequeo(req) {
   }
 }
 
-// Carlos ve lo del equipo y, dentro de Visión, también Inscripciones (el panel donde sirve su clave). No lleva menú aparte.
-const conInscripciones = (casa) => ({ ...casa, eventos: (casa.eventos || []).map((e) => ({ ...e, cosas: (e.cosas || []).map((c) => c.k === 'inscripciones' && c.href === '/vision/admin/' ? { ...c, staff: true } : c) })) });
+// Carlos lleva las finanzas: ve lo del equipo, Inscripciones dentro de cada evento y Paneles (Generosidad, Visión y Todos a la Mesa).
+const deCarlos = (casa) => ({ ...soloEquipo({ ...casa, eventos: (casa.eventos || []).map((e) => ({ ...e, cosas: (e.cosas || []).map((c) => c.k === 'inscripciones' ? { ...c, staff: true } : c) })) }), paneles: casa.paneles || [] });
 
 // Lo que ve el equipo: eventos con sus cosas de equipo y la biblioteca, sin lo que es solo de Juan. Nada más.
 export function soloEquipo(casa) {
   const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Bogota' });
   const eventos = (casa.eventos || []).map((e) => {
     const { pendiente, ...resto } = e; // las notas internas no salen
-    return { ...resto, cosas: (e.cosas || []).filter((c) => c.staff) };
+    return { ...resto, cosas: (e.cosas || []).filter((c) => c.staff && c.k !== 'expediente').map(({ exp, ...c }) => c) };
   });
-  // Mensajes: fuera lo marcado solo para Juan; los expedientes privados (expPriv) no se le muestran al equipo.
-  const mensajes = (ms) => ms && ms.filter((m) => !m.soloJuan).map(({ expPriv, ...m }) => m);
+  // Mensajes: fuera lo marcado solo para Juan y todos los expedientes, privados (expPriv) o publicados (links.Expediente).
+  const mensajes = (ms) => ms && ms.filter((m) => !m.soloJuan).map(({ expPriv, links, ...m }) => { const { Expediente, ...l } = links || {}; return { ...m, links: l }; });
   const temporadas = (casa.temporadas || []).map((t) =>
     t.revela && t.revela > hoy ? { anio: t.anio, n: 'Se revela pronto', eje: '', estado: t.estado, productos: [] }
       : (t.mensajes ? { ...t, mensajes: mensajes(t.mensajes) } : t));

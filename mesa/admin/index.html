@@ -126,6 +126,8 @@ textarea.mesas{width:100%;min-height:220px;background:var(--negro);border:1px so
   .door .acts{flex-wrap:nowrap}
   .toggle{min-width:70px;padding:12px 8px}
 }
+/* Carlos: las sesiones, las Mesas y el equipo los cambia Juan */
+.carlos [data-tab=ses]{display:none!important}
 </style>
 </head>
 <body>
@@ -350,6 +352,7 @@ textarea.mesas{width:100%;min-height:220px;background:var(--negro);border:1px so
         return;
       }
       try { sessionStorage.setItem('mesa.admin', key); } catch(e){}
+      document.documentElement.classList.toggle('carlos', r.rol === 'carlos');
       $('login').classList.add('hidden'); $('appRoot').classList.remove('hidden');
       data = r; viewing = r.current; render();
     });

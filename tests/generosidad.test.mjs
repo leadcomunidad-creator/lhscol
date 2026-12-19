@@ -52,3 +52,9 @@ test('el campo trampa no guarda nada', async () => {
   assert.equal((await send({ valor: '50000', web: 'spam' })).status, 200);
   assert.equal(data.size, before);
 });
+
+test('Carlos revisa los aportes con su clave; el equipo no', async () => {
+  process.env.CARLOS_CLAVE = '7070'; process.env.EQUIPO_CLAVE = '8080';
+  assert.equal((await admin('', {}, '7070')).status, 200);
+  assert.equal((await admin('', {}, '8080')).status, 401);
+});

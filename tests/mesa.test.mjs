@@ -184,3 +184,13 @@ test('hora real de inicio para la página del equipo', async () => {
   await call('/admin/equipo', { method: 'POST', headers: K, body: { start: null } });
   assert.equal((await call('/equipo')).start, null);
 });
+
+test('Carlos ve los inscritos, pero no cambia sesiones, Mesas ni equipo', async () => {
+  process.env.CARLOS_CLAVE = '7070'; process.env.EQUIPO_CLAVE = '8080';
+  const C = { 'x-admin-key': '7070' };
+  const o = await call('/admin/overview', { headers: C });
+  assert.equal(o.code, 200); assert.equal(o.rol, 'carlos');
+  for (const p of ['session', 'mesas', 'grupos', 'equipo']) assert.equal((await call('/admin/' + p, { method: 'POST', headers: C, body: {} })).code, 403, p);
+  assert.equal((await call('/admin/overview', { headers: { 'x-admin-key': '8080' } })).code, 401);
+  assert.equal((await call('/admin/overview', { headers: K })).rol, 'juan');
+});
