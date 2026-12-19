@@ -37,7 +37,7 @@ test('Recordar: lo urgente primero (fecha, llegada a las 6:00 y sentados a las 6
 test('Recordar: boleta con el enlace del grupo, qué incluye y peticiones 2027', () => {
   const m = remind();
   assert.match(m, /\*Trae tu boleta:\*/);
-  assert.ok(m.includes('(1 adulto y 1 niño):\nhttps://lhscolweb.netlify.app/vision/?g=tok123'));
+  assert.ok(m.includes('(1 adulto y 1 niño):\nhttps://lhscolweb.netlify.app/vision/?v=2&g=tok123'));
   assert.ok(m.includes('Incluye comida tipo bowl, bebida y granizado.'), 'lo que incluye se dice igual que en todas partes');
   assert.match(m, /\*Trae tus peticiones para 2027:\*/);
   assert.match(m, /en el mismo enlace de tus boletas está la hoja/);
