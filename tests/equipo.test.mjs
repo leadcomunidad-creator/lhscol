@@ -104,8 +104,13 @@ test('las tareas de la página y las de la función son las mismas', async () =>
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('Carlos entra con su clave y de La Casita recibe solo lo del equipo', async () => {
+test('Carlos entra con su clave: ve lo del equipo y, dentro de Visión, Inscripciones', async () => {
   assert.equal((await (await call('7070')).json()).rol, 'carlos');
   const c = (await (await call('7070', '/api/equipo/casa')).json()).casa;
   assert.deepEqual(c, (await (await call('8080', '/api/equipo/casa')).json()).casa);
+  CASA.eventos[0].cosas.push({ k: 'inscripciones', href: '/vision/admin/' });
+  const cosas = async (k) => (await (await call(k, '/api/equipo/casa')).json()).casa.eventos[0].cosas.map((x) => x.href || x.k);
+  assert.deepEqual(await cosas('7070'), ['plan', '/vision/admin/']);
+  assert.deepEqual(await cosas('8080'), ['plan']);
+  CASA.eventos[0].cosas.pop();
 });

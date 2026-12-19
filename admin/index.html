@@ -698,7 +698,6 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     proyectos:'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/>',
     lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
   });
-  I.inscripciones = I.ticket;
   ['doc','info','candado','corazon','mesa','abajo','ticket','play'].forEach(function(k){ if (!I[k]) I[k] = I.ensenanzas; });
   function ic(k, cl){ return '<svg class="' + (cl == null ? 'i' : cl) + '" viewBox="0 0 24 24" aria-hidden="true">' + (I[k] || '') + '</svg>'; }
 
@@ -709,7 +708,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     {sep:'La casa'}, {k:'paneles', n:'Paneles'}, {k:'equipo', n:'Equipo'}
   ];
   // Cada espacio toma un color de la línea de vida (Año va en crema, como su página).
-  var COLOR = {hoy:'#E6B24C', ano:'#F2EDE4', publicaciones:'#FF7F57', agenda:'#6CC0C4', proyectos:'#A3CC72', eventos:'#6CC0C4', ensenanzas:'#97A4E6', identidad:'#FF7F57', canales:'#A3CC72', mapa:'#97A4E6', paneles:'#E6B24C', equipo:'#6CC0C4', inscripciones:'#E6B24C'};
+  var COLOR = {hoy:'#E6B24C', ano:'#F2EDE4', publicaciones:'#FF7F57', agenda:'#6CC0C4', proyectos:'#A3CC72', eventos:'#6CC0C4', ensenanzas:'#97A4E6', identidad:'#FF7F57', canales:'#A3CC72', mapa:'#97A4E6', paneles:'#E6B24C', equipo:'#6CC0C4'};
   var VIDA = ['#97A4E6','#6CC0C4','#A3CC72','#E6B24C','#FF7F57'];
   function vColores(fondo){ var r = fondo === '#F2EDE4' ? '#1B2145' : '#F2EDE4'; return VIDA.map(function(x){ return x === fondo ? r : x; }); }
   function giroVars(fondo){ var c = vColores(fondo); return c.slice(0, 5).map(function(x, i){ return '--v' + (i + 1) + ':' + x; }).join(';'); }
@@ -720,7 +719,6 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   var TABS_JUAN = ['hoy','ano','eventos','proyectos'];
   // Con el plan cargado, Hoy reúne Agenda y Proyectos: esas dos salen del menú.
   function secciones(){
-    if (rolReal === 'carlos') return [{k:'hoy', n:'Inicio'}, {k:'inscripciones', n:'Inscripciones', marco:'/vision/admin/'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'eventos', n:'Eventos'}, {k:'ensenanzas', n:'Enseñanzas'}];
     if (rol === 'equipo') return [{k:'hoy', n:'Inicio'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'eventos', n:'Eventos'}, {k:'ensenanzas', n:'Enseñanzas'}];
     return plan ? SEC.filter(function(x){ return x.k !== 'agenda' && x.k !== 'proyectos'; }) : SEC;
   }
@@ -814,8 +812,8 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
     $('pin').classList.remove('err'); void $('pin').offsetWidth; $('pin').classList.add('err');
   }
   document.querySelectorAll('.salir').forEach(function(b){ b.addEventListener('click', function(){
-    try { sessionStorage.removeItem('casaClave'); localStorage.removeItem('equipoClave'); localStorage.removeItem('casaClaveApp'); sessionStorage.removeItem('vision.staff'); } catch(e){}
-    location.href = '/';
+    try { sessionStorage.removeItem('casaClave'); localStorage.removeItem('equipoClave'); localStorage.removeItem('casaClaveApp'); ['vision.staff','vision.admin','mesa.admin','genKey','casitaVer'].forEach(function(k){ sessionStorage.removeItem(k); }); } catch(e){}
+    location.replace('/admin/'); // al salir se vuelve a los números, no a la página
   }); });
   function abrir(){
     $('login').hidden = true; $('app').hidden = false;
@@ -840,7 +838,7 @@ body.vequipo #marco{height:calc(100dvh - 36px)}
   }
   function ponerVista(v, inicio){
     verComo = rolReal === 'juan' && v === 'equipo' ? 'equipo' : 'juan';
-    rol = rolReal === 'juan' ? verComo : 'equipo'; // Carlos ve lo del equipo y, aparte, Inscripciones
+    rol = rolReal === 'juan' ? verComo : 'equipo'; // Carlos ve lo del equipo y, dentro de Visión, Inscripciones
     casa = rolReal === 'juan' && verComo === 'equipo' ? vistaEquipo(casaReal) : casaReal;
     try { sessionStorage.setItem('casitaVer', verComo); } catch(e){}
     document.querySelectorAll('.vercomo button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === verComo); });

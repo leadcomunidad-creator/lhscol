@@ -127,7 +127,7 @@ export default async (req) => {
   try {
     const r = await store().getWithMetadata('actual', { type: 'json' });
     if (!r) return json({ ok: false, message: 'Todavía no hay datos de La casa.' }, 404);
-    return json({ ok: true, rol, casa: rol === 'juan' ? r.data : soloEquipo(r.data) });
+    return json({ ok: true, rol, casa: rol === 'juan' ? r.data : soloEquipo(rol === 'carlos' ? conInscripciones(r.data) : r.data) });
   } catch {
     return json({ ok: false, message: 'Algo falló. Intenta de nuevo.' }, 500);
   }
@@ -150,6 +150,9 @@ async function chequeo(req) {
     return json({ ok: false, message: 'Algo falló. Intenta de nuevo.' }, 500);
   }
 }
+
+// Carlos ve lo del equipo y, dentro de Visión, también Inscripciones (el panel donde sirve su clave). No lleva menú aparte.
+const conInscripciones = (casa) => ({ ...casa, eventos: (casa.eventos || []).map((e) => ({ ...e, cosas: (e.cosas || []).map((c) => c.k === 'inscripciones' && c.href === '/vision/admin/' ? { ...c, staff: true } : c) })) });
 
 // Lo que ve el equipo: eventos con sus cosas de equipo y la biblioteca, sin lo que es solo de Juan. Nada más.
 export function soloEquipo(casa) {
