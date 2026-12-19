@@ -479,7 +479,8 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
 
   // ── Mensajes de WhatsApp (sin emojis: WhatsApp para Windows los daña por enlace wa.me)
   function wa(phone, text){ return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text); }
-  function gLink(g){ return SITE + '/vision/?g=' + g.token; }
+  // v=2: WhatsApp guarda el título viejo («Inscríbete») de los enlaces ya enviados; con esto lo lee de nuevo
+  function gLink(g){ return SITE + '/vision/?v=2&g=' + g.token; }
   // Color de vestuario sugerido (lo asigna el servidor a cada boleta)
   var COLORS = {coral:'Coral', mostaza:'Mostaza', verde:'Verde', turquesa:'Turquesa', lila:'Lila'};
   var COLOR_NOTE = '_Será una gran noche y queremos que tú le pongas tu color._ En cada boleta hay un color sugerido para código de vestuario: úsalo en una prenda o accesorio, en ese tono o parecido. *Es opcional*.';
