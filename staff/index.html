@@ -404,6 +404,15 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 .tb .ti .tx{flex:1}.tb .ti b{display:block;font-weight:600;line-height:1.35}
 .tb .ti .m{font-size:13px;color:var(--mut)}
 .tb .ti.ok{opacity:.6}.tb .ti.ok b{text-decoration:line-through}
+.tb .tareas .bq{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tb .tareas .bq h2{margin:0;font:800 22px/1.2 "Bricolage Grotesque",sans-serif}
+.tb .tareas .bq small{font-size:13px;color:var(--mut)}
+.tb .tareas .fch{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.tb .tareas .ops{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.tb .tareas .ops button{border:1px solid rgba(242,237,228,.25);border-radius:99px;padding:8px 14px;font-size:14px;color:var(--crema);background:none}
+.tb .tareas .ops button.on{background:var(--k);color:var(--noche);border-color:var(--k)}
+.tb .tareas .nada{color:var(--mut)}
+
 .tb .ac{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .tb .ac button{padding:7px 13px;border-radius:12px;background:var(--c);color:var(--noche);font-size:13px;font-weight:600}
 .tb .nada{color:var(--mut)}
@@ -682,6 +691,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 }, {
     agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     proyectos:'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/>',
+    tareas:'<path d="M4 6.5l2 2 3.5-4M4 13.5l2 2 3.5-4M4 20.5l2 2 3.5-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 7h7M13 14h7M13 21h7" stroke-linecap="round"/>',
     lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
   });
   ['doc','info','candado','corazon','mesa','abajo','ticket','play'].forEach(function(k){ if (!I[k]) I[k] = I.ensenanzas; });
@@ -689,12 +699,12 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 
   // Secciones de Juan y del equipo.
   var SEC = [
-    {sep:'Día a día'}, {k:'hoy', n:'Hoy'}, {k:'ano', n:'Año', marco:'/staff/ano/'}, {k:'publicaciones', n:'Publicaciones', marco:'/staff/publicaciones/'}, {k:'agenda', n:'Agenda'}, {k:'proyectos', n:'Proyectos'}, {k:'eventos', n:'Eventos'},
+    {sep:'Día a día'}, {k:'hoy', n:'Hoy'}, {k:'tareas', n:'Tareas'}, {k:'ano', n:'Año', marco:'/staff/ano/'}, {k:'publicaciones', n:'Publicaciones', marco:'/staff/publicaciones/'}, {k:'agenda', n:'Agenda'}, {k:'proyectos', n:'Proyectos'}, {k:'eventos', n:'Eventos'},
     {sep:'Biblioteca'}, {k:'ensenanzas', n:'Enseñanzas'}, {k:'identidad', n:'Identidad'}, {k:'canales', n:'Canales'}, {k:'mapa', n:'Mapa'},
     {sep:'La casa'}, {k:'paneles', n:'Paneles'}, {k:'equipo', n:'Equipo'}
   ];
   // Cada espacio toma un color de la línea de vida (Año va en crema, como su página).
-  var COLOR = {hoy:'#E6B24C', ano:'#F2EDE4', publicaciones:'#FF7F57', agenda:'#6CC0C4', proyectos:'#A3CC72', eventos:'#6CC0C4', ensenanzas:'#97A4E6', identidad:'#FF7F57', canales:'#A3CC72', mapa:'#97A4E6', paneles:'#E6B24C', equipo:'#6CC0C4'};
+  var COLOR = {hoy:'#E6B24C', tareas:'#A3CC72', ano:'#F2EDE4', publicaciones:'#FF7F57', agenda:'#6CC0C4', proyectos:'#A3CC72', eventos:'#6CC0C4', ensenanzas:'#97A4E6', identidad:'#FF7F57', canales:'#A3CC72', mapa:'#97A4E6', paneles:'#E6B24C', equipo:'#6CC0C4'};
   var VIDA = ['#97A4E6','#6CC0C4','#A3CC72','#E6B24C','#FF7F57'];
   function vColores(fondo){ var r = fondo === '#F2EDE4' ? '#1B2145' : '#F2EDE4'; return VIDA.map(function(x){ return x === fondo ? r : x; }); }
   function giroVars(fondo){ var c = vColores(fondo); return c.slice(0, 5).map(function(x, i){ return '--v' + (i + 1) + ':' + x; }).join(';'); }
@@ -706,9 +716,9 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   // Con el plan cargado, Hoy reúne Agenda y Proyectos: esas dos salen del menú.
   function secciones(){
     if (rol === 'equipo') return [{sep:'Día a día'}, {k:'hoy', n:'Inicio'}, {k:'ano', n:'Año', marco:'/staff/ano/'}, {k:'eventos', n:'Eventos'}, {sep:'Biblioteca'}, {k:'ensenanzas', n:'Enseñanzas'}].concat(rolReal === 'carlos' ? [{sep:'La casa'}, {k:'paneles', n:'Paneles'}] : []);
-    return plan ? SEC.filter(function(x){ return x.k !== 'agenda' && x.k !== 'proyectos'; }) : SEC;
+    return plan ? SEC.filter(function(x){ return x.k !== 'agenda' && x.k !== 'proyectos'; }) : SEC.filter(function(x){ return x.k !== 'tareas'; });
   }
-  function tabsJuan(){ return plan ? ['hoy','ano','publicaciones','eventos'] : TABS_JUAN; }
+  function tabsJuan(){ return plan ? ['hoy','tareas','ano','publicaciones','eventos'] : TABS_JUAN; }
 
   var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -863,7 +873,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
       return;
     }
     BANDA = '';
-    var v = {hoy:(plan && rol === 'juan') ? vTablero : vHoy, agenda:vAgenda, proyectos:vProyectos, eventos:vEventos, ensenanzas:vEnsenanzas, identidad:vIdentidad, canales:vCanales, mapa:vMapa, paneles:vPaneles, equipo:vEquipo}[r.s];
+    var v = {hoy:(plan && rol === 'juan') ? vTablero : vHoy, tareas:vTareas, agenda:vAgenda, proyectos:vProyectos, eventos:vEventos, ensenanzas:vEnsenanzas, identidad:vIdentidad, canales:vCanales, mapa:vMapa, paneles:vPaneles, equipo:vEquipo}[r.s];
     var cuerpo = casa ? v(r.id) : '<div class="vacio">No se pudo cargar. Intenta de nuevo en un momento.</div>';
     $('vista').innerHTML = '<div class="esp">' + BANDA + '<div class="cuerpo">' + cuerpo + '</div></div>';
     enlazar();
@@ -1272,6 +1282,42 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     return '<button type="button" class="cu ' + cls + (tb.ab === k ? ' on' : '') + '" data-ab="' + k + '" style="--k:' + color + '" aria-expanded="' + (tb.ab === k) + '">' + VMARCA + '<span class="ab">' + (tb.ab === k ? '–' : '+') + '</span>' +
       (extra || '<div class="num">' + num + '</div><h3>' + tit + '</h3><p>' + sub + '</p>') + (muestra && muestra.length ? '<ul class="mu">' + muestra.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</button>';
   }
+
+  // Tareas: el tablero único de Juan (21-12-2026). Una sola lista por bloques de fecha, en orden de prioridad, para tachar.
+  var verHechas = false;
+  function vTareas(){
+    if (!plan || rol !== 'juan') return '<div class="vacio">El tablero de tareas no está disponible.</div>';
+    var hoy = hoyISO(), PR = {urgente:0, alta:1, normal:2};
+    var RANGO = {a:['2026-12-21','2026-12-22'], b:['2026-12-23','2026-12-27'], c:['2026-12-28','2026-12-31'], d:['2027-01-01','2027-01-01'], e:['2027-01-02','2027-01-23'], f:['2027-01-24','2099-12-31']};
+    var bloques = (plan.tramos || []).filter(function(t){ return RANGO[t.id]; });
+    var dias = (plan.dias || []).filter(function(d){ return d.fecha >= '2026-12-21'; });
+    var todas = [], abiertas = 0;
+    var tw = function(x){
+      var p = PER[x.quien] || ['', 'var(--g5)'], ok = !!hx(x);
+      var q = String(x.que || ''), k = q.indexOf(': '), tit = q.length > 80 && k > 0 ? q.slice(0, k) : q, det = tit === q ? '' : q.slice(k + 2);
+      var meta = [p[0], x.cuando].filter(function(z){ return z && z !== '—'; }).join(' · ');
+      return '<div class="tw' + (ok ? ' ok' : '') + '" style="--c:' + p[1] + '"><button type="button" class="cc" data-ph="' + esc(x.id) + '" aria-label="' + (ok ? 'Desmarcar: ' : 'Marcar hecho: ') + esc(q) + '">' + CK + '</button>' +
+        '<div class="tx"><b><span class="nm">' + esc(x.n || '') + '</span>' + esc(tit) + (x.prioridad === 'urgente' ? '<span class="ur">Urgente</span>' : '') + '</b>' + (det ? '<span class="dt">' + esc(cap(det)) + '</span>' : '') + '<span class="m">' + esc(meta) + '</span></div></div>';
+    };
+    var cuerpo = bloques.map(function(t){
+      var r = RANGO[t.id];
+      var tr = (plan.trabajos || []).filter(function(x){ return x.tramo === t.id; }).sort(function(a, b){ return (PR[a.prioridad] || 2) - (PR[b.prioridad] || 2); });
+      var ds = dias.filter(function(d){ return d.fecha >= r[0] && d.fecha <= r[1]; });
+      var n = tr.length, nok = tr.filter(hx).length;
+      ds.forEach(function(d){ (d.items || []).forEach(function(i){ n++; if (hx(i)) nok++; }); });
+      abiertas += n - nok; todas.push(n);
+      if (!n) return '';
+      var trV = tr.filter(function(x){ return verHechas || !hx(x); });
+      var dsV = ds.map(function(d){
+        var its = (d.items || []).filter(function(i){ return verHechas || !hx(i); });
+        return its.length ? '<div class="fch">' + cap(larga(d.fecha)) + (d.fecha === hoy ? ' · hoy' : '') + '</div>' + its.map(tItem).join('') : '';
+      }).join('');
+      return '<div class="bq"><h2>' + esc(t.nombre) + '</h2><small>' + (n - nok) + ' por hacer · ' + nok + ' hechas</small></div>' +
+        (trV.length || dsV ? trV.map(tw).join('') + dsV : '<p class="nada">Todo hecho en este bloque.</p>');
+    }).join('');
+    head('Tareas', 'Tablero de tareas', 'Una sola lista, en orden de prioridad y por fechas. Toca el círculo para tachar.', '<div class="anillo" style="--p:0"><span>' + abiertas + '<small>POR HACER</small></span></div>');
+    return '<div class="tb tareas"><div class="ops"><button type="button" data-verhechas class="' + (verHechas ? 'on' : '') + '">' + (verHechas ? 'Ocultar las hechas' : 'Ver también las hechas') + '</button></div>' + cuerpo + '</div>';
+  }
   function vTablero(){
     var hoy = hoyISO(), dHoy = diaPlan(hoy), its = dHoy ? dHoy.items || [] : [];
     var hechosHoy = its.filter(function(i){ return hx(i); }).length, pct = its.length ? Math.round(hechosHoy * 100 / its.length) : 0;
@@ -1349,6 +1395,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   function enlazar(){
     var v = $('vista');
     v.querySelectorAll('[data-ph]').forEach(function(b){ b.onclick = function(){ marcarPlan(b.dataset.ph, !ph[b.dataset.ph], b.dataset.espera); }; });
+    v.querySelectorAll('[data-verhechas]').forEach(function(b){ b.onclick = function(){ verHechas = !verHechas; var y = window.scrollY; pintar(); window.scrollTo(0, y); }; });
     v.querySelectorAll('[data-ab]').forEach(function(b){ b.onclick = function(){ var k = b.dataset.ab; tb.ab = tb.ab === k ? '' : k; if (k === 'esp') tb.todo = true; var y = window.scrollY; pintar(); window.scrollTo(0, y); var p = $('panelab'); if (p && tb.ab) p.scrollIntoView({behavior:'smooth', block:'start'}); }; });
     v.querySelectorAll('[data-esptodo]').forEach(function(b){ b.onclick = function(){ tb.todo = !tb.todo; var y = window.scrollY; pintar(); window.scrollTo(0, y); }; });
     v.querySelectorAll('[data-sem]').forEach(function(b){ b.onclick = function(){ tb.sem += +b.dataset.sem; tb.dia = null; var y = window.scrollY; pintar(); window.scrollTo(0, y); }; });
