@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Una vida a todo color · La HouSe 2027</title>
-<meta name="description" content="La temporada 2027 de La HouSe: Jesús no vino a mejorarte la vida, vino a ser tu vida. Cada mensaje del año con su video, blog, infografía y La Mesa.">
-<meta property="og:title" content="Una vida a todo color · La HouSe 2027">
+<title>Una vida a todo color · LHSCOL 2027</title>
+<meta name="description" content="La temporada 2027 de LHSCOL: Jesús no vino a mejorarte la vida, vino a ser tu vida. Cada mensaje del año con su video, blog, infografía y La Mesa.">
+<meta property="og:title" content="Una vida a todo color · LHSCOL 2027">
 <meta property="og:description" content="Cada mensaje del año con su video, blog, infografía y La Mesa.">
-<meta property="og:image" content="https://lhscolweb.netlify.app/assets/atodocolor/tarjeta.jpg">
+<meta property="og:image" content="https://lhscolweb.netlify.app/assets/og/2027/og-atodocolor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://lhscolweb.netlify.app/atodocolor">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1B2145">
@@ -39,7 +41,7 @@ h1,h2,h3,h4{font-family:var(--big);font-weight:800;margin:0;line-height:.95;lett
 .top{position:sticky;top:0;z-index:20;background:var(--n);transition:color .8s,background-color .8s}
 .top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
 .top img{height:58px;width:auto;margin-block:6px}
-/* Juan 21-12: arriba va el ícono de la casita con la línea de vida y la chimenea (la imagen nueva de La HouSe, poco a poco) */
+/* Juan 21-12: arriba va el ícono de la casita con la línea de vida y la chimenea (la imagen nueva de LHSCOL, poco a poco) */
 .casa{display:block;overflow:visible}
 .casa .col path{transition:stroke .8s}
 body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
@@ -274,7 +276,7 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
 
 
 <header class="top" id="top"><div class="w">
- <a href="#inicio" aria-label="Inicio"><svg id="logoTop" class="casa" viewBox="66 30 380 380" role="img" aria-label="La HouSe"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg></a>
+ <a href="#inicio" aria-label="Inicio"><svg id="logoTop" class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg></a>
  <nav aria-label="Secciones"><a href="#mensajes">Mensajes</a><a href="#ano">El año</a><a class="mas" href="#temporada">La temporada</a></nav>
 </div></header>
 
@@ -491,7 +493,7 @@ function mundos(){
     '<span class="pill">' + esc(b.serie ? 'Serie ' + dos(b.num) : b.corto) + '</span>' +
     '<h2>' + esc(b.serie ? (b.tema || '[Título de la serie]') : b.nombre) + '</h2>' +
     '<p class="rango">' + esc(rango) + (b.serie ? ' <span>· 3 mensajes</span>' : '') + '</p>' +
-   '</div>' + (b.foto ? '<div class="foto rv"><img src="' + b.foto + '" alt="La HouSe en una experiencia" loading="lazy"></div>' : '') +
+   '</div>' + (b.foto ? '<div class="foto rv"><img src="' + b.foto + '" alt="LHSCOL en una experiencia" loading="lazy"></div>' : '') +
    '<ol class="lista rv">' + filas + '</ol></div>' + hilo(i, b) + '</section>';
  }).join('');
 }
@@ -505,7 +507,7 @@ function ficha(id){
  const mismos = x.bloque === 'MITAD' ? [] : D.domingos.filter(y => y.tipo === 'O' && casa(y.tras) === b.id);
  f.className = 'ficha on' + (b.noche ? ' noche' : '');
  f.style.background = b.color; f.style.color = tinta(b); if (!b.noche) f.classList.add('tinta'); f.style.setProperty('--sombra', tinta(b));
- f.innerHTML = '<div class="bar"><div class="w"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="La HouSe"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg>' +
+ f.innerHTML = '<div class="bar"><div class="w"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg>' +
   '<div class="nav">' + (ant ? '<a href="#' + ant.id + '" aria-label="Mensaje anterior">← ' + esc(corta(ant.fecha)) + '</a>' : '') +
   (sig ? '<a href="#' + sig.id + '" aria-label="Mensaje siguiente">' + esc(corta(sig.fecha)) + ' →</a>' : '') +
   '<a href="#b-' + casa(b.id) + '" aria-label="Cerrar">✕</a></div></div></div>' +

@@ -8,9 +8,9 @@
 /admin/      /staff/             301!
 /admin/*     /staff/:splat       301!
 # Páginas que viven en otra dirección: el link corto lleva a ellas.
-/suverdad    https://mayorquemirealidad.netlify.app/   302!
+/suverdad    /suverdad/index.html   200!
 /suverdad/*  https://mayorquemirealidad.netlify.app/:splat   302!
-/college     https://collegelhscol.netlify.app/   302!
+/college     /college/index.html   200!
 /college/*   https://collegelhscol.netlify.app/:splat   302!
 
 # El enlace del equipo responde directo, sin saltar a /equipo/ (para que WhatsApp arme la tarjeta).
