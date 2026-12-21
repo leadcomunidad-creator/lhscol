@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una vida a todo color · La HouSe 2027</title>
+<meta name="description" content="La temporada 2027 de La HouSe: Jesús no vino a mejorarte la vida, vino a ser tu vida. Cada mensaje del año con su video, blog, infografía y La Mesa.">
+<meta property="og:title" content="Una vida a todo color · La HouSe 2027">
+<meta property="og:description" content="Cada mensaje del año con su video, blog, infografía y La Mesa.">
+<meta property="og:image" content="https://lhscolweb.netlify.app/assets/atodocolor/tarjeta.jpg">
+<meta property="og:url" content="https://lhscolweb.netlify.app/atodocolor">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1B2145">
+<link rel="icon" href="/assets/favicon-lhscol.png">
+<meta name="claude:search" content="Maqueta privada de la página web de una temporada anual de una comunidad, en bloques de color plenos: portada con el año en cifras gigantes, una línea de vida que late en cada mensaje del año, un mundo de color por serie y una ficha por mensaje con blog, infografía, guía de conversación y video. Se puede simular una fecha para ver cómo se llena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:light;--n:#1B2145;--c:#F2EDE4;--lav:#97A4E6;--tur:#6CC0C4;--ver:#A3CC72;--oro:#E6B24C;--cor:#FF7F57;
+--big:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--txt:'Outfit',system-ui,sans-serif;--ink:var(--c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--n);color:var(--ink);font:17px/1.55 var(--txt);overflow-x:clip;transition:background-color .8s ease,color .8s ease}
+body.lock{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,select{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--big);font-weight:800;margin:0;line-height:.95;letter-spacing:-.035em}
+.w{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.pill{display:inline-block;background:var(--n);color:var(--c);font:600 12px/1 var(--txt);letter-spacing:.26em;text-transform:uppercase;padding:8px 14px 8px 16px;border-radius:999px}
+.noche .pill,.pill.cr{background:var(--c);color:var(--n)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:var(--n);transition:color .8s,background-color .8s}
+.top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.top img{height:58px;width:auto;margin-block:6px}
+/* Juan 21-12: arriba va el ícono de la casita con la línea de vida y la chimenea (la imagen nueva de La HouSe, poco a poco) */
+.casa{display:block;background:#1B2145;border-radius:24%;padding:5%;box-shadow:0 0 0 1px rgba(242,237,228,.14)}
+.top img.casa{height:52px;width:52px}
+.ficha .bar img.casa{height:40px;width:40px}
+.top nav{display:flex;gap:2px}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* portada */
+.hero{position:relative;min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,40px) 0 0;overflow:hidden;background:var(--n);color:var(--c)}
+.hero .w{width:100%;container-type:inline-size}
+/* el video oficial de la línea de vida que termina en el logo, tal cual; se recorta arriba y abajo, que solo tienen fondo */
+.vid{width:min(1100px,100%,calc((100svh - 440px) * 2.4));margin:0 auto;aspect-ratio:2.4/1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.vid video{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;transform:scale(var(--zoom,1.6))} /* el logo final completo (V + nombre) debe caber: no subir la ampliación sin revisar el último cuadro */ /* Juan 21-12: el logo más grande que la frase */
+.frase{font-family:var(--big);font-weight:800;font-size:min(2.6cqi,26px);line-height:1.04;letter-spacing:-.035em;margin:clamp(18px,3vw,36px) auto 0;width:fit-content}
+.frase span{display:block;white-space:nowrap}
+.frase .gris{color:#8E93AD}
+.frase .cre{color:var(--c)}
+.frase .arco1,.frase .arco2{width:fit-content;-webkit-background-clip:text;background-clip:text;color:transparent}
+.frase .arco1{background-image:linear-gradient(90deg,var(--lav) 0%,var(--tur) 32%,var(--ver) 72%,#C3BD5C 100%)}
+.frase .arco2{background-image:linear-gradient(90deg,#D9BB55 0%,var(--oro) 30%,var(--cor) 100%)}
+.ldv{display:block;width:100%;height:clamp(56px,8vw,112px);overflow:visible}
+.ldv path{fill:none;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.latido{margin-top:clamp(36px,6vw,70px)}
+.dib path{stroke-dasharray:1;stroke-dashoffset:1}
+.dib.in path{animation:dib linear forwards}
+@keyframes dib{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dib path{stroke-dasharray:none;stroke-dashoffset:0}}
+
+/* banda del próximo mensaje */
+.prox{display:block;text-decoration:none;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) 0}
+.prox .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,4vw,56px);align-items:center}
+.prox .dia{font:800 clamp(80px,13vw,190px)/.8 var(--big);letter-spacing:-.06em}
+.prox .dia small{display:block;font:600 clamp(14px,1.6vw,20px)/1 var(--txt);letter-spacing:.3em;margin-top:12px}
+.prox h2{font-size:clamp(32px,5vw,72px);margin-top:14px}
+.prox p{margin:10px 0 0;font-size:18px}
+.flecha{font:800 clamp(44px,6vw,90px)/1 var(--big);transition:transform .3s}
+.prox:hover .flecha{transform:translateX(10px)}
+
+/* el año */
+.ano{padding:clamp(70px,10vw,140px) 0 clamp(50px,7vw,90px)}
+.ano h2{font-size:clamp(48px,8vw,120px)}
+.ano .sub{font-size:clamp(18px,1.8vw,22px);max-width:46ch;margin:20px 0 40px;font-weight:300}
+.ano .sub b{font-weight:600}
+html,body,.ficha,.ecg{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.ficha::-webkit-scrollbar,.ecg::-webkit-scrollbar{display:none;width:0;height:0}
+.ecgw{position:relative}
+.fl{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:currentColor;cursor:pointer;display:none;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fl svg{width:22px;height:22px;stroke:var(--fondo,#F2EDE4)}
+.fl.izq{left:-6px}.fl.der{right:-6px}
+@media(hover:hover) and (pointer:fine){.fl.ver{display:grid}}
+.ecg{overflow-x:auto;scroll-behavior:smooth;margin-inline:calc(-1 * clamp(20px,4vw,56px));padding-inline:clamp(20px,4vw,56px)}
+.ecg svg{display:block;width:100%;min-width:980px;height:auto}
+.ecg .pico path{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ecg .pico text{font:600 13px var(--txt);fill:currentColor;text-anchor:middle}
+.ecg .pico:hover path,.ecg .pico:focus path{stroke-width:8}
+.ecg .mes{font:600 13px var(--txt);fill:currentColor;opacity:.6;text-anchor:middle;letter-spacing:.12em}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px}
+.leyenda i{display:inline-block;vertical-align:middle;margin-right:8px}
+.tramos{display:grid;grid-template-columns:repeat(var(--n-tramos,8),minmax(0,1fr));margin-top:clamp(40px,6vw,70px)}
+.tramos a{text-decoration:none;padding:16px 14px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s}
+.tramos a:hover{transform:translateY(-8px)}
+.tramos a.suelto{background:#fff;color:var(--n);box-shadow:inset 0 0 0 1px rgba(27,33,69,.12)}
+.tramos b{font:800 clamp(40px,4.4vw,64px)/.85 var(--big);letter-spacing:-.05em}
+.tramos b.t{font-size:clamp(22px,2.1vw,30px);line-height:1;letter-spacing:-.03em}
+.tramos span{font-size:13px;font-weight:600;letter-spacing:.04em}
+
+/* mundos */
+.mundo{position:relative;overflow:hidden;padding:clamp(80px,11vw,160px) 0 0}
+.agua{position:absolute;top:-.06em;right:-.04em;font:800 clamp(260px,42vw,640px)/.78 var(--big);letter-spacing:-.07em;color:rgba(255,255,255,.3);pointer-events:none;user-select:none;white-space:nowrap}
+.noche .agua{color:rgba(242,237,228,.06);font-size:clamp(200px,34vw,520px)}
+.mundo .g{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,48px) clamp(32px,6vw,96px);align-items:start}
+/* Juan 21-12: fotos cuadradas en todas las pantallas: título a todo lo ancho; foto y lista arrancan en la misma línea */
+.mundo .g .cab{grid-column:1/-1}
+.mundo .g .foto{grid-column:1;grid-row:2}
+.mundo .g .lista{grid-column:2;grid-row:2}
+.mundo .g.sinfoto .cab{grid-column:1;grid-row:1}
+.mundo .g.sinfoto .lista{grid-row:1}
+.mundo h2{font-size:clamp(46px,6.6vw,100px);margin:22px 0 16px}
+.mundo .rango{font-size:18px;font-weight:600;margin:0}
+.mundo .rango span{font-weight:300}
+.foto{position:relative;width:100%;aspect-ratio:4/5;max-width:440px;max-height:calc(100svh - 120px);overflow:hidden;background:var(--n)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.foto::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;z-index:1;background:linear-gradient(var(--lav) 0 20%,var(--tur) 0 40%,var(--ver) 0 60%,var(--oro) 0 80%,var(--cor) 0)}
+.lista{list-style:none;margin:0;padding:0;border-top:3px solid currentColor}
+.msg{border-bottom:3px solid currentColor}
+.msg>a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 22px;align-items:baseline;text-decoration:none;padding:22px 0 18px}
+.msg .num{font:800 clamp(44px,5vw,72px)/.8 var(--big);letter-spacing:-.05em}
+.msg h3{font-size:clamp(26px,2.8vw,40px);line-height:1}
+.msg h3.pend{opacity:.55}
+.msg .fec{font-weight:600;white-space:nowrap;text-align:right}
+.msg .fec small{display:block;font-weight:300}
+.msg .meta{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;align-items:center}
+.msg .meta .r{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.msg .meta .r.off{opacity:.45;font-weight:400}
+.msg .meta svg{width:16px;height:16px}
+.msg>a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.otro{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid currentColor;font-size:15px}
+.otro b{font-weight:600;min-width:6.5em}
+.otro i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;display:inline-block}
+.otro span{opacity:.75}
+.hilo{margin-top:clamp(70px,10vw,130px)}
+
+/* la temporada */
+.temp{padding:clamp(80px,11vw,160px) 0}
+.temp .grande{font:800 clamp(40px,6vw,92px)/1.02 var(--big);letter-spacing:-.04em;margin:0 0 20px}
+.temp .grande mark{padding:0 .1em;color:var(--n);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.temp .pre,.temp .post{font-size:clamp(19px,2vw,26px);font-weight:300;max-width:40ch;margin:0 0 20px}
+.versos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(60px,8vw,110px)}
+.versos b{display:block;font:800 clamp(72px,8vw,128px)/.85 var(--big);letter-spacing:-.06em;margin-bottom:16px}
+.versos p{margin:0;font-size:18px}
+.versos small{display:block;margin-top:10px;font-weight:600;letter-spacing:.06em}
+.trilogia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(60px,8vw,110px)}
+.trilogia div{border-top:8px solid;padding-top:16px}
+.trilogia b{display:block;font:800 clamp(56px,6vw,96px)/.9 var(--big);letter-spacing:-.05em}
+.trilogia span{font:800 clamp(20px,2vw,30px)/1.05 var(--big);letter-spacing:-.02em;display:block;margin-top:8px}
+
+/* pie */
+footer{overflow:hidden;background:#1B2145;color:#F2EDE4} /* Juan 21-12: el final siempre en azul noche, para que el sello 2027 no se pierda */
+footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px)}
+.fin{text-wrap:balance;font-family:var(--big);font-weight:800;font-size:clamp(22px,2.6vw,34px);line-height:1.08;letter-spacing:-.03em;text-align:center;margin:0 0 clamp(36px,5vw,60px)}
+.fin .a{display:block;color:#8E93AD;font-weight:700;margin-bottom:.3em}
+.fin .b{display:block;font-size:2.3em;line-height:1.05;letter-spacing:-.045em;width:fit-content;max-width:100%;margin:0 auto;padding-bottom:.06em;-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,#97A4E6,#6CC0C4 30%,#A3CC72 55%,#E6B24C 78%,#FF7F57)}
+@media(max-width:520px){.fin .b{font-size:1.7em}}
+.sello{width:clamp(200px,24vw,300px);height:auto}
+.sello .giro{transform-origin:150px 150px;animation:giro 40s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.pie-lhs{background:#141833;border-top:1px solid rgba(242,237,228,.08);color:rgba(242,237,228,.5);font-size:13px}
+.pie-lhs .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:22px}
+.pie-lhs p{margin:0}
+/* Juan 21-12: «© … Eje Cafetero.» siempre en un solo renglón (en celular la letra se ajusta al ancho) */
+.pie-lhs p:first-child{white-space:nowrap;font-size:min(13px,calc((100vw - 40px) / 31.6))}
+.pie-lhs a{color:inherit;text-decoration:none}
+.pie-lhs a:hover{color:var(--c)}
+.pie-lhs .cor{color:var(--oro)}
+.pie-lhs .llave{display:inline-flex;vertical-align:-3px;padding:4px;margin:-4px}
+.pie-lhs .llave svg{width:15px;height:15px}
+
+/* ficha del mensaje */
+.ficha{position:fixed;inset:0;z-index:50;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(30px);transition:opacity .45s,transform .45s,visibility 0s .45s}
+.ficha.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.ficha .bar{position:sticky;top:0;z-index:2;background:inherit}
+.ficha .bar .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.ficha .bar img{height:28px;width:auto}
+.ficha .nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ficha .nav a{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;padding:0 10px;display:inline-flex;align-items:center;white-space:nowrap}
+.ficha .cuerpo{position:relative;overflow:hidden;padding:clamp(30px,5vw,60px) 0 clamp(60px,8vw,100px)}
+.ficha .g{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.capas{font:800 clamp(150px,22vw,330px)/.78 var(--big);letter-spacing:-.07em;color:var(--n);text-shadow:.03em .03em 0 var(--c),.06em .06em 0 var(--tur),.09em .09em 0 var(--oro),.12em .12em 0 var(--cor);padding-right:.14em}
+.noche .capas{color:var(--c);text-shadow:.03em .03em 0 var(--lav),.06em .06em 0 var(--tur),.09em .09em 0 var(--oro),.12em .12em 0 var(--cor)}
+.capas small{display:block;font:600 clamp(14px,1.8vw,22px)/1 var(--txt);letter-spacing:.3em;text-shadow:none;margin-top:34px}
+.ficha h2{font-size:clamp(44px,6.4vw,104px);margin:20px 0 14px}
+.ficha h2.pend{opacity:.6}
+.ficha .nota{font-size:clamp(18px,1.8vw,22px);margin:0;max-width:44ch}
+/* recursos: cada uno en un color de la temporada; antes del domingo van en gris y ese día se llenan de color */
+.recursos{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(clamp(170px,15vw,215px),auto);gap:clamp(10px,1.1vw,16px);margin-top:clamp(40px,6vw,80px)}
+.rec{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:clamp(18px,1.9vw,26px);text-decoration:none;background:var(--f);color:var(--n);transition:transform .25s,box-shadow .25s,filter .6s,opacity .6s}
+.rec:hover{transform:translate(-5px,-5px);box-shadow:10px 10px 0 var(--sombra,var(--n))}
+.rec b{font:800 clamp(34px,3.4vw,54px)/.9 var(--big);letter-spacing:-.04em}
+.rec span{font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rec span svg{width:26px;height:26px;flex:none}
+.rec .deco{position:absolute;z-index:-1;pointer-events:none;color:var(--n);opacity:.2}
+.rec.blog{grid-column:span 2}
+.rec.blog .deco{right:.08em;top:-.06em;font:800 clamp(200px,20vw,300px)/.8 var(--big);opacity:.22}
+.rec.info .deco{right:0;bottom:46%;width:100%;opacity:.3}
+.rec.mesa .deco{right:-14px;top:-10px;width:clamp(110px,11vw,150px);opacity:.18}
+.rec.video{grid-column:span 2;grid-row:span 2;color:#fff;background:var(--f) center/cover no-repeat}
+.rec.video::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(27,33,69,0) 30%,rgba(27,33,69,.82))}
+.rec.video b{font-size:clamp(52px,6.4vw,104px)}
+.rec .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:clamp(76px,8vw,112px);aspect-ratio:1;border-radius:50%;background:var(--cor);color:var(--n);display:grid;place-items:center;box-shadow:6px 6px 0 var(--oro),12px 12px 0 var(--tur);transition:transform .25s}
+.rec .play svg{width:clamp(26px,3vw,40px);height:clamp(26px,3vw,40px);margin-left:12%}
+.rec.video:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.rec.off{pointer-events:none}
+.rec.off:not(.video){--f:#8E93AD!important}
+.rec.off.video{filter:grayscale(1) brightness(.9)}
+.rec.off .play{background:#8E93AD;box-shadow:none}
+.recursos .aviso{grid-column:1/-1;font-weight:600;margin:4px 0 0;opacity:.8}
+.ficha .pie{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;align-items:center}
+.copiar{background:none;border:0;cursor:pointer;min-height:44px;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n);color:var(--c);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+
+@media(max-width:900px){
+ .hero .g,.ficha .g{grid-template-columns:minmax(0,1fr)}
+ .mundo .g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:28px}
+ .vid{--zoom:1.2;aspect-ratio:5/4;width:min(520px,100%,calc((100svh - 300px) * 1.25))}
+ .frase{font-size:min(4.4cqi,18px)}
+ .prox .w{grid-template-columns:minmax(0,1fr)}
+ .prox .flecha{display:none}
+ .tramos a{padding:12px 8px 10px}
+ .tramos span{font-size:11px}
+ .recursos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rec.video{grid-row:span 1;min-height:clamp(240px,62vw,380px)}
+ .versos,.trilogia{grid-template-columns:minmax(0,1fr)}
+ .pie-lhs .w{flex-direction:column;align-items:flex-start}
+ .top nav a.mas{display:none}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px)}
+ .vid{--zoom:1.2;width:100%;max-height:calc(100svh - 150px);aspect-ratio:5/4;margin:0}
+ .frase{margin:0;font-size:min(3.6cqi,18px)}
+}
+@media(max-width:639px){
+ .mundo .g,.mundo .g.sinfoto{grid-template-columns:minmax(0,1fr)}
+ .mundo .g .cab,.mundo .g .foto,.mundo .g .lista,.mundo .g.sinfoto .cab,.mundo .g.sinfoto .lista{grid-column:1;grid-row:auto}
+ .foto{max-width:none;aspect-ratio:4/5;max-height:min(78svh,560px)}
+}
+@media(max-width:520px){
+ .msg>a{grid-template-columns:auto minmax(0,1fr)}
+ .msg .fec{grid-column:2;text-align:left}
+ .msg .meta{grid-column:1/3}
+ .tramos{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .tramos a{min-height:96px}
+ .tramos a.suelto{grid-column:1/-1;min-height:64px}
+ .tramos span{display:none}
+ .ficha .bar img{height:36px}
+ .top img{height:48px}
+ .top img.casa{height:44px;width:44px}
+ .ficha .bar img.casa{height:36px;width:36px}
+ .top nav a{padding:10px 8px;font-size:14px;white-space:nowrap}
+ .recursos{grid-auto-rows:minmax(140px,auto)}
+ .rec{padding:16px}
+ .rec b{font-size:clamp(26px,8vw,34px)}
+ .rec.video b{font-size:clamp(40px,12vw,56px)}
+ .rec .play{top:56%;width:68px}
+ .rec span{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top" id="top"><div class="w">
+ <a href="#inicio" aria-label="Inicio"><img id="logoTop" class="casa" src="/assets/atodocolor/marca/casita.svg" alt="La HouSe"></a>
+ <nav aria-label="Secciones"><a href="#mensajes">Mensajes</a><a href="#ano">El año</a><a class="mas" href="#temporada">La temporada</a></nav>
+</div></header>
+
+<main id="inicio">
+ <section class="hero" data-bg="#1B2145" data-ink="#F2EDE4" data-logo="oscuro">
+  <div class="w">
+   <div class="vid"><video id="vidHero" muted playsinline autoplay preload="auto" aria-label="Una línea de vida late a color y se convierte en el logo Una vida a todo color"></video></div>
+   <p class="frase rv"><span class="gris">La vida en el Reino no es gris,</span><span class="cre">porque la presencia de Jesús</span><span class="arco1">ilumina, restaura y llena de vida</span><span class="arco2">todo lo que toca.</span></p>
+  </div>
+  <svg class="ldv latido dib" data-frac=".5" data-fondo="#1B2145" aria-hidden="true"></svg>
+ </section>
+
+ <a class="prox" id="prox" href="#"></a>
+
+ <section class="ano" id="ano" data-bg="#F2EDE4" data-ink="#1B2145" data-logo="crema">
+  <div class="w">
+   <h2 class="rv">El año,<br>latido a latido</h2>
+   <p class="sub rv" id="anoSub"></p>
+   <div class="ecgw"><button class="fl izq" type="button" aria-label="Ver antes"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ecg rv" id="ecg"></div><button class="fl der" type="button" aria-label="Ver después"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div class="leyenda">
+    <span><i style="width:22px;height:14px;background:linear-gradient(90deg,var(--lav),var(--tur),var(--ver),var(--oro),var(--cor))"></i>Cada latido es un mensaje de Juan, en el color de su serie</span>
+    <span><i style="width:12px;height:12px;border-radius:50%;border:2px solid currentColor"></i>Otro predicador</span>
+   </div>
+   <div class="tramos" id="tramos"></div>
+  </div>
+ </section>
+
+ <div id="mensajes"></div>
+
+ <section class="temp" id="temporada" data-bg="#F2EDE4" data-ink="#1B2145" data-logo="crema">
+  <div class="w">
+   <p class="pre rv">No se trata simplemente de que mi vida tenga más color. Se trata de que</p>
+   <p class="grande rv"><mark style="background:var(--lav)">la vida de</mark><br><mark style="background:var(--cor)">Jesús en mí</mark></p>
+   <p class="post rv">haga visible algo de quién es el Padre.</p>
+   <div class="versos">
+    <div class="rv"><b style="color:var(--tur)">10:10</b><p>«Yo he venido para que tengan vida, y para que la tengan en abundancia».</p><small>JUAN 10:10</small></div>
+    <div class="rv"><b style="color:var(--oro)">5:14</b><p>«Están aquí para ser luz, sacando a relucir los colores de Dios en el mundo».</p><small>MATEO 5:14 · THE MESSAGE</small></div>
+    <div class="rv"><b style="color:var(--lav)">3:4</b><p>«Cristo, nuestra vida». [Texto completo NBLA por aprobar]</p><small>COLOSENSES 3:4</small></div>
+   </div>
+   <div class="trilogia">
+    <div class="rv" style="border-color:var(--lav)"><b style="color:var(--lav)">2025</b><span>El Buen Camino</span></div>
+    <a class="rv" style="border-top:8px solid var(--tur);padding-top:16px;text-decoration:none" href="https://mayorquemirealidad.netlify.app/"><b style="color:var(--tur)">2026</b><span>Mayor que mi realidad… es Su Verdad</span><small style="display:block;margin-top:10px;font-weight:600">Ver la temporada 2026 →</small></a>
+    <div class="rv" style="border-color:var(--cor)"><b style="color:var(--cor)">2027</b><span>Una vida a todo color</span></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer data-bg="#1B2145" data-ink="#F2EDE4" data-logo="oscuro">
+ <div class="w cierre">
+  <p class="fin"><span class="a">Jesús no vino a mejorarte la vida.</span><span class="b">Vino a ser tu vida.</span></p>
+  <svg class="sello" viewBox="0 0 300 300" role="img" aria-label="Sello 2027">
+   <defs><path id="circ" d="M150 150m-118 0a118 118 0 1 1 236 0a118 118 0 1 1-236 0"/></defs>
+   <g class="giro"><text style="font:600 19px var(--txt);letter-spacing:.42em;fill:#F2EDE4"><textPath href="#circ">UNA VIDA A TODO COLOR · UNA VIDA A TODO COLOR ·</textPath></text></g>
+   <circle cx="150" cy="150" r="96" fill="none" stroke="#F2EDE4" stroke-width="2"/>
+   <g style="font:800 74px var(--big)" text-anchor="middle"><text x="127" y="143" fill="#97A4E6">2</text><text x="173" y="143" fill="#6CC0C4">0</text><text x="127" y="209" fill="#E6B24C">2</text><text x="173" y="209" fill="#FF7F57">7</text></g>
+  </svg>
+ </div>
+ <div class="pie-lhs"><div class="w">
+  <p>© <span id="anio"></span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p>
+  <p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="https://lhscolweb.netlify.app/admin" aria-label="La casita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
+ </div></div>
+</footer>
+
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fTit"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D = {"fuente": "CRONOGRAMA_2027.json", "borrador": "Borrador 2", "generado": "2026-12-17", "totales": {"domingos": 35, "de_juan": 18, "de_otros": 17, "sin_experiencia": 13, "batuta": 41, "oxigenos": 4, "mesas": 11}, "lhs": {"oscuro": "/assets/atodocolor/marca/lhs_oscuro.png", "crema": "/assets/atodocolor/marca/lhs_crema.png", "S1": "/assets/atodocolor/marca/lhs_s1.png", "S2": "/assets/atodocolor/marca/lhs_s2.png", "S3": "/assets/atodocolor/marca/lhs_s3.png", "S4": "/assets/atodocolor/marca/lhs_s4.png", "S5": "/assets/atodocolor/marca/lhs_s5.png"}, "video": {"computador": "/assets/atodocolor/video/latido_computador.mp4", "celular": "/assets/atodocolor/video/latido_celular.mp4"}, "bloques": [{"id": "INTRO", "serie": false, "num": null, "nombre": "Visión 2027", "corto": "Visión", "color": "#1B2145", "noche": true, "fechas": ["2026-12-19", "2027-01-24"], "desde": "2026-12-19", "tema": null, "agua": "vida", "foto": "/assets/atodocolor/fotos/intro.jpg"}, {"id": "S1", "serie": true, "num": "1", "nombre": "Serie 1", "corto": "S1", "color": "#97A4E6", "noche": false, "fechas": ["2027-02-07", "2027-02-21", "2027-03-07"], "desde": "2027-02-07", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s1.jpg"}, {"id": "S2", "serie": true, "num": "2", "nombre": "Serie 2", "corto": "S2", "color": "#6CC0C4", "noche": false, "fechas": ["2027-04-04", "2027-04-18", "2027-05-02"], "desde": "2027-04-04", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s2.jpg"}, {"id": "S3", "serie": true, "num": "3", "nombre": "Serie 3", "corto": "S3", "color": "#A3CC72", "noche": false, "fechas": ["2027-05-23", "2027-06-20", "2027-07-18"], "desde": "2027-05-23", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s3.jpg"}, {"id": "MITAD", "serie": false, "num": null, "nombre": "Mitad de año", "corto": "Mitad", "color": "#1B2145", "noche": true, "fechas": ["2027-08-01"], "desde": "2027-08-01", "tema": null, "agua": "color", "foto": null}, {"id": "S4", "serie": true, "num": "4", "nombre": "Serie 4", "corto": "S4", "color": "#E6B24C", "noche": false, "fechas": ["2027-08-22", "2027-09-05", "2027-09-19"], "desde": "2027-08-22", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s4.jpg"}, {"id": "S5", "serie": true, "num": "5", "nombre": "Serie 5", "corto": "S5", "color": "#FF7F57", "noche": false, "fechas": ["2027-10-03", "2027-10-24", "2027-11-21"], "desde": "2027-10-03", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s5.jpg"}, {"id": "CIERRE", "serie": false, "num": null, "nombre": "Cierre del año", "corto": "Cierre", "color": "#1B2145", "noche": true, "fechas": ["2027-12-05"], "desde": "2027-12-05", "tema": null, "agua": "Reino", "foto": null}], "domingos": [{"id": "vision-2026-12-19", "fecha": "2026-12-19", "tipo": "J", "bloque": "INTRO", "n": 1, "vision": true, "sinFoto": true, "titulo": "Una vida a todo color", "nota": "Visión 2027. Aquí empezó todo: la noche en que se reveló el año.", "publica": "2027-01-01", "links": {}, "videoDe": "dom-2027-01-24"}, {"id": "dom-2027-01-03", "fecha": "2027-01-03", "tipo": "X"}, {"id": "dom-2027-01-10", "fecha": "2027-01-10", "tipo": "X"}, {"id": "dom-2027-01-17", "fecha": "2027-01-17", "tipo": "X"}, {"id": "dom-2027-01-24", "fecha": "2027-01-24", "tipo": "J", "bloque": "INTRO", "n": null, "titulo": "Una vida a todo color", "nota": "El regreso: el mensaje de Visión, ahora para toda la iglesia.", "links": {}}, {"id": "dom-2027-01-31", "fecha": "2027-01-31", "tipo": "O", "tras": "INTRO"}, {"id": "dom-2027-02-07", "fecha": "2027-02-07", "tipo": "J", "bloque": "S1", "n": 1}, {"id": "dom-2027-02-14", "fecha": "2027-02-14", "tipo": "O", "tras": "S1"}, {"id": "dom-2027-02-21", "fecha": "2027-02-21", "tipo": "J", "bloque": "S1", "n": 2}, {"id": "dom-2027-02-28", "fecha": "2027-02-28", "tipo": "O", "tras": "S1"}, {"id": "dom-2027-03-07", "fecha": "2027-03-07", "tipo": "J", "bloque": "S1", "n": 3}, {"id": "dom-2027-03-14", "fecha": "2027-03-14", "tipo": "O", "tras": "S1"}, {"id": "dom-2027-03-21", "fecha": "2027-03-21", "tipo": "X"}, {"id": "dom-2027-03-28", "fecha": "2027-03-28", "tipo": "X"}, {"id": "dom-2027-04-04", "fecha": "2027-04-04", "tipo": "J", "bloque": "S2", "n": 1, "nota": "Mensaje de Pascua.", "links": {}}, {"id": "dom-2027-04-11", "fecha": "2027-04-11", "tipo": "O", "tras": "S2"}, {"id": "dom-2027-04-18", "fecha": "2027-04-18", "tipo": "J", "bloque": "S2", "n": 2}, {"id": "dom-2027-04-25", "fecha": "2027-04-25", "tipo": "O", "tras": "S2"}, {"id": "dom-2027-05-02", "fecha": "2027-05-02", "tipo": "J", "bloque": "S2", "n": 3}, {"id": "dom-2027-05-09", "fecha": "2027-05-09", "tipo": "X"}, {"id": "dom-2027-05-16", "fecha": "2027-05-16", "tipo": "O", "tras": "S2"}, {"id": "dom-2027-05-23", "fecha": "2027-05-23", "tipo": "J", "bloque": "S3", "n": 1}, {"id": "dom-2027-05-30", "fecha": "2027-05-30", "tipo": "X"}, {"id": "dom-2027-06-06", "fecha": "2027-06-06", "tipo": "X"}, {"id": "dom-2027-06-13", "fecha": "2027-06-13", "tipo": "O", "tras": "S3"}, {"id": "dom-2027-06-20", "fecha": "2027-06-20", "tipo": "J", "bloque": "S3", "n": 2}, {"id": "dom-2027-06-27", "fecha": "2027-06-27", "tipo": "O", "tras": "S3"}, {"id": "dom-2027-07-04", "fecha": "2027-07-04", "tipo": "X"}, {"id": "dom-2027-07-11", "fecha": "2027-07-11", "tipo": "X"}, {"id": "dom-2027-07-18", "fecha": "2027-07-18", "tipo": "J", "bloque": "S3", "n": 3}, {"id": "dom-2027-07-25", "fecha": "2027-07-25", "tipo": "O", "tras": "S3"}, {"id": "dom-2027-08-01", "fecha": "2027-08-01", "tipo": "J", "bloque": "MITAD", "n": null, "nota": "Domingo de mitad de año, fuera de las series.", "links": {}}, {"id": "dom-2027-08-08", "fecha": "2027-08-08", "tipo": "O", "tras": "MITAD"}, {"id": "dom-2027-08-15", "fecha": "2027-08-15", "tipo": "X"}, {"id": "dom-2027-08-22", "fecha": "2027-08-22", "tipo": "J", "bloque": "S4", "n": 1}, {"id": "dom-2027-08-29", "fecha": "2027-08-29", "tipo": "O", "tras": "S4"}, {"id": "dom-2027-09-05", "fecha": "2027-09-05", "tipo": "J", "bloque": "S4", "n": 2}, {"id": "dom-2027-09-12", "fecha": "2027-09-12", "tipo": "O", "tras": "S4"}, {"id": "dom-2027-09-19", "fecha": "2027-09-19", "tipo": "J", "bloque": "S4", "n": 3}, {"id": "dom-2027-09-26", "fecha": "2027-09-26", "tipo": "O", "tras": "S4"}, {"id": "dom-2027-10-03", "fecha": "2027-10-03", "tipo": "J", "bloque": "S5", "n": 1}, {"id": "dom-2027-10-10", "fecha": "2027-10-10", "tipo": "O", "tras": "S5"}, {"id": "dom-2027-10-17", "fecha": "2027-10-17", "tipo": "X"}, {"id": "dom-2027-10-24", "fecha": "2027-10-24", "tipo": "J", "bloque": "S5", "n": 2}, {"id": "dom-2027-10-31", "fecha": "2027-10-31", "tipo": "X"}, {"id": "dom-2027-11-07", "fecha": "2027-11-07", "tipo": "O", "tras": "S5"}, {"id": "dom-2027-11-14", "fecha": "2027-11-14", "tipo": "X"}, {"id": "dom-2027-11-21", "fecha": "2027-11-21", "tipo": "J", "bloque": "S5", "n": 3}, {"id": "dom-2027-11-28", "fecha": "2027-11-28", "tipo": "O", "tras": "S5"}, {"id": "dom-2027-12-05", "fecha": "2027-12-05", "tipo": "J", "bloque": "CIERRE", "n": null, "nota": "Resumen y conclusión de todo el año.", "links": {}}, {"id": "dom-2027-12-12", "fecha": "2027-12-12", "tipo": "X"}, {"id": "dom-2027-12-19", "fecha": "2027-12-19", "tipo": "X"}, {"id": "dom-2027-12-26", "fecha": "2027-12-26", "tipo": "X"}]};
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pf = f => { const [y,m,d] = f.split('-').map(Number); return {y,m,d}; };
+const corta = f => pf(f).d + ' ' + MES[pf(f).m-1];
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const dsem = f => { const p = pf(f); return DIAS[new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay()]; };
+const larga = f => { const p = pf(f); return dsem(f) + ' ' + p.d + ' de ' + MESL[p.m-1] + (p.y !== 2027 ? ' de ' + p.y : ''); };
+const dos = n => String(n).padStart(2,'0');
+const B = Object.fromEntries(D.bloques.map(b => [b.id, b]));
+const ORD0 = [...D.bloques].sort((a,b) => a.desde < b.desde ? -1 : 1);
+/* Juan 21-12: el domingo de mitad de año no tiene tramo propio en lo público; va dentro de la serie anterior */
+const ORD = ORD0.filter(b => b.id !== 'MITAD');
+const casa = id => { if (id !== 'MITAD') return id; const m = B.MITAD; return [...ORD].reverse().find(b => b.desde <= m.desde).id; };
+const JUAN = D.domingos.filter(x => x.tipo === 'J');
+const hoy = (() => { const t = new Date(); return t.getFullYear() + '-' + dos(t.getMonth()+1) + '-' + dos(t.getDate()); })();
+const ICON = {
+ blog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18"/><path d="M7 15l3-4 3 3 4-6"/></svg>',
+ mesa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'
+};
+const REC = [['video','Video','La prédica'],['blog','Blog','Para leer'],['info','Infografía','El mensaje en una imagen'],['mesa','La Mesa','Con clave']];
+const PAL = ['#97A4E6','#6CC0C4','#A3CC72','#E6B24C','#FF7F57'];
+const DECO = {
+ blog:'<div class="deco" aria-hidden="true">“</div>',
+ info:'<svg class="deco" aria-hidden="true" viewBox="0 0 200 70" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-5 40H80L92 15L108 64L124 6L134 40H205"/></svg>',
+ mesa:'<svg class="deco" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ video:'<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l16 9-16 9z"/></svg></span>'
+};
+/* los tres recursos de texto toman colores de la paleta distintos al del mundo; el video lleva la foto del mundo */
+const L = x => x.links || {};
+const enc = (x, t) => { const u = L(x)[t]; return /^(https:\/\/|\/atodocolor\/)/.test(u || '') ? u : ''; };
+function recursos(x, b, dia){
+ const col = PAL.filter(c => c !== b.color), k = +(b.num || 0);
+ const faltan = dia && REC.some(([t]) => !enc(x, t));
+ const fondoVideo = (b.foto && !x.sinFoto) ? 'url(' + b.foto + ')' : 'linear-gradient(135deg,' + PAL.join(',') + ')';
+ return '<div class="recursos">' + REC.map(([t,n,d], i) => {
+  const f = t === 'video' ? fondoVideo : col[(i - 1 + k) % col.length], u = dia ? enc(x, t) : '', on = !!u;
+  return '<a class="rec ' + t + (on ? '' : ' off') + '" style="--f:' + f + '"' + (on ? ' href="' + esc(u) + '"' + (/^https/.test(u) ? ' target="_blank" rel="noopener"' : '') : ' aria-disabled="true"') + '>' + DECO[t] +
+   '<b>' + n + '</b><span>' + d + (t === 'video' ? '' : ICON[t]) + '</span></a>';
+ }).join('') + (!dia ? '<p class="aviso">Hoy están en gris: se llenan de color el ' + esc(larga(abre(x))) + '.</p>' : faltan ? '<p class="aviso">' + (x.videoDe && !enc(x, 'video') ? 'El video llega con la prédica del ' + esc(larga(x.videoDe.slice(4))) + '. ' : '') + 'Lo que está en gris se llena de color apenas esté listo.</p>' : '') + '</div>';
+}
+const tinta = b => b.noche ? '#F2EDE4' : '#1B2145';
+const lhsDe = b => D.lhs[b.noche ? 'oscuro' : b.id];
+const numero = x => { const b = B[x.bloque]; return x.vision ? 'Visión 2027' : x.bloque === 'MITAD' ? larga(x.fecha) : b.serie ? 'Serie ' + dos(b.num) + ' · mensaje ' + x.n + ' de ' + b.fechas.length : b.nombre; };
+const titulo = x => x.titulo || (B[x.bloque].serie ? '[Mensaje ' + x.n + ']' : '[Título por definir]');
+
+/* la fecha de hoy; para revisar cómo se ve otro día: /atodocolor?fecha=2027-01-24 */
+const sim = { value: (/^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(location.search).get('fecha') || '') ? new URLSearchParams(location.search).get('fecha') : hoy) };
+const abre = x => x.publica || x.fecha;
+const est = x => abre(x) < sim.value ? 'pub' : abre(x) === sim.value ? 'hoy' : 'fut';
+
+
+/* video de la portada: horizontal en computador, vertical en celular; corre una vez, sin sonido, y queda quieto en el logo */
+(() => {
+ const v = $('vidHero'), cel = matchMedia('(max-width:900px)'), quieto = matchMedia('(prefers-reduced-motion:reduce)');
+ const poner = () => { const src = cel.matches ? D.video.celular : D.video.computador; if (v.getAttribute('src') !== src){ v.src = src; v.load(); } };
+ v.addEventListener('loadedmetadata', () => { if (quieto.matches){ v.pause(); v.currentTime = v.duration - .05; } else v.play().catch(() => {}); });
+ poner(); cel.addEventListener('change', poner);
+})();
+
+/* línea de vida del año */
+function ecg(){
+ const W = 1200, H = 250, y0 = 150, x0 = 24, x1 = W - 24;
+ const dia = f => { const p = pf(f); return (Date.UTC(p.y,p.m-1,p.d) - Date.UTC(2026,11,12)) / 864e5; };
+ const X = f => x0 + dia(f) / 384 * (x1 - x0);
+ let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Los mensajes del año en una línea de vida">';
+ s += '<path d="M' + x0 + ' ' + y0 + 'H' + x1 + '" stroke="currentColor" stroke-opacity=".3" stroke-width="3" fill="none"/>';
+ MES.forEach((m,i) => { s += '<text class="mes" x="' + X('2027-' + dos(i+1) + '-15') + '" y="' + (H-8) + '">' + m.toUpperCase() + '</text>'; });
+ D.domingos.forEach(x => { if (x.tipo === 'O') s += '<circle cx="' + X(x.fecha) + '" cy="' + y0 + '" r="5" fill="none" stroke="currentColor" stroke-width="2"/>'; });
+ JUAN.forEach((x,i) => {
+  const b = B[x.bloque], cx = X(x.fecha), alto = b.noche ? 18 : 40;
+  s += '<a class="pico" href="#' + x.id + '" aria-label="' + esc(larga(x.fecha) + ', ' + numero(x)) + '">' +
+   '<rect x="' + (cx-16) + '" y="0" width="32" height="' + (H-30) + '" fill="transparent"/>' +
+   '<path d="M' + (cx-14) + ' ' + y0 + 'L' + (cx-6) + ' ' + alto + 'L' + (cx+4) + ' 205L' + (cx+12) + ' ' + y0 + '" stroke="' + (b.noche ? 'currentColor' : b.color) + '"/>' +
+   '<text x="' + cx + '" y="' + (alto - 10) + '">' + (x.vision ? 'Visión' : i % 2 ? corta(x.fecha) : '') + '</text></a>';
+ });
+ $('ecg').innerHTML = s + '</svg>';
+ const t = D.totales;
+ $('anoSub').innerHTML = '<b>' + t.de_juan + ' mensajes de Juan</b>, uno cada 15 días, en 5 series de 3. Entre ellos, ' + t.de_otros + ' domingos con otros predicadores.';
+ $('tramos').style.setProperty('--n-tramos', ORD.length);
+ $('tramos').innerHTML = ORD.map(b => '<a href="#b-' + b.id + '"' + (b.serie ? ' style="background:' + b.color + ';color:' + tinta(b) + '"' : ' class="suelto"') + '><b' + (b.serie ? '' : ' class="t"') + '>' + esc(b.serie ? dos(b.num) : b.corto) + '</b><span>' + esc(b.fechas.map(corta).join(' · ')) + '</span></a>').join('');
+}
+
+/* banda del próximo mensaje */
+function prox(){
+ /* el destacado es el último mensaje ya disponible (antes del 1-01, Visión en gris); abajo, el próximo domingo */
+ const listos = JUAN.filter(y => est(y) !== 'fut');
+ const x = listos.length ? listos[listos.length-1] : JUAN[0];
+ const sig = JUAN.find(y => !y.vision && y.fecha > sim.value);
+ const b = B[x.bloque], p = pf(x.fecha);
+ const el = $('prox');
+ el.href = '#' + x.id; el.style.background = b.noche ? '#F2EDE4' : b.color; el.style.color = '#1B2145';
+ el.innerHTML = '<div class="w"><div class="dia">' + dos(p.d) + '<small>' + MESL[p.m-1].toUpperCase() + '</small></div>' +
+  '<div><span class="pill">' + (est(x) === 'hoy' ? 'Nuevo hoy' : 'Último mensaje') + '</span><h2>' + esc(titulo(x)) + '</h2>' + (x.nota ? '<p>' + esc(x.nota) + '</p>' : '') + (est(x) === 'fut' ? '<p>Blog, infografía y La Mesa: desde el 1 de enero.</p>' : '') +
+  (sig && sig !== x ? '<p style="font-weight:600;margin-top:14px">Próximo: ' + esc(larga(sig.fecha)) + ' · ' + esc(numero(sig)) + '</p>' : '') + '</div>' +
+  '<div class="flecha" aria-hidden="true">→</div></div>';
+}
+
+/* un mundo de color por tramo; el hilo late más adelante en cada uno */
+function hilo(i, b){
+ return '<svg class="ldv hilo dib" data-frac="' + ((i + .5) / ORD.length).toFixed(3) + '" data-fondo="' + b.color + '" aria-hidden="true"></svg>';
+}
+/* la línea de vida del manual 2027: entra recta, late (24·33·40·17) y sale. No se estira: el viewBox sigue al ancho.
+   Sobre un fondo de la paleta, el tramo del mismo color pasa a crema. */
+const LV = ['#97A4E6','#6CC0C4','#A3CC72','#E6B24C','#FF7F57'];
+function lineas(){
+ document.querySelectorAll('svg.ldv').forEach(s => {
+  const r = s.getBoundingClientRect(); if (!r.height) return;
+  const W = Math.max(260, 175 * r.width / r.height), c = Math.min(W - 80, Math.max(80, +s.dataset.frac * W)), a = c - 57;
+  const P = [[10,105],[a,105],[a+24,55],[a+57,170],[a+97,45],[a+114,105],[W-10,105]];
+  const tramos = [[P[0],P[1]],[P[1],P[2]],[P[2],P[3]],[P[3],P[4]],[P[4],P[5],P[6]]];
+  const dur = [1.1,.18,.22,.24,1.1]; let t = 0;
+  s.setAttribute('viewBox', '0 20 ' + W.toFixed(1) + ' 175');
+  s.innerHTML = tramos.map((q,i) => {
+   const col = LV[i].toUpperCase() === String(s.dataset.fondo).toUpperCase() ? '#F2EDE4' : LV[i];
+   const p = '<path pathLength="1" style="animation-duration:' + dur[i] + 's;animation-delay:' + t.toFixed(2) + 's" stroke="' + col + '" d="M' + q.map(v => v[0].toFixed(1) + ' ' + v[1]).join('L') + '"/>';
+   t += dur[i]; return p;
+  }).join('');
+ });
+}
+addEventListener('resize', lineas);
+function fila(x){
+ const st = est(x), on = st !== 'fut';
+ return '<li class="msg"><a href="#' + x.id + '">' +
+  '<span class="num">' + (x.bloque === 'MITAD' ? '' : dos(B[x.bloque].serie ? x.n : JUAN.filter(y => y.bloque === x.bloque).indexOf(x) + 1)) + '</span>' +
+  '<h3 class="' + (x.titulo ? '' : 'pend') + '">' + esc(titulo(x)) + '</h3>' +
+  '<span class="fec">' + esc(corta(x.fecha) + (x.fecha < '2027' ? ' 2026' : '')) + '<small>' + (x.vision ? (st === 'fut' ? 'Visión · sale el 1 ene' : 'Visión') : st === 'pub' ? 'Publicado' : st === 'hoy' ? 'Hoy' : 'Domingo') + '</small></span>' +
+  '<span class="meta">' + REC.map(([k,t]) => '<span class="r' + (on && enc(x, k) ? '' : ' off') + '">' + ICON[k] + t + '</span>').join('') + '</span>' +
+ '</a></li>';
+}
+function mundos(){
+ $('mensajes').innerHTML = ORD.map((b,i) => {
+  const mios = JUAN.filter(x => casa(x.bloque) === b.id);
+  const otros = D.domingos.filter(x => x.tipo === 'O' && casa(x.tras) === b.id);
+  const filas = [...mios, ...otros].sort((a,c) => a.fecha < c.fecha ? -1 : 1).map(x => x.tipo === 'J' ? fila(x) :
+   '<li class="otro"><i></i><b>' + esc(corta(x.fecha)) + '</b><span>' + esc(x.quien || '[Quién predica, por definir]') + '</span></li>').join('');
+  const rango = b.fechas.length > 1 ? corta(b.fechas[0]) + ' – ' + corta(b.fechas[b.fechas.length-1]) : larga(b.fechas[0]);
+  return '<section class="mundo' + (b.noche ? ' noche' : '') + '" id="b-' + b.id + '" data-bg="' + b.color + '" data-ink="' + tinta(b) + '" data-logo="' + (b.noche ? 'oscuro' : b.id) + '">' +
+   '<div class="agua" aria-hidden="true">' + esc(b.serie ? dos(b.num) : b.agua) + '</div>' +
+   '<div class="w g' + (b.foto ? '' : ' sinfoto') + '"><div class="cab rv">' +
+    '<span class="pill">' + esc(b.serie ? 'Serie ' + dos(b.num) : b.corto) + '</span>' +
+    '<h2>' + esc(b.serie ? (b.tema || '[Título de la serie]') : b.nombre) + '</h2>' +
+    '<p class="rango">' + esc(rango) + (b.serie ? ' <span>· 3 mensajes</span>' : '') + '</p>' +
+   '</div>' + (b.foto ? '<div class="foto rv"><img src="' + b.foto + '" alt="La HouSe en una experiencia" loading="lazy"></div>' : '') +
+   '<ol class="lista rv">' + filas + '</ol></div>' + hilo(i, b) + '</section>';
+ }).join('');
+}
+
+/* ficha de un mensaje: la dirección es el id del cronograma */
+function ficha(id){
+ const f = $('ficha'), i = JUAN.findIndex(x => x.id === id);
+ if (i < 0){ if (f.classList.contains('on')){ f.classList.remove('on'); document.body.classList.remove('lock'); } return; }
+ const x = JUAN[i], b = B[x.bloque], st = est(x), on = st !== 'fut', p = pf(x.fecha);
+ const ant = JUAN[i-1], sig = JUAN[i+1];
+ const mismos = x.bloque === 'MITAD' ? [] : D.domingos.filter(y => y.tipo === 'O' && casa(y.tras) === b.id);
+ f.className = 'ficha on' + (b.noche ? ' noche' : '');
+ f.style.background = b.color; f.style.color = tinta(b); f.style.setProperty('--sombra', tinta(b));
+ f.innerHTML = '<div class="bar"><div class="w"><img class="casa" src="/assets/atodocolor/marca/casita.svg" alt="La HouSe">' +
+  '<div class="nav">' + (ant ? '<a href="#' + ant.id + '" aria-label="Mensaje anterior">← ' + esc(corta(ant.fecha)) + '</a>' : '') +
+  (sig ? '<a href="#' + sig.id + '" aria-label="Mensaje siguiente">' + esc(corta(sig.fecha)) + ' →</a>' : '') +
+  '<a href="#b-' + casa(b.id) + '" aria-label="Cerrar">✕</a></div></div></div>' +
+  '<div class="cuerpo"><div class="agua" aria-hidden="true">' + esc(b.serie ? dos(b.num) : b.agua) + '</div><div class="w">' +
+   '<div class="g"><div class="capas">' + dos(p.d) + '<small>' + MESL[p.m-1].toUpperCase() + ' · ' + dsem(x.fecha).toUpperCase() + (p.y !== 2027 ? ' · ' + p.y : '') + '</small></div>' +
+   '<div><span class="pill">' + esc(numero(x)) + '</span><h2 id="fTit" class="' + (x.titulo ? '' : 'pend') + '">' + esc(titulo(x)) + '</h2>' +
+   '<p class="nota">' + esc(x.nota ? x.nota + ' ' : '') + (x.vision ? 'Se predicó el ' + esc(larga(x.fecha)) + '.' : on ? 'Se predicó el ' + esc(larga(x.fecha)) + '.' : 'Se predica el ' + esc(larga(x.fecha)) + '.') + '</p></div></div>' +
+   recursos(x, b, on) +
+   '<div class="pie"><button class="copiar" type="button" data-id="' + x.id + '">Copiar enlace del mensaje</button>' +
+   (mismos.length ? '<span>También en este tramo, con otros predicadores: ' + mismos.map(y => esc(corta(y.fecha))).join(' · ') + '</span>' : '') + '</div>' +
+  '</div></div>';
+ document.body.classList.add('lock'); f.scrollTop = 0;
+}
+
+/* el color de la página cambia con cada mundo */
+let io, rvio;
+function mundoActivo(){
+ io?.disconnect();
+ io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const t = e.target;
+  document.body.style.backgroundColor = t.dataset.bg; document.body.style.color = t.dataset.ink; document.body.style.setProperty('--fondo', t.dataset.bg);
+  $('top').style.color = t.dataset.ink; $('top').style.backgroundColor = t.dataset.bg;
+ }), {rootMargin:'-45% 0px -54% 0px'});
+ document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
+}
+function aparecer(){
+ rvio?.disconnect();
+ rvio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); rvio.unobserve(e.target); } }), {threshold:.12});
+ document.querySelectorAll('.rv:not(.in),.dib:not(.in)').forEach(el => rvio.observe(el));
+}
+
+/* flechas del año: solo aparecen si la línea no cabe, y solo hacia donde hay más */
+function flechas(){
+ const e = $('ecg'), [i, d] = document.querySelectorAll('.fl'), m = e.scrollWidth - e.clientWidth;
+ i.classList.toggle('ver', m > 4 && e.scrollLeft > 4); d.classList.toggle('ver', m > 4 && e.scrollLeft < m - 4);
+}
+$('ecg').addEventListener('scroll', flechas, {passive:true}); addEventListener('resize', flechas);
+document.querySelector('.fl.izq').onclick = () => $('ecg').scrollBy({left: -$('ecg').clientWidth * .7});
+document.querySelector('.fl.der').onclick = () => $('ecg').scrollBy({left: $('ecg').clientWidth * .7});
+function pintar(){ ecg(); flechas(); prox(); mundos(); lineas(); mundoActivo(); aparecer(); ficha(location.hash.slice(1)); }
+addEventListener('hashchange', () => ficha(location.hash.slice(1)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('ficha').classList.contains('on')){ const x = JUAN.find(y => y.id === location.hash.slice(1)); location.hash = x ? 'b-' + x.bloque : 'mensajes'; } });
+document.addEventListener('click', e => {
+ const c = e.target.closest('.copiar'); if (!c) return;
+ const url = location.origin + location.pathname + '#' + c.dataset.id, t = $('toast');
+ Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => t.textContent = 'Enlace copiado', () => t.textContent = 'No se pudo copiar')
+  .finally(() => { t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); });
+});
+$('anio').textContent = new Date().getFullYear();
+pintar();
+if (location.hash && location.hash.startsWith('#b-')) $(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>
