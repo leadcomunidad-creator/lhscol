@@ -523,11 +523,13 @@ async function ticketView(t) {
   const a = g?.attendees.find((x) => x.id === ref.attendeeId);
   if (!a || !a.ticket || a.ticket.token !== clean(t, 40)) throw new HttpError(404, 'not_found', 'Esta boleta no existe o fue anulada.');
   const valid = effStatus(g) === 'aprobado';
-  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, served: servedOf(a), group: g.responsible, temporada: temporadaOf(e), edition: publicEdition(e) });
+  return json({ ok: true, valid, name: a.firstName + ' ' + a.lastName, type: a.type, age: a.age, code: a.ticket.code, color: colorOf(a), attended: !!a.attended, regalo: regaloDe(e, g, a), served: servedOf(a), group: g.responsible, temporada: temporadaOf(e), edition: publicEdition(e) });
 }
 
 // Nombre de la temporada: solo después de que el panel lo revela esa noche.
-const temporadaOf = (e) => (e && e.revealedAt && process.env.VISION_TEMPORADA ? clean(process.env.VISION_TEMPORADA, 80) : null);
+// Pasado el evento ya es pública, aunque esa noche nadie haya tocado el botón (20-12-2026).
+const revelada = (e) => !!e && (!!e.revealedAt || Date.now() > endDate(e).getTime());
+const temporadaOf = (e) => (revelada(e) && process.env.VISION_TEMPORADA ? clean(process.env.VISION_TEMPORADA, 80) : null);
 
 const STATIONS = ['ingreso', 'comida', 'granizado'];
 const servedOf = (a) => ({ ingreso: !!a.attended, comida: !!a.served?.comida, granizado: !!a.served?.granizado });
@@ -926,7 +928,7 @@ async function equipoView() {
 async function temporadaLogo() {
   const idx = await ensureIndex();
   const e = (await read(editionKey(idx.currentId))).data;
-  if (!e || !e.revealedAt) return fail(404, 'not_found', 'Aún no.');
+  if (!revelada(e)) return fail(404, 'not_found', 'Aún no.');
   const r = await store().getWithMetadata('temporada/logo', { type: 'arrayBuffer' });
   if (!r) return fail(404, 'not_found', 'Sin logo.');
   return new Response(r.data, { headers: { 'content-type': 'image/png', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
@@ -972,13 +974,15 @@ async function adminEquipo(req) {
 // ───────── regalo para quienes ingresaron ─────────
 // El texto de base no lleva el nombre de la temporada: lo toma de VISION_TEMPORADA (Netlify), solo después de
 // revelarla, y solo lo ve el panel. [ENLACE] se cambia por el enlace de descarga al armar cada mensaje.
-// Nada del regalo va en la boleta: se envía por WhatsApp desde el panel (decisión de Juan, 17-12-2026).
+// Desde el 20-12-2026 (pedido de Juan) los fondos se descargan en la boleta: [ENLACE] es la boleta de alguien del grupo
+// que ingresó. La boleta solo los muestra a quien tiene el ingreso registrado, y solo en la edición de Visión 2027.
+function regaloDe(e, g, a) { return !!a.attended && effStatus(g) === 'aprobado' && e.id === '2027'; }
 function giftDefault(e) {
-  const n = e?.revealedAt ? temporadaOf(e) || '' : '';
-  return ['Gracias por estar anoche en Visión 2027.',
+  const n = temporadaOf(e) || '';
+  return ['Gracias por estar el sábado en Visión 2027.',
     'Celebramos lo vivido y descubrimos lo que viene: la Temporada 2027' + (n ? ', «' + n + '».' : '.'),
     'Te dejamos un regalo: los fondos de pantalla de la temporada para tu celular.',
-    'Descárgalos aquí: [ENLACE]',
+    'Descárgalos en tu boleta: [ENLACE]',
     'Y no lo olvides: Jesús no vino a mejorarte la vida. Vino a ser tu vida.'].join('\n');
 }
 

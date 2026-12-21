@@ -40,7 +40,7 @@ async function call(path, { method = 'GET', body, raw, headers = {} } = {}) {
 const S = { 'x-staff-key': encodeURIComponent('montaña-2027') };
 const ov = async () => (await call('/admin/overview', { headers: K })).edition;
 
-test('regalo: enlace y mensaje privados, solo con la clave del panel, y nada en la boleta', async () => {
+test('regalo: enlace y mensaje privados, solo con la clave del panel; los fondos, solo en la boleta de quien ingresó', async () => {
   process.env.VISION_TEMPORADA = 'Nombre de prueba';
   await call('/admin/staffkey', { method: 'POST', headers: K, body: { key: 'montaña-2027' } });
   const add = await call('/admin/add', { method: 'POST', headers: K, body: { phone: '3157778899', adults: [{ firstName: 'Lucía', lastName: 'Mora' }], children: [] } });
@@ -57,6 +57,14 @@ test('regalo: enlace y mensaje privados, solo con la clave del panel, y nada en 
   for (const x of [await call('/event'), await call('/t/' + lucia.ticket.token)]) {
     const j = JSON.stringify(x); assert.ok(!j.includes('drive.google') && !j.includes('gift') && !j.includes('Gracias.'), j.slice(0, 80));
   }
+  assert.equal((await call('/t/' + lucia.ticket.token)).regalo, true);
+  const no = await call('/admin/add', { method: 'POST', headers: K, body: { phone: '3001112222', adults: [{ firstName: 'Iván', lastName: 'Ruiz' }, { firstName: 'Eva', lastName: 'Ruiz' }], children: [] } });
+  const [ivan, eva] = no.group.attendees;
+  assert.equal((await call('/t/' + ivan.ticket.token)).regalo, false);
+  // «Sí estuvo»: se marca a mano desde el panel y solo cambia esa persona.
+  await call('/admin/checkin', { method: 'POST', headers: K, body: { groupId: no.group.id, attendeeId: ivan.id, value: true } });
+  assert.equal((await call('/t/' + ivan.ticket.token)).regalo, true);
+  assert.equal((await call('/t/' + eva.ticket.token)).regalo, false);
 });
 
 test('regalo: el texto de base toma el nombre de Netlify solo después de revelar, se puede cambiar y se marca enviado', async () => {
@@ -106,11 +114,13 @@ test('pantalla de voluntarios: textos de la búsqueda', () => {
   assert.ok(!html.includes('mesa de inscripción'));
 });
 
-test('panel: «Enviar regalo» solo en grupos con ingreso y con enlace y mensaje guardados', async () => {
+test('panel: «Enviar regalo» solo en grupos con ingreso y con el mensaje guardado', async () => {
   const html = readFileSync(new URL('../vision/admin/index.html', import.meta.url), 'utf8');
   assert.match(html, /giftReady\(\) && wentIn\(g\)/);
-  assert.match(html, /function giftReady\(\)\{ return !!\(E && E\.gift && E\.gift\.url && E\.gift\.message\); \}/);
+  assert.match(html, /function giftReady\(\)\{ return !!\(E && E\.gift && E\.gift\.message\); \}/);
   assert.match(html, /function wentIn\(g\)\{ return g\.eff === 'aprobado' && g\.attendees\.some\(function\(a\)\{ return a\.attended; \}\); \}/);
   const boleta = readFileSync(new URL('../vision/boleta/index.html', import.meta.url), 'utf8');
-  assert.ok(!/regalo|gift/i.test(boleta), 'nada del regalo en la boleta');
+  assert.match(boleta, /if \(x\.regalo\) regalo\(\);/);
+  assert.match(boleta, /id="regalo" hidden/);
+  assert.match(html, /boleta\/\?t=' \+ a\.ticket\.token \+ '#regalo'/);
 });
