@@ -1034,7 +1034,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
         (rol === 'juan' && e.pendiente ? '<div class="nota"><b>Pendiente:</b> ' + esc(e.pendiente) + '</div>' : '') + '</div></div>';
     }
     head('Cada evento, en orden', 'Eventos', 'Siempre la misma secuencia: plan del equipo, inscripciones, ingreso, piezas y pantalla.');
-    return '<div class="evs">' + eventos().filter(function(e){ return rol === 'juan' || dias(e.f) >= 0; }).map(tarjEv).join('') + '</div>';
+    return '<div class="evs">' + eventos().filter(function(e){ return rol === 'juan' || rolReal === 'carlos' || dias(e.f) >= 0; }).map(tarjEv).join('') + '</div>';
   }
 
   // ENSEÑANZAS: temporadas en bloques de color, cifras y la lista de mensajes con sus recursos
