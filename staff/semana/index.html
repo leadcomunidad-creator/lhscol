@@ -192,7 +192,7 @@ html,body{overflow-x:hidden}
   </section>
 
   <main id="app" hidden>
-    <a class="volver" href="/admin/#hoy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Staff</a>
+    <a class="volver" href="/staff/#hoy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Staff</a>
     <header class="top">
       <img src="/assets/vision/logo-lhscol-dorado.png" alt="">
       <div class="t">
@@ -438,7 +438,7 @@ html,body{overflow-x:hidden}
 
   $('form').addEventListener('submit', function(e){ e.preventDefault(); clave = $('clave').value; cargar(); });
   $('visor').addEventListener('click', function(){ $('visor').hidden = true; });
-  $('salir').addEventListener('click', function(){ try { sessionStorage.removeItem('casaClave'); } catch(e){} location.href = '/admin/'; });
+  $('salir').addEventListener('click', function(){ try { sessionStorage.removeItem('casaClave'); } catch(e){} location.href = '/staff/'; });
   if (clave || LOCAL) cargar();
 })();
 </script>

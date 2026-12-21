@@ -9,6 +9,6 @@
   document.head.appendChild(css);
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]');
-    if (a && a.origin === location.origin && /^\/admin\/?$/.test(a.pathname)) a.target = '_top';
+    if (a && a.origin === location.origin && /^\/(staff|admin)\/?$/.test(a.pathname)) a.target = '_top';
   }, true);
 })();

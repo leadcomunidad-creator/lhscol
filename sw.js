@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'lhscol-pwa-v6-sin-metanoia';
+const CACHE_VERSION = 'lhscol-pwa-v7-links-2027';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
