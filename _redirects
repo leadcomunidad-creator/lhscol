@@ -2,13 +2,11 @@
 # La web de La HouSe vive en /web. Con dominio propio se pasan igual (lhscol.co/web, lhscol.co/staff…).
 /            /links/index.html   200!
 /web         /index.html         200!
-/web/        /web                301!
 /index.html  /web                301!
 # Staff se mudó de /admin a /staff: lo viejo sigue llegando.
 /admin       /staff/             301!
 /admin/      /staff/             301!
 /admin/*     /staff/:splat       301!
-/staff       /staff/             301!
 # Páginas que viven en otra dirección: el link corto lleva a ellas.
 /suverdad    https://mayorquemirealidad.netlify.app/   302!
 /suverdad/*  https://mayorquemirealidad.netlify.app/:splat   302!
