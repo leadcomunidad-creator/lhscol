@@ -123,7 +123,7 @@ body.negro .regalo p{color:#C9C7D6}
     <h2>Fondos para tu celular</h2>
     <p>Gracias por estar en Visión 2027.</p>
     <div class="fondos" id="fondos"></div>
-    <button class="bajar" type="button" id="bajar">Descargar los 10 fondos</button>
+    <button class="bajar" type="button" id="bajar">Descargar los 11 fondos</button>
     <p class="ayuda" id="ayuda" role="status">O toca uno para descargar solo ese.</p>
   </section>
   <span class="st" id="st"></span>
@@ -188,7 +188,7 @@ body.negro .regalo p{color:#C9C7D6}
       btn.disabled = true; $('ayuda').textContent = 'Preparando…';
       Promise.all(nums.map(fondo)).then(function(files){
         if (!iOS || !navigator.canShare || !navigator.canShare({files: files})) return guardar(files);
-        $('ayuda').textContent = files.length > 1 ? 'Toca «Guardar 10 imágenes» y quedan en tus fotos.' : 'Toca «Guardar imagen» y queda en tus fotos.';
+        $('ayuda').textContent = files.length > 1 ? 'Toca «Guardar 11 imágenes» y quedan en tus fotos.' : 'Toca «Guardar imagen» y queda en tus fotos.';
         return navigator.share({files: files}).catch(function(e){
           if (e && e.name === 'AbortError') return;
           if (e && e.name === 'NotAllowedError') { $('ayuda').textContent = 'Ya están listos. Toca otra vez para guardarlos.'; return; }
@@ -199,7 +199,7 @@ body.negro .regalo p{color:#C9C7D6}
     }
     function regalo(){
       var box = $('regalo'); if (!box.hidden) return;
-      var nums = ['01','02','03','04','05','06','07','08','09','10'];
+      var nums = ['01','02','03','04','05','06','07','08','09','10','11'];
       $('fondos').innerHTML = nums.map(function(n){ return '<button type="button" data-n="' + n + '" aria-label="Descargar el fondo ' + (+n) + '"><img src="/assets/vision/regalo/mini-' + n + '.jpg" alt="" width="270" height="585"></button>'; }).join('');
       $('fondos').addEventListener('click', function(e){ var t = e.target.closest('[data-n]'); if (t) bajar([t.dataset.n], t); });
       $('bajar').addEventListener('click', function(){ bajar(nums, this); });
