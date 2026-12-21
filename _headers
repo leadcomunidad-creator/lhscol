@@ -51,3 +51,6 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
+
+/atodocolor/*
+  Cache-Control: no-cache
