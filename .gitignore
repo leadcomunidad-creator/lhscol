@@ -1,6 +1,6 @@
 node_modules/
 .netlify/
-admin/semana/_muestra/
-admin/_muestra/
-admin/publicaciones/_muestra/
-admin/ano/_muestra/
+staff/semana/_muestra/
+staff/_muestra/
+staff/publicaciones/_muestra/
+staff/ano/_muestra/

@@ -40,9 +40,11 @@ h1,h2,h3,h4{font-family:var(--big);font-weight:800;margin:0;line-height:.95;lett
 .top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
 .top img{height:58px;width:auto;margin-block:6px}
 /* Juan 21-12: arriba va el ícono de la casita con la línea de vida y la chimenea (la imagen nueva de La HouSe, poco a poco) */
-.casa{display:block;background:#1B2145;border-radius:24%;padding:5%;box-shadow:0 0 0 1px rgba(242,237,228,.14)}
-.top img.casa{height:52px;width:52px}
-.ficha .bar img.casa{height:40px;width:40px}
+.casa{display:block;overflow:visible}
+.casa .col path{transition:stroke .8s}
+body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
+.top .casa{height:56px;width:56px}
+.ficha .bar .casa{height:42px;width:42px}
 .top nav{display:flex;gap:2px}
 .top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
@@ -256,8 +258,8 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  .tramos span{display:none}
  .ficha .bar img{height:36px}
  .top img{height:48px}
- .top img.casa{height:44px;width:44px}
- .ficha .bar img.casa{height:36px;width:36px}
+ .top .casa{height:48px;width:48px}
+ .ficha .bar .casa{height:38px;width:38px}
  .top nav a{padding:10px 8px;font-size:14px;white-space:nowrap}
  .recursos{grid-auto-rows:minmax(140px,auto)}
  .rec{padding:16px}
@@ -272,7 +274,7 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
 
 
 <header class="top" id="top"><div class="w">
- <a href="#inicio" aria-label="Inicio"><img id="logoTop" class="casa" src="/assets/atodocolor/marca/casita.svg" alt="La HouSe"></a>
+ <a href="#inicio" aria-label="Inicio"><svg id="logoTop" class="casa" viewBox="66 30 380 380" role="img" aria-label="La HouSe"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg></a>
  <nav aria-label="Secciones"><a href="#mensajes">Mensajes</a><a href="#ano">El año</a><a class="mas" href="#temporada">La temporada</a></nav>
 </div></header>
 
@@ -333,7 +335,7 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  </div>
  <div class="pie-lhs"><div class="w">
   <p>© <span id="anio"></span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p>
-  <p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="https://lhscolweb.netlify.app/admin" aria-label="La casita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
+  <p><a href="/">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="https://lhscolweb.netlify.app/admin" aria-label="La casita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
  </div></div>
 </footer>
 
@@ -502,8 +504,8 @@ function ficha(id){
  const ant = JUAN[i-1], sig = JUAN[i+1];
  const mismos = x.bloque === 'MITAD' ? [] : D.domingos.filter(y => y.tipo === 'O' && casa(y.tras) === b.id);
  f.className = 'ficha on' + (b.noche ? ' noche' : '');
- f.style.background = b.color; f.style.color = tinta(b); f.style.setProperty('--sombra', tinta(b));
- f.innerHTML = '<div class="bar"><div class="w"><img class="casa" src="/assets/atodocolor/marca/casita.svg" alt="La HouSe">' +
+ f.style.background = b.color; f.style.color = tinta(b); if (!b.noche) f.classList.add('tinta'); f.style.setProperty('--sombra', tinta(b));
+ f.innerHTML = '<div class="bar"><div class="w"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="La HouSe"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg>' +
   '<div class="nav">' + (ant ? '<a href="#' + ant.id + '" aria-label="Mensaje anterior">← ' + esc(corta(ant.fecha)) + '</a>' : '') +
   (sig ? '<a href="#' + sig.id + '" aria-label="Mensaje siguiente">' + esc(corta(sig.fecha)) + ' →</a>' : '') +
   '<a href="#b-' + casa(b.id) + '" aria-label="Cerrar">✕</a></div></div></div>' +
@@ -526,7 +528,7 @@ function mundoActivo(){
   if (!e.isIntersecting) return;
   const t = e.target;
   document.body.style.backgroundColor = t.dataset.bg; document.body.style.color = t.dataset.ink; document.body.style.setProperty('--fondo', t.dataset.bg);
-  $('top').style.color = t.dataset.ink; $('top').style.backgroundColor = t.dataset.bg;
+  $('top').style.color = t.dataset.ink; document.body.classList.toggle('tinta', !/^(oscuro|crema)$/.test(t.dataset.logo || '')); $('top').style.backgroundColor = t.dataset.bg;
  }), {rootMargin:'-45% 0px -54% 0px'});
  document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
 }

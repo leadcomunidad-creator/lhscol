@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://lhscolweb.netlify.app/assets/casa/app/og-staff-v3.png">
 <script>/* si una página de adentro manda a entrar, se entra en toda la ventana */if(window.self!==window.top){try{window.top.location.href=location.href}catch(e){}}</script>
 <link rel="icon" type="image/png" href="/assets/favicon-lhscol.png">
-<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="manifest" href="/staff/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/casa/app/apple-touch-icon-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Staff"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -635,7 +635,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
  <div id="vista"></div>
  <footer class="pie-lhs"><div class="w">
   <p>© <span id="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p>
-  <p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/admin/" aria-label="Staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
+  <p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/staff/" aria-label="Staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
  </div></footer>
 </div>
 
@@ -689,7 +689,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 
   // Secciones de Juan y del equipo.
   var SEC = [
-    {sep:'Día a día'}, {k:'hoy', n:'Hoy'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'publicaciones', n:'Publicaciones', marco:'/admin/publicaciones/'}, {k:'agenda', n:'Agenda'}, {k:'proyectos', n:'Proyectos'}, {k:'eventos', n:'Eventos'},
+    {sep:'Día a día'}, {k:'hoy', n:'Hoy'}, {k:'ano', n:'Año', marco:'/staff/ano/'}, {k:'publicaciones', n:'Publicaciones', marco:'/staff/publicaciones/'}, {k:'agenda', n:'Agenda'}, {k:'proyectos', n:'Proyectos'}, {k:'eventos', n:'Eventos'},
     {sep:'Biblioteca'}, {k:'ensenanzas', n:'Enseñanzas'}, {k:'identidad', n:'Identidad'}, {k:'canales', n:'Canales'}, {k:'mapa', n:'Mapa'},
     {sep:'La casa'}, {k:'paneles', n:'Paneles'}, {k:'equipo', n:'Equipo'}
   ];
@@ -705,7 +705,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   var TABS_JUAN = ['hoy','ano','eventos','proyectos'];
   // Con el plan cargado, Hoy reúne Agenda y Proyectos: esas dos salen del menú.
   function secciones(){
-    if (rol === 'equipo') return [{sep:'Día a día'}, {k:'hoy', n:'Inicio'}, {k:'ano', n:'Año', marco:'/admin/ano/'}, {k:'eventos', n:'Eventos'}, {sep:'Biblioteca'}, {k:'ensenanzas', n:'Enseñanzas'}].concat(rolReal === 'carlos' ? [{sep:'La casa'}, {k:'paneles', n:'Paneles'}] : []);
+    if (rol === 'equipo') return [{sep:'Día a día'}, {k:'hoy', n:'Inicio'}, {k:'ano', n:'Año', marco:'/staff/ano/'}, {k:'eventos', n:'Eventos'}, {sep:'Biblioteca'}, {k:'ensenanzas', n:'Enseñanzas'}].concat(rolReal === 'carlos' ? [{sep:'La casa'}, {k:'paneles', n:'Paneles'}] : []);
     return plan ? SEC.filter(function(x){ return x.k !== 'agenda' && x.k !== 'proyectos'; }) : SEC;
   }
   function tabsJuan(){ return plan ? ['hoy','ano','publicaciones','eventos'] : TABS_JUAN; }
@@ -799,7 +799,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   }
   document.querySelectorAll('.salir').forEach(function(b){ b.addEventListener('click', function(){
     try { sessionStorage.removeItem('casaClave'); localStorage.removeItem('equipoClave'); localStorage.removeItem('casaClaveApp'); ['vision.staff','vision.admin','mesa.admin','genKey'].forEach(function(k){ sessionStorage.removeItem(k); }); } catch(e){}
-    location.replace('/admin/'); // al salir se vuelve a los números, no a la página
+    location.replace('/staff/'); // al salir se vuelve a los números, no a la página
   }); });
   function abrir(){
     $('login').hidden = true; $('app').hidden = false;
@@ -920,7 +920,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
       var it = itemsJuan(d), listos = it.filter(function(i){ return hechos[i.id]; }).length;
       h += '<h3>Hoy te toca<small>' + listos + ' de ' + it.length + '</small></h3><div class="bar"><i style="width:' + (it.length ? Math.round(listos * 100 / it.length) : 0) + '%"></i></div>' +
         (it.length ? it.map(function(i){ return '<button type="button" class="it' + (hechos[i.id] ? ' ok' : '') + '" data-hecho="' + esc(i.id) + '"><span class="ck">' + ic('ok') + '</span><span><div class="tt">' + esc(i.titulo) + '</div><div class="tp">' + esc(TIPO[i.tipo] || i.tipo) + (i.hora ? ' · ' + esc(i.hora) : '') + (i.nota ? ' · ' + esc(i.nota) : '') + '</div></span></button>'; }).join('') : '<p class="mut" style="padding:10px 0">Hoy no tienes nada asignado.</p>') +
-        '<a href="/admin/semana/" class="eb" style="display:inline-block;margin-top:12px">Abrir tu semana →</a>';
+        '<a href="/staff/semana/" class="eb" style="display:inline-block;margin-top:12px">Abrir tu semana →</a>';
     } else h += '<h3>Hoy te toca</h3><p class="mut" style="padding:10px 0">La semana de hoy todavía no está cargada.</p>';
     h += '</div></div>';
     if (semana) {
@@ -929,7 +929,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
       h += '<section class="blk"><h2>Esta semana<a href="#agenda">Ver la agenda →</a></h2><div class="semana">' + sem.map(function(f){
         var dd = (semana.dias || []).filter(function(x){ return x.fecha === f; })[0], it = dd ? itemsJuan(dd) : [], ok = it.filter(function(i){ return hechos[i.id]; }).length;
         var ev = casa.eventos.filter(function(e){ return e.f === f; })[0], idx = (semana.dias || []).indexOf(dd);
-        return '<a class="dia' + (f === hoyISO() ? ' hoyd' : '') + (it.length && ok === it.length ? ' lleno' : '') + '" href="/admin/semana/' + (idx >= 0 ? '#d' + idx : '') + '"><div class="d">' + DIA[fd(f).getDay()].slice(0,3) + '</div><div class="n">' + fd(f).getDate() + '</div><div class="c">' + (it.length ? ok + '/' + it.length : '—') + '</div>' + (ev ? '<span class="ev" style="--c:' + ev.c + '">' + esc(ev.n.split(' ')[0]) + '</span>' : '') + '</a>';
+        return '<a class="dia' + (f === hoyISO() ? ' hoyd' : '') + (it.length && ok === it.length ? ' lleno' : '') + '" href="/staff/semana/' + (idx >= 0 ? '#d' + idx : '') + '"><div class="d">' + DIA[fd(f).getDay()].slice(0,3) + '</div><div class="n">' + fd(f).getDate() + '</div><div class="c">' + (it.length ? ok + '/' + it.length : '—') + '</div>' + (ev ? '<span class="ev" style="--c:' + ev.c + '">' + esc(ev.n.split(' ')[0]) + '</span>' : '') + '</a>';
       }).join('') + '</div></section>';
     }
     var ps = (semana && semana.proyectos || []).filter(function(p){ return p.prioridad === 1; }).slice(0, 3);
@@ -968,7 +968,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     h += '<section class="blk"><h2>Fechas clave</h2><div class="box lista">' + fechas(false) + '</div></section>';
     if (semana) {
       var prox = (semana.dias || []).filter(function(d){ return dias(d.fecha) >= 0; }).slice(0, 8);
-      if (prox.length) h += '<section class="blk"><h2>Día a día<a href="/admin/semana/">Abrir tu semana →</a></h2><div class="g2">' + prox.map(function(d){
+      if (prox.length) h += '<section class="blk"><h2>Día a día<a href="/staff/semana/">Abrir tu semana →</a></h2><div class="g2">' + prox.map(function(d){
         var it = d.items || [];
         return '<div class="box cdia"><h4>' + cap(larga(d.fecha)) + '</h4>' + (it.length ? it.map(function(i){ return '<p><b>' + esc(TIPO[i.tipo] || i.tipo) + '</b> · ' + esc(i.titulo) + (i.quien !== 'juan' ? ' <span class="mut">(' + esc(i.quien) + ')</span>' : '') + (hechos[i.id] ? ' ✓' : '') + '</p>'; }).join('') : '<p class="mut">Sin nada programado.</p>') + '</div>';
       }).join('') + '</div></section>';
