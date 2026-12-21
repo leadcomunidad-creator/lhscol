@@ -77,6 +77,20 @@ body{background:var(--azul);color:var(--azul);font:400 16px/1.5 'DM Sans',system
 body.negro .served span,body.negro .extra,body.negro .temp p{color:#C9C7D6}
 body.negro .served span.done{color:#F2EDE4}
 body.negro .temp b{color:#F2EDE4}
+/* Regalo: los fondos de la temporada, solo para quien ingresó (20-12-2026) */
+.regalo{margin:18px 22px 20px;text-align:center}
+.regalo[hidden]{display:none}
+.regalo h2{font:800 28px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:4px 0 6px}
+.regalo p{font-size:14px;line-height:1.45;color:var(--texto)}
+.fondos{display:flex;gap:10px;overflow-x:auto;margin:14px -22px 14px;padding:0 22px 6px;scroll-snap-type:x proximity;scroll-padding:0 22px}
+.fondos button{flex:0 0 92px;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:start}
+.fondos img{display:block;width:92px;height:199px;border-radius:12px;box-shadow:0 0 0 1px rgba(128,128,128,.3)}
+.bajar{width:100%;border:0;border-radius:99px;background:#E6B24C;color:#1B2145;font:600 17px/1.2 'Outfit',sans-serif;padding:16px;cursor:pointer}
+.bajar:disabled{opacity:.6}
+.regalo .ayuda{font-size:13px;margin-top:10px;min-height:19px}
+.fondos button:focus-visible,.bajar:focus-visible{outline:3px solid #6CC0C4;outline-offset:3px}
+body.negro .regalo p{color:#C9C7D6}
+@media print{.regalo{display:none}}
 @media (prefers-reduced-motion:reduce){.served span i::after,.temp.on b{transition:none;animation:none}}
 @media print{body{background:#fff}.t{box-shadow:none;border:1px solid var(--g2)}.acts{display:none}.top::before,.top::after{display:none}}
 </style>
@@ -104,6 +118,14 @@ body.negro .temp b{color:#F2EDE4}
     <p class="extra">Café y agua, todo lo que quieras.</p>
   </div>
   <div class="temp" id="temp"><span class="k">Temporada 2027</span><svg class="beat" viewBox="-6 38 912 140" aria-hidden="true"><path d="M0 105L706 105" stroke="#97A4E6"/><path d="M706 105L730 55" stroke="#6CC0C4"/><path d="M730 55L763 170" stroke="#A3CC72"/><path d="M763 170L803 45" stroke="#E6B24C"/><path d="M803 45L820 105L900 105" stroke="#FF7F57"/></svg><p id="tempTxt">Se revela esa noche.</p></div>
+  <section class="regalo" id="regalo" hidden>
+    <span class="k">Un regalo para ti</span>
+    <h2>Fondos para tu celular</h2>
+    <p>Gracias por estar en Visión 2027.</p>
+    <div class="fondos" id="fondos"></div>
+    <button class="bajar" type="button" id="bajar">Descargar los 10 fondos</button>
+    <p class="ayuda" id="ayuda" role="status">O toca uno para descargar solo ese.</p>
+  </section>
   <span class="st" id="st"></span>
   <div class="acts" style="padding-top:16px"><button type="button" id="share">Compartir</button><button type="button" onclick="window.print()">Imprimir</button></div>
 </article>
@@ -134,6 +156,7 @@ body.negro .temp b{color:#F2EDE4}
       // Cada línea se llena con su color cuando escanean la boleta en ese punto.
       document.querySelectorAll('#served span').forEach(function(el){ var on = !!s[el.dataset.s]; el.classList.toggle('done', on); el.querySelector('em').textContent = on ? '✓ Listo' : ''; });
       temporada(x.temporada);
+      if (x.regalo) regalo();
     }
     function temporada(n){
       var box = $('temp');
@@ -145,6 +168,45 @@ body.negro .temp b{color:#F2EDE4}
       img.onload = function(){ $('tempTxt').remove(); box.insertBefore(img, box.querySelector('.beat')); };
       img.onerror = function(){ var b = document.createElement('b'); b.textContent = n; $('tempTxt').replaceWith(b); };
       img.src = '/api/vision/temporada/logo?v=' + Date.now();
+    }
+    // ── Regalo: en iPhone se abre «Guardar imágenes»; en los demás, los archivos bajan directo.
+    var archivos = {};
+    function fondo(n){
+      return archivos[n] || (archivos[n] = fetch('/assets/vision/regalo/fondo-' + n + '.png').then(function(r){ if (!r.ok) throw 0; return r.blob(); })
+        .then(function(b){ return new File([b], 'Fondo-Temporada-2027-' + n + '.png', {type: 'image/png'}); })
+        .catch(function(e){ delete archivos[n]; throw e; }));
+    }
+    function guardar(files){
+      files.forEach(function(f, i){ setTimeout(function(){
+        var a = document.createElement('a'), u = URL.createObjectURL(f);
+        a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
+      }, i * 400); });
+      $('ayuda').textContent = files.length > 1 ? 'Si tu celular pregunta, permite descargar varios archivos. Quedan en Descargas.' : 'Listo: quedó en Descargas.';
+    }
+    var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    function bajar(nums, btn){
+      btn.disabled = true; $('ayuda').textContent = 'Preparando…';
+      Promise.all(nums.map(fondo)).then(function(files){
+        if (!iOS || !navigator.canShare || !navigator.canShare({files: files})) return guardar(files);
+        $('ayuda').textContent = files.length > 1 ? 'Toca «Guardar 10 imágenes» y quedan en tus fotos.' : 'Toca «Guardar imagen» y queda en tus fotos.';
+        return navigator.share({files: files}).catch(function(e){
+          if (e && e.name === 'AbortError') return;
+          if (e && e.name === 'NotAllowedError') { $('ayuda').textContent = 'Ya están listos. Toca otra vez para guardarlos.'; return; }
+          guardar(files);
+        });
+      }).catch(function(){ $('ayuda').textContent = 'No se pudo descargar. Revisa tu conexión e intenta de nuevo.'; })
+        .then(function(){ btn.disabled = false; });
+    }
+    function regalo(){
+      var box = $('regalo'); if (!box.hidden) return;
+      var nums = ['01','02','03','04','05','06','07','08','09','10'];
+      $('fondos').innerHTML = nums.map(function(n){ return '<button type="button" data-n="' + n + '" aria-label="Descargar el fondo ' + (+n) + '"><img src="/assets/vision/regalo/mini-' + n + '.jpg" alt="" width="270" height="585"></button>'; }).join('');
+      $('fondos').addEventListener('click', function(e){ var t = e.target.closest('[data-n]'); if (t) bajar([t.dataset.n], t); });
+      $('bajar').addEventListener('click', function(){ bajar(nums, this); });
+      box.hidden = false;
+      // Si llega por el mensaje de gracias, el regalo va de primero en la boleta. Los archivos se preparan antes de tocar.
+      if (location.hash === '#regalo') { var t = document.querySelector('#t .top'); t.parentNode.insertBefore(box, t.nextSibling); document.title = 'Tu regalo · Visión 2027'; }
+      nums.reduce(function(p, n){ return p.then(function(){ return fondo(n).catch(function(){}); }); }, Promise.resolve());
     }
     paint(b);
     if (new Date().toLocaleDateString('en-CA', o) === E.date) setInterval(function(){

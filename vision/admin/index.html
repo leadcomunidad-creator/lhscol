@@ -243,6 +243,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       <button class="chip" data-f="favor" aria-pressed="false">A favor</button>
       <button class="chip" data-f="espera" aria-pressed="false">Lista de espera</button>
       <button class="chip" data-f="asistieron" aria-pressed="false">Asistieron</button>
+      <button class="chip" data-f="nollegaron" aria-pressed="false">No llegaron</button>
       <button class="chip" data-f="todos" aria-pressed="false">Todos</button>
       <span style="flex:1"></span>
       <button class="b" id="csv" type="button">Descargar Excel (CSV)</button>
@@ -402,11 +403,10 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     </div>
     <div class="card" id="giftCard">
       <h2>Regalo · solo para quienes ingresaron</h2>
-      <p class="note">Cuando el enlace y el mensaje estén guardados, en <b>Inscritos</b> aparece el botón <b>«Enviar regalo»</b> en cada grupo con <b>ingreso registrado</b>: abre el WhatsApp del responsable con el mensaje y el enlace. A quien no ingresó no le aparece. Nada de esto va en la boleta.</p>
+      <p class="note">Los fondos se descargan con un botón dentro de la boleta, solo si la persona tiene ingreso. Cuando el mensaje esté guardado, en <b>Inscritos</b> aparece el botón <b>«Enviar regalo»</b> en cada grupo con <b>ingreso registrado</b>: abre el WhatsApp del responsable con el mensaje y su boleta. A quien no ingresó no le aparece.</p>
       <p class="note" id="gState"></p>
-      <label class="f">Enlace de descarga (carpeta de Drive)<input id="gUrl" type="url" maxlength="500" placeholder="https://drive.google.com/…" autocomplete="off"></label>
-      <label class="f" style="margin-top:10px">Mensaje de gratitud por WhatsApp (sin emojis; donde dice [ENLACE] va el enlace)<textarea id="gMsg" rows="7" maxlength="1200"></textarea></label>
-      <div class="row-btns"><button class="b pri" type="button" id="gSave">Guardar enlace y mensaje</button><button class="b" type="button" id="gSend" disabled>Enviar regalo en cadena</button></div>
+      <label class="f" style="margin-top:10px">Mensaje de gratitud por WhatsApp (sin emojis; donde dice [ENLACE] va la boleta de cada grupo)<textarea id="gMsg" rows="7" maxlength="1200"></textarea></label>
+      <div class="row-btns"><button class="b pri" type="button" id="gSave">Guardar mensaje</button><button class="b" type="button" id="gSend" disabled>Enviar regalo en cadena</button></div>
       <div class="msg" id="gMsgBox"></div>
     </div>
     <div class="card">
@@ -917,14 +917,19 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       if (filter === 'corregir') return g.eff === 'rechazado' || g.eff === 'incompleto';
       if (filter === 'sinenviar') return g.eff === 'aprobado' && !g.sentAt;
       if (filter === 'asistieron') return wentIn(g);
+      if (filter === 'nollegaron') return g.eff === 'aprobado' && missing(g).length > 0;
       if (filter === 'saldo') return bal(g) > 0;
       if (filter === 'cortesia') return !!g.courtesy && g.eff !== 'cancelado';
       if (filter === 'favor') return creditOf(g) > 0;
       return g.eff === filter;
     }).sort(function(a,b){ return b.createdAt.localeCompare(a.createdAt); });
     if (!rows.length) { $('list').innerHTML = '<div class="empty">No hay inscripciones en esta lista.</div>'; return; }
-    var today = isToday();
-    $('list').innerHTML = rows.map(function(g){
+    var today = isToday(), byPerson = filter === 'asistieron' || filter === 'nollegaron', top = '';
+    if (byPerson) {
+      var n = rows.reduce(function(t, g){ return t + (filter === 'asistieron' ? g.attendees.length - missing(g).length : missing(g).length); }, 0);
+      top = '<p class="note"><b>' + n + (n === 1 ? ' persona' : ' personas') + (filter === 'asistieron' ? ' con ingreso registrado.</b> Debajo de cada grupo están los nombres.' : ' sin ingreso registrado.</b> Si alguien sí estuvo y no le escanearon la boleta, toca «Sí estuvo»: pasa a Asistieron y recibe el regalo.') + '</p>';
+    }
+    $('list').innerHTML = top + rows.map(function(g){
       var a = '', s = g.eff, tags = '<span class="tag ' + TAGC[s] + '">' + LABEL[s] + '</span>';
       if (s === 'aprobado' && !g.sentAt) tags += '<span class="tag warn">Boletas sin enviar</span>';
       if (g.possibleDuplicate) tags += '<span class="tag warn">Posible repetida</span>';
@@ -945,9 +950,17 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       if (bal(g) > 0) a += '<button class="b okb" type="button" data-act="payment">Registrar abono</button>';
       a += '<button class="b" type="button" data-act="edit">Ver y editar</button>';
       return '<div class="item" data-g="' + g.id + '" style="flex-wrap:wrap"><div class="who"><b>' + esc(g.responsible) + '</b><span class="tags">' + tags + '</span>' +
-        '<div class="meta">' + people(g) + ' · ' + money(g.expected) + ' · ' + phoneFmt(g.phone) + ' · ' + new Date(g.createdAt).toLocaleDateString('es-CO',{day:'numeric',month:'short',timeZone:'America/Bogota'}) + (g.mesa ? ' · Mesa: ' + esc(g.mesa) : '') + '</div></div>' +
+        '<div class="meta">' + people(g) + ' · ' + money(g.expected) + ' · ' + phoneFmt(g.phone) + ' · ' + new Date(g.createdAt).toLocaleDateString('es-CO',{day:'numeric',month:'short',timeZone:'America/Bogota'}) + (g.mesa ? ' · Mesa: ' + esc(g.mesa) : '') + '</div>' + (byPerson ? whoCame(g) : '') + '</div>' +
         '<div class="acts">' + a + '</div></div>';
     }).join('');
+  }
+  function missing(g){ return g.attendees.filter(function(a){ return !a.attended; }); }
+  function whoCame(g){
+    var names = function(l){ return l.map(function(a){ return esc(a.firstName + ' ' + a.lastName); }).join(', '); };
+    var came = g.attendees.filter(function(a){ return a.attended; }), no = missing(g);
+    if (filter === 'asistieron') return '<div class="meta"><b>Asistieron:</b> ' + names(came) + (no.length ? '<br><b>No llegaron:</b> ' + names(no) : '') + '</div>';
+    return no.map(function(a){ return '<div class="row-btns" style="margin:8px 0 0;align-items:center"><b>' + esc(a.firstName + ' ' + a.lastName) + '</b><button class="b" type="button" data-act="arrive" data-a="' + a.id + '" aria-pressed="false">Sí estuvo</button></div>'; }).join('') +
+      (came.length ? '<div class="meta">De este grupo sí asistieron: ' + names(came) + '</div>' : '');
   }
   $('csv').addEventListener('click', function(){
     var safe = function(v){ v = String(v==null?'':v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
@@ -968,7 +981,8 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   }
   function checkin(body, fromList){
     return api('/admin/checkin', {method:'POST', body: body}).then(function(r){
-      if (!r.ok) { flash('bad', r.code === 404 ? 'Boleta no encontrada' : 'No puede entrar', r.message); return; }
+      if (!r.ok) { flash('bad', r.code === 404 ? 'Boleta no encontrada' : 'No puede entrar', r.message); if (fromList) toast(r.message); return; }
+      if (fromList && !$('t-ins').classList.contains('hidden')) toast(r.attendee.name + ' quedó en Asistieron.');
       var a = r.attendee, grp = 'Grupo de ' + r.group.responsible + ': ' + r.group.arrived + ' de ' + r.group.size + ' han llegado';
       if (body.value === false) flash('warn', 'Llegada desmarcada', a.name);
       else if (r.already) flash('warn', 'Ya había ingresado: ' + a.name, 'Entró a las ' + new Date(a.attendedAt).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit',timeZone:'America/Bogota'}) + '. ' + grp);
@@ -979,6 +993,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   $('codeForm').addEventListener('submit', function(e){ e.preventDefault(); var v = $('code').value.trim(); if (!v) return; checkin({code: v}); $('code').value = ''; });
   function renderRev(){
     var on = !!(E && E.revealedAt);
+    $('revCard').classList.toggle('hidden', !!E && Date.now() > new Date(E.date + 'T' + (E.endTime || E.time) + ':00-05:00').getTime()); // pasado el evento sale sola
     $('revBtn').textContent = on ? 'Volver a ocultar' : 'Revelar la temporada';
     $('revBtn').className = 'b' + (on ? '' : ' pri');
     $('revNote').textContent = on ? 'Revelada a las ' + new Date(E.revealedAt).toLocaleTimeString('es-CO', {hour:'numeric', minute:'2-digit', timeZone:'America/Bogota'}) + '. Ya aparece en las boletas.' :
@@ -1211,10 +1226,11 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
     gracias: {label:'Gratitud y regalo', pick:function(g){ return wentIn(g) && !g.graciasAt; }, msg:msgGracias, flag:'graciasAt', gift:true}
   };
   // Solo a quienes ingresaron: un mensaje por grupo, al WhatsApp del responsable.
-  function giftReady(){ return !!(E && E.gift && E.gift.url && E.gift.message); }
+  function giftReady(){ return !!(E && E.gift && E.gift.message); }
   function giftText(){ return (E.gift && E.gift.message) || E.giftDefault || ''; }
   function wentIn(g){ return g.eff === 'aprobado' && g.attendees.some(function(a){ return a.attended; }); }
-  function msgGracias(){ return giftText().split('[ENLACE]').join(E.gift.url); }
+  // Abre la boleta de alguien que sí ingresó (el responsable, si fue él): ahí está el botón para descargar los fondos.
+  function msgGracias(g){ var a = g.attendees.filter(function(x){ return x.attended && x.ticket; })[0]; return giftText().split('[ENLACE]').join(a ? SITE + '/vision/boleta/?t=' + a.ticket.token + '#regalo' : gLink(g)); }
   function chainList(k){
     if (KINDS[k].wait) return (E.waitlist || []).filter(function(w){ return !w.removed && !w.notifiedAt; });
     return E.groups.filter(KINDS[k].pick).sort(function(a,b){ return a.createdAt.localeCompare(b.createdAt); });
@@ -1309,9 +1325,9 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
   }
   function renderGift(){
     var g = E.gift || {}, n = chainList('gracias').length;
-    if (!$('giftCard').contains(document.activeElement)) { $('gUrl').value = g.url || ''; $('gMsg').value = giftText(); }
+    if (!$('giftCard').contains(document.activeElement)) { $('gMsg').value = giftText(); }
     $('gState').innerHTML = giftReady() ? '<b>Listo:</b> «Enviar regalo» ya aparece en Inscritos, en los grupos con ingreso. Faltan por enviar: ' + n + (n === 1 ? ' grupo.' : ' grupos.')
-      : 'Todavía no aparece el botón: falta guardar ' + (!(g.url) && !(g.message) ? 'el enlace y el mensaje.' : !g.url ? 'el enlace.' : 'el mensaje.');
+      : 'Todavía no aparece el botón: falta revisar y guardar el mensaje.';
     $('gSend').disabled = !giftReady() || !n;
     $('gSend').textContent = 'Enviar regalo en cadena · ' + n + (n === 1 ? ' grupo' : ' grupos');
   }
@@ -1321,7 +1337,7 @@ label.f input,label.f select,label.f textarea,.search,.login input,.pay .ctrl in
       if (r.ok) { document.activeElement.blur(); reload(); }
     });
   }
-  $('gSave').addEventListener('click', function(){ giftSend({url: $('gUrl').value.trim(), message: $('gMsg').value}, 'Guardado. «Enviar regalo» aparece en Inscritos, en los grupos con ingreso.'); });
+  $('gSave').addEventListener('click', function(){ giftSend({message: $('gMsg').value}, 'Guardado. «Enviar regalo» aparece en Inscritos, en los grupos con ingreso.'); });
   $('gSend').addEventListener('click', function(){ startChain('gracias'); });
   $('skForm').addEventListener('submit', function(e){ e.preventDefault(); saveStaffKey($('skKey').value.trim()); });
   $('skOff').addEventListener('click', function(){ if (confirm('¿Quitar la clave? Los voluntarios dejarán de poder entrar.')) saveStaffKey(''); });
