@@ -1,0 +1,49 @@
+// Textos y página del Offsite. La página se arma en el servidor y solo se entrega a quien ya confirmó.
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const peso = (n) => '$' + Math.round(n).toLocaleString('es-CO').replace(/,/g, '.');
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+export const largo = (f) => { const [, m, d] = f.split('-').map(Number); return `${d} de ${MES[m - 1]}`; };
+const NUM = ['', 'una cuota', 'dos cuotas', 'tres cuotas', 'cuatro cuotas', 'cinco cuotas', 'seis cuotas', 'siete cuotas', 'ocho cuotas', 'nueve cuotas', 'diez cuotas', 'once cuotas', 'doce cuotas'];
+
+export function textos(i, a) {
+  const p = i.tipo === 'pareja', hasta = largo(a.confirmarHasta);
+  return {
+    nombre: i.nombre,
+    tocar: p ? 'Toquen el sobre para abrirlo' : 'Toca el sobre para abrirlo',
+    quiero: p ? 'Queremos que estén con nosotros en el Offsite.' : 'Queremos que estés con nosotros en el Offsite.',
+    oir: p ? 'Escuchen lo que les queremos decir' : 'Escucha lo que te queremos decir',
+    si: p ? 'Confirmamos, vamos' : 'Confirmo, voy',
+    no: p ? 'Esta vez no podemos' : 'Esta vez no puedo',
+    gracias: 'Gracias por confirmar, ' + i.nombre,
+    cuento: p ? 'Ya contamos con ustedes del 28 al 31 de mayo. Su lugar en la mesa queda guardado.' : 'Ya contamos contigo del 28 al 31 de mayo. Tu lugar en la mesa queda guardado.',
+    entrar: 'Ver lo que nos espera',
+    cambia: p ? 'Si algo llega a cambiar, hablen directamente con Juan o con Lili.' : 'Si algo llega a cambiar, habla directamente con Juan o con Lili.',
+    falta: p ? 'Nos van a hacer falta' : 'Nos vas a hacer falta',
+    noNota: `Gracias por contarnos. Si algo cambia, este link sigue abierto hasta el ${hasta}.`,
+  };
+}
+
+const GAL = [['noche', 'La piscina, de noche'], ['fogata', 'La fogata'], ['mesa', 'La mesa larga'], ['cuarto1', 'Las habitaciones'], ['sala', 'La sala'], ['cocina', 'Los asados'], ['entrada', 'El corredor'], ['atardecer', 'El atardecer'], ['cuarto2', 'La vista al despertar']];
+const TIENE = ['Piscina', 'Jacuzzi', 'Turco', 'Fogata', 'Zona de asados', 'Billar', 'Ping pong', 'Sapo'];
+const DIAS = [['28', 'Viernes', 'lav', ['Llegada desde las 3:00 p. m.', 'Piscina y descanso', 'Cena de bienvenida']], ['29', 'Sábado', 'ver', ['Café y STARS', 'Desayuno y mensaje', 'Tarde libre', 'Asado, música y oración en la fogata']], ['30', 'Domingo', 'mos', ['Café y STARS', 'Desayuno y mensaje', 'Tarde libre', 'Cena, Santa Cena y oración por cada uno']], ['31', 'Lunes', 'cor', ['Café y STARS', 'Desayuno y mensaje', 'Foto de todos', 'Salida a las 12:00 m.']]];
+const COL = ['lav', 'tur', 'ver', 'mos', 'cor'];
+const EST = { recibida: 'Recibida', revision: 'En revisión', atrasada: 'Atrasada', sigue: 'Sigue esta', pendiente: 'Pendiente' };
+const VIV = [['vivido1', 'Descansando junto a la piscina'], ['vivido2', 'Todos en una mesa larga'], ['vivido3', 'Una celebración'], ['vivido4', 'El grupo en la calle'], ['vivido5', 'El grupo de noche']];
+
+export function pagina(i, a, c, { habitacion, comidas, token }) {
+  const p = i.tipo === 'pareja', f = `/api/offsite/i/${encodeURIComponent(token)}/archivo/`;
+  const iguales = c.cuotas.every((x) => x.valor === c.cuotas[0].valor);
+  const enCuotas = `en ${NUM[c.cuotas.length]}${iguales ? ' de ' + peso(c.cuotas[0].valor) : ''}`;
+  const toca = comidas && comidas.length ? `<p><strong>${p ? 'A ustedes les toca' : 'A ti te toca'}:</strong> ${esc(comidas.map((x) => `${x.nombre.charAt(0).toLowerCase() + x.nombre.slice(1)} del ${x.dia.toLowerCase()}`).join(' y '))}.</p>`
+    : `<p>${p ? 'Más adelante les contamos qué comida les toca.' : 'Más adelante te contamos qué comida te toca.'}</p>`;
+  const cuentaTxt = a.cuenta ? `<p class="cu">${esc(a.cuenta).replace(/\n/g, '<br>')}</p>` : '';
+  return `<header class="hero"><img src="/assets/offsite/piscina.jpg" alt="La finca y la piscina al atardecer"><div><div class="in"><h1>¡Qué alegría que ${p ? 'vengan' : 'vengas'}!</h1><div class="d"><p>Esto es lo que ${p ? 'van' : 'vas'} a encontrar en el Offsite 2027, el retiro de la mesa de Juan y Lili.</p><p><b>28 al 31 de mayo</b>Viernes a lunes festivo</p><p><b>Filandia, Quindío</b>Llegada desde las 3:00 p. m.</p></div></div></div></header>
+<section class="b"><div class="in"><div class="cab"><h2>La finca</h2><p>Queda a diez minutos de Filandia, con vista abierta a las montañas. Toda la casa es para nosotros.</p>${habitacion ? `<p><strong>${p ? 'Su habitación' : 'Tu habitación'}:</strong> ${esc(habitacion.nombre)}.</p>` : ''}</div><div class="gal">${GAL.map(([x, t], k) => `<figure${k ? '' : ' class="g"'}><img src="/assets/offsite/${x}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div><ul class="tiene">${TIENE.map((x) => `<li>${x}</li>`).join('')}</ul></div></section>
+<section class="b vivido"><div class="in"><div class="cab"><h2>Así lo hemos vivido</h2><p>Estos son algunos momentos de los offsites anteriores.</p></div><div class="vg">${VIV.map(([x, t]) => `<img src="${f}${x}" alt="${t}">`).join('')}</div></div></section>
+<section><div class="b dcab"><div class="in cab"><h2>Cuatro días</h2><p>Cada día empieza temprano, con café y STARS. Después del desayuno hay un mensaje, y el resto es para caminar, reírse, compartir y conocerse.</p></div></div><div class="dias">${DIAS.map(([n, d, k, l]) => `<div class="dia" style="background:var(--${k})"><h3>${d}</h3><strong>${n}</strong><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="b com"><div class="in"><img src="${f}comida" alt="Comida servida en la mesa"><div class="x"><h2>Nos servimos los unos a los otros</h2><p>Cada comida la prepara una pareja o un grupo: escoge la receta, lleva los alimentos y cocina. Los demás solo se sientan a la mesa.</p><div class="sor"><h3>Y siempre hay una sorpresa</h3><p>Quien da la comida trae algo más: una carta, un dulce, una canción, unas palabras. Lo que quiera.</p></div>${toca}</div></div></section>
+<section class="b val"><div class="in"><div class="cab"><h2>El valor</h2></div><p class="monto">${peso(c.total)}</p><p class="por">${p ? 'por los dos' : 'por persona'}, ${enCuotas}</p><ul class="cuo">${c.cuotas.map((x, k) => `<li style="background:var(--${COL[k % 5]})"><span>${largo(x.fecha)}</span><b>${peso(x.valor)}</b></li>`).join('')}</ul><p class="nota">Este es un valor estimado. Si al final hace falta algo adicional, lo recogemos entre todos.</p><p class="nota">Cubre el hospedaje. El transporte va por cuenta de cada quien, y podemos compartir carros. Los niños van y no pagan.</p></div></section>
+<section class="b cta" id="cuenta"><div class="in"><div class="res"><h2>${p ? 'La cuenta de ustedes' : 'Tu cuenta'}</h2><dl><div><dt>${p ? 'Llevan' : 'Llevas'}</dt><dd>${peso(c.pagado)}</dd></div><div><dt>Falta</dt><dd>${peso(c.falta)}</dd></div></dl><div class="bar" style="grid-template-columns:repeat(${c.cuotas.length},1fr)">${c.cuotas.map((x, k) => `<i${x.estado === 'recibida' ? ` style="background:var(--${COL[k % 5]})"` : ''}></i>`).join('')}</div><ul class="est">${c.cuotas.map((x) => `<li><span>${largo(x.fecha)}</span><b>${EST[x.estado]}</b></li>`).join('')}</ul>${c.revision ? `<p class="rev">${peso(c.revision)} en revisión. Apenas lo veamos, aparece aquí.</p>` : ''}${i.pagos.some((x) => x.estado === 'rechazado') && !c.revision ? '<p class="rev">Hay un pago que no pudimos comprobar. Escríbele a Juan o a Carlos.</p>' : ''}</div>
+${c.falta <= 0 ? '<div class="listo"><h3>Todo está pagado</h3><p>Gracias. Nos vemos el 28 de mayo.</p></div>' : `<form id="pago"><h3>Reportar un pago</h3><p>Se paga directamente a Juan o a Carlos.</p>${cuentaTxt}<label for="recibio">¿A quién se le pagó?<select id="recibio"><option>Juan</option><option>Carlos</option></select></label><label for="metodo">¿Cómo se pagó?<select id="metodo"><option value="transferencia">Transferencia</option><option value="efectivo">Efectivo</option></select></label><label for="valor">Valor<input id="valor" inputmode="numeric" autocomplete="off" value="${peso(c.proxima ? c.proxima.falta : c.falta)}"></label><label for="comp" id="lcomp">Foto del comprobante<span class="arch" id="arch">Escoger la foto</span><input id="comp" type="file" accept="image/*,application/pdf"></label><button class="btn">Enviar</button><p class="err" id="perr" role="alert"></p></form>`}</div></section>
+<footer><div class="in">Offsite 2027. La mesa de Juan y Lili.</div></footer>`;
+}
