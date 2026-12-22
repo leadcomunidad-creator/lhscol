@@ -164,3 +164,25 @@ test('preguntas: arrancan 10; Juan agrega, cambia, ordena y quita', async () => 
   assert.equal((await ac({ accion: 'pregunta', q: 'Hola?', r: 'x' }, C)).code, 403);
   for (const z of r.preguntas) await ac({ accion: 'pregunta-quitar', id: z.id }); x = await ve(); assert.equal(n(x), 0); assert.ok(!x.includes('id="preguntas"'));
 });
+
+test('mensajes: Juan los agrega, cambia, quita y marca enviados; salen a quien toca; Carlos no los ve', async () => {
+  const { destinos, toca, MENSAJES } = await import('../netlify/lib/offsite_mensajes.mjs');
+  const hoy = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10), av = () => call('/admin/avisos', { headers: J });
+  let r = await call('/admin/todo', { headers: J }); assert.equal(r.mensajes.length, MENSAJES.length);
+  const c = await call('/admin/todo', { headers: C }); assert.equal(c.mensajes, undefined); assert.equal((await call('/admin/avisos', { headers: C })).code, 403); assert.equal((await call('/admin/avisos')).code, 401);
+  assert.equal((await ac({ accion: 'mensaje', fecha: hoy, titulo: 'x', texto: 'x', para: 'confirmado' }, C)).code, 403);
+  const van = r.invitados.filter((i) => i.estado === 'confirmado');
+  r = await ac({ accion: 'mensaje', fecha: hoy, titulo: 'Prueba', texto: 'Hola <b>a</b>', para: 'confirmado', link: true });
+  let m = r.mensajes.find((x) => x.titulo === 'Prueba'); assert.equal(m.toca, true); assert.equal(m.destinos.length, van.length); assert.ok(!m.texto.includes('<'));
+  assert.equal((await av()).mensajes.find((x) => x.id === m.id).faltan, van.length);
+  for (const i of van) r = await ac({ accion: 'mensaje-enviado', id: m.id, inv: i.id });
+  m = r.mensajes.find((x) => x.id === m.id); assert.ok(m.destinos.every((d) => d.at) && !m.toca); assert.ok(!(await av()).mensajes.some((x) => x.id === m.id));
+  r = await ac({ accion: 'mensaje', id: m.id, fecha: '2027-05-01', titulo: 'Otro', texto: 'Y', para: 'invitado' }); m = r.mensajes.find((x) => x.id === m.id); assert.deepEqual([m.titulo, m.fecha, m.link, m.toca], ['Otro', '2027-05-01', false, false]);
+  for (const [k, v] of [['fecha', '2027-13-45'], ['titulo', ''], ['texto', ' '], ['para', 'todos']]) assert.equal((await ac({ accion: 'mensaje', fecha: hoy, titulo: 'a', texto: 'b', para: 'invitado', [k]: v })).code, 400);
+  r = await ac({ accion: 'mensaje-quitar', id: m.id }); assert.equal(r.mensajes.length, MENSAJES.length); assert.equal((await ac({ accion: 'mensaje-quitar', id: m.id })).code, 404);
+  // cuota: solo a quien le falta algo de lo que vence pronto
+  const cu = { f: [['2027-01-15', 0], ['2027-02-15', 40000], ['2027-03-15', 70000]], z: [['2027-01-15', 0], ['2027-02-15', 0], ['2027-03-15', 70000]] };
+  const g = [{ id: 'f', estado: 'confirmado' }, { id: 'z', estado: 'confirmado' }, { id: 'n', estado: 'invitado' }];
+  assert.deepEqual(destinos({ para: 'cuota', fecha: '2027-02-12' }, g, (i) => ({ cuotas: cu[i.id].map(([fecha, falta]) => ({ fecha, falta })) })), [{ id: 'f', at: '', valor: 40000, vence: '2027-02-15' }]);
+  assert.deepEqual(['2027-02-11', '2027-02-12', '2027-02-18', '2027-02-19'].map((h2) => toca({ fecha: '2027-02-12' }, h2)), [false, true, true, false]);
+});
