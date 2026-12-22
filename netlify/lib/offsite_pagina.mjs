@@ -38,7 +38,7 @@ const COL = ['lav', 'tur', 'ver', 'mos', 'cor'];
 const EST = { recibida: 'Recibida', revision: 'En revisión', atrasada: 'Atrasada', sigue: 'Sigue esta', pendiente: 'Pendiente' };
 const VIV = [
   ['Primer offsite', 'Mayo de 2023', ['El grupo celebrando un cumpleaños', 'Todos junto a la piscina', 'La mesa servida', 'Varios amigos en la piscina', 'En el carro, camino a la finca', 'La bicicleta en el parque del pueblo', 'La finca vista desde arriba', 'Un paseo en bicicleta por el pueblo', 'Descansando al sol']],
-  ['Segundo offsite', 'Noviembre de 2023', ['El grupo en la calle', 'Todos en una mesa larga', 'Cantando con la mano en alto', 'Orando abrazados', 'Una noche en las escaleras', 'Algunos dormidos en el sofá', 'El auditorio con velas encendidas', 'El grupo frente al árbol de Navidad', 'Una vela encendida frente al nombre de Jesús']],
+  ['Segundo offsite', 'Noviembre de 2023', ['El grupo en la calle', 'Todos en una mesa larga', 'Orando abrazados', 'Juntos en el auditorio', 'Una noche en las escaleras', 'Algunos dormidos en el sofá', 'El auditorio con velas encendidas', 'El grupo frente al árbol de Navidad', 'Una vela encendida frente al nombre de Jesús']],
   ['Tercer offsite', 'Noviembre de 2024', ['El grupo completo en la sala', 'Un abrazo entre amigos', 'Orando abrazados', 'Todos escuchando el mensaje en la sala', 'Bailando junto a la piscina', 'Una niña baila con los demás', 'Un café al amanecer, frente a las montañas', 'Descansando en la hamaca', 'Los dos perros junto a la piscina']],
 ];
 
