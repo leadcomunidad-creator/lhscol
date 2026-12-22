@@ -623,7 +623,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     <div class="pin" id="pin" aria-label="Clave"><span></span><span></span><span></span><span></span></div>
     <div class="pad" id="pad"></div>
     <p class="msg" id="msg" role="alert"></p>
-    <a class="volver" id="volver" href="/unlink/">← Volver</a>
+    <a class="volver" id="volver" href="/">← Volver a Un solo link</a>
   </div>
   <div class="vida vidaE" id="vidaE"></div>
 </section>
@@ -644,13 +644,13 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
  <div id="vista"></div>
  <footer class="pie-lhs"><div class="w">
   <p>© <span id="anioPie">2026</span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p>
-  <p><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/staff/" aria-label="Staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
+  <p><a href="/">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="/staff/" aria-label="Staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
  </div></footer>
 </div>
 
 <nav id="barra" aria-label="Menú"></nav>
 <button id="volverB" type="button" aria-label="Mostrar el menú"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div id="mas"><div class="hm"><div class="asa"></div><div class="rej" id="masRej"></div><button class="salir" type="button">Salir</button><p class="pie-mas">© <span class="anioPie2">2026</span> LHSCOL · Manizales, Colombia. Hecho con ♥ en el Eje Cafetero.<br><a href="https://lhscolweb.netlify.app/unlink">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a></p></div></div>
+<div id="mas"><div class="hm"><div class="asa"></div><div class="rej" id="masRej"></div><button class="salir" type="button">Salir</button><p class="pie-mas">© <span class="anioPie2">2026</span> LHSCOL · Manizales, Colombia. Hecho con ♥ en el Eje Cafetero.<br><a href="/">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a></p></div></div>
 
 
 </div>
@@ -663,17 +663,11 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   var plan = null, ph = {}, tb = {sem:null, todo:false, dia:null}; // plan único de La House y lo marcado
   var est = {proy:'juan', fase:0, q:'', tem:2026};
   try { clave = sessionStorage.getItem('casaClave') || localStorage.getItem('equipoClave') || ''; } catch(e){}
-  // A dónde se vuelve: la página de la web desde donde se tocó la llave; si se abrió directo (app) o por /equipo, a /unlink.
-  var volverA = '/unlink/';
-  try {
-    var ref = document.referrer ? new URL(document.referrer) : null;
-    if (ref && ref.origin === location.origin && !/^\/(admin|equipo)(\/|$)/.test(ref.pathname)) sessionStorage.setItem('casaVolver', ref.pathname + ref.search);
-    volverA = sessionStorage.getItem('casaVolver') || volverA;
-  } catch(e){}
-  $('volver').href = volverA;
+  // Volver lleva siempre a Un solo link (Juan, 22-12-2026).
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
   var I = Object.assign({
+ unlink:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
  hoy:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
  ano:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2"/>',
  publicaciones:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 17.5h4M9 7l6 4-6 4z"/>',
@@ -835,17 +829,19 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   // Navegación
   function ruta(){ var h = location.hash.replace(/^#\/?/, '').split('/'); return {s: h[0] || 'hoy', id: h[1] || ''}; }
   function enlace(x, s, cls){ return '<a href="#' + x.k + '" class="' + cls + (x.k === s ? ' on' : '') + '" style="--k:' + COLOR[x.k] + '" title="' + x.n + '"' + (x.k === s ? ' aria-current="page"' : '') + '>' + ic(x.k) + (cls === 'it' ? '<span>' + x.n + '</span><i class="pt"></i>' : cls === 'teja' ? ic(x.k, 'fx') + x.n : x.n) + '</a>'; }
+  // Un solo link: la salida a la página de inicio, sin cerrar la sesión
+  function aUnlink(cls){ return '<a href="/" class="' + cls + '" style="--k:#F2EDE4" title="Un solo link">' + ic('unlink') + (cls === 'it' ? '<span>Un solo link</span>' : cls === 'teja' ? ic('unlink', 'fx') + 'Un solo link' : 'Un solo link') + '</a>'; }
   function menu(s){
     var lista = secciones();
-    $('nav').innerHTML = lista.map(function(x){ return x.sep ? '<div class="grupo cap"><span>' + x.sep + '</span></div>' : enlace(x, s, 'it'); }).join('');
+    $('nav').innerHTML = lista.map(function(x){ return x.sep ? '<div class="grupo cap"><span>' + x.sep + '</span></div>' : enlace(x, s, 'it'); }).join('') + aUnlink('it');
     var TJ = tabsJuan();
     var tabs = rol === 'equipo' ? lista.filter(function(x){ return x.k; }) : lista.filter(function(x){ return TJ.indexOf(x.k) >= 0; });
     var resto = rol === 'equipo' ? [] : lista.filter(function(x){ return x.k && TJ.indexOf(x.k) < 0; });
     var enResto = resto.some(function(x){ return x.k === s; });
     $('barra').innerHTML = '<button class="esconder" type="button" id="esconder" aria-label="Ocultar el menú">' + ic('abajo', '') + '</button>' +
       tabs.map(function(x){ return enlace(x, s, ''); }).join('') +
-      (resto.length ? '<button type="button" id="btnMas" class="' + (enResto ? 'on' : '') + '" style="--k:' + (enResto ? COLOR[s] : '#F2EDE4') + '">' + ic('mas') + 'Más</button>' : '');
-    $('masRej').innerHTML = resto.map(function(x){ return enlace(x, s, 'teja').replace(' class="teja', ' class="'); }).join('');
+      (resto.length ? '<button type="button" id="btnMas" class="' + (enResto ? 'on' : '') + '" style="--k:' + (enResto ? COLOR[s] : '#F2EDE4') + '">' + ic('mas') + 'Más</button>' : aUnlink(''));
+    $('masRej').innerHTML = resto.map(function(x){ return enlace(x, s, 'teja').replace(' class="teja', ' class="'); }).join('') + aUnlink('teja').replace(' class="teja', ' class="');
     var b = $('btnMas'); if (b) b.onclick = function(){ $('mas').classList.add('abierto'); };
     $('esconder').onclick = function(){ ocultarMenu(true); };
     $('volverB').style.setProperty('--k', COLOR[s] || '#E6B24C');

@@ -5,6 +5,10 @@
 /web         /portada/index.html 200!
 /web/        /portada/index.html 200!
 /web-anterior /index.html        200!
+# Páginas internas de la web (aprobadas por Juan, 22-12-2026).
+/quienes-somos   /quienes-somos/index.html   200!
+/sunday   /sunday/index.html   200!
+/mensajes   /mensajes/index.html   200!
 /index.html  /web                301!
 # Staff se mudó de /admin a /staff: lo viejo sigue llegando.
 /admin       /staff/             301!
