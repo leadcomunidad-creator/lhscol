@@ -21,7 +21,7 @@ const ac = (body, headers = J) => call('/admin/accion', { method: 'POST', body, 
 const resp = (t, respuesta) => call(`/i/${t}/responder`, { method: 'POST', body: { respuesta } });
 const JPG = (n) => new Uint8Array([0xff, 0xd8, 0xff, 0xe0, n]);
 let par, sol;
-data.set('archivo/vivido1', { buf: JPG(1).buffer, meta: { tipo: 'image/jpeg' } });
+data.set('archivo/o1_1', { buf: JPG(1).buffer, meta: { tipo: 'image/jpeg' } });
 data.set('archivo/carta', { buf: JPG(1).buffer, meta: { tipo: 'image/jpeg' } });
 
 test('Juan agrega invitados; teléfono repetido o malo no entra; sin clave o con la del equipo, tampoco', async () => {
@@ -38,7 +38,7 @@ test('sin confirmar no se entrega la página, ni las fotos del grupo, ni se repo
   const r = await call('/i/' + par.token);
   assert.equal(r.estado, 'invitado'); assert.equal(r.pagina, undefined);
   assert.ok(!/70\.000|700\.000|cuota/i.test(JSON.stringify(r))); assert.ok(!JSON.stringify(r).includes('3001112233'));
-  assert.equal((await call(`/i/${par.token}/archivo/vivido1`)).code, 403);
+  assert.equal((await call(`/i/${par.token}/archivo/o1_1`)).code, 403);
   assert.equal((await call(`/i/${par.token}/archivo/carta`)).code, 200);
   assert.equal((await call(`/i/${par.token}/pago?valor=140000&metodo=efectivo&recibio=Juan`, { method: 'POST' })).code, 409);
   assert.equal((await call('/i/no-existe')).code, 404);
@@ -50,7 +50,7 @@ test('confirma, ve la página y no puede desconfirmar solo; Juan sí lo cambia',
   assert.ok(r.pagina.includes('Valor estimado') && r.pagina.includes('Este valor puede cambiar') && r.pagina.includes('$350.000 por persona es un estimado'));
   assert.equal((await resp(par.token, 'no')).code, 409);
   assert.ok((await call('/i/' + par.token)).pagina);
-  assert.equal((await call(`/i/${par.token}/archivo/vivido1`)).code, 200);
+  assert.equal((await call(`/i/${par.token}/archivo/o1_1`)).code, 200);
   assert.equal((await resp(sol.token, 'no')).estado, 'no');
   assert.ok((await resp(sol.token, 'si')).pagina.includes('$70.000'));
   assert.equal((await ac({ accion: 'estado', id: sol.id, estado: 'no' })).resumen.confirmados, 4);

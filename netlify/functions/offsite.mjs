@@ -20,7 +20,7 @@ export const config = { path: '/api/offsite/*' };
 const CLAVE = 'edicion/2027';
 const MAX_BYTES = 4 * 1024 * 1024;
 const MAX_PAGOS = 40;
-const PRIVADOS = ['vivido1', 'vivido2', 'vivido3', 'vivido4', 'vivido5', 'vivido6', 'vivido7', 'vivido8', 'vivido9', 'comida', 'comida2']; // solo para quien confirmó
+const PRIVADOS = [1, 2, 3].flatMap((s) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `o${s}_${k}`)).concat('comida', 'comida2'); // solo para quien confirmó
 const ABIERTOS = ['audio', 'carta'];
 
 const INICIAL = {
