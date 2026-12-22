@@ -13,7 +13,7 @@
 
 import { getStore } from '@netlify/blobs';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { pagina, textos } from '../lib/offsite_pagina.mjs';
+import { pagina, textos, PREGUNTAS, leerPreguntas } from '../lib/offsite_pagina.mjs';
 
 export const config = { path: '/api/offsite/*' };
 
@@ -99,6 +99,7 @@ export function cuenta(a, i, hoy = hoyCo()) {
   const debe = cuotas.filter((c) => c.fecha < hoy).reduce((s, c) => s + c.falta, 0);
   return { total, pagado, revision, falta: Math.max(0, total - pagado), debe, cuotas, proxima: cuotas.find((c) => c.estado === 'atrasada' || c.estado === 'sigue') || null };
 }
+const preguntas = (e) => e.preguntas || PREGUNTAS; // hasta que Juan cambie la primera
 const vivos = (e) => e.invitados.filter((i) => !i.quitadoAt);
 export function resumen(e) {
   const g = vivos(e), si = g.filter((i) => i.estado === 'confirmado');
@@ -151,7 +152,7 @@ function vista(e, i, { ver = false } = {}) {
   if (i.estado === 'confirmado' || ver) {
     const h = a.mostrarHabitaciones ? e.habitaciones.find((x) => x.id === i.habitacion) : null;
     const c = a.mostrarComidas ? e.comidas.filter((x) => x.quienes.includes(i.id)) : null;
-    r.pagina = pagina(i, a, cuenta(a, i), { habitacion: h, comidas: c, token: i.token });
+    r.pagina = pagina(i, a, cuenta(a, i), { habitacion: h, comidas: c, preguntas: leerPreguntas(preguntas(e), a, i.tipo === 'persona'), token: i.token });
   }
   return r;
 }
@@ -228,7 +229,7 @@ async function quienEs(req) {
   no(401, 'clave', 'Clave incorrecta.');
 }
 const todo = (e, rol) => ({
-  ok: true, rol, hoy: hoyCo(), ajustes: e.ajustes, resumen: resumen(e), habitaciones: e.habitaciones, comidas: e.comidas,
+  ok: true, rol, hoy: hoyCo(), ajustes: e.ajustes, resumen: resumen(e), habitaciones: e.habitaciones, comidas: e.comidas, preguntas: leerPreguntas(preguntas(e), e.ajustes),
   gastos: e.gastos.filter((g) => !g.anuladoAt),
   invitados: vivos(e).map(({ token, ...i }) => ({ ...i, ...(rol === 'juan' || i.estado === 'confirmado' ? { token } : {}), cuenta: cuenta(e.ajustes, i) })),
 });
@@ -251,6 +252,8 @@ async function accion(req, rol) {
     const inv = () => vivos(x).find((i) => i.id === b.id) || no(404, 'no_existe', 'No encontramos esa invitación.');
     const pago = (i) => i.pagos.find((p) => p.id === b.pago) || no(404, 'no_existe', 'No encontramos ese pago.');
     const quien = () => (QUIEN.includes(b.quien) ? b.quien : no(400, 'quien', 'Escoge si fue Juan o Carlos.'));
+    const lista = () => (x.preguntas ||= structuredClone(PREGUNTAS));
+    const una = () => lista().find((y) => y.id === b.id) || no(404, 'no_existe', 'No encontramos esa pregunta.');
     const A = {
       agregar() { x.invitados.push({ id: azar(6), token: azar(18), ...datosInvitado(x, b), estado: 'invitado', habitacion: '', pagos: [], creadoAt: at }); },
       editar() { const i = inv(); Object.assign(i, datosInvitado(x, b, i)); },
@@ -266,6 +269,15 @@ async function accion(req, rol) {
       asignar() { const i = inv(); if (i.estado !== 'confirmado') no(409, 'sin_confirmar', 'Esa invitación no está confirmada.'); if (b.habitacion && !x.habitaciones.some((h) => h.id === b.habitacion)) no(400, 'habitacion', 'No existe esa habitación.'); i.habitacion = b.habitacion || ''; },
       habitacion() { const h = x.habitaciones.find((y) => y.id === b.id) || no(404, 'no_existe', 'No existe esa habitación.'); Object.assign(h, { nombre: limpio(b.nombre, 40) || h.nombre, camas: limpio(b.camas, 60), tope: Math.max(1, entero(b.tope, 12)) }); },
       comida() { const c = x.comidas.find((y) => y.id === b.id) || no(404, 'no_existe', 'No existe esa comida.'); const ids = new Set(vivos(x).filter((i) => i.estado === 'confirmado').map((i) => i.id)); c.quienes = [...new Set(Array.isArray(b.quienes) ? b.quienes : [])].filter((q) => ids.has(q)); c.menu = limpio(b.menu, 160); },
+      pregunta() {
+        const q = limpio(b.q, 140), r = parrafo(b.r, 700), l = lista();
+        if (q.length < 3) no(400, 'q', 'Escribe la pregunta.');
+        if (!r) no(400, 'r', 'Escribe la respuesta.');
+        if (b.id) { const y = una(), [v] = leerPreguntas([y], x.ajustes); if (v.q !== q || v.r !== r) l[l.indexOf(y)] = { id: y.id, q, r }; }
+        else { if (l.length >= 40) no(409, 'muchas', 'Ya hay 40 preguntas. Quita alguna primero.'); l.push({ id: azar(6), q, r }); }
+      },
+      'pregunta-mover'() { const l = lista(), k = l.indexOf(una()), d = k + (b.a === 'subir' ? -1 : 1); if (d >= 0 && d < l.length) [l[k], l[d]] = [l[d], l[k]]; },
+      'pregunta-quitar'() { const l = lista(); l.splice(l.indexOf(una()), 1); },
       ajustes() {
         const fechas = (Array.isArray(b.fechas) ? b.fechas : []).filter(Boolean);
         if (!fechas.length || fechas.length > 12 || !fechas.every(esFecha)) no(400, 'fechas', 'Revisa las fechas de las cuotas.');

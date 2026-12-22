@@ -146,3 +146,21 @@ test('sin número también entra (se envía a un grupo) y dos sin número no cho
   const a = await ac({ accion: 'agregar', nombre: 'De grupo uno', tel: '' }), b = await ac({ accion: 'agregar', nombre: 'De grupo dos' });
   assert.ok(a.ok && b.ok); assert.equal(b.invitados.at(-1).tel, ''); assert.notEqual(b.invitados.at(-1).token, b.invitados.at(-2).token);
 });
+
+test('preguntas: arrancan 10; Juan agrega, cambia, ordena y quita', async () => {
+  const s = (await ac({ accion: 'agregar', nombre: 'Pre uno', tipo: 'persona', genero: 'h' })).invitados.at(-1), q = (await ac({ accion: 'agregar', nombre: 'Pre y dos', tipo: 'pareja' })).invitados.at(-1);
+  const ve = async (g = s) => (await call('/i/' + g.token)).pagina, n = (x) => (x.match(/<details>/g) || []).length;
+  await resp(s.token, 'si'); await resp(q.token, 'si');
+  let x = await ve(), y = await ve(q);
+  assert.equal(n(x), 10); assert.ok(x.includes('¿Cómo pago?') && x.includes('te avisamos con tiempo') && !x.includes('{valor}')); assert.ok(y.includes('¿Cómo pagamos?') && y.includes('Hablen directamente'));
+  let r = await ac({ accion: 'pregunta', q: '¿Hay <b>señal</b>?', r: 'Sí.\nTambién hay wifi.' }); const id = r.preguntas.at(-1).id;
+  x = await ve(); assert.ok(x.includes('También hay wifi') && x.includes('<br>') && !x.includes('<b>señal')); assert.equal(n(x), 11);
+  const p4 = r.preguntas.find((z) => z.id === 'p4');
+  await ac({ ...p4, accion: 'pregunta' }); assert.ok((await ve()).includes('¿Cómo pago?')); // guardar sin cambios no la toca
+  await ac({ accion: 'pregunta', id: 'p4', q: '¿Cómo es el pago?', r: 'En efectivo.' }); assert.ok((await ve()).includes('¿Cómo es el pago?') && (await ve(q)).includes('¿Cómo es el pago?'));
+  r = await ac({ accion: 'pregunta-mover', id, a: 'subir' }); assert.equal(r.preguntas.at(-2).id, id);
+  r = await ac({ accion: 'pregunta-quitar', id }); assert.equal(r.preguntas.length, 10); assert.ok(!(await ve()).includes('También hay wifi'));
+  assert.equal((await ac({ accion: 'pregunta', q: '', r: 'x' })).code, 400); assert.equal((await ac({ accion: 'pregunta', q: 'Hola?', r: ' ' })).code, 400); assert.equal((await ac({ accion: 'pregunta-quitar', id: 'zz' })).code, 404);
+  assert.equal((await ac({ accion: 'pregunta', q: 'Hola?', r: 'x' }, C)).code, 403);
+  for (const z of r.preguntas) await ac({ accion: 'pregunta-quitar', id: z.id }); x = await ve(); assert.equal(n(x), 0); assert.ok(!x.includes('id="preguntas"'));
+});
