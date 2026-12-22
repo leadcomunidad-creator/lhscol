@@ -79,6 +79,11 @@ button{cursor:pointer;border:0;min-height:48px}
 @media(min-width:820px){.gal{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 .tiene{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
 .tiene li{border:2px solid var(--noche);border-radius:999px;padding:5px 15px;font-weight:500}
+.falta{background:var(--cor);color:var(--noche);padding:clamp(30px,4.5vw,56px) max(5vw,18px)}.falta .in{display:grid;gap:18px}
+.fd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px clamp(12px,2vw,26px);font-size:clamp(22px,3vw,36px);font-weight:600;line-height:1.08;margin:0}.fd #fl{flex-basis:100%}.fd b{font:800 clamp(96px,17vw,210px)/.74 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;padding:.02em .04em 0 0}.fd b:empty{display:none}.fd #ft{max-width:8.2em}.fd b:empty+#ft{display:none}
+.fd.ya{display:block;font:800 clamp(44px,9vw,110px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.fh{display:flex;gap:clamp(18px,3vw,38px);margin:0;font-size:17px;font-weight:500}.fh b{display:block;font:800 clamp(34px,4.6vw,56px)/1 "Bricolage Grotesque",sans-serif;min-width:1.35em;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.falta .in{grid-template-columns:1fr auto;align-items:center}}
 .vivido{background:var(--tur)}
 .preg{background:var(--ver);color:var(--noche)}.preg .in{display:grid;gap:28px}.preg details{border-top:2px solid var(--noche)}.preg details:last-of-type{border-bottom:2px solid var(--noche)}
 .preg summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:64px;padding:12px 0;font-size:21px;font-weight:600;line-height:1.25}.preg summary::-webkit-details-marker{display:none}
@@ -182,7 +187,7 @@ async function carga(nombre){const r=await fetch(API+'/archivo/'+nombre,{headers
 function pinta(){
  $('pag').innerHTML=ver?R.pagina.replace(/src="\/api\//g,'data-p="/api/'):R.pagina;
  $('pag').querySelectorAll('img[src^="/api/"]').forEach(i=>i.onerror=()=>i.remove());
- collages();
+ collages();conteo();
  $('pag').querySelectorAll('[data-p]').forEach(i=>carga(i.dataset.p.split('/').pop()).then(u=>i.src=u).catch(()=>i.remove()));
  const f=$('pago');if(!f)return;
  $('metodo').onchange=e=>$('lcomp').hidden=e.target.value==='efectivo';
@@ -213,6 +218,12 @@ async function entra(){
 const fila=h=>{const f=document.createElement('fieldset');f.className='n';f.innerHTML='<label>Nombre<input class="nn" maxlength="40" autocomplete="off"></label><label>Edad<input class="ne" inputmode="numeric" maxlength="2" autocomplete="off"></label><button type="button" aria-label="Quitar">×</button>';
  f.querySelector('.nn').value=h?h.nombre:'';f.querySelector('.ne').value=h?h.edad:'';f.querySelector('button').onclick=()=>{f.remove();if(!$('nl').children.length)conNinos(false);tope()};$('nl').append(f);tope();return f};
 $('nl').oninput=()=>$('nerr').textContent='';
+let tic;function conteo(){clearInterval(tic);const c=$('falta');if(!c)return;const Y=+new Date('2027-05-28T15:00:00-05:00'),Z=+new Date('2027-05-31T12:00:00-05:00'),d2=n=>String(n).padStart(2,'0');
+ const f=()=>{const h=Date.now(),s=Math.floor((Y-h)/1000),fd=c.querySelector('.fd');c.hidden=h>=Z;if(h>=Z)return clearInterval(tic);
+  if(s<=0){if(!fd.classList.contains('ya')){fd.className='fd ya';fd.textContent='¡Ya estamos juntos!';$('fh').hidden=true}return}
+  const d=Math.floor(s/86400),t=[[Math.floor(s/3600)%24,'horas'],[Math.floor(s/60)%60,'minutos'],[s%60,'segundos']];
+  $('fl').textContent=d===1?'Falta':d?'Faltan':'Nos encontramos en';$('fn').textContent=d||'';$('ft').textContent=(d===1?'día':'días')+' para encontrarnos';
+  $('fh').innerHTML=t.map(([n,x])=>`<span><b>${d2(n)}</b>${n===1?x.slice(0,-1):x}</span>`).join('')};f();tic=setInterval(f,1000)}
 function collages(){const c=$('car'),b=[...$('tabs').children],w=()=>c.children[1].offsetLeft-c.children[0].offsetLeft,m=n=>b.forEach((x,k)=>x.setAttribute('aria-pressed',k===n));
  let va=-1,z;const n=()=>Math.round(c.scrollLeft/w()),fin=()=>{if(va>=0&&Math.abs(c.scrollLeft-va*w())>2)c.scrollTo({left:va*w(),behavior:'instant'});va=-1;m(n())};
  b.forEach((x,k)=>x.onclick=()=>{va=k;m(k);clearTimeout(z);z=setTimeout(fin,650);c.scrollTo({left:k*w(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});
