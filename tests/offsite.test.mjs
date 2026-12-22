@@ -146,3 +146,11 @@ test('sin número también entra (se envía a un grupo) y dos sin número no cho
   const a = await ac({ accion: 'agregar', nombre: 'De grupo uno', tel: '' }), b = await ac({ accion: 'agregar', nombre: 'De grupo dos' });
   assert.ok(a.ok && b.ok); assert.equal(b.invitados.at(-1).tel, ''); assert.notEqual(b.invitados.at(-1).token, b.invitados.at(-2).token);
 });
+
+test('la página trae las preguntas, y le habla de tú a una persona y de ustedes a una pareja', async () => {
+  const a = await ac({ accion: 'agregar', nombre: 'Pre uno', tipo: 'persona', genero: 'h' }), s = a.invitados.at(-1);
+  const b = await ac({ accion: 'agregar', nombre: 'Pre y dos', tipo: 'pareja' }), q = b.invitados.at(-1);
+  const x = (await resp(s.token, 'si')).pagina, y = (await resp(q.token, 'si')).pagina;
+  assert.equal(x.match(/<details>/g).length, 10); assert.ok(x.includes('¿Cómo pago?') && !x.includes('Escríbannos'));
+  assert.ok(y.includes('¿Cómo pagamos?') && y.includes('Escríbannos'));
+});
