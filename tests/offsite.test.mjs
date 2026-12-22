@@ -25,7 +25,7 @@ data.set('archivo/vivido1', { buf: JPG(1).buffer, meta: { tipo: 'image/jpeg' } }
 data.set('archivo/carta', { buf: JPG(1).buffer, meta: { tipo: 'image/jpeg' } });
 
 test('Juan agrega invitados; teléfono repetido o malo no entra; sin clave o con la del equipo, tampoco', async () => {
-  let r = await ac({ accion: 'agregar', nombre: 'Pareja <b>Prueba</b>', tel: '3001112233', tipo: 'pareja', ninos: 2 });
+  let r = await ac({ accion: 'agregar', nombre: 'Pareja <b>Prueba</b>', tel: '3001112233', tipo: 'pareja', hijos: [{ nombre: 'Uno', edad: 6 }, { nombre: 'Dos', edad: '3' }] });
   assert.equal(r.code, 200); par = r.invitados[0]; assert.ok(!par.nombre.includes('<'));
   r = await ac({ accion: 'agregar', nombre: 'Sola', tel: '300 111 2244', tipo: 'persona', genero: 'm' }); sol = r.invitados[1];
   assert.equal((await ac({ accion: 'agregar', nombre: 'Otra', tel: '3001112233' })).code, 409);
@@ -55,6 +55,18 @@ test('confirma, ve la página y no puede desconfirmar solo; Juan sí lo cambia',
   assert.equal((await ac({ accion: 'estado', id: sol.id, estado: 'no' })).resumen.confirmados, 4);
   assert.equal((await call('/i/' + sol.token)).pagina, undefined);
   await ac({ accion: 'estado', id: sol.id, estado: 'confirmado' });
+});
+test('niños: los escribe quien confirma, no pagan, ocupan cupo y se validan', async () => {
+  const antes = (await call('/admin/todo', { headers: J })).resumen;
+  const r = await ac({ accion: 'agregar', nombre: 'Con niños', tel: '3001119999', tipo: 'pareja' }), i = r.invitados.at(-1);
+  const si = (hijos) => call(`/i/${i.token}/responder`, { method: 'POST', body: { respuesta: 'si', hijos } });
+  for (const h of [[{ nombre: 'Samuel', edad: '' }], [{ nombre: '', edad: 4 }], [{ nombre: 'Samuel', edad: 25 }], Array(9).fill({ nombre: 'Samuel', edad: 4 })]) assert.equal((await si(h)).code, 400);
+  assert.equal((await call('/i/' + i.token)).estado, 'invitado');
+  const p = await si([{ nombre: 'Samuel', edad: '6' }, { nombre: 'Luna <i>', edad: 0 }]);
+  assert.ok(p.pagina.includes('Samuel (6) y Luna i (0)') && p.pagina.includes('$700.000'));
+  const d = await call('/admin/todo', { headers: J });
+  assert.equal(d.resumen.confirmados, antes.confirmados + 4); assert.equal(d.resumen.ninos, antes.ninos + 2); assert.equal(d.resumen.esperado, antes.esperado + 700000);
+  await ac({ accion: 'quitar', id: i.id });
 });
 test('pagos: comprobante obligatorio en transferencia, aprobación, caja de cada uno y saldo', async () => {
   const p = (q, raw) => call(`/i/${par.token}/pago?${q}`, { method: 'POST', raw });

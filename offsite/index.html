@@ -55,6 +55,9 @@ button{cursor:pointer;border:0;min-height:48px}
 .conf .sello{width:124px}.conf .sello path{stroke-dasharray:1;animation:chulo .5s .25s ease-out both}
 @keyframes chulo{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .conf h2{outline:0}.conf .g{font-size:22px;line-height:1.35}.conf .s{font-size:16px;max-width:400px}
+.nin h2{font-size:clamp(34px,8vw,54px)}.nin form{width:min(100%,440px);text-align:left}.nin .n{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 92px 48px;gap:8px;align-items:end}.nin .n button{min-height:50px;background:none;font-size:26px;border:2px solid var(--noche);border-radius:9px}
+.nin .acc{justify-content:center}.nin form .btn{justify-self:center}.nin form .lnk{justify-self:start;padding-left:0}.nin form .err{text-align:center}
+.van{font-size:19px}.van b{font-weight:600}
 /* página */
 .b{padding:clamp(54px,8vw,108px) max(5vw,18px)}
 .in{max-width:1180px;margin:auto}
@@ -141,6 +144,10 @@ form h3,.listo h3{font-size:32px}.cu{background:var(--crema);border-radius:9px;p
    <p class="firma">Juan y Lili</p>
    <div class="acc"><button class="btn" id="si" data-t="si"></button><button class="lnk" id="no" data-t="no"></button></div><p class="err" id="err" role="alert"></p></div>
  </article>
+ <div class="esc nin" id="ninos" hidden><h2 tabindex="-1" id="nh" data-t="ninosT"></h2><p data-t="ninosP"></p>
+  <div class="acc" id="nacc"><button class="btn" id="solos" data-t="solos"></button><button class="btn" id="con" data-t="conNinos"></button></div>
+  <form id="nform" hidden novalidate><div id="nl" style="display:grid;gap:12px"></div><button class="lnk" type="button" id="nmas">Agregar otro niño</button><button class="btn">Confirmar</button></form>
+  <p class="err" id="nerr" role="alert"></p><button class="lnk" id="nvol">Volver a la invitación</button></div>
  <div class="esc conf" id="conf" hidden>
   <svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#1B2145"/><path d="M33 62 52 81 88 42" fill="none" stroke="#A3CC72" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
   <h2 tabindex="-1" id="ch" data-t="gracias"></h2><p class="g" data-t="cuento"></p><button class="btn" id="entrar" data-t="entrar"></button><p class="s" data-t="cambia"></p></div>
@@ -155,7 +162,7 @@ let clave='';if(ver)try{clave=sessionStorage.getItem('vision.admin')||''}catch(e
 const H=clave?{'x-admin-key':clave}:{};
 const pide=async(u,o={})=>{let r;try{r=await fetch(API+u,{cache:'no-store',...o,headers:{...H,...o.headers}});return await r.json()}catch(e){return{ok:false,error:'red',message:'No hay conexión. Intenta de nuevo.'}}};
 const avisa=t=>{$('av').textContent=t;$('av').hidden=false;clearTimeout(reloj);reloj=setTimeout(()=>$('av').hidden=true,4500)};
-const muestra=q=>{['aviso','cerrado','carta','conf','gracias'].forEach(i=>$(i).hidden=i!==q);$('inv').hidden=q==='pag';$('pag').hidden=q!=='pag';scrollTo(0,0)};
+const muestra=q=>{['aviso','cerrado','carta','ninos','conf','gracias'].forEach(i=>$(i).hidden=i!==q);$('inv').hidden=q==='pag';$('pag').hidden=q!=='pag';scrollTo(0,0)};
 const aviso=(t,p,otra)=>{$('avT').textContent=t;$('avP').textContent=p;$('avB').hidden=!otra;muestra('aviso')};
 function textos(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=R.t[e.dataset.t]);$('linea').textContent=R.linea;$('linea').hidden=!R.linea}
 async function carga(nombre){const r=await fetch(API+'/archivo/'+nombre,{headers:H});if(!r.ok)throw 0;return URL.createObjectURL(await r.blob())}
@@ -189,10 +196,18 @@ async function entra(){
  carga('audio').then(u=>{voz=new Audio(u);$('voz').hidden=false}).catch(()=>{});
  muestra(R.estado==='no'&&!ver?'gracias':'cerrado');
 }
-async function responde(x){$('err').textContent='';$('si').disabled=$('no').disabled=true;const r=ver?{...R,ok:true}:await pide('/responder',{method:'POST',body:JSON.stringify({respuesta:x})});$('si').disabled=$('no').disabled=false;
- if(!r.ok){$('err').textContent=r.message;return}R=r;if(voz)voz.pause();if(x==='si'){pinta();muestra('conf');$('ch').focus()}else muestra('gracias')}
+const fila=h=>{const f=document.createElement('fieldset');f.className='n';f.innerHTML='<label>Nombre<input class="nn" maxlength="40" autocomplete="off"></label><label>Edad<input class="ne" inputmode="numeric" maxlength="2" autocomplete="off"></label><button type="button" aria-label="Quitar">×</button>';
+ f.querySelector('.nn').value=h?h.nombre:'';f.querySelector('.ne').value=h?h.edad:'';f.querySelector('button').onclick=()=>{f.remove();if(!$('nl').children.length)conNinos(false);tope()};$('nl').append(f);tope();return f};
+$('nl').oninput=()=>$('nerr').textContent='';
+const tope=()=>$('nmas').hidden=$('nl').children.length>=8;
+const conNinos=x=>{$('nform').hidden=!x;$('nacc').hidden=x;$('nerr').textContent=''};
+function preguntaNinos(){$('nl').innerHTML='';R.hijos.forEach(fila);conNinos(R.hijos.length>0);muestra('ninos');$('nh').focus()}
+async function responde(x,hijos){const er=x==='si'?$('nerr'):$('err'),bs=document.querySelectorAll('#inv button');er.textContent='';bs.forEach(b=>b.disabled=true);const r=ver?{...R,ok:true}:await pide('/responder',{method:'POST',body:JSON.stringify({respuesta:x,hijos})});bs.forEach(b=>b.disabled=false);
+ if(!r.ok){er.textContent=r.message;return}R=r;if(voz)voz.pause();if(x==='si'){pinta();muestra('conf');$('ch').focus()}else muestra('gracias')}
 $('abrir').onclick=()=>{$('cerrado').classList.add('abre');setTimeout(()=>muestra('carta'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:1150)};
-$('si').onclick=()=>responde('si');$('no').onclick=()=>responde('no');$('volver').onclick=()=>muestra('carta');$('entrar').onclick=()=>muestra('pag');$('avB').onclick=()=>entra();
+$('si').onclick=()=>{if(voz)voz.pause();preguntaNinos()};$('solos').onclick=()=>responde('si',[]);$('con').onclick=()=>{conNinos(true);fila().querySelector('.nn').focus()};$('nmas').onclick=()=>fila().querySelector('.nn').focus();$('nvol').onclick=()=>muestra('carta');
+$('nform').onsubmit=e=>{e.preventDefault();const l=[...$('nl').children].map(f=>({nombre:f.querySelector('.nn').value.trim(),edad:f.querySelector('.ne').value.trim()}));const m=l.findIndex(h=>h.nombre.length<2||!/^\d{1,2}$/.test(h.edad)||+h.edad>17);if(m>=0){$('nerr').textContent='Escribe el nombre y la edad de cada niño (de 0 a 17 años).';$('nl').children[m].querySelector(l[m].nombre.length<2?'.nn':'.ne').focus();return}responde('si',l)};
+$('no').onclick=()=>responde('no');$('volver').onclick=()=>muestra('carta');$('entrar').onclick=()=>muestra('pag');$('avB').onclick=()=>entra();
 $('voz').onclick=()=>voz.paused?voz.play():voz.pause();
 entra();
 }</script></body></html>

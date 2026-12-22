@@ -5,6 +5,9 @@ const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'ag
 export const largo = (f) => { const [, m, d] = f.split('-').map(Number); return `${d} de ${MES[m - 1]}`; };
 const NUM = ['', 'una cuota', 'dos cuotas', 'tres cuotas', 'cuatro cuotas', 'cinco cuotas', 'seis cuotas', 'siete cuotas', 'ocho cuotas', 'nueve cuotas', 'diez cuotas', 'once cuotas', 'doce cuotas'];
 
+// «Samuel (6) y Luna (3)»
+export const conHijos = (l) => l.map((h) => `${h.nombre} (${h.edad})`).join(', ').replace(/, ([^,]*)$/, ' y $1');
+
 export function textos(i, a) {
   const p = i.tipo === 'pareja', hasta = largo(a.confirmarHasta);
   return {
@@ -14,6 +17,10 @@ export function textos(i, a) {
     oir: p ? 'Escuchen lo que les queremos decir' : 'Escucha lo que te queremos decir',
     si: p ? 'Confirmamos, vamos' : 'Confirmo, voy',
     no: p ? 'Esta vez no podemos' : 'Esta vez no puedo',
+    ninosT: p ? '¿Van con niños?' : '¿Vas con niños?',
+    ninosP: 'Los niños van y no pagan. Solo necesitamos saber quiénes son para acomodarlos a todos.',
+    solos: p ? 'No, vamos los dos' : 'No, voy sin niños',
+    conNinos: 'Sí, con niños',
     gracias: 'Gracias por confirmar, ' + i.nombre,
     cuento: p ? 'Ya contamos con ustedes del 28 al 31 de mayo. Su lugar en la mesa queda guardado.' : 'Ya contamos contigo del 28 al 31 de mayo. Tu lugar en la mesa queda guardado.',
     entrar: 'Ver lo que nos espera',
@@ -37,7 +44,7 @@ export function pagina(i, a, c, { habitacion, comidas, token }) {
   const toca = comidas && comidas.length ? `<p><strong>${p ? 'A ustedes les toca' : 'A ti te toca'}:</strong> ${esc(comidas.map((x) => `${x.nombre.charAt(0).toLowerCase() + x.nombre.slice(1)} del ${x.dia.toLowerCase()}`).join(' y '))}.</p>`
     : `<p>${p ? 'Más adelante les contamos qué comida les toca.' : 'Más adelante te contamos qué comida te toca.'}</p>`;
   const cuentaTxt = a.cuenta ? `<p class="cu">${esc(a.cuenta).replace(/\n/g, '<br>')}</p>` : '';
-  return `<header class="hero"><img src="/assets/offsite/piscina.jpg" alt="La finca y la piscina al atardecer"><div><div class="in"><h1>¡Qué alegría que ${p ? 'vengan' : 'vengas'}!</h1><div class="d"><p>Esto es lo que ${p ? 'van' : 'vas'} a encontrar en el Offsite 2027, el retiro de la mesa de Juan y Lili.</p><p><b>28 al 31 de mayo</b>Viernes a lunes festivo</p><p><b>Filandia, Quindío</b>Llegada desde las 3:00 p. m.</p></div></div></div></header>
+  return `<header class="hero"><img src="/assets/offsite/piscina.jpg" alt="La finca y la piscina al atardecer"><div><div class="in"><h1>¡Qué alegría que ${p ? 'vengan' : 'vengas'}!</h1><div class="d"><p>Esto es lo que ${p ? 'van' : 'vas'} a encontrar en el Offsite 2027, el retiro de la mesa de Juan y Lili.</p><p><b>28 al 31 de mayo</b>Viernes a lunes festivo</p><p><b>Filandia, Quindío</b>Llegada desde las 3:00 p. m.</p></div><p class="van"><b>${p ? 'Quiénes van' : 'Quién va'}:</b> ${esc(i.nombre)}${i.hijos.length ? ', con ' + esc(conHijos(i.hijos)) : ''}. ${p ? 'Si falta alguien o algo cambia, escríbanle a Juan o a Lili.' : 'Si falta alguien o algo cambia, escríbele a Juan o a Lili.'}</p></div></div></header>
 <section class="b"><div class="in"><div class="cab"><h2>La finca</h2><p>Queda a diez minutos de Filandia, con vista abierta a las montañas. Toda la casa es para nosotros.</p>${habitacion ? `<p><strong>${p ? 'Su habitación' : 'Tu habitación'}:</strong> ${esc(habitacion.nombre)}.</p>` : ''}</div><div class="gal">${GAL.map(([x, t], k) => `<figure${k ? '' : ' class="g"'}><img src="/assets/offsite/${x}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div><ul class="tiene">${TIENE.map((x) => `<li>${x}</li>`).join('')}</ul></div></section>
 <section class="b vivido"><div class="in"><div class="cab"><h2>Así lo hemos vivido</h2><p>Estos son algunos momentos de los offsites anteriores.</p></div><div class="vg">${VIV.map(([x, t]) => `<img src="${f}${x}" alt="${t}">`).join('')}</div></div></section>
 <section><div class="b dcab"><div class="in cab"><h2>Cuatro días</h2><p>Cada día empieza temprano, con café y STARS. Después del desayuno hay un mensaje, y el resto es para caminar, reírse, compartir y conocerse.</p></div></div><div class="dias">${DIAS.map(([n, d, k, l]) => `<div class="dia" style="background:var(--${k})"><h3>${d}</h3><strong>${n}</strong><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>

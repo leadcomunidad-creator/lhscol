@@ -3,7 +3,7 @@
 //
 // Invitado (con su enlace personal):
 //   GET  /api/offsite/i/:token                   Su invitación. La página del Offsite solo se entrega si ya confirmó.
-//   POST /api/offsite/i/:token/responder         { respuesta: 'si' | 'no' }. Quien confirmó no puede desconfirmar solo.
+//   POST /api/offsite/i/:token/responder         { respuesta: 'si' | 'no', hijos: [{ nombre, edad }] }. Quien confirmó no puede desconfirmar solo.
 //   POST /api/offsite/i/:token/pago              ?valor=&metodo=&recibio= y la foto del comprobante en el cuerpo
 //   GET  /api/offsite/i/:token/archivo/:nombre   Fotos del grupo y audio (Blobs, archivo/<nombre>)
 // Panel (cabecera x-admin-key; Juan todo, Carlos solo la plata):
@@ -72,7 +72,14 @@ function telefono(raw) {
 
 // ───────── cuentas ─────────
 export const pagan = (i) => (i.tipo === 'pareja' ? 2 : 1);
-export const cabezas = (i) => pagan(i) + (i.ninos || 0);
+export const cabezas = (i) => pagan(i) + i.hijos.length;
+// Niños que van (no pagan, pero ocupan cupo): [{ nombre, edad }]
+function losHijos(l) {
+  const r = (Array.isArray(l) ? l : []).map((h) => ({ nombre: limpio(h?.nombre, 40), edad: String(h?.edad ?? '').trim() })).filter((h) => h.nombre || h.edad);
+  if (r.length > 8) no(400, 'hijos', 'Son muchos niños para una sola invitación. Escríbele a Juan.');
+  for (const h of r) if (h.nombre.length < 2 || !/^\d{1,2}$/.test(h.edad) || Number(h.edad) > 17) no(400, 'hijos', 'Escribe el nombre y la edad de cada niño (de 0 a 17 años).');
+  return r.map((h) => ({ nombre: h.nombre, edad: Number(h.edad) }));
+}
 export function cuenta(a, i, hoy = hoyCo()) {
   const total = a.valorPersona * pagan(i), n = a.fechas.length, base = Math.floor(total / n);
   const pagado = i.pagos.filter((p) => p.estado === 'aprobado').reduce((s, p) => s + p.valor, 0);
@@ -101,7 +108,7 @@ export function resumen(e) {
   for (const q of QUIEN) caja[q] = s(ok.filter((p) => p.recibio === q)) - s(gastos.filter((x) => x.quien === q));
   return {
     invitaciones: g.length, invitados: g.reduce((t, i) => t + cabezas(i), 0),
-    confirmados: si.reduce((t, i) => t + cabezas(i), 0), pagan: si.reduce((t, i) => t + pagan(i), 0), ninos: si.reduce((t, i) => t + (i.ninos || 0), 0),
+    confirmados: si.reduce((t, i) => t + cabezas(i), 0), pagan: si.reduce((t, i) => t + pagan(i), 0), ninos: si.reduce((t, i) => t + i.hijos.length, 0),
     sinResponder: g.filter((i) => i.estado === 'invitado').length, noPueden: g.filter((i) => i.estado === 'no').length,
     esperado: si.reduce((t, i) => t + e.ajustes.valorPersona * pagan(i), 0), recibido: s(ok), gastado: s(gastos), saldo: s(ok) - s(gastos), caja,
     porRevisar: pagos.filter((p) => p.estado === 'revision').length,
@@ -139,7 +146,7 @@ function buscar(e, t) {
 }
 const cerrada = (e) => hoyCo() > e.ajustes.confirmarHasta;
 function vista(e, i, { ver = false } = {}) {
-  const a = e.ajustes, r = { ok: true, estado: i.estado, tipo: i.tipo, t: textos(i, a), linea: i.linea || '', cerrada: cerrada(e) && i.estado !== 'confirmado' };
+  const a = e.ajustes, r = { ok: true, estado: i.estado, tipo: i.tipo, t: textos(i, a), linea: i.linea || '', hijos: i.hijos, cerrada: cerrada(e) && i.estado !== 'confirmado' };
   if (ver) r.ver = true;
   if (i.estado === 'confirmado' || ver) {
     const h = a.mostrarHabitaciones ? e.habitaciones.find((x) => x.id === i.habitacion) : null;
@@ -158,11 +165,13 @@ async function verInvitacion(req, t) {
 async function responder(req, t) {
   const b = await req.json().catch(() => ({}));
   if (b.respuesta !== 'si' && b.respuesta !== 'no') no(400, 'respuesta', 'No entendimos la respuesta.');
+  const hijos = b.respuesta === 'si' && b.hijos !== undefined ? losHijos(b.hijos) : null;
   const e = await cambiar((x) => {
     const i = buscar(x, t);
     if (i.estado === 'confirmado') { if (b.respuesta === 'no') no(409, 'ya_confirmo', 'Ya habías confirmado. Si algo cambió, habla con Juan o con Lili.'); return false; }
     if (cerrada(x)) no(409, 'cerrada', 'Ya cerramos la lista. Escríbele a Juan o a Lili.');
     i.estado = b.respuesta === 'si' ? 'confirmado' : 'no';
+    if (hijos) i.hijos = hijos;
     i.respondioAt = ahora();
   });
   return json(vista(e, buscar(e, t)));
@@ -232,7 +241,7 @@ function datosInvitado(e, b, i) {
   if (!tel) no(400, 'tel', 'Escribe un WhatsApp válido (10 dígitos).');
   if (vivos(e).some((o) => o !== i && o.tel === tel)) no(409, 'repetido', 'Ese WhatsApp ya está en otra invitación.');
   const tipo = b.tipo === 'pareja' ? 'pareja' : 'persona';
-  return { nombre, tel, tipo, genero: tipo === 'persona' && ['h', 'm'].includes(b.genero) ? b.genero : '', ninos: entero(b.ninos, 8), linea: parrafo(b.linea, 240), nota: parrafo(b.nota, 300) };
+  return { nombre, tel, tipo, genero: tipo === 'persona' && ['h', 'm'].includes(b.genero) ? b.genero : '', hijos: losHijos(b.hijos), linea: parrafo(b.linea, 240), nota: parrafo(b.nota, 300) };
 }
 async function accion(req, rol) {
   const b = await req.json().catch(() => ({}));
