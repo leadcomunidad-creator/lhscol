@@ -1,7 +1,10 @@
 # Links de La HouSe (Juan, 21-12-2026): la portada es Un solo link y cada cosa es la dirección + un nombre corto.
 # La web de La HouSe vive en /web. Con dominio propio se pasan igual (lhscol.co/web, lhscol.co/staff…).
 /            /links/index.html   200!
-/web         /index.html         200!
+# Portada nueva de la web (Juan, 22-12-2026). La web anterior queda guardada en /web-anterior.
+/web         /portada/index.html 200!
+/web/        /portada/index.html 200!
+/web-anterior /index.html        200!
 /index.html  /web                301!
 # Staff se mudó de /admin a /staff: lo viejo sigue llegando.
 /admin       /staff/             301!
