@@ -813,6 +813,11 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   }); });
   function abrir(){
     $('login').hidden = true; $('app').hidden = false;
+    // Offsite de la mesa de Juan y Lili: solo lo ven Juan y Carlos (el equipo no).
+    if (casa && rolReal !== 'equipo' && !casa.eventos.some(function(e){ return e.id === 'offsite'; })) {
+      casa.eventos.push({id:'offsite', n:'Offsite 2027', f:'2027-05-28', hora:'Llegada desde las 3:00 p. m.', lugar:'Filandia, Quindío', c:'#97A4E6', foto:'terraza', cosas:[{k:'offsite', href:'/offsite/admin/', d:'Invitados, pagos, gastos, habitaciones y comidas', staff: rolReal === 'carlos'}]});
+      casa.paneles.push(['Offsite 2027', 'Invitados, pagos y gastos', '/offsite/admin/']);
+    }
     rol = rolReal === 'juan' ? 'juan' : 'equipo'; // Carlos ve lo del equipo y, además, Inscripciones y Paneles
     var nom = {juan:'Juan', carlos:'Carlos'}[rolReal] || 'Equipo';
     $('quien').textContent = nom.toUpperCase(); $('quienN').textContent = nom;
@@ -882,7 +887,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
   window.addEventListener('hashchange', function(){ pintar(); if (ruta().s === 'hoy') refrescarPub(); });
   // Solo se abre adentro una página de esta misma web (nunca La Casita dentro de sí misma).
   function paginaDe(x){
-    try { var u = new URL(decodeURIComponent(x), location.origin); return u.origin === location.origin && !/^\/admin\/?$/.test(u.pathname) && /^\/(vision|equipo|mesa|generosidad)\//.test(u.pathname) ? u.pathname + u.search + u.hash : null; } catch(e){ return null; }
+    try { var u = new URL(decodeURIComponent(x), location.origin); return u.origin === location.origin && !/^\/admin\/?$/.test(u.pathname) && /^\/(vision|equipo|mesa|generosidad|offsite)\//.test(u.pathname) ? u.pathname + u.search + u.hash : null; } catch(e){ return null; }
   }
   $('vista').addEventListener('click', function(e){
     var a = e.target.closest('a[href]');
@@ -900,7 +905,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     BANDA = '<div class="bandaw"><section class="banda" style="--c:' + k + '">' + ic(I[s] ? s : 'hoy', 'fx') + '<div class="cap">' + eb + '</div><h1>' + h1 + '</h1>' + (p ? '<p class="sub">' + p + '</p>' : '') + (der ? '<div class="der">' + der + '</div>' : '') + '<div class="vida" style="' + giroVars(k) + '">' + vida(k) + '</div></section></div>';
     return '';
   }
-  var EVC = {vision:'#E6B24C', mesa:'#97A4E6', oxigeno:'#6CC0C4', sala:'#A3CC72', offsite:'#FF7F57', 'noche-blanca':'#F2EDE4', regreso:'#1B2145'};
+  var EVC = {vision:'#E6B24C', mesa:'#97A4E6', oxigeno:'#6CC0C4', sala:'#A3CC72', offsite:'#97A4E6', 'noche-blanca':'#F2EDE4', regreso:'#1B2145'};
   function colorEv(e){ for (var k in EVC) if (e.id.indexOf(k) === 0) return EVC[k]; return '#6CC0C4'; }
   function eventos(){ return casa.eventos.slice().sort(function(a, b){ return a.f < b.f ? -1 : 1; }); }
   function proximos(){ return eventos().filter(function(e){ return dias(e.f) >= 0; }); }
@@ -1024,7 +1029,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
 
   // EVENTOS: cada evento con sus cosas SIEMPRE en el mismo orden
   var ORDEN = ['expediente','plan','inscripciones','ingreso','hoy','piezas','pantalla'];
-  var NOMBRE = {expediente:'Expediente del mensaje', plan:'Plan del equipo', inscripciones:'Inscripciones', ingreso:'Ingreso y entregas', hoy:'Página del día', piezas:'Piezas para publicar', pantalla:'Pantalla'};
+  var NOMBRE = {offsite:'Panel del Offsite', expediente:'Expediente del mensaje', plan:'Plan del equipo', inscripciones:'Inscripciones', ingreso:'Ingreso y entregas', hoy:'Página del día', piezas:'Piezas para publicar', pantalla:'Pantalla'};
   function cosas(e){ return e.cosas.filter(function(c){ return rol === 'juan' || c.staff; }).sort(function(a, b){ return ORDEN.indexOf(a.k) - ORDEN.indexOf(b.k); }); }
   function paso(e, c, n, conEvento){
     var t = c.href ? 'a' : c.exp ? 'button' : 'div';

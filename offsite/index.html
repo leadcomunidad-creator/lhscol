@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Una invitación de Juan y Lili</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#97A4E6">
+<meta property="og:title" content="Una invitación de Juan y Lili"><meta property="og:description" content="Toca para abrirla.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://lhscolweb.netlify.app/assets/offsite/sobre.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 7h28v19H2z' fill='%231B2145'/%3E%3Cpath d='M2 7h28L16 19z' fill='%23FF7F57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--crema:#F2EDE4;--noche:#1B2145;--lav:#97A4E6;--tur:#6CC0C4;--ver:#A3CC72;--mos:#E6B24C;--cor:#FF7F57}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--noche);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Outfit,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,60px)}h3{font-size:24px;line-height:1.1}
+p{margin:0}img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:48px}
+:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
+[hidden]{display:none!important}
+.btn{background:var(--noche);color:var(--crema);border-radius:999px;padding:14px 28px;font-weight:600;font-size:18px}
+.lnk{background:none;text-decoration:underline;text-underline-offset:4px;padding:8px 12px;font-size:16px}
+/* barra de la muestra */
+/* sobre */
+#inv{min-height:100vh;min-height:100svh;background:var(--lav);display:grid;place-items:center;padding:28px 16px;overflow:hidden}
+.esc{width:min(100%,560px);display:grid;justify-items:center;gap:26px;text-align:center}
+.sobre{position:relative;width:min(100%,460px);aspect-ratio:1.42;padding:0;background:none;display:block}
+.sobre>*{position:absolute}
+.sobre .atras{inset:0;background:var(--noche);border-radius:10px}
+.sobre .hoja{left:6%;right:6%;top:7%;height:82%;background:var(--crema);border-radius:6px;transition:transform .7s .35s cubic-bezier(.3,.9,.3,1)}
+.sobre .hoja img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:7px solid var(--crema)}
+.sobre svg{inset:0;width:100%;height:100%;overflow:visible}
+.sobre .tapa{transform-origin:50% 0;transition:transform .5s}
+.sobre .para{left:0;right:0;bottom:9%;font:800 clamp(21px,5.6vw,29px)/1.05 "Bricolage Grotesque",sans-serif;color:var(--noche);padding:0 8%}
+.sobre .para small{display:block;font:500 16px/1.3 Outfit,sans-serif;margin-bottom:3px}
+.abre .tapa{transform:scaleY(-.8)}.abre .hoja{transform:translateY(-46%)}
+.esc>p{font-size:19px}
+/* carta */
+.carta{width:min(100%,940px);background:var(--crema);border-radius:14px;overflow:hidden;display:grid;animation:sube .55s cubic-bezier(.2,.8,.3,1) both}
+@keyframes sube{from{transform:translateY(46px);opacity:0}}
+.carta>img{width:100%;height:clamp(230px,36vh,320px);object-fit:cover;object-position:50% 58%}
+.carta .t{padding:28px clamp(22px,5vw,48px) 26px;display:grid;gap:15px;align-content:center}
+.carta h1{font-size:clamp(38px,8.4vw,62px)}
+.carta .q{font-size:clamp(20px,3.4vw,25px);line-height:1.32}
+.carta .f{font-weight:600}
+.carta .firma{font:800 25px/1 "Bricolage Grotesque",sans-serif}
+.voz{display:inline-flex;align-items:center;gap:12px;background:none;padding:0;text-align:left;font-weight:500;justify-self:start}
+.voz i{width:48px;height:48px;flex:none;border-radius:50%;background:var(--cor);display:grid;place-items:center}
+.voz i::after{content:"";border:9px solid transparent;border-left:14px solid var(--noche);border-right:0;margin-left:3px}
+.acc{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px}
+@media(min-width:820px){.carta{grid-template-columns:.82fr 1fr;min-height:560px}.carta>img{height:100%}}
+.conf .sello{width:124px}.conf .sello path{stroke-dasharray:1;animation:chulo .5s .25s ease-out both}
+@keyframes chulo{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.conf h2{outline:0}.conf .g{font-size:22px;line-height:1.35}.conf .s{font-size:16px;max-width:400px}
+.nin h2{font-size:clamp(34px,8vw,54px)}.nin form{width:min(100%,440px);text-align:left}.nin .n{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 92px 48px;gap:8px;align-items:end}.nin .n button{min-height:50px;background:none;font-size:26px;border:2px solid var(--noche);border-radius:9px}
+.nin .acc{justify-content:center}.nin form .btn{justify-self:center}.nin form .lnk{justify-self:start;padding-left:0}.nin form .err{text-align:center}
+.van{font-size:19px}.van b{font-weight:600}
+.estim{background:var(--mos);color:var(--noche);border-radius:12px;padding:20px 22px;margin-top:28px;max-width:760px;font-size:19px}.estim h3{margin-bottom:6px;font-size:26px}.estim.apar{margin:0 0 28px}
+.sobre-est{font-weight:600;margin:-6px 0 18px}
+.vale{font-size:19px;font-weight:600;margin-top:10px}
+/* página */
+.b{padding:clamp(54px,8vw,108px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.hero{background:var(--noche);color:var(--crema)}
+.hero>img{width:100%;height:min(58vh,620px);object-fit:cover;object-position:50% 60%}
+.hero>div{padding:0 max(5vw,18px) clamp(44px,6vw,80px)}.hero .in{display:grid;gap:22px}
+.hero h1{font-size:clamp(46px,10.4vw,132px);letter-spacing:-.03em;margin-top:-.5em}
+.hero .d{display:grid;gap:18px;font-size:20px}
+.hero .d b{display:block;font-weight:600}
+@media(min-width:760px){.hero .d{grid-template-columns:1.5fr 1fr 1fr}}
+.cab{display:grid;gap:16px;margin-bottom:34px;max-width:760px}.cab p{font-size:19px}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:8px}
+.gal figcaption{font-size:15px;margin-top:6px}
+.gal .g{grid-column:1/-1}.gal .g img{aspect-ratio:1.9}
+@media(min-width:820px){.gal{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.tiene{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
+.tiene li{border:2px solid var(--noche);border-radius:999px;padding:5px 15px;font-weight:500}
+.vivido{background:var(--tur)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tabs button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--noche);background:none;color:var(--noche);font:600 17px Outfit,sans-serif;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--noche);color:var(--crema)}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.car::-webkit-scrollbar{display:none}.pan{scroll-snap-align:start;scroll-snap-stop:always;min-width:0}.cu0{font-size:19px;margin-bottom:12px}
+@media(max-width:480px){.tabs{flex-wrap:nowrap;gap:6px}.tabs button{flex:1;padding:0 4px;font-size:15px;line-height:1.15;min-height:54px}.tabs span{display:block;width:min-content;margin:auto}}
+.vg{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vg img{width:100%;height:100%;object-fit:cover;border-radius:8px;aspect-ratio:.86}
+.vg img:nth-child(1),.vg img:nth-child(4),.vg img:nth-child(7){grid-column:1/-1;aspect-ratio:1.55}
+@media(min-width:820px){.vg{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(210px,23vw,320px);gap:16px}.vg img,.vg img:nth-child(n){aspect-ratio:auto}.vg{grid-template-rows:auto}.vg img:nth-child(1){grid-column:1/-1;aspect-ratio:1.65;height:auto;object-position:50% 30%}.vg img:nth-child(4){grid-column:span 2;order:2}.vg img:nth-child(5){order:1}.vg img:nth-child(6){order:3}.vg img:nth-child(7){grid-column:span 2;order:4}.vg img:nth-child(n+8){order:5}}
+@media(min-width:820px){.vg img:nth-child(2),.vg img:nth-child(3){grid-column:span 2}.vg img:nth-child(2){object-position:50% 32%}.vg img:nth-child(3){object-position:50% 12%}}
+.dias{display:grid}
+.dia{padding:30px max(5vw,18px) 34px;display:grid;gap:14px;align-content:start}
+.dia strong{font:800 74px/.85 "Bricolage Grotesque",sans-serif}
+.dia ul{margin:0;padding:0;list-style:none}.dia li{padding:10px 0;border-top:2px solid var(--noche)}
+@media(min-width:820px){.dias{grid-template-columns:repeat(4,minmax(0,1fr))}.dia{padding:36px 26px 48px}.dia strong{font-size:104px}}
+.com .in{display:grid;gap:30px;align-items:center}
+.com img{border-radius:12px;width:100%;aspect-ratio:.8;object-fit:cover}.cf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.com .x{display:grid;gap:18px;font-size:19px}
+.sor{background:var(--mos);border-radius:12px;padding:22px}.sor h3{margin-bottom:8px}
+@media(min-width:820px){.com .in{grid-template-columns:1fr 1fr;gap:64px}}
+.val{background:var(--noche);color:var(--crema)}
+.monto{font:800 clamp(56px,14vw,150px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+.cuo{display:grid;gap:8px;margin:34px 0 24px;padding:0;list-style:none}
+.cuo li{color:var(--noche);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.cuo b{font:800 25px/1 "Bricolage Grotesque",sans-serif}
+@media(min-width:820px){.cuo{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.cuo li{display:grid;gap:52px;padding:20px}}
+.nota{max-width:640px}.nota+.nota{margin-top:12px}
+.cta{background:var(--lav)}
+.cta .in{display:grid;gap:36px}
+.res{background:var(--crema);border-radius:14px;padding:clamp(22px,4vw,38px)}
+.res dl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.res dt{font-size:16px}.res dd{margin:0;font:800 clamp(27px,5vw,42px)/1 "Bricolage Grotesque",sans-serif}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.bar i{height:22px;border:2px solid var(--noche);border-radius:5px}
+.est{margin:22px 0 0;padding:0;list-style:none}.est li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--noche)}
+form{display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-weight:500}
+input,select{width:100%;min-height:50px;border:2px solid var(--noche);border-radius:9px;background:var(--crema);padding:10px 13px}
+form .btn{justify-self:start}
+#comp{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.arch{border:2px dashed var(--noche);border-radius:9px;min-height:50px;display:grid;place-items:center;cursor:pointer}label:focus-within .arch{outline:3px solid var(--cor)}
+.ej{font-size:15px}
+@media(min-width:900px){.cta .in{grid-template-columns:1.1fr .9fr;gap:60px}}
+footer{background:var(--noche);color:var(--crema);padding:34px max(5vw,18px)}
+#av{position:fixed;z-index:60;left:16px;right:16px;bottom:74px;margin:auto;max-width:430px;background:var(--noche);color:var(--crema);border:2px solid var(--crema);border-radius:12px;padding:14px 18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.dcab{padding-bottom:34px!important}.dcab .cab{margin-bottom:0;max-width:1180px}.dcab .cab p{max-width:660px}
+.por{font-size:20px;margin-top:14px}.res h2{font-size:clamp(32px,4.6vw,46px)}.rev{margin-top:16px;font-weight:600}
+form h3,.listo h3{font-size:32px}.cu{background:var(--crema);border-radius:9px;padding:14px 16px;overflow-wrap:anywhere}.err{font-weight:600;min-height:1.5em}
+.linea{font-size:clamp(20px,3.4vw,25px);line-height:1.32;font-weight:600}
+.btn:disabled{opacity:.6;cursor:default}
+#prueba{background:#fff;padding:8px 16px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.vg img,.com img{background:var(--lav)}
+</style></head><body>
+<div id="prueba" hidden><b>Vista de prueba</b><span>Aquí nada se guarda.</span><a href="/offsite/admin/">Volver al panel</a></div>
+<section id="inv">
+ <div class="esc" id="aviso" hidden><h2 id="avT"></h2><p id="avP"></p><button class="btn" id="avB" hidden>Intentar de nuevo</button></div>
+ <div class="esc" id="cerrado" hidden>
+  <button class="sobre" id="abrir" aria-label="Abrir la invitación">
+   <span class="atras"></span><span class="hoja"><img src="/assets/offsite/noche.jpg" alt=""></span>
+   <svg viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 71 58 142 3V97a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" fill="#F2EDE4"/><path d="M1 99 54 46M141 99 88 46" stroke="#1B2145" stroke-width=".5" fill="none"/></svg>
+   <svg class="tapa" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 0H139a3 3 0 0 1 3 3L74 57a5 5 0 0 1-6 0L0 3a3 3 0 0 1 3-3Z" fill="#FF7F57"/></svg>
+   <span class="para"><small>Para</small><span data-t="nombre"></span></span>
+  </button><p data-t="tocar"></p></div>
+ <article class="carta" id="carta" hidden>
+  <img id="foto" src="/assets/offsite/piscina.jpg" alt="">
+  <div class="t"><h1><span data-t="nombre"></span>,</h1><p class="q" data-t="quiero"></p>
+   <p class="linea" id="linea" hidden></p>
+   <p class="q">Son cuatro días para descansar, compartir la mesa y estar juntos en la presencia de Dios.</p>
+   <p class="f">Offsite 2027, del 28 al 31 de mayo<br>Filandia, Quindío</p>
+   <p class="vale" data-t="valor"></p>
+   <button class="voz" id="voz" hidden><i></i><span data-t="oir"></span></button>
+   <p class="firma">Juan y Lili</p>
+   <div class="acc"><button class="btn" id="si" data-t="si"></button><button class="lnk" id="no" data-t="no"></button></div><p class="err" id="err" role="alert"></p></div>
+ </article>
+ <div class="esc nin" id="ninos" hidden><h2 tabindex="-1" id="nh" data-t="ninosT"></h2><p data-t="ninosP"></p>
+  <div class="acc" id="nacc"><button class="btn" id="solos" data-t="solos"></button><button class="btn" id="con" data-t="conNinos"></button></div>
+  <form id="nform" hidden novalidate><div id="nl" style="display:grid;gap:12px"></div><button class="lnk" type="button" id="nmas">Agregar otro niño</button><button class="btn">Confirmar</button></form>
+  <p class="err" id="nerr" role="alert"></p><button class="lnk" id="nvol">Volver a la invitación</button></div>
+ <div class="esc conf" id="conf" hidden>
+  <svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#1B2145"/><path d="M33 62 52 81 88 42" fill="none" stroke="#A3CC72" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+  <h2 tabindex="-1" id="ch" data-t="gracias"></h2><p class="g" data-t="cuento"></p><button class="btn" id="entrar" data-t="entrar"></button><p class="s" data-t="cambia"></p></div>
+ <div class="esc" id="gracias" hidden><h2 data-t="falta"></h2><p data-t="noNota"></p><button class="btn" id="volver">Volver a la invitación</button></div>
+</section>
+<main id="pag" hidden></main>
+<div id="av" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),tok=Q.get('c')||'',ver=Q.get('ver')==='1',API='/api/offsite/i/'+encodeURIComponent(tok);
+let R=null,voz=null,reloj;
+let clave='';if(ver)try{clave=sessionStorage.getItem('vision.admin')||''}catch(e){}
+const H=clave?{'x-admin-key':clave}:{};
+const pide=async(u,o={})=>{let r;try{r=await fetch(API+u,{cache:'no-store',...o,headers:{...H,...o.headers}});return await r.json()}catch(e){return{ok:false,error:'red',message:'No hay conexión. Intenta de nuevo.'}}};
+const avisa=t=>{$('av').textContent=t;$('av').hidden=false;clearTimeout(reloj);reloj=setTimeout(()=>$('av').hidden=true,4500)};
+const muestra=q=>{['aviso','cerrado','carta','ninos','conf','gracias'].forEach(i=>$(i).hidden=i!==q);$('inv').hidden=q==='pag';$('pag').hidden=q!=='pag';scrollTo(0,0)};
+const aviso=(t,p,otra)=>{$('avT').textContent=t;$('avP').textContent=p;$('avB').hidden=!otra;muestra('aviso')};
+function textos(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=R.t[e.dataset.t]);$('linea').textContent=R.linea;$('linea').hidden=!R.linea}
+async function carga(nombre){const r=await fetch(API+'/archivo/'+nombre,{headers:H});if(!r.ok)throw 0;return URL.createObjectURL(await r.blob())}
+function pinta(){
+ $('pag').innerHTML=ver?R.pagina.replace(/src="\/api\//g,'data-p="/api/'):R.pagina;
+ $('pag').querySelectorAll('img[src^="/api/"]').forEach(i=>i.onerror=()=>i.remove());
+ collages();
+ $('pag').querySelectorAll('[data-p]').forEach(i=>carga(i.dataset.p.split('/').pop()).then(u=>i.src=u).catch(()=>i.remove()));
+ const f=$('pago');if(!f)return;
+ $('metodo').onchange=e=>$('lcomp').hidden=e.target.value==='efectivo';
+ $('comp').onchange=e=>$('arch').textContent=e.target.files[0]?'Foto lista: '+e.target.files[0].name:'Escoger la foto';
+ $('valor').onblur=e=>{const n=+e.target.value.replace(/\D/g,'');if(n)e.target.value='$'+n.toLocaleString('es-CO')};
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.btn'),er=$('perr');er.textContent='';
+  if(ver){avisa('Es una vista de prueba: no se envió nada.');return}
+  const met=$('metodo').value,arch=met==='efectivo'?null:$('comp').files[0];
+  if(met==='transferencia'&&!arch){er.textContent='Falta la foto del comprobante.';return}
+  b.disabled=true;b.textContent='Enviando';
+  const r=await pide('/pago?'+new URLSearchParams({valor:$('valor').value.replace(/\D/g,''),metodo:met,recibio:$('recibio').value}),{method:'POST',body:arch?await liviana(arch):null});
+  if(!r.ok){er.textContent=r.message;b.disabled=false;b.textContent='Enviar';return}
+  R=r;pinta();$('cuenta').scrollIntoView();avisa('Recibimos tu reporte. Cuando lo revisemos, aparece en la cuenta.')};
+}
+async function liviana(a){if(!/^image\//.test(a.type))return a;try{const m=await createImageBitmap(a),k=Math.min(1,1600/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||a),'image/jpeg',.85))}catch(e){return a}}
+async function entra(){
+ if(!tok)return aviso('Esta invitación es personal','Ábrela desde el link que te enviaron Juan y Lili.');
+ R=await pide(ver?'?ver=1':'');
+ if(!R.ok)return R.error==='red'?aviso('No hay conexión',R.message,true):aviso(R.error==='no_existe'?'No encontramos esta invitación':'No se pudo abrir','Revisa que el link esté completo, o escríbele a Juan o a Lili.',R.error!=='no_existe');
+ textos();
+ if(ver)$('prueba').hidden=false;
+ if(R.estado==='confirmado'&&!ver){pinta();return muestra('pag')}
+ if(R.cerrada&&!ver)return aviso('Ya cerramos la lista','Si todavía quieres ir, escríbele a Juan o a Lili.');
+ carga('carta').then(u=>$('foto').src=u).catch(()=>{});
+ carga('audio').then(u=>{voz=new Audio(u);$('voz').hidden=false}).catch(()=>{});
+ muestra(R.estado==='no'&&!ver?'gracias':'cerrado');
+}
+const fila=h=>{const f=document.createElement('fieldset');f.className='n';f.innerHTML='<label>Nombre<input class="nn" maxlength="40" autocomplete="off"></label><label>Edad<input class="ne" inputmode="numeric" maxlength="2" autocomplete="off"></label><button type="button" aria-label="Quitar">×</button>';
+ f.querySelector('.nn').value=h?h.nombre:'';f.querySelector('.ne').value=h?h.edad:'';f.querySelector('button').onclick=()=>{f.remove();if(!$('nl').children.length)conNinos(false);tope()};$('nl').append(f);tope();return f};
+$('nl').oninput=()=>$('nerr').textContent='';
+function collages(){const c=$('car'),b=[...$('tabs').children],w=()=>c.children[1].offsetLeft-c.children[0].offsetLeft,m=n=>b.forEach((x,k)=>x.setAttribute('aria-pressed',k===n));
+ let va=-1,z;const n=()=>Math.round(c.scrollLeft/w()),fin=()=>{if(va>=0&&Math.abs(c.scrollLeft-va*w())>2)c.scrollTo({left:va*w(),behavior:'instant'});va=-1;m(n())};
+ b.forEach((x,k)=>x.onclick=()=>{va=k;m(k);clearTimeout(z);z=setTimeout(fin,650);c.scrollTo({left:k*w(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});
+ c.ontouchstart=c.onwheel=()=>{clearTimeout(z);va=-1};c.onscroll=()=>{if(va<0)m(n())}}
+const tope=()=>$('nmas').hidden=$('nl').children.length>=8;
+const conNinos=x=>{$('nform').hidden=!x;$('nacc').hidden=x;$('nerr').textContent=''};
+function preguntaNinos(){$('nl').innerHTML='';R.hijos.forEach(fila);conNinos(R.hijos.length>0);muestra('ninos');$('nh').focus()}
+async function responde(x,hijos){const er=x==='si'?$('nerr'):$('err'),bs=document.querySelectorAll('#inv button');er.textContent='';bs.forEach(b=>b.disabled=true);const r=ver?{...R,ok:true}:await pide('/responder',{method:'POST',body:JSON.stringify({respuesta:x,hijos})});bs.forEach(b=>b.disabled=false);
+ if(!r.ok){er.textContent=r.message;return}R=r;if(voz)voz.pause();if(x==='si'){pinta();muestra('conf');$('ch').focus()}else muestra('gracias')}
+$('abrir').onclick=()=>{$('cerrado').classList.add('abre');setTimeout(()=>muestra('carta'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:1150)};
+$('si').onclick=()=>{if(voz)voz.pause();preguntaNinos()};$('solos').onclick=()=>responde('si',[]);$('con').onclick=()=>{conNinos(true);fila().querySelector('.nn').focus()};$('nmas').onclick=()=>fila().querySelector('.nn').focus();$('nvol').onclick=()=>muestra('carta');
+$('nform').onsubmit=e=>{e.preventDefault();const l=[...$('nl').children].map(f=>({nombre:f.querySelector('.nn').value.trim(),edad:f.querySelector('.ne').value.trim()}));const m=l.findIndex(h=>h.nombre.length<2||!/^\d{1,2}$/.test(h.edad)||+h.edad>17);if(m>=0){$('nerr').textContent='Escribe el nombre y la edad de cada niño (de 0 a 17 años).';$('nl').children[m].querySelector(l[m].nombre.length<2?'.nn':'.ne').focus();return}responde('si',l)};
+$('no').onclick=()=>responde('no');$('volver').onclick=()=>muestra('carta');$('entrar').onclick=()=>muestra('pag');$('avB').onclick=()=>entra();
+$('voz').onclick=()=>voz.paused?voz.play():voz.pause();
+entra();
+}</script></body></html>

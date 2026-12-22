@@ -17,6 +17,12 @@
 /college/*   https://collegelhscol.netlify.app/:splat   302!
 
 # El enlace del equipo responde directo, sin saltar a /equipo/ (para que WhatsApp arme la tarjeta).
+# Offsite de la mesa de Juan y Lili (cada mesa tiene el suyo)
+/offsitejuanylili   /offsite/index.html   200!
+/offsitejuanylili/  /offsite/index.html   200!
+/offsite    /offsitejuanylili   302!
+/offsite/   /offsitejuanylili   302!
+
 /equipo  /equipo/index.html  200!
 
 # «Un solo link»: la página de enlaces se llama /unlink (Juan, 13-12-2026). /links sigue funcionando.
