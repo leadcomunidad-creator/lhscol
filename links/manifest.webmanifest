@@ -1,0 +1,18 @@
+{
+  "id": "/unlink",
+  "name": "Un solo link · LHSCOL",
+  "short_name": "LHSCOL",
+  "description": "Todo LHSCOL en un solo lugar.",
+  "lang": "es-CO",
+  "start_url": "/unlink",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F2EDE4",
+  "theme_color": "#F2EDE4",
+  "orientation": "any",
+  "icons": [
+    { "src": "/assets/unlink/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/unlink/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/unlink/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
