@@ -796,6 +796,15 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     });
     plan.dias.sort(function(a, b){ return a.fecha < b.fecha ? -1 : 1; });
   }
+  // Mensajes del Offsite que toca enviar hoy (Juan los prepara en el panel del Offsite).
+  var offMsj = [];
+  function traerOff(){
+    if (rolReal !== 'juan') return;
+    getJSON('/api/offsite/admin/avisos', {'x-admin-key': clave}).then(function(r){
+      var n = r && r.ok ? r.mensajes || [] : [], cambia = JSON.stringify(n) !== JSON.stringify(offMsj); offMsj = n;
+      if (cambia && ruta().s === 'hoy') { var y = window.scrollY; pintar(); window.scrollTo(0, y); }
+    }).catch(function(){});
+  }
   function refrescarPub(){
     if (rolReal !== 'juan' || !plan) return;
     traerPub().then(function(r){ unirPub(r); if (ruta().s === 'hoy') { var y = window.scrollY; pintar(); window.scrollTo(0, y); } }).catch(function(){});
@@ -821,7 +830,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     rol = rolReal === 'juan' ? 'juan' : 'equipo'; // Carlos ve lo del equipo y, además, Inscripciones y Paneles
     var nom = {juan:'Juan', carlos:'Carlos'}[rolReal] || 'Equipo';
     $('quien').textContent = nom.toUpperCase(); $('quienN').textContent = nom;
-    pintar();
+    pintar(); traerOff();
   }
   // Navegación
   function ruta(){ var h = location.hash.replace(/^#\/?/, '').split('/'); return {s: h[0] || 'hoy', id: h[1] || ''}; }
@@ -884,7 +893,7 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     enlazar();
     window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', function(){ pintar(); if (ruta().s === 'hoy') refrescarPub(); });
+  window.addEventListener('hashchange', function(){ pintar(); if (ruta().s === 'hoy') { refrescarPub(); traerOff(); } });
   // Solo se abre adentro una página de esta misma web (nunca La Casita dentro de sí misma).
   function paginaDe(x){
     try { var u = new URL(decodeURIComponent(x), location.origin); return u.origin === location.origin && !/^\/admin\/?$/.test(u.pathname) && /^\/(vision|equipo|mesa|generosidad|offsite)\//.test(u.pathname) ? u.pathname + u.search + u.hash : null; } catch(e){ return null; }
@@ -1334,6 +1343,8 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     if (ug.length) h += '<section class="urg3" aria-label="Lo urgente"><h2>Lo urgente</h2><ol>' + ug.map(function(x, i){
       var c = '<i>' + (i + 1) + '</i><span><b>' + esc(x.t) + '</b>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</span>';
       return '<li>' + (x.ir ? '<a href="' + esc(x.ir) + '">' + c + '<em>›</em></a>' : '<div>' + c + '</div>') + '</li>'; }).join('') + '</ol></section>';
+    if (offMsj.length) h += '<section class="urg3" style="background:#97A4E6" aria-label="Offsite"><h2>Offsite · toca enviar</h2><ol>' + offMsj.map(function(x){
+      return '<li><a href="/offsite/admin/?t=mensajes"><span><b>' + esc(x.titulo) + '</b><small>' + (x.faltan === 1 ? 'Falta 1 envío' : 'Faltan ' + x.faltan + ' envíos') + ' por WhatsApp</small></span><em>›</em></a></li>'; }).join('') + '</ol></section>';
     // Hoy: la agenda del día
     var deJuan = its.filter(function(i){ return i.quien === 'juan'; }), otros = its.filter(function(i){ return i.quien !== 'juan'; });
     var ag = ['manana','mediodia','noche','dia'].map(function(m){

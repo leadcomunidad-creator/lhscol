@@ -14,6 +14,7 @@
 import { getStore } from '@netlify/blobs';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { pagina, textos, PREGUNTAS, leerPreguntas } from '../lib/offsite_pagina.mjs';
+import { MENSAJES, PARA, destinos, toca } from '../lib/offsite_mensajes.mjs';
 
 export const config = { path: '/api/offsite/*' };
 
@@ -100,6 +101,10 @@ export function cuenta(a, i, hoy = hoyCo()) {
   return { total, pagado, revision, falta: Math.max(0, total - pagado), debe, cuotas, proxima: cuotas.find((c) => c.estado === 'atrasada' || c.estado === 'sigue') || null };
 }
 const preguntas = (e) => e.preguntas || PREGUNTAS; // hasta que Juan cambie la primera
+const mensajes = (e) => (e.mensajes || MENSAJES).map(({ enviados, ...m }) => {
+  const d = destinos({ ...m, enviados }, vivos(e), (i) => cuenta(e.ajustes, i));
+  return { ...m, destinos: d, toca: toca(m, hoyCo()) && d.some((x) => !x.at) };
+}).sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0));
 const vivos = (e) => e.invitados.filter((i) => !i.quitadoAt);
 export function resumen(e) {
   const g = vivos(e), si = g.filter((i) => i.estado === 'confirmado');
@@ -231,6 +236,7 @@ async function quienEs(req) {
 const todo = (e, rol) => ({
   ok: true, rol, hoy: hoyCo(), ajustes: e.ajustes, resumen: resumen(e), habitaciones: e.habitaciones, comidas: e.comidas, preguntas: leerPreguntas(preguntas(e), e.ajustes),
   gastos: e.gastos.filter((g) => !g.anuladoAt),
+  ...(rol === 'juan' ? { mensajes: mensajes(e) } : {}),
   invitados: vivos(e).map(({ token, ...i }) => ({ ...i, ...(rol === 'juan' || i.estado === 'confirmado' ? { token } : {}), cuenta: cuenta(e.ajustes, i) })),
 });
 const DE_CARLOS = new Set(['aprobar', 'rechazar', 'anular', 'pago', 'gasto', 'gasto-anular', 'marca']);
@@ -254,6 +260,8 @@ async function accion(req, rol) {
     const quien = () => (QUIEN.includes(b.quien) ? b.quien : no(400, 'quien', 'Escoge si fue Juan o Carlos.'));
     const lista = () => (x.preguntas ||= structuredClone(PREGUNTAS));
     const una = () => lista().find((y) => y.id === b.id) || no(404, 'no_existe', 'No encontramos esa pregunta.');
+    const msjs = () => (x.mensajes ||= structuredClone(MENSAJES));
+    const msj = () => msjs().find((y) => y.id === b.id) || no(404, 'no_existe', 'No encontramos ese mensaje.');
     const A = {
       agregar() { x.invitados.push({ id: azar(6), token: azar(18), ...datosInvitado(x, b), estado: 'invitado', habitacion: '', pagos: [], creadoAt: at }); },
       editar() { const i = inv(); Object.assign(i, datosInvitado(x, b, i)); },
@@ -269,6 +277,17 @@ async function accion(req, rol) {
       asignar() { const i = inv(); if (i.estado !== 'confirmado') no(409, 'sin_confirmar', 'Esa invitación no está confirmada.'); if (b.habitacion && !x.habitaciones.some((h) => h.id === b.habitacion)) no(400, 'habitacion', 'No existe esa habitación.'); i.habitacion = b.habitacion || ''; },
       habitacion() { const h = x.habitaciones.find((y) => y.id === b.id) || no(404, 'no_existe', 'No existe esa habitación.'); Object.assign(h, { nombre: limpio(b.nombre, 40) || h.nombre, camas: limpio(b.camas, 60), tope: Math.max(1, entero(b.tope, 12)) }); },
       comida() { const c = x.comidas.find((y) => y.id === b.id) || no(404, 'no_existe', 'No existe esa comida.'); const ids = new Set(vivos(x).filter((i) => i.estado === 'confirmado').map((i) => i.id)); c.quienes = [...new Set(Array.isArray(b.quienes) ? b.quienes : [])].filter((q) => ids.has(q)); c.menu = limpio(b.menu, 160); },
+      mensaje() {
+        const m = { fecha: b.fecha, titulo: limpio(b.titulo, 60), texto: parrafo(b.texto, 700), para: b.para, link: b.link === true }, l = msjs();
+        if (!esFecha(m.fecha)) no(400, 'fecha', 'Escoge la fecha.');
+        if (!m.titulo) no(400, 'titulo', 'Ponle un nombre al mensaje.');
+        if (!m.texto) no(400, 'texto', 'Escribe el mensaje.');
+        if (!PARA.includes(m.para)) no(400, 'para', 'Escoge a quién va.');
+        if (b.id) Object.assign(msj(), m);
+        else { if (l.length >= 60) no(409, 'muchos', 'Ya hay 60 mensajes. Quita alguno primero.'); l.push({ id: azar(6), ...m }); }
+      },
+      'mensaje-enviado'() { const i = vivos(x).find((y) => y.id === b.inv) || no(404, 'no_existe', 'No encontramos esa invitación.'); (msj().enviados ||= {})[i.id] = at; },
+      'mensaje-quitar'() { const l = msjs(); l.splice(l.indexOf(msj()), 1); },
       pregunta() {
         const q = limpio(b.q, 140), r = parrafo(b.r, 700), l = lista();
         if (q.length < 3) no(400, 'q', 'Escribe la pregunta.');
@@ -306,6 +325,10 @@ export default async (req) => {
     }
     if (a === 'admin') {
       const rol = await quienEs(req);
+      if (b === 'avisos' && m === 'GET') { // para Hoy, en Staff
+        if (rol !== 'juan') no(403, 'solo_juan', 'Esto solo lo ve Juan.');
+        return json({ ok: true, mensajes: mensajes(await edicion()).filter((x) => x.toca).map((x) => ({ id: x.id, titulo: x.titulo, faltan: x.destinos.filter((y) => !y.at).length })) });
+      }
       if (b === 'todo' && m === 'GET') return json(todo(await edicion(), rol));
       if (b === 'comprobante' && c && d && m === 'GET') {
         const r = /^[\w-]+$/.test(c + d) ? await archivo(`comprobante/${c}/${d}`) : null;
