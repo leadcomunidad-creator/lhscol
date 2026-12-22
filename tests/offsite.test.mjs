@@ -37,7 +37,7 @@ test('Juan agrega invitados; teléfono repetido o malo no entra; sin clave o con
 test('sin confirmar no se entrega la página, ni las fotos del grupo, ni se reportan pagos', async () => {
   const r = await call('/i/' + par.token);
   assert.equal(r.estado, 'invitado'); assert.equal(r.pagina, undefined);
-  assert.ok(!JSON.stringify(r).includes('350')); assert.ok(!JSON.stringify(r).includes('3001112233'));
+  assert.ok(!/70\.000|700\.000|cuota/i.test(JSON.stringify(r))); assert.ok(!JSON.stringify(r).includes('3001112233'));
   assert.equal((await call(`/i/${par.token}/archivo/vivido1`)).code, 403);
   assert.equal((await call(`/i/${par.token}/archivo/carta`)).code, 200);
   assert.equal((await call(`/i/${par.token}/pago?valor=140000&metodo=efectivo&recibio=Juan`, { method: 'POST' })).code, 409);
@@ -47,6 +47,7 @@ test('sin confirmar no se entrega la página, ni las fotos del grupo, ni se repo
 test('confirma, ve la página y no puede desconfirmar solo; Juan sí lo cambia', async () => {
   const r = await resp(par.token, 'si');
   assert.equal(r.estado, 'confirmado'); assert.ok(r.pagina.includes('$700.000') && r.pagina.includes('$140.000'));
+  assert.ok(r.pagina.includes('Valor estimado') && r.pagina.includes('Este valor puede cambiar') && r.pagina.includes('$350.000 por persona es un estimado'));
   assert.equal((await resp(par.token, 'no')).code, 409);
   assert.ok((await call('/i/' + par.token)).pagina);
   assert.equal((await call(`/i/${par.token}/archivo/vivido1`)).code, 200);
@@ -55,6 +56,12 @@ test('confirma, ve la página y no puede desconfirmar solo; Juan sí lo cambia',
   assert.equal((await ac({ accion: 'estado', id: sol.id, estado: 'no' })).resumen.confirmados, 4);
   assert.equal((await call('/i/' + sol.token)).pagina, undefined);
   await ac({ accion: 'estado', id: sol.id, estado: 'confirmado' });
+});
+test('la carta dice el valor estimado antes de confirmar', async () => {
+  const r = await ac({ accion: 'agregar', nombre: 'Antes', tel: '3001118888', tipo: 'persona', genero: 'h' }), i = r.invitados.at(-1);
+  const d = await call('/i/' + i.token);
+  assert.ok(JSON.stringify(d).includes('Valor estimado: $350.000 por persona. Puede cambiar') && !d.pagina);
+  await ac({ accion: 'quitar', id: i.id });
 });
 test('niños: los escribe quien confirma, no pagan, ocupan cupo y se validan', async () => {
   const antes = (await call('/admin/todo', { headers: J })).resumen;
