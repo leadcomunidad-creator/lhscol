@@ -141,3 +141,8 @@ test('muchos a la vez: no se pierde ninguna confirmación', async () => {
   assert.ok((await Promise.all(ts.map((t) => resp(t, 'si')))).every((x) => x.estado === 'confirmado'));
   assert.equal((await call('/admin/todo', { headers: J })).resumen.confirmados, antes + 10);
 });
+
+test('sin número también entra (se envía a un grupo) y dos sin número no chocan', async () => {
+  const a = await ac({ accion: 'agregar', nombre: 'De grupo uno', tel: '' }), b = await ac({ accion: 'agregar', nombre: 'De grupo dos' });
+  assert.ok(a.ok && b.ok); assert.equal(b.invitados.at(-1).tel, ''); assert.notEqual(b.invitados.at(-1).token, b.invitados.at(-2).token);
+});

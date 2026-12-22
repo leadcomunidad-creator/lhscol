@@ -237,9 +237,9 @@ const DE_CARLOS = new Set(['aprobar', 'rechazar', 'anular', 'pago', 'gasto', 'ga
 function datosInvitado(e, b, i) {
   const nombre = limpio(b.nombre, 60);
   if (nombre.length < 2) no(400, 'nombre', 'Escribe el nombre como quieres que salga en el sobre.');
-  const tel = telefono(b.tel);
-  if (!tel) no(400, 'tel', 'Escribe un WhatsApp válido (10 dígitos).');
-  if (vivos(e).some((o) => o !== i && o.tel === tel)) no(409, 'repetido', 'Ese WhatsApp ya está en otra invitación.');
+  const tel = String(b.tel || '').trim() ? telefono(b.tel) : ''; // vacío: Juan la envía a un grupo
+  if (!tel && String(b.tel || '').trim()) no(400, 'tel', 'Escribe un WhatsApp válido (10 dígitos) o déjalo vacío.');
+  if (tel && vivos(e).some((o) => o !== i && o.tel === tel)) no(409, 'repetido', 'Ese WhatsApp ya está en otra invitación.');
   const tipo = b.tipo === 'pareja' ? 'pareja' : 'persona';
   return { nombre, tel, tipo, genero: tipo === 'persona' && ['h', 'm'].includes(b.genero) ? b.genero : '', hijos: losHijos(b.hijos), linea: parrafo(b.linea, 240), nota: parrafo(b.nota, 300) };
 }
