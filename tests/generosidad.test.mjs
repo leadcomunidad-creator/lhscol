@@ -15,10 +15,6 @@ globalThis.__generosidadTestStore = {
 process.env.VISION_ADMIN_KEY = 'clave-de-prueba';
 const { default: handler } = await import('../netlify/functions/generosidad.mjs');
 
-let caido = false;
-const doc = (id, nombre, precio, abierto = true) => ({ name: 'x/catalogo/' + id, fields: { nombre: { stringValue: nombre }, precio: { integerValue: String(precio) }, abierto: { booleanValue: abierto } } });
-globalThis.__cursosTestFetch = async () => { if (caido) throw new Error('sin red'); return Response.json({ documents: [doc('metanoia', 'Protocolo Metanoia', 100000), doc('cerrado', 'Cerrado', 50000, false)] }); };
-
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
 const send = (campos, bytes = png) => {
   const fields = { nombre: 'Prueba Uno', whatsapp: '300 123 4567', ...campos };
@@ -76,28 +72,34 @@ test('siempre exige el concepto y su detalle', async () => {
   const { items } = await (await admin('')).json();
   const cambio = (para, detalle) => admin('/' + items[0].id, { method: 'POST', body: JSON.stringify({ para, detalle }) });
   assert.equal((await cambio('inventado')).status, 400);
-  assert.equal((await (await cambio('El College', 'STARS')).json()).item.detalle, 'STARS');
-  assert.equal((await (await cambio('Evento', 'Oxígeno')).json()).item.detalle, 'Oxígeno');
+  assert.equal((await cambio('El College', 'STARS')).status, 400);
+  assert.equal((await (await cambio('El Coffee', 'Merch')).json()).item.detalle, 'Merch');
 });
 
-test('exige nombre, WhatsApp y el precio exacto del curso', async () => {
-  const c = { para: 'El College', detalle: 'THE WAY', curso: 'metanoia', valor: '$100.000' };
-  caido = true;
-  assert.equal((await send(c)).status, 200); // si THE WAY no responde, el pago no se pierde
-  caido = false;
-  const lista = await (await handler(new Request('http://x/api/generosidad/cursos'))).json();
-  assert.deepEqual(lista.cursos.map((x) => x.id), ['metanoia']); // solo los abiertos
-  assert.equal((await send({ ...c, curso: '' })).status, 400);
-  assert.equal((await send({ ...c, curso: 'cerrado', valor: '$50.000' })).status, 400);
+test('exige nombre y WhatsApp, y reconoce un comprobante repetido', async () => {
+  const c = { para: 'Donación', valor: '$90.000' };
   assert.equal((await send({ ...c, nombre: '' })).status, 400);
   assert.equal((await send({ ...c, whatsapp: '123' })).status, 400);
-  assert.equal((await send({ ...c, valor: '$50.000' })).status, 400);
-  assert.equal((await send(c)).status, 200);
-  const { items } = await (await admin('')).json();
-  const p = items.find((i) => i.detalle === 'THE WAY · Protocolo Metanoia');
-  assert.equal(p.curso, 'metanoia');
-  assert.equal(p.whatsapp, '573001234567');
-  assert.equal(items.filter((i) => i.huella === p.huella).length, 3); // el mismo comprobante, repetido
+  await send(c); await send(c);
+  const p = (await (await admin('')).json()).items.filter((i) => i.amount === 90000);
+  assert.equal(p[0].whatsapp, '573001234567');
+  assert.equal(p[0].huella, p[1].huella);
+});
+
+test('«Evento» solo existe cuando Juan o Carlos lo abren', async () => {
+  const abiertos = async () => (await (await handler(new Request('http://x/api/generosidad/eventos'))).json()).eventos;
+  const mover = async (nombre, abierto, key) => (await admin('/eventos', { method: 'POST', body: JSON.stringify({ nombre, abierto }) }, key)).status;
+  const pago = { para: 'Evento', detalle: 'Visión 2028', valor: '$40.000' };
+  assert.deepEqual(await abiertos(), []);
+  assert.equal((await send(pago)).status, 400);
+  assert.equal(await mover('Visión 2028', true, '8080'), 401); // el equipo no
+  assert.equal(await mover('Visión 2028', true, '7070'), 200); // Carlos sí
+  assert.deepEqual(await abiertos(), ['Visión 2028']);
+  assert.equal((await send(pago)).status, 200);
+  assert.equal(await mover('visión 2028', false), 200);
+  assert.deepEqual(await abiertos(), []);
+  assert.equal((await send(pago)).status, 200); // quien ya había transferido termina de enviar
+  assert.equal(await mover('No existe', false), 404);
 });
 
 test('la plata sin identificar se une a su pago y se puede deshacer', async () => {

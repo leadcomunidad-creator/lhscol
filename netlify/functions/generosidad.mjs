@@ -1,11 +1,12 @@
 // GENEROSIDAD: recibe el comprobante y lo muestra en el panel privado.
 //
 //   POST /api/generosidad                    Enviar (formulario: para, detalle, valor, nombre, whatsapp, archivo)
-//   GET  /api/generosidad/cursos             Cursos abiertos de THE WAY, con su precio
+//   GET  /api/generosidad/eventos            Eventos abiertos (si no hay, la página no muestra «Evento»)
 // Administración (cabecera x-admin-key: la misma del panel de Visión (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY)):
 //   GET  /api/generosidad/admin              Lista de aportes
 //   GET  /api/generosidad/admin/file/:id     Ver el comprobante
 //   POST /api/generosidad/admin/nuevo        Anotar plata que entró a la cuenta y no se sabe de quién es
+//   POST /api/generosidad/admin/eventos      Abrir o cerrar un evento
 //   POST /api/generosidad/admin/:id/cruzar   Unir un pago registrado con una plata sin identificar
 //   POST /api/generosidad/admin/:id          Corregir destino, valor o nombre, marcar revisado o anulado
 
@@ -18,8 +19,8 @@ const MAX_BYTES = 5 * 1024 * 1024;
 // nuevo: por confirmar · revisado: confirmado en la cuenta · sinid: entró plata y no se sabe de quién es · cruzado: era una «sinid» y ya se unió a su pago
 const STATES = ['nuevo', 'revisado', 'anulado', 'sinid'];
 // Concepto. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
-const PARA = ['Donación', 'El College', 'El Coffee', 'Evento'];
-const PARTES = { 'El College': ['STARS', 'THE WAY'], 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'] };
+const PARA = ['Donación', 'El Coffee', 'Evento'];
+const PARTES = { 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'] };
 const store = () => globalThis.__generosidadTestStore || getStore({ name: 'generosidad-lhscol', consistency: 'strong' });
 
 const json = (data, status = 200) =>
@@ -27,20 +28,8 @@ const json = (data, status = 200) =>
 const fail = (status, message) => json({ ok: false, message }, status);
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
-// Catálogo público de THE WAY («Cursos y pagos» de su panel): el mismo que muestra su página de inscripción. Se guarda 5 minutos.
-const CATALOGO = 'https://firestore.googleapis.com/v1/projects/stars-plus/databases/(default)/documents/catalogo?pageSize=300';
-let catalogo = { t: 0, cursos: [] };
-async function courses() {
-  if (Date.now() - catalogo.t < 300000) return catalogo.cursos;
-  const r = await (globalThis.__cursosTestFetch || fetch)(CATALOGO, { signal: AbortSignal.timeout(6000) });
-  if (!r.ok) throw new Error('catálogo ' + r.status);
-  const cursos = ((await r.json()).documents || []).map(({ name, fields: f = {} }) => ({
-    id: name.split('/').pop(), nombre: clean(f.nombre?.stringValue, 80), precio: Number(f.precio?.integerValue ?? f.precio?.doubleValue ?? 0),
-    pareja: f.pareja?.booleanValue === true, abierto: f.abierto?.booleanValue === true,
-  })).filter((c) => c.abierto && c.nombre && c.precio > 0).map(({ abierto, ...c }) => c).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-  catalogo = { t: Date.now(), cursos };
-  return cursos;
-}
+// Eventos: [{ nombre, abierto }]. Los cerrados se guardan para que sus pagos conserven el nombre.
+const events = async () => (await store().getWithMetadata('eventos', { type: 'json' }))?.data || [];
 
 function phoneOf(v) {
   const n = String(v ?? '').replace(/\D/g, '');
@@ -54,11 +43,12 @@ function amountOf(v) {
 }
 
 // Devuelve { para, detalle } o el mensaje de lo que falta.
-function conceptOf(p, d) {
+async function conceptOf(p, d) {
   const para = String(p ?? ''), detalle = clean(d, 60);
   if (!PARA.includes(para)) return 'Elige el concepto. Si no ves la opción, actualiza la página.';
   if (PARTES[para] && !PARTES[para].includes(detalle)) return `Elige qué es de ${para}.`;
-  if (para === 'Evento' && !detalle) return 'Escribe cuál evento.';
+  // Vale también uno recién cerrado: quien ya transfirió puede terminar de enviar su comprobante.
+  if (para === 'Evento' && !(await events()).some((e) => e.nombre === detalle)) return 'Elige cuál evento.';
   return { para, detalle: para === 'Donación' ? '' : detalle };
 }
 
@@ -75,21 +65,10 @@ async function submit(req) {
   let form;
   try { form = await req.formData(); } catch { return fail(400, 'No pudimos leer el envío. Intenta de nuevo.'); }
   if (form.get('web')) return json({ ok: true }); // campo trampa para robots
-  const concept = conceptOf(form.get('para'), form.get('detalle'));
+  const concept = await conceptOf(form.get('para'), form.get('detalle'));
   if (typeof concept === 'string') return fail(400, concept);
   const amount = amountOf(form.get('valor'));
   if (!amount) return fail(400, 'Escribe el valor que enviaste.');
-  if (concept.detalle === 'THE WAY') {
-    const id = clean(form.get('curso'), 40);
-    if (!id) return fail(400, 'Elige el curso.');
-    let lista = null;
-    try { lista = await courses(); } catch (e) { console.error('catálogo de THE WAY', e); }
-    const curso = lista?.find((c) => c.id === id);
-    if (lista && !curso) return fail(400, 'Ese curso ya no está abierto. Actualiza la página.');
-    if (curso && amount !== curso.precio) return fail(400, 'El valor no es el del curso. Actualiza la página.');
-    // Si THE WAY no responde en ese momento, el pago no se pierde: queda con el nombre corto del curso.
-    concept.curso = id; concept.detalle = 'THE WAY · ' + (curso?.nombre || id);
-  }
   const name = clean(form.get('nombre'), 80);
   if (name.length < 3) return fail(400, 'Escribe tu nombre y apellido.');
   const whatsapp = phoneOf(form.get('whatsapp'));
@@ -127,7 +106,7 @@ async function checkKey(req) {
 async function list() {
   const { blobs } = await store().list({ prefix: 'd/' });
   const items = await Promise.all(blobs.map(async (b) => (await store().getWithMetadata(b.key, { type: 'json' }))?.data));
-  return json({ ok: true, items: items.filter(Boolean).sort((a, b) => b.at.localeCompare(a.at)) });
+  return json({ ok: true, eventos: await events(), items: items.filter(Boolean).sort((a, b) => b.at.localeCompare(a.at)) });
 }
 
 async function getFile(id) {
@@ -146,6 +125,19 @@ async function addUnknown(req) {
   const item = { id, at: at.toISOString(), amount, name: '', nota: clean(b.nota, 120), status: 'sinid', manual: true };
   await store().setJSON('d/' + id, item);
   return json({ ok: true, item });
+}
+
+async function setEvent(req) {
+  const b = await req.json().catch(() => ({}));
+  const nombre = clean(b.nombre, 60);
+  if (nombre.length < 3) return fail(400, 'Escribe el nombre del evento.');
+  const eventos = await events();
+  const e = eventos.find((x) => x.nombre.toLowerCase() === nombre.toLowerCase());
+  if (e) e.abierto = b.abierto === true;
+  else if (b.abierto === true) eventos.push({ nombre, abierto: true });
+  else return fail(404, 'Evento no encontrado.');
+  await store().setJSON('eventos', eventos);
+  return json({ ok: true, eventos });
 }
 
 async function cross(req, id) {
@@ -174,11 +166,8 @@ async function update(req, id) {
     item.amount = amount;
   }
   if (b.para !== undefined) {
-    const concept = conceptOf(b.para, b.detalle);
+    const concept = await conceptOf(b.para, b.detalle);
     if (typeof concept === 'string') return fail(400, concept);
-    if (item.curso && !concept.detalle.startsWith('THE WAY')) delete item.curso;
-    if (concept.detalle === 'THE WAY' && b.curso) { concept.curso = clean(b.curso, 40); concept.detalle = 'THE WAY · ' + clean(b.cursoNombre || b.curso, 80); }
-    if (concept.detalle === 'THE WAY') return fail(400, 'Elige el curso.');
     Object.assign(item, concept);
   }
   if (b.name !== undefined) item.name = clean(b.name, 80);
@@ -206,13 +195,14 @@ export default async (req) => {
   const m = req.method;
   try {
     if (!parts.length && m === 'POST') return await submit(req);
-    if (parts[0] === 'cursos' && parts.length === 1 && m === 'GET') return json({ ok: true, cursos: await courses() });
+    if (parts[0] === 'eventos' && parts.length === 1 && m === 'GET') return json({ ok: true, eventos: (await events()).filter((e) => e.abierto).map((e) => e.nombre) });
     if (parts[0] === 'admin') {
       const denied = await checkKey(req);
       if (denied) return denied;
       if (parts.length === 1 && m === 'GET') return await list();
       if (parts[1] === 'file' && parts[2] && m === 'GET') return await getFile(parts[2]);
       if (parts.length === 2 && parts[1] === 'nuevo' && m === 'POST') return await addUnknown(req);
+      if (parts.length === 2 && parts[1] === 'eventos' && m === 'POST') return await setEvent(req);
       if (parts.length === 3 && parts[2] === 'cruzar' && m === 'POST') return await cross(req, parts[1]);
       if (parts.length === 2 && m === 'POST') return await update(req, parts[1]);
     }

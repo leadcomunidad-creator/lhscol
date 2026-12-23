@@ -53,6 +53,11 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
       <label>Concepto<select id="para"><option value="">Todo</option></select></label>
     </div>
     <label>Buscar por valor o nombre<input type="text" id="buscar" placeholder="Por ejemplo, 50000 o Marta" autocomplete="off"></label>
+    <details class="caja" id="eventos"><summary id="tevento"></summary><div class="cuerpo">
+      <p>El botón «Evento» sale en Generosidad solo mientras haya uno abierto.</p>
+      <div id="levento" class="cuerpo"></div>
+      <form id="fevento"><label>Nombre del evento<input type="text" id="nevento" maxlength="60" placeholder="Por ejemplo, Visión 2028" autocomplete="off"></label><button type="submit">Abrir evento</button></form>
+    </div></details>
     <form class="caja" id="nuevo" hidden>
       <h2>Entró plata y no sé de quién es</h2>
       <div class="dos"><label>Valor<input type="text" id="nvalor" inputmode="numeric" placeholder="$"></label><label>Cuándo entró<input type="datetime-local" id="nat"></label></div>
@@ -75,11 +80,11 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   var bonita = function(at){ return new Date(at).toLocaleString('es-CO', {timeZone:'America/Bogota', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}); };
   var names = {nuevo:'Por confirmar', revisado:'Confirmado', sinid:'Sin identificar', anulado:'Anulado', cruzado:'Ya identificado'};
   var color = {nuevo:'var(--mostaza)', revisado:'var(--verde)', sinid:'var(--naranja)', anulado:'var(--lila)', cruzado:'var(--lila)'};
-  var SIN = 'Sin concepto', PARA = ['Donación', 'El College', 'El Coffee', 'Evento'];
-  var LISTA = ['Donación', 'El College · STARS', 'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch', 'Evento'];
+  var SIN = 'Sin concepto', PARA = ['Donación', 'El Coffee', 'Evento'];
+  var LISTA = ['Donación',  'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch'];
   var concepto = function(i){ return i.para ? i.para + (i.detalle ? ' · ' + i.detalle : '') : SIN; };
-  var CURSOS = []; // los de THE WAY, para poder corregir
-  var opciones = function(){ return LISTA.slice(0, 2).concat(CURSOS.map(function(c){ return 'El College · THE WAY · ' + c.nombre; }), LISTA.slice(2)); };
+  var EVENTOS = [];
+  var opciones = function(){ return LISTA.concat(EVENTOS.map(function(e){ return 'Evento · ' + e.nombre; })); };
   PARA.concat(SIN).forEach(function(p){ $('para').add(new Option(p, p)); });
   function error(t){ $('msg').textContent = t || ''; $('msg').hidden = !t; if (t) $('msg').scrollIntoView({block:'nearest'}); }
   function call(path, opts){
@@ -90,10 +95,9 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
     error('');
     return call('').then(function(r){ return r.json(); }).then(function(r){
       if (!r.ok) { error(r.message); $('app').hidden = true; $('login').hidden = false; return; }
-      items = r.items;
+      items = r.items; EVENTOS = r.eventos;
       try { sessionStorage.setItem('genKey', key); } catch(e){}
       $('login').hidden = true; $('app').hidden = false; paint();
-      if (!CURSOS.length) fetch('/api/generosidad/cursos').then(function(r){ return r.json(); }).then(function(r){ if (r.ok) { CURSOS = r.cursos; paint(); } }).catch(function(){});
     }).catch(function(){ error('Sin conexión. Intenta de nuevo.'); });
   }
   function post(path, data, listo){
@@ -126,20 +130,17 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   }
   function editar(i){
     var name = el('input', {value:i.name, maxLength:80}), wa = el('input', {value:i.whatsapp || '', inputMode:'tel'}), amount = el('input', {value:i.amount, inputMode:'numeric'});
-    var act = i.para === 'Evento' ? 'Evento' : concepto(i);
+    var act = concepto(i);
     var ops = opciones(); if (i.para && ops.indexOf(act) < 0) ops.push(act);
     var para = el('select', {}, (i.para ? ops : [SIN].concat(ops)).map(function(p){ return new Option(p, p === SIN ? '' : p, false, p === act); }));
-    var cual = el('input', {value:i.para === 'Evento' ? i.detalle : '', maxLength:60}), lcual = el('label', {hidden:i.para !== 'Evento'}, ['Cuál evento', cual]);
-    para.addEventListener('change', function(){ lcual.hidden = para.value !== 'Evento'; });
     var guardar = btn('Guardar', function(){
       var d = {name:name.value, whatsapp:wa.value, amount:amount.value}, k = para.value.indexOf(' · ');
-      if (para.value && para.value !== act || i.para === 'Evento') { d.para = k < 0 ? para.value : para.value.slice(0, k); d.detalle = para.value === 'Evento' ? cual.value : k < 0 ? '' : para.value.slice(k + 3);
-        var c = CURSOS.filter(function(x){ return d.detalle === 'THE WAY · ' + x.nombre; })[0]; if (c) { d.detalle = 'THE WAY'; d.curso = c.id; d.cursoNombre = c.nombre; } }
+      if (para.value && para.value !== act) { d.para = k < 0 ? para.value : para.value.slice(0, k); d.detalle = k < 0 ? '' : para.value.slice(k + 3); }
       post('/' + i.id, d);
     });
     return el('details', {}, [el('summary', {textContent:i.status === 'sinid' ? 'Ya sé de quién es' : 'Corregir datos'}), el('div', {className:'cuerpo'}, [
       el('div', {className:'dos'}, [el('label', {}, ['Nombre', name]), el('label', {}, ['WhatsApp', wa])]),
-      el('div', {className:'dos'}, [el('label', {}, ['Concepto', para]), el('label', {}, ['Valor', amount])]), lcual,
+      el('div', {className:'dos'}, [el('label', {}, ['Concepto', para]), el('label', {}, ['Valor', amount])]),
       el('div', {className:'dos'}, [guardar, btn(i.status === 'anulado' ? 'Recuperar' : 'Anular', function(){ post('/' + i.id, {status:i.status === 'anulado' ? (i.manual ? 'sinid' : 'nuevo') : 'anulado'}); }, true)])
     ])]);
   }
@@ -153,7 +154,6 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
     if (i.status === 'nuevo') items.filter(function(x){ return x.status === 'sinid' && x.amount === i.amount; }).forEach(function(x){
       c.append(el('div', {className:'aviso'}, [el('span', {textContent:'Hay ' + cop(x.amount) + ' sin identificar, que entraron el ' + bonita(x.at)}), btn('Es este pago', function(){ post('/' + i.id + '/cruzar', {con:x.id}); })]));
     });
-    if (i.status === 'revisado' && /^THE WAY/.test(i.detalle || '')) c.append(el('div', {className:'aviso', textContent:'Falta abrirle el curso en el panel de THE WAY.'}));
     var ac = [];
     if (!i.manual) ac.push(btn('Ver comprobante', function(){ view(i.id); }, true));
     if (i.status === 'nuevo' || (i.status === 'sinid' && i.para && i.name)) ac.push(btn('Sí entró: confirmar', function(){ post('/' + i.id, {status:'revisado'}); }));
@@ -172,7 +172,12 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
       x.setAttribute('aria-pressed', tab === t); x.style.setProperty('--c', color[t]); return x;
     }));
     $('nuevo').hidden = tab !== 'sinid';
-    var c = list.map(concepto), filas = opciones().slice(0, -1).concat(c.filter(function(x, n){ return (x.indexOf('Evento') === 0 || opciones().indexOf(x) < 0) && x !== SIN && c.indexOf(x) === n; }), SIN)
+    var ab = EVENTOS.filter(function(e){ return e.abierto; });
+    $('tevento').textContent = ab.length ? 'Eventos abiertos (' + ab.length + ')' : 'Abrir un evento';
+    $('levento').replaceChildren.apply($('levento'), EVENTOS.map(function(e){
+      return el('div', {className:'fila'}, [el('b', {textContent:e.nombre + (e.abierto ? '' : ' (cerrado)')}), btn(e.abierto ? 'Cerrar' : 'Volver a abrir', function(){ post('/eventos', {nombre:e.nombre, abierto:!e.abierto}); }, true)]);
+    }));
+    var c = list.map(concepto), filas = opciones().concat(c.filter(function(x, n){ return opciones().indexOf(x) < 0 && x !== SIN && c.indexOf(x) === n; }), SIN)
       .map(function(p){ return [p, suma(list.filter(function(i){ return concepto(i) === p; }))]; }).filter(function(f){ return f[1]; });
     $('porpara').hidden = tab === 'sinid' || !filas.length;
     $('porpara').replaceChildren.apply($('porpara'), filas.map(function(f){ return el('div', {className:'fila'}, [el('span', {textContent:f[0]}), el('strong', {textContent:cop(f[1])})]); }));
@@ -189,6 +194,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
     if (!$('nat').value) return error('Escribe la fecha y la hora en que entró.');
     post('/nuevo', {amount:$('nvalor').value, at:$('nat').value + ':00-05:00', nota:$('nnota').value}, function(){ $('nuevo').reset(); });
   });
+  $('fevento').addEventListener('submit', function(e){ e.preventDefault(); post('/eventos', {nombre:$('nevento').value, abierto:true}, function(){ $('nevento').value = ''; }); });
   $('recargar').addEventListener('click', load);
   $('salir').addEventListener('click', function(){ try { sessionStorage.removeItem('genKey'); } catch(e){} location.reload(); });
   $('csv').addEventListener('click', function(){
