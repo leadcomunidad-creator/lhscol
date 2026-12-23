@@ -22,7 +22,7 @@ button,.b{font:600 16px 'Outfit',sans-serif;border:0;border-radius:99px;min-heig
 label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 form,#app{display:flex;flex-direction:column;gap:16px}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs .num{font-size:26px!important}}
 .tabs button{border-radius:22px;padding:16px 10px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:transparent;color:var(--noche);box-shadow:inset 0 0 0 3px var(--c);font-size:15px;line-height:1.15;justify-content:space-between}
 .tabs button[aria-pressed=true]{background:var(--c)}
 .tabs .num{font-size:clamp(17px,4.9vw,30px)}
@@ -64,6 +64,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
       <label>Nota (opcional)<input type="text" id="nnota" maxlength="120" placeholder="Lo que diga el banco"></label>
       <button type="submit">Anotar</button>
     </form>
+    <p id="ayuda" hidden>Dejaron sus datos, pero no han enviado el comprobante. Puede que hayan pagado o que no: mira si el valor entró a la cuenta.</p>
     <div class="caja" id="porpara"></div>
     <div id="lista"></div>
     <div class="dos"><button class="sec" id="recargar" type="button">Actualizar</button><button class="sec" id="csv" type="button">Descargar lista</button></div>
@@ -78,8 +79,8 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   var cop = function(n){ return '$' + n.toLocaleString('es-CO'); };
   var local = function(at){ return new Date(at).toLocaleString('sv-SE', {timeZone:'America/Bogota'}); };
   var bonita = function(at){ return new Date(at).toLocaleString('es-CO', {timeZone:'America/Bogota', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}); };
-  var names = {nuevo:'Por confirmar', revisado:'Confirmado', sinid:'Sin identificar', anulado:'Anulado', cruzado:'Ya identificado'};
-  var color = {nuevo:'var(--mostaza)', revisado:'var(--verde)', sinid:'var(--naranja)', anulado:'var(--lila)', cruzado:'var(--lila)'};
+  var names = {iniciado:'Sin comprobante', nuevo:'Por confirmar', revisado:'Confirmado', sinid:'Sin identificar', anulado:'Anulado', cruzado:'Ya identificado'};
+  var color = {iniciado:'var(--lila)', nuevo:'var(--mostaza)', revisado:'var(--verde)', sinid:'var(--naranja)', anulado:'var(--lila)', cruzado:'var(--lila)'};
   var SIN = 'Sin concepto', PARA = ['Donación', 'El Coffee', 'Evento'];
   var LISTA = ['Donación',  'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch'];
   var concepto = function(i){ return i.para ? i.para + (i.detalle ? ' · ' + i.detalle : '') : SIN; };
@@ -121,6 +122,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
     return e;
   }
   var btn = function(t, f, sec){ return el('button', {type:'button', className:sec ? 'sec' : '', textContent:t, onclick:f}); };
+  var vuelve = function(i){ return i.manual ? 'sinid' : i.sinComp ? 'iniciado' : 'nuevo'; };
   function view(id){
     var w = window.open('', '_blank');
     call('/file/' + id).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
@@ -141,7 +143,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
     return el('details', {}, [el('summary', {textContent:i.status === 'sinid' ? 'Ya sé de quién es' : 'Corregir datos'}), el('div', {className:'cuerpo'}, [
       el('div', {className:'dos'}, [el('label', {}, ['Nombre', name]), el('label', {}, ['WhatsApp', wa])]),
       el('div', {className:'dos'}, [el('label', {}, ['Concepto', para]), el('label', {}, ['Valor', amount])]),
-      el('div', {className:'dos'}, [guardar, btn(i.status === 'anulado' ? 'Recuperar' : 'Anular', function(){ post('/' + i.id, {status:i.status === 'anulado' ? (i.manual ? 'sinid' : 'nuevo') : 'anulado'}); }, true)])
+      el('div', {className:'dos'}, [guardar, btn(i.status === 'anulado' ? 'Recuperar' : 'Anular', function(){ post('/' + i.id, {status:i.status === 'anulado' ? vuelve(i) : 'anulado'}); }, true)])
     ])]);
   }
   function card(i){
@@ -149,15 +151,15 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
     c.style.setProperty('--c', color[i.status]);
     c.append(el('div', {className:'fila'}, [el('span', {className:'num', textContent:cop(i.amount)}), el('span', {className:'chip', textContent:names[i.status]})]));
     c.append(el('div', {}, [el('b', {textContent:i.name || (i.manual ? 'No se sabe de quién es' : 'Sin nombre')}), el('div', {textContent:concepto(i)}),
-      el('div', {textContent:(i.manual ? 'Entró: ' : 'Enviado: ') + bonita(i.at) + (i.entro ? ' · Entró: ' + bonita(i.entro) : '')}), i.nota ? el('div', {textContent:i.nota}) : null]));
+      el('div', {textContent:(i.manual ? 'Entró: ' : i.sinComp ? 'Se registró: ' : 'Enviado: ') + bonita(i.at) + (i.entro ? ' · Entró: ' + bonita(i.entro) : '')}), i.nota ? el('div', {textContent:i.nota}) : null]));
     if (i.huella && i.status !== 'anulado' && items.some(function(x){ return x.id !== i.id && x.huella === i.huella && x.status !== 'anulado'; })) c.append(el('div', {className:'aviso', textContent:'Ojo: este mismo comprobante se envió más de una vez.'}));
-    if (i.status === 'nuevo') items.filter(function(x){ return x.status === 'sinid' && x.amount === i.amount; }).forEach(function(x){
+    if (i.status === 'nuevo' || i.status === 'iniciado') items.filter(function(x){ return x.status === 'sinid' && x.amount === i.amount; }).forEach(function(x){
       c.append(el('div', {className:'aviso'}, [el('span', {textContent:'Hay ' + cop(x.amount) + ' sin identificar, que entraron el ' + bonita(x.at)}), btn('Es este pago', function(){ post('/' + i.id + '/cruzar', {con:x.id}); })]));
     });
     var ac = [];
-    if (!i.manual) ac.push(btn('Ver comprobante', function(){ view(i.id); }, true));
-    if (i.status === 'nuevo' || (i.status === 'sinid' && i.para && i.name)) ac.push(btn('Sí entró: confirmar', function(){ post('/' + i.id, {status:'revisado'}); }));
-    if (i.status === 'revisado') ac.push(btn('Volver a por confirmar', function(){ post('/' + i.id, {status:i.manual ? 'sinid' : 'nuevo'}); }, true));
+    if (!i.manual && !i.sinComp) ac.push(btn('Ver comprobante', function(){ view(i.id); }, true));
+    if (i.status === 'nuevo' || i.status === 'iniciado' || (i.status === 'sinid' && i.para && i.name)) ac.push(btn('Sí entró: confirmar', function(){ post('/' + i.id, {status:'revisado'}); }));
+    if (i.status === 'revisado') ac.push(btn('Deshacer', function(){ post('/' + i.id, {status:vuelve(i)}); }, true));
     if (i.whatsapp) ac.push(el('a', {className:'b sec', href:'https://wa.me/' + i.whatsapp, target:'_blank', rel:'noopener noreferrer', textContent:'WhatsApp'}));
     if (ac.length) c.append(el('div', {className:'dos'}, ac));
     c.append(editar(i));
@@ -166,12 +168,12 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   function shown(){ return base().filter(function(i){ return i.status === tab; }); }
   function paint(){
     var b = base(), list = shown(), suma = function(l){ return l.reduce(function(s,i){ return s + i.amount; }, 0); };
-    $('tabs').replaceChildren.apply($('tabs'), ['nuevo', 'revisado', 'sinid'].map(function(t){
+    $('tabs').replaceChildren.apply($('tabs'), ['nuevo', 'revisado', 'iniciado', 'sinid'].map(function(t){
       var l = b.filter(function(i){ return i.status === t; });
       var x = el('button', {type:'button', onclick:function(){ tab = t; paint(); }}, [el('span', {textContent:names[t] + ' (' + l.length + ')'}), el('span', {className:'num', textContent:cop(suma(l))})]);
       x.setAttribute('aria-pressed', tab === t); x.style.setProperty('--c', color[t]); return x;
     }));
-    $('nuevo').hidden = tab !== 'sinid';
+    $('nuevo').hidden = tab !== 'sinid'; $('ayuda').hidden = tab !== 'iniciado';
     var ab = EVENTOS.filter(function(e){ return e.abierto; });
     $('tevento').textContent = ab.length ? 'Eventos abiertos (' + ab.length + ')' : 'Abrir un evento';
     $('levento').replaceChildren.apply($('levento'), EVENTOS.map(function(e){

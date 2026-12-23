@@ -120,3 +120,22 @@ test('la plata sin identificar se une a su pago y se puede deshacer', async () =
   assert.deepEqual([await estado(pago.id), await estado(plata.id)], ['nuevo', 'sinid']);
   assert.equal((await post('/' + plata.id, { name: 'Ana', para: 'Donación', status: 'revisado' })).status, 200);
 });
+
+test('primero queda registrada la persona y después llega el comprobante', async () => {
+  const inicio = async (b) => { const r = await handler(new Request('http://x/api/generosidad/inicio', { method: 'POST', body: JSON.stringify(b) })); return { status: r.status, ...(await r.json()) }; };
+  const uno = async (id) => (await (await admin('')).json()).items.find((i) => i.id === id);
+  const poner = (id, b) => admin('/' + id, { method: 'POST', body: JSON.stringify(b) });
+  const d = { para: 'Donación', valor: '$33.000', nombre: 'Marta Prueba', whatsapp: '3001234567' };
+  for (const k of ['para', 'valor', 'nombre', 'whatsapp']) assert.equal((await inicio({ ...d, [k]: '' })).status, 400);
+  const { id } = await inicio(d);
+  assert.deepEqual([(await uno(id)).status, (await uno(id)).name], ['iniciado', 'Marta Prueba']); // aunque nunca envíe el comprobante
+  assert.equal((await inicio({ ...d, valor: '$34.000', id })).id, id); // «Cambiar» no crea otro
+  assert.equal((await uno(id)).amount, 34000);
+  assert.equal((await send({ ...d, valor: '$34.000', id })).status, 200);
+  assert.deepEqual([(await uno(id)).status, (await uno(id)).sinComp], ['nuevo', undefined]);
+  assert.notEqual((await inicio({ ...d, id })).id, id); // uno ya enviado no se puede pisar
+  const otro = (await inicio(d)).id;
+  await poner(otro, { status: 'revisado', amount: '35000' }); await send({ ...d, id: otro });
+  const o = await uno(otro);
+  assert.deepEqual([o.status, o.amount, !!o.huella], ['revisado', 35000, true]); // confirmado sin comprobante: solo se agrega el archivo
+});
