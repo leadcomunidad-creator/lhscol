@@ -116,9 +116,8 @@ body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
 .prox .bt{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--n);color:var(--c);font-weight:600;font-size:17px;white-space:nowrap}
 
 /* el año */
-/* Juan 22-12: el año siempre en crema y Visión siempre en azul, de lado a lado; las series siguen cambiando al bajar */
-.ano{background:#F2EDE4;color:#1B2145;--fondo:#F2EDE4}
-#b-INTRO{background:#1B2145;color:#F2EDE4;--fondo:#1B2145}
+/* Juan 22-12: fijo solo hasta el latido (el año, en crema); de Visión en adelante el fondo se acopla al bajar */
+.ano{background:#F2EDE4;color:#1B2145;--fondo:#F2EDE4;transition:background-color .8s ease,color .8s ease}
 .ano{padding:clamp(70px,10vw,140px) 0 clamp(50px,7vw,90px)}
 .ano h2{font-size:clamp(48px,8vw,120px)}
 .ano .sub{font-size:clamp(18px,1.8vw,22px);max-width:46ch;margin:20px 0 40px;font-weight:300}
@@ -559,6 +558,9 @@ function mundoActivo(){
   if (!e.isIntersecting) return;
   const t = e.target;
   document.body.style.backgroundColor = t.dataset.bg; document.body.style.color = t.dataset.ink; document.body.style.setProperty('--fondo', t.dataset.bg);
+  /* el año no toma el azul de la portada: entra en crema; al llegar Visión cambia con ella */
+  const a = $('ano'), h = t.classList.contains('hero');
+  a.style.backgroundColor = h ? '' : t.dataset.bg; a.style.color = h ? '' : t.dataset.ink; a.style.setProperty('--fondo', h ? '#F2EDE4' : t.dataset.bg);
   document.body.classList.toggle('tinta', !/^(oscuro|crema)$/.test(t.dataset.logo || ''));
  }), {rootMargin:'-45% 0px -54% 0px'});
  document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
