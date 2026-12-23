@@ -106,14 +106,14 @@ body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
 @media(prefers-reduced-motion:reduce){.dib path{stroke-dasharray:none;stroke-dashoffset:0}}
 
 /* banda del próximo mensaje */
-.prox{display:block;text-decoration:none;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) 0}
-.prox .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,4vw,56px);align-items:center}
-.prox .dia{font:800 clamp(80px,13vw,190px)/.8 var(--big);letter-spacing:-.06em}
-.prox .dia small{display:block;font:600 clamp(14px,1.6vw,20px)/1 var(--txt);letter-spacing:.3em;margin-top:12px}
-.prox h2{font-size:clamp(32px,5vw,72px);margin-top:14px}
-.prox p{margin:10px 0 0;font-size:18px}
-.flecha{font:800 clamp(44px,6vw,90px)/1 var(--big);transition:transform .3s}
-.prox:hover .flecha{transform:translateX(10px)}
+.prox{display:block;text-decoration:none;padding:clamp(40px,5.5vw,80px) 0 clamp(44px,5.5vw,80px)}
+.prox .ult{margin:0;font-weight:600;font-size:clamp(17px,1.5vw,22px)}
+.prox h2{font-size:clamp(46px,8vw,124px);letter-spacing:-.05em;line-height:.92;margin:clamp(10px,1.4vw,20px) 0 0 -.03em;text-wrap:balance}
+.prox h2.corto{font-size:clamp(62px,15.4vw,226px);letter-spacing:-.06em;line-height:.84}
+.prox .pb{display:flex;align-items:center;justify-content:space-between;gap:18px 48px;flex-wrap:wrap;margin-top:clamp(24px,3vw,44px)}
+.prox .pb p{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.prox .pb b{display:block;font:800 clamp(26px,3vw,44px)/1.05 var(--big);letter-spacing:-.035em;margin-bottom:6px}
+.prox .bt{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--n);color:var(--c);font-weight:600;font-size:17px;white-space:nowrap}
 
 /* el año */
 .ano{padding:clamp(70px,10vw,140px) 0 clamp(50px,7vw,90px)}
@@ -264,8 +264,6 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  .mundo .g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:28px}
  .vid{--zoom:1.2;aspect-ratio:5/4;width:min(520px,100%,calc((100svh - 300px) * 1.25))}
  .frase{font-size:min(4.4cqi,18px)}
- .prox .w{grid-template-columns:minmax(0,1fr)}
- .prox .flecha{display:none}
  .tramos a{padding:12px 8px 10px}
  .tramos span{font-size:11px}
  .recursos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -467,17 +465,16 @@ function ecg(){
 
 /* banda del próximo mensaje */
 function prox(){
- /* el destacado es el último mensaje ya disponible (antes del 1-01, Visión en gris); abajo, el próximo domingo */
+ /* el último mensaje disponible (antes del 1-01, Visión): un título gigante, una línea y un botón */
  const listos = MSJ.filter(y => est(y) !== 'fut');
  const x = listos.length ? listos[listos.length-1] : MSJ[0];
- const sig = MSJ.find(y => !y.vision && y.fecha > sim.value);
- const b = B[x.bloque], p = pf(x.fecha);
+ const b = B[x.bloque], p = pf(x.fecha), tit = x.vision ? 'Visión 2027' : titulo(x);
  const el = $('prox');
- el.href = '#' + x.id; el.style.background = b.noche ? '#F2EDE4' : b.color; el.style.color = '#1B2145';
- el.innerHTML = '<div class="w"><div class="dia">' + dos(p.d) + '<small>' + MESL[p.m-1].toUpperCase() + '</small></div>' +
-  '<div><span class="pill">' + (est(x) === 'hoy' ? 'Nuevo hoy' : 'Último mensaje') + '</span><h2>' + esc(titulo(x)) + '</h2>' + (x.nota ? '<p>' + esc(x.nota) + '</p>' : '') + (est(x) === 'fut' ? '<p>Blog, infografía y La Mesa: desde el 1 de enero.</p>' : '') +
-  (sig && sig !== x ? '<p style="font-weight:600;margin-top:14px">Próximo: ' + esc(larga(sig.fecha)) + ' · ' + esc(numero(sig)) + '</p>' : '') + '</div>' +
-  '<div class="flecha" aria-hidden="true">→</div></div>';
+ el.href = '#' + x.id; el.style.background = b.noche ? '#E6B24C' : b.color; el.style.color = '#1B2145';
+ el.innerHTML = '<div class="w"><p class="ult">' + (est(x) === 'hoy' ? 'Nuevo hoy' : 'Último mensaje') + '</p>' +
+  '<h2' + (tit.length < 13 ? ' class="corto"' : '') + '>' + esc(tit) + '</h2>' +
+  '<div class="pb"><p>' + (x.vision ? '<b>' + esc(titulo(x)) + '</b>' : '') + p.d + ' de ' + MESL[p.m-1] + '</p>' +
+  (est(x) === 'fut' ? '<p>Blog, infografía y La Mesa,<br>desde el 1 de enero.</p>' : '<span class="bt">Ver el mensaje</span>') + '</div></div>';
 }
 
 /* un mundo de color por tramo; el hilo late más adelante en cada uno */
