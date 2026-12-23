@@ -22,7 +22,7 @@
 :root{color-scheme:light;--n:#1B2145;--c:#F2EDE4;--lav:#97A4E6;--tur:#6CC0C4;--ver:#A3CC72;--oro:#E6B24C;--cor:#FF7F57;
 --big:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--txt:'Outfit',system-ui,sans-serif;--ink:var(--c)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:0}
 body{margin:0;background:var(--n);color:var(--ink);font:17px/1.55 var(--txt);overflow-x:clip;transition:background-color .8s ease,color .8s ease}
 body.lock{overflow:hidden}
 a{color:inherit}
@@ -37,6 +37,26 @@ h1,h2,h3,h4{font-family:var(--big);font-weight:800;margin:0;line-height:.95;lett
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
+/* encabezado de la web LHSCOL, igual al de Quiénes somos y Sunday (en crema, como en la portada) */
+header.cab{position:relative;z-index:20;background:var(--n);color:var(--c)}
+header.cab .in{max-width:1312px;margin:0 auto;padding:0 20px}
+header.cab a{text-decoration:none}
+header.cab .hn{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px;position:relative}
+header.cab .casa{width:48px;height:48px}
+header.cab .hl{display:none;gap:28px}
+header.cab .hl a{font-size:15px;min-height:48px;display:inline-flex;align-items:center}
+header.cab .hl a.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+header.cab .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+header.cab .bco{background:var(--cor);color:var(--n)}
+header.cab .bline{box-shadow:inset 0 0 0 2px var(--c)}
+header.cab .mn{margin-left:auto}
+header.cab summary{list-style:none;cursor:pointer}header.cab summary::-webkit-details-marker{display:none}
+header.cab .ml{display:none;position:absolute;left:0;right:0;top:80px;flex-direction:column;background:var(--c);color:var(--n);border-radius:16px;padding:8px}
+header.cab .mn[open] .ml{display:flex}
+header.cab .ml a{min-height:56px;padding:0 16px;display:flex;align-items:center;font-size:18px;border-bottom:1px solid var(--n)}
+header.cab .ml a:last-child{border-bottom:0}
+@media(min-width:768px){header.cab .mn{margin-left:0}header.cab .in{padding:0 64px}header.cab .hn{height:96px}header.cab .btn{padding:0 20px;font-size:16px}header.cab .ml{top:96px}}
+@media(min-width:1024px){header.cab .hl{display:flex}header.cab .mn{display:none}}
 /* barra */
 .top{position:sticky;top:0;z-index:20;background:var(--n);transition:color .8s,background-color .8s}
 .top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
@@ -53,6 +73,19 @@ body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
 
 /* portada */
 .hero{position:relative;min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,40px) 0 0;overflow:hidden;background:var(--n);color:var(--c)}
+/* marca de agua «Juan 10:10»: color plano, detrás de la frase y sin tocar el logo; el video se funde para no taparla */
+.hero .w{position:relative;isolation:isolate}
+.hero .vid{mix-blend-mode:lighten}
+.frasew{position:relative}
+.frasew .frase{position:relative}
+.marca{z-index:-1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 min(26vw,42svh)/.8 var(--big);letter-spacing:-.055em;color:#293161;white-space:nowrap;pointer-events:none;user-select:none}
+/* celular y tableta de pie: en dos renglones, en el espacio de arriba del logo */
+@media(max-width:900px) and (orientation:portrait){
+ .frasew{position:static}
+ .marca{top:min(23cqi,118px);transform:translate(-50%,-100%);font-size:min(36vw,15.5svh);line-height:.8;white-space:normal;width:min-content;text-align:center}
+}
+@media(max-width:900px) and (orientation:portrait) and (max-height:760px){.marca{width:auto;white-space:nowrap;font-size:25vw}}
+@media(orientation:landscape) and (max-height:520px){.marca{font-size:9.6vw}}
 .hero .w{width:100%;container-type:inline-size}
 /* el video oficial de la línea de vida que termina en el logo, tal cual; se recorta arriba y abajo, que solo tienen fondo */
 .vid{width:min(1100px,100%,calc((100svh - 440px) * 2.4));margin:0 auto;aspect-ratio:2.4/1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
@@ -73,16 +106,18 @@ body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
 @media(prefers-reduced-motion:reduce){.dib path{stroke-dasharray:none;stroke-dashoffset:0}}
 
 /* banda del próximo mensaje */
-.prox{display:block;text-decoration:none;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) 0}
-.prox .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,4vw,56px);align-items:center}
-.prox .dia{font:800 clamp(80px,13vw,190px)/.8 var(--big);letter-spacing:-.06em}
-.prox .dia small{display:block;font:600 clamp(14px,1.6vw,20px)/1 var(--txt);letter-spacing:.3em;margin-top:12px}
-.prox h2{font-size:clamp(32px,5vw,72px);margin-top:14px}
-.prox p{margin:10px 0 0;font-size:18px}
-.flecha{font:800 clamp(44px,6vw,90px)/1 var(--big);transition:transform .3s}
-.prox:hover .flecha{transform:translateX(10px)}
+.prox{display:block;text-decoration:none;padding:clamp(40px,5.5vw,80px) 0 clamp(44px,5.5vw,80px)}
+.prox .ult{margin:0;font-weight:600;font-size:clamp(17px,1.5vw,22px)}
+.prox h2{font-size:clamp(46px,8vw,124px);letter-spacing:-.05em;line-height:.92;margin:clamp(10px,1.4vw,20px) 0 0 -.03em;text-wrap:balance}
+.prox h2.corto{font-size:clamp(62px,15.4vw,226px);letter-spacing:-.06em;line-height:.84}
+.prox .pb{display:flex;align-items:center;justify-content:space-between;gap:18px 48px;flex-wrap:wrap;margin-top:clamp(24px,3vw,44px)}
+.prox .pb p{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.prox .pb b{display:block;font:800 clamp(26px,3vw,44px)/1.05 var(--big);letter-spacing:-.035em;margin-bottom:6px}
+.prox .bt{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--n);color:var(--c);font-weight:600;font-size:17px;white-space:nowrap}
 
 /* el año */
+/* Juan 22-12: fijo solo hasta el latido (el año, en crema); de Visión en adelante el fondo se acopla al bajar */
+.ano{background:#F2EDE4;color:#1B2145;--fondo:#F2EDE4;transition:background-color .8s ease,color .8s ease}
 .ano{padding:clamp(70px,10vw,140px) 0 clamp(50px,7vw,90px)}
 .ano h2{font-size:clamp(48px,8vw,120px)}
 .ano .sub{font-size:clamp(18px,1.8vw,22px);max-width:46ch;margin:20px 0 40px;font-weight:300}
@@ -97,6 +132,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.ficha::-webkit-scrollbar,.ecg::
 .ecg{overflow-x:auto;scroll-behavior:smooth;margin-inline:calc(-1 * clamp(20px,4vw,56px));padding-inline:clamp(20px,4vw,56px)}
 .ecg svg{display:block;width:100%;min-width:980px;height:auto}
 .ecg .pico path{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ecg .oxi text{font:600 13px var(--txt);fill:currentColor;text-anchor:middle}
 .ecg .pico text{font:600 13px var(--txt);fill:currentColor;text-anchor:middle}
 .ecg .pico:hover path,.ecg .pico:focus path{stroke-width:8}
 .ecg .mes{font:600 13px var(--txt);fill:currentColor;opacity:.6;text-anchor:middle;letter-spacing:.12em}
@@ -230,8 +266,6 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  .mundo .g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:28px}
  .vid{--zoom:1.2;aspect-ratio:5/4;width:min(520px,100%,calc((100svh - 300px) * 1.25))}
  .frase{font-size:min(4.4cqi,18px)}
- .prox .w{grid-template-columns:minmax(0,1fr)}
- .prox .flecha{display:none}
  .tramos a{padding:12px 8px 10px}
  .tramos span{font-size:11px}
  .recursos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -270,21 +304,22 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  .rec .play{top:56%;width:68px}
  .rec span{font-size:14px}
 }
+
+/* menú: Inicio de primero; en pantallas medianas, más junto y sin partir palabras */
+header.cab .hl a{white-space:nowrap}
+@media(min-width:1024px) and (max-width:1279px){header.cab .hl{gap:18px}header.cab .hl a{font-size:14px}}
 </style>
 </head>
 <body>
 
 
-<header class="top" id="top"><div class="w">
- <a href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;gap:4px;min-height:44px;color:inherit"><svg class="vu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;width:18px;height:18px;margin:0"><path d="M15 6l-6 6 6 6"/></svg><svg id="logoTop" class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg></a>
- <nav aria-label="Secciones"><a href="#mensajes">Mensajes</a><a href="#ano">El año</a><a class="mas" href="#temporada">La temporada</a></nav>
-</div></header>
+<header class="cab"><div class="in"><nav class="hn" aria-label="Menú de la web"><a class="lg" href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#F2EDE4"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><defs><linearGradient id="lhsg" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="426" y2="0"><stop offset="0" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#FF7F57"/><stop offset="1" stop-color="#FF7F57"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#F2EDE4" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><path d="M96 300H225L240 268L262 340L286 252L299 300H416" stroke="url(#lhsg)" stroke-width="20"/></g></svg></a><span class="hl"><a href="/web">Inicio</a><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/mesa">Comunidad</a></span><details class="mn mnt"><summary class="btn bline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</summary><span class="ml"><a href="/web">Inicio</a><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/mesa">Comunidad</a><a href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL" target="_blank" rel="noopener noreferrer">Contacto</a></span></details><a class="btn bco" href="/generosidad"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#1B2145"/></svg>Generosidad</a></nav></div></header>
 
 <main id="inicio">
  <section class="hero" data-bg="#1B2145" data-ink="#F2EDE4" data-logo="oscuro">
   <div class="w">
    <div class="vid"><video id="vidHero" muted playsinline autoplay preload="auto" aria-label="Una línea de vida late a color y se convierte en el logo Una vida a todo color"></video></div>
-   <p class="frase rv"><span class="gris">La vida en el Reino no es gris,</span><span class="cre">porque la presencia de Jesús</span><span class="arco1">ilumina, restaura y llena de vida</span><span class="arco2">todo lo que toca.</span></p>
+   <div class="frasew"><div class="marca" aria-hidden="true">Juan 10:10</div><p class="frase rv"><span class="gris">La vida en el Reino no es gris,</span><span class="cre">porque la presencia de Jesús</span><span class="arco1">ilumina, restaura y llena de vida</span><span class="arco2">todo lo que toca.</span></p></div>
   </div>
   <svg class="ldv latido dib" data-frac=".5" data-fondo="#1B2145" aria-hidden="true"></svg>
  </section>
@@ -296,8 +331,8 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
    <h2 class="rv">El año,<br>latido a latido</h2>
    <div class="ecgw" style="margin-top:clamp(28px,4vw,56px)"><button class="fl izq" type="button" aria-label="Ver antes"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ecg rv" id="ecg"></div><button class="fl der" type="button" aria-label="Ver después"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <div class="leyenda">
-    <span><i style="width:22px;height:14px;background:linear-gradient(90deg,var(--lav) 20%,var(--tur) 20% 40%,var(--ver) 40% 60%,var(--oro) 60% 80%,var(--cor) 80%)"></i>Cada latido es un mensaje de Juan, en el color de su serie</span>
-    <span><i style="width:12px;height:12px;border-radius:50%;border:2px solid currentColor"></i>Otro predicador</span>
+    <span><i style="width:22px;height:14px;background:linear-gradient(90deg,var(--lav) 20%,var(--tur) 20% 40%,var(--ver) 40% 60%,var(--oro) 60% 80%,var(--cor) 80%)"></i>Cada latido es un mensaje, en el color de su serie</span>
+    <span><svg viewBox="25.8 14 146.5 104.8" width="24" height="17" aria-hidden="true" style="vertical-align:-2px;margin-right:8px"><path fill="currentColor" fill-rule="evenodd" d="M57.77,115.31C54.43,114.93 51.38,113.91 47.30,111.81C44.22,110.23 39.76,107.01 38.36,105.36C37.93,104.86 37.13,103.94 36.58,103.33C33.79,100.23 30.77,93.79 29.55,88.33C28.81,85.02 28.86,79.16 29.65,75.59C31.96,65.14 38.22,56.83 47.17,52.33C49.56,51.13 49.94,50.61 50.60,47.62C51.90,41.73 54.51,36.53 58.69,31.48C61.26,28.38 66.01,24.30 68.58,22.97C69.32,22.59 70.40,22.00 71.00,21.65C76.21,18.60 84.95,17.00 92.32,17.77C99.92,18.55 105.83,20.98 112.92,26.23C114.95,27.73 114.87,27.71 119.33,27.84C124.44,27.99 126.93,28.56 131.58,30.66C135.17,32.28 136.63,33.30 139.60,36.25C142.90,39.53 144.48,42.14 146.59,47.81C147.60,50.54 147.67,50.63 149.25,51.54C155.44,55.09 155.47,55.11 157.64,57.32C164.94,64.76 167.48,70.17 168.51,80.50C169.34,88.79 165.47,98.94 158.98,105.51C153.65,110.89 147.03,114.35 140.44,115.17C136.60,115.64 61.82,115.77 57.77,115.31ZM140.42,99.19C145.17,97.59 149.46,93.73 151.35,89.34C152.84,85.89 152.90,85.60 152.91,82.17C152.91,78.73 152.78,78.16 151.15,74.22C150.28,72.13 149.91,71.62 147.64,69.31C145.89,67.53 145.61,67.32 143.85,66.42C141.58,65.27 139.14,64.42 137.09,64.07C132.28,63.25 132.18,63.13 132.09,58.12C131.99,52.53 131.44,50.60 129.15,47.76C127.97,46.29 126.83,45.37 125.44,44.75C124.15,44.18 120.73,43.60 119.42,43.73C116.41,44.02 115.12,44.25 113.13,44.84C109.92,45.81 109.97,45.82 107.68,43.38C103.95,39.42 99.84,36.41 95.92,34.79C91.77,33.07 86.75,32.60 83.50,33.63C82.63,33.91 81.37,34.26 80.69,34.42C78.32,34.98 73.56,37.91 71.56,40.04C69.79,41.93 67.64,45.38 66.91,47.52C65.41,51.87 65.29,52.54 65.18,57.42C65.13,59.89 65.02,62.03 64.93,62.17C64.35,63.14 63.31,63.59 60.60,64.07C55.70,64.92 51.13,67.38 48.60,70.52C42.71,77.84 43.51,88.63 50.44,95.17C53.19,97.77 55.92,99.18 59.10,99.65C59.64,99.73 77.78,99.78 99.42,99.77L138.75,99.75L140.42,99.19Z"/></svg>Oxígeno</span>
    </div>
    <div class="tramos" id="tramos"></div>
   </div>
@@ -336,7 +371,7 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  </div>
  <div class="pie-lhs"><div class="w">
   <p>© <span id="anio"></span> LHSCOL · Manizales, Colombia. Hecho con <span class="cor">♥</span> en el Eje Cafetero.</p>
-  <p><a href="/">Un solo link</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="https://lhscolweb.netlify.app/admin" aria-label="La casita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
+  <p><a href="/">Un solo link</a> · <a href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL" target="_blank" rel="noopener noreferrer">Contacto</a> · <a href="https://instagram.com/lhscol" target="_blank" rel="noopener">@lhscol</a> · <a class="llave" href="https://lhscolweb.netlify.app/admin" aria-label="La casita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/></svg></a></p>
  </div></div>
 </footer>
 
@@ -345,7 +380,7 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
 
 <script>
 {
-const D = {"fuente": "CRONOGRAMA_2027.json", "borrador": "Borrador 2", "generado": "2026-12-17", "totales": {"domingos": 35, "de_juan": 18, "de_otros": 17, "sin_experiencia": 13, "batuta": 41, "oxigenos": 4, "mesas": 11}, "lhs": {"oscuro": "/assets/atodocolor/marca/lhs_oscuro.png", "crema": "/assets/atodocolor/marca/lhs_crema.png", "S1": "/assets/atodocolor/marca/lhs_s1.png", "S2": "/assets/atodocolor/marca/lhs_s2.png", "S3": "/assets/atodocolor/marca/lhs_s3.png", "S4": "/assets/atodocolor/marca/lhs_s4.png", "S5": "/assets/atodocolor/marca/lhs_s5.png"}, "video": {"computador": "/assets/atodocolor/video/latido_computador.mp4", "celular": "/assets/atodocolor/video/latido_celular.mp4"}, "bloques": [{"id": "INTRO", "serie": false, "num": null, "nombre": "Visión 2027", "corto": "Visión", "color": "#1B2145", "noche": true, "fechas": ["2026-12-19", "2027-01-24"], "desde": "2026-12-19", "tema": null, "agua": "vida", "foto": "/assets/atodocolor/fotos/intro.jpg"}, {"id": "S1", "serie": true, "num": "1", "nombre": "Serie 1", "corto": "S1", "color": "#97A4E6", "noche": false, "fechas": ["2027-02-07", "2027-02-21", "2027-03-07"], "desde": "2027-02-07", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s1.jpg"}, {"id": "S2", "serie": true, "num": "2", "nombre": "Serie 2", "corto": "S2", "color": "#6CC0C4", "noche": false, "fechas": ["2027-04-04", "2027-04-18", "2027-05-02"], "desde": "2027-04-04", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s2.jpg"}, {"id": "S3", "serie": true, "num": "3", "nombre": "Serie 3", "corto": "S3", "color": "#A3CC72", "noche": false, "fechas": ["2027-05-23", "2027-06-20", "2027-07-18"], "desde": "2027-05-23", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s3.jpg"}, {"id": "MITAD", "serie": false, "num": null, "nombre": "Mitad de año", "corto": "Mitad", "color": "#1B2145", "noche": true, "fechas": ["2027-08-01"], "desde": "2027-08-01", "tema": null, "agua": "color", "foto": null}, {"id": "S4", "serie": true, "num": "4", "nombre": "Serie 4", "corto": "S4", "color": "#E6B24C", "noche": false, "fechas": ["2027-08-22", "2027-09-05", "2027-09-19"], "desde": "2027-08-22", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s4.jpg"}, {"id": "S5", "serie": true, "num": "5", "nombre": "Serie 5", "corto": "S5", "color": "#FF7F57", "noche": false, "fechas": ["2027-10-03", "2027-10-24", "2027-11-21"], "desde": "2027-10-03", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s5.jpg"}, {"id": "CIERRE", "serie": false, "num": null, "nombre": "Cierre del año", "corto": "Cierre", "color": "#1B2145", "noche": true, "fechas": ["2027-12-05"], "desde": "2027-12-05", "tema": null, "agua": "Reino", "foto": null}], "domingos": [{"id": "vision-2026-12-19", "fecha": "2026-12-19", "tipo": "J", "bloque": "INTRO", "n": 1, "vision": true, "sinFoto": true, "titulo": "Una vida a todo color", "nota": "Visión 2027. Aquí empezó todo: la noche en que se reveló el año.", "publica": "2027-01-01", "links": {}, "videoDe": "dom-2027-01-24"}, {"id": "dom-2027-01-03", "fecha": "2027-01-03", "tipo": "X"}, {"id": "dom-2027-01-10", "fecha": "2027-01-10", "tipo": "X"}, {"id": "dom-2027-01-17", "fecha": "2027-01-17", "tipo": "X"}, {"id": "dom-2027-01-24", "fecha": "2027-01-24", "tipo": "J", "bloque": "INTRO", "n": null, "titulo": "Una vida a todo color", "nota": "El regreso: el mensaje de Visión, ahora para toda la iglesia.", "links": {}}, {"id": "dom-2027-01-31", "fecha": "2027-01-31", "tipo": "O", "tras": "INTRO"}, {"id": "dom-2027-02-07", "fecha": "2027-02-07", "tipo": "J", "bloque": "S1", "n": 1}, {"id": "dom-2027-02-14", "fecha": "2027-02-14", "tipo": "O", "tras": "S1"}, {"id": "dom-2027-02-21", "fecha": "2027-02-21", "tipo": "J", "bloque": "S1", "n": 2}, {"id": "dom-2027-02-28", "fecha": "2027-02-28", "tipo": "O", "tras": "S1"}, {"id": "dom-2027-03-07", "fecha": "2027-03-07", "tipo": "J", "bloque": "S1", "n": 3}, {"id": "dom-2027-03-14", "fecha": "2027-03-14", "tipo": "O", "tras": "S1"}, {"id": "dom-2027-03-21", "fecha": "2027-03-21", "tipo": "X"}, {"id": "dom-2027-03-28", "fecha": "2027-03-28", "tipo": "X"}, {"id": "dom-2027-04-04", "fecha": "2027-04-04", "tipo": "J", "bloque": "S2", "n": 1, "nota": "Mensaje de Pascua.", "links": {}}, {"id": "dom-2027-04-11", "fecha": "2027-04-11", "tipo": "O", "tras": "S2"}, {"id": "dom-2027-04-18", "fecha": "2027-04-18", "tipo": "J", "bloque": "S2", "n": 2}, {"id": "dom-2027-04-25", "fecha": "2027-04-25", "tipo": "O", "tras": "S2"}, {"id": "dom-2027-05-02", "fecha": "2027-05-02", "tipo": "J", "bloque": "S2", "n": 3}, {"id": "dom-2027-05-09", "fecha": "2027-05-09", "tipo": "X"}, {"id": "dom-2027-05-16", "fecha": "2027-05-16", "tipo": "O", "tras": "S2"}, {"id": "dom-2027-05-23", "fecha": "2027-05-23", "tipo": "J", "bloque": "S3", "n": 1}, {"id": "dom-2027-05-30", "fecha": "2027-05-30", "tipo": "X"}, {"id": "dom-2027-06-06", "fecha": "2027-06-06", "tipo": "X"}, {"id": "dom-2027-06-13", "fecha": "2027-06-13", "tipo": "O", "tras": "S3"}, {"id": "dom-2027-06-20", "fecha": "2027-06-20", "tipo": "J", "bloque": "S3", "n": 2}, {"id": "dom-2027-06-27", "fecha": "2027-06-27", "tipo": "O", "tras": "S3"}, {"id": "dom-2027-07-04", "fecha": "2027-07-04", "tipo": "X"}, {"id": "dom-2027-07-11", "fecha": "2027-07-11", "tipo": "X"}, {"id": "dom-2027-07-18", "fecha": "2027-07-18", "tipo": "J", "bloque": "S3", "n": 3}, {"id": "dom-2027-07-25", "fecha": "2027-07-25", "tipo": "O", "tras": "S3"}, {"id": "dom-2027-08-01", "fecha": "2027-08-01", "tipo": "J", "bloque": "MITAD", "n": null, "nota": "Domingo de mitad de año, fuera de las series.", "links": {}}, {"id": "dom-2027-08-08", "fecha": "2027-08-08", "tipo": "O", "tras": "MITAD"}, {"id": "dom-2027-08-15", "fecha": "2027-08-15", "tipo": "X"}, {"id": "dom-2027-08-22", "fecha": "2027-08-22", "tipo": "J", "bloque": "S4", "n": 1}, {"id": "dom-2027-08-29", "fecha": "2027-08-29", "tipo": "O", "tras": "S4"}, {"id": "dom-2027-09-05", "fecha": "2027-09-05", "tipo": "J", "bloque": "S4", "n": 2}, {"id": "dom-2027-09-12", "fecha": "2027-09-12", "tipo": "O", "tras": "S4"}, {"id": "dom-2027-09-19", "fecha": "2027-09-19", "tipo": "J", "bloque": "S4", "n": 3}, {"id": "dom-2027-09-26", "fecha": "2027-09-26", "tipo": "O", "tras": "S4"}, {"id": "dom-2027-10-03", "fecha": "2027-10-03", "tipo": "J", "bloque": "S5", "n": 1}, {"id": "dom-2027-10-10", "fecha": "2027-10-10", "tipo": "O", "tras": "S5"}, {"id": "dom-2027-10-17", "fecha": "2027-10-17", "tipo": "X"}, {"id": "dom-2027-10-24", "fecha": "2027-10-24", "tipo": "J", "bloque": "S5", "n": 2}, {"id": "dom-2027-10-31", "fecha": "2027-10-31", "tipo": "X"}, {"id": "dom-2027-11-07", "fecha": "2027-11-07", "tipo": "O", "tras": "S5"}, {"id": "dom-2027-11-14", "fecha": "2027-11-14", "tipo": "X"}, {"id": "dom-2027-11-21", "fecha": "2027-11-21", "tipo": "J", "bloque": "S5", "n": 3}, {"id": "dom-2027-11-28", "fecha": "2027-11-28", "tipo": "O", "tras": "S5"}, {"id": "dom-2027-12-05", "fecha": "2027-12-05", "tipo": "J", "bloque": "CIERRE", "n": null, "nota": "Resumen y conclusión de todo el año.", "links": {}}, {"id": "dom-2027-12-12", "fecha": "2027-12-12", "tipo": "X"}, {"id": "dom-2027-12-19", "fecha": "2027-12-19", "tipo": "X"}, {"id": "dom-2027-12-26", "fecha": "2027-12-26", "tipo": "X"}]};
+const D = {"fuente": "CRONOGRAMA_2027.json", "borrador": "Borrador 2", "generado": "2026-12-17", "lhs": {"oscuro": "/assets/atodocolor/marca/lhs_oscuro.png", "crema": "/assets/atodocolor/marca/lhs_crema.png", "S1": "/assets/atodocolor/marca/lhs_s1.png", "S2": "/assets/atodocolor/marca/lhs_s2.png", "S3": "/assets/atodocolor/marca/lhs_s3.png", "S4": "/assets/atodocolor/marca/lhs_s4.png", "S5": "/assets/atodocolor/marca/lhs_s5.png"}, "video": {"computador": "/assets/atodocolor/video/latido_computador.mp4", "celular": "/assets/atodocolor/video/latido_celular.mp4"}, "bloques": [{"id": "INTRO", "serie": false, "num": null, "nombre": "Visión 2027", "corto": "Visión", "color": "#1B2145", "noche": true, "fechas": ["2026-12-19", "2027-01-24"], "desde": "2026-12-19", "tema": null, "agua": "vida", "foto": "/assets/atodocolor/fotos/intro.jpg"}, {"id": "S1", "serie": true, "num": "1", "nombre": "Serie 1", "corto": "S1", "color": "#97A4E6", "noche": false, "fechas": ["2027-02-07", "2027-02-21", "2027-03-07"], "desde": "2027-02-07", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s1.jpg"}, {"id": "S2", "serie": true, "num": "2", "nombre": "Serie 2", "corto": "S2", "color": "#6CC0C4", "noche": false, "fechas": ["2027-04-04", "2027-04-18", "2027-05-02"], "desde": "2027-04-04", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s2.jpg"}, {"id": "S3", "serie": true, "num": "3", "nombre": "Serie 3", "corto": "S3", "color": "#A3CC72", "noche": false, "fechas": ["2027-05-23", "2027-06-20", "2027-07-18"], "desde": "2027-05-23", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s3.jpg"}, {"id": "MITAD", "serie": false, "num": null, "nombre": "Mitad de año", "corto": "Mitad", "color": "#1B2145", "noche": true, "fechas": ["2027-08-01"], "desde": "2027-08-01", "tema": null, "agua": "color", "foto": null}, {"id": "S4", "serie": true, "num": "4", "nombre": "Serie 4", "corto": "S4", "color": "#E6B24C", "noche": false, "fechas": ["2027-08-22", "2027-09-05", "2027-09-19"], "desde": "2027-08-22", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s4.jpg"}, {"id": "S5", "serie": true, "num": "5", "nombre": "Serie 5", "corto": "S5", "color": "#FF7F57", "noche": false, "fechas": ["2027-10-03", "2027-10-24", "2027-11-21"], "desde": "2027-10-03", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s5.jpg"}, {"id": "CIERRE", "serie": false, "num": null, "nombre": "Cierre del año", "corto": "Cierre", "color": "#1B2145", "noche": true, "fechas": ["2027-12-05"], "desde": "2027-12-05", "tema": null, "agua": "Reino", "foto": null}], "domingos": [{"id": "vision-2026-12-19", "fecha": "2026-12-19", "tipo": "J", "bloque": "INTRO", "n": 1, "vision": true, "sinFoto": true, "titulo": "Una vida a todo color", "nota": "Visión 2027. Aquí empezó todo: la noche en que se reveló el año.", "publica": "2027-01-01", "links": {}, "videoDe": "dom-2027-01-24"}, {"id": "dom-2027-01-24", "fecha": "2027-01-24", "tipo": "J", "bloque": "INTRO", "n": null, "titulo": "Una vida a todo color", "nota": "El regreso: el mensaje de Visión, ahora para toda la iglesia.", "links": {}}, {"id": "dom-2027-02-07", "fecha": "2027-02-07", "tipo": "J", "bloque": "S1", "n": 1}, {"id": "dom-2027-02-21", "fecha": "2027-02-21", "tipo": "J", "bloque": "S1", "n": 2}, {"id": "dom-2027-03-07", "fecha": "2027-03-07", "tipo": "J", "bloque": "S1", "n": 3}, {"id": "dom-2027-04-04", "fecha": "2027-04-04", "tipo": "J", "bloque": "S2", "n": 1, "nota": "Mensaje de Pascua.", "links": {}}, {"id": "dom-2027-04-18", "fecha": "2027-04-18", "tipo": "J", "bloque": "S2", "n": 2}, {"id": "dom-2027-05-02", "fecha": "2027-05-02", "tipo": "J", "bloque": "S2", "n": 3}, {"id": "dom-2027-05-23", "fecha": "2027-05-23", "tipo": "J", "bloque": "S3", "n": 1}, {"id": "dom-2027-06-20", "fecha": "2027-06-20", "tipo": "J", "bloque": "S3", "n": 2}, {"id": "dom-2027-07-18", "fecha": "2027-07-18", "tipo": "J", "bloque": "S3", "n": 3}, {"id": "dom-2027-08-22", "fecha": "2027-08-22", "tipo": "J", "bloque": "S4", "n": 1}, {"id": "dom-2027-09-05", "fecha": "2027-09-05", "tipo": "J", "bloque": "S4", "n": 2}, {"id": "dom-2027-09-19", "fecha": "2027-09-19", "tipo": "J", "bloque": "S4", "n": 3}, {"id": "dom-2027-10-03", "fecha": "2027-10-03", "tipo": "J", "bloque": "S5", "n": 1}, {"id": "dom-2027-10-24", "fecha": "2027-10-24", "tipo": "J", "bloque": "S5", "n": 2}, {"id": "dom-2027-11-21", "fecha": "2027-11-21", "tipo": "J", "bloque": "S5", "n": 3}, {"id": "dom-2027-12-05", "fecha": "2027-12-05", "tipo": "J", "bloque": "CIERRE", "n": null, "nota": "Resumen y conclusión de todo el año.", "links": {}}]};
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const $ = i => document.getElementById(i);
@@ -362,7 +397,7 @@ const ORD0 = [...D.bloques].sort((a,b) => a.desde < b.desde ? -1 : 1);
 const ORD = ORD0.filter(b => b.id !== 'MITAD');
 const casa = id => { if (id !== 'MITAD') return id; const m = B.MITAD; return [...ORD].reverse().find(b => b.desde <= m.desde).id; };
 /* Juan 22-12: el domingo de mitad de año (fuera de las series) no va en esta página */
-const JUAN = D.domingos.filter(x => x.tipo === 'J' && x.bloque !== 'MITAD');
+const MSJ = D.domingos.filter(x => x.tipo === 'J' && x.bloque !== 'MITAD');
 const hoy = (() => { const t = new Date(); return t.getFullYear() + '-' + dos(t.getMonth()+1) + '-' + dos(t.getDate()); })();
 const ICON = {
  blog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
@@ -410,22 +445,25 @@ const est = x => abre(x) < sim.value ? 'pub' : abre(x) === sim.value ? 'hoy' : '
  poner(); cel.addEventListener('change', poner);
 })();
 
+/* Oxígenos 2027 (cronograma): viernes, 7:00 p. m. La nube es la del logo de Oxígeno. */
+const OXI = ['2027-03-19','2027-06-04','2027-08-13','2027-11-12'];
+const NUBE = 'M57.77,115.31C54.43,114.93 51.38,113.91 47.30,111.81C44.22,110.23 39.76,107.01 38.36,105.36C37.93,104.86 37.13,103.94 36.58,103.33C33.79,100.23 30.77,93.79 29.55,88.33C28.81,85.02 28.86,79.16 29.65,75.59C31.96,65.14 38.22,56.83 47.17,52.33C49.56,51.13 49.94,50.61 50.60,47.62C51.90,41.73 54.51,36.53 58.69,31.48C61.26,28.38 66.01,24.30 68.58,22.97C69.32,22.59 70.40,22.00 71.00,21.65C76.21,18.60 84.95,17.00 92.32,17.77C99.92,18.55 105.83,20.98 112.92,26.23C114.95,27.73 114.87,27.71 119.33,27.84C124.44,27.99 126.93,28.56 131.58,30.66C135.17,32.28 136.63,33.30 139.60,36.25C142.90,39.53 144.48,42.14 146.59,47.81C147.60,50.54 147.67,50.63 149.25,51.54C155.44,55.09 155.47,55.11 157.64,57.32C164.94,64.76 167.48,70.17 168.51,80.50C169.34,88.79 165.47,98.94 158.98,105.51C153.65,110.89 147.03,114.35 140.44,115.17C136.60,115.64 61.82,115.77 57.77,115.31ZM140.42,99.19C145.17,97.59 149.46,93.73 151.35,89.34C152.84,85.89 152.90,85.60 152.91,82.17C152.91,78.73 152.78,78.16 151.15,74.22C150.28,72.13 149.91,71.62 147.64,69.31C145.89,67.53 145.61,67.32 143.85,66.42C141.58,65.27 139.14,64.42 137.09,64.07C132.28,63.25 132.18,63.13 132.09,58.12C131.99,52.53 131.44,50.60 129.15,47.76C127.97,46.29 126.83,45.37 125.44,44.75C124.15,44.18 120.73,43.60 119.42,43.73C116.41,44.02 115.12,44.25 113.13,44.84C109.92,45.81 109.97,45.82 107.68,43.38C103.95,39.42 99.84,36.41 95.92,34.79C91.77,33.07 86.75,32.60 83.50,33.63C82.63,33.91 81.37,34.26 80.69,34.42C78.32,34.98 73.56,37.91 71.56,40.04C69.79,41.93 67.64,45.38 66.91,47.52C65.41,51.87 65.29,52.54 65.18,57.42C65.13,59.89 65.02,62.03 64.93,62.17C64.35,63.14 63.31,63.59 60.60,64.07C55.70,64.92 51.13,67.38 48.60,70.52C42.71,77.84 43.51,88.63 50.44,95.17C53.19,97.77 55.92,99.18 59.10,99.65C59.64,99.73 77.78,99.78 99.42,99.77L138.75,99.75L140.42,99.19Z';
 /* línea de vida del año */
 function ecg(){
- const W = 1200, H = 250, y0 = 150, x0 = 24, x1 = W - 24;
+ const W = 1200, H = 286, y0 = 150, x0 = 24, x1 = W - 24;
  const dia = f => { const p = pf(f); return (Date.UTC(p.y,p.m-1,p.d) - Date.UTC(2026,11,12)) / 864e5; };
  const X = f => x0 + dia(f) / 384 * (x1 - x0);
- let s = '<svg viewBox="0 -12 ' + W + ' ' + (H+12) + '" role="img" aria-label="Los mensajes del año en una línea de vida">';
+ let s = '<svg viewBox="0 -34 ' + W + ' ' + (H+34) + '" role="img" aria-label="Los mensajes del año en una línea de vida">';
  s += '<path d="M' + x0 + ' ' + y0 + 'H' + x1 + '" stroke="currentColor" stroke-opacity=".3" stroke-width="3" fill="none"/>';
  MES.forEach((m,i) => { s += '<text class="mes" x="' + X('2027-' + dos(i+1) + '-15') + '" y="' + (H-8) + '">' + m.toUpperCase() + '</text>'; });
- D.domingos.forEach(x => { if (x.tipo === 'O') s += '<circle cx="' + X(x.fecha) + '" cy="' + y0 + '" r="5" fill="none" stroke="currentColor" stroke-width="2"/>'; });
- JUAN.forEach((x,i) => {
+ MSJ.forEach((x,i) => {
   const b = B[x.bloque], cx = X(x.fecha), alto = b.noche ? 18 : 40;
   s += '<a class="pico" href="#' + x.id + '" aria-label="' + esc(larga(x.fecha) + ', ' + numero(x)) + '">' +
    '<rect x="' + (cx-16) + '" y="0" width="32" height="' + (H-30) + '" fill="transparent"/>' +
    '<path d="M' + (cx-14) + ' ' + y0 + 'L' + (cx-6) + ' ' + alto + 'L' + (cx+4) + ' 205L' + (cx+12) + ' ' + y0 + '" stroke="' + (b.noche ? 'currentColor' : b.color) + '"/>' +
    '<text x="' + cx + '" y="' + (alto - 10) + '">' + (x.vision ? 'Visión' : i % 2 ? corta(x.fecha) : '') + '</text></a>';
  });
+ OXI.forEach(f => { const cx = X(f); s += '<g class="oxi" role="img" aria-label="Oxígeno, ' + esc(larga(f)) + '"><path d="M' + (cx-13) + ' ' + y0 + 'L' + (cx-5) + ' 8L' + (cx+4) + ' 222L' + (cx+11) + ' ' + y0 + '" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><svg x="' + (cx-22) + '" y="-29" width="34" height="25" viewBox="25.8 14 146.5 104.8"><path fill="currentColor" fill-rule="evenodd" d="' + NUBE + '"/></svg><text x="' + cx + '" y="243">' + corta(f) + '</text></g>'; });
  $('ecg').innerHTML = s + '</svg>';
  $('tramos').style.setProperty('--n-tramos', ORD.length);
  $('tramos').innerHTML = ORD.map(b => '<a href="#b-' + b.id + '"' + (b.serie ? ' style="background:' + b.color + ';color:' + tinta(b) + '"' : ' class="suelto"') + '><b' + (b.serie ? '' : ' class="t"') + '>' + esc(b.serie ? dos(b.num) : b.corto) + '</b><span>' + esc(b.fechas.map(corta).join(' · ')) + '</span></a>').join('');
@@ -433,17 +471,16 @@ function ecg(){
 
 /* banda del próximo mensaje */
 function prox(){
- /* el destacado es el último mensaje ya disponible (antes del 1-01, Visión en gris); abajo, el próximo domingo */
- const listos = JUAN.filter(y => est(y) !== 'fut');
- const x = listos.length ? listos[listos.length-1] : JUAN[0];
- const sig = JUAN.find(y => !y.vision && y.fecha > sim.value);
- const b = B[x.bloque], p = pf(x.fecha);
+ /* el último mensaje disponible (antes del 1-01, Visión): un título gigante, una línea y un botón */
+ const listos = MSJ.filter(y => est(y) !== 'fut');
+ const x = listos.length ? listos[listos.length-1] : MSJ[0];
+ const b = B[x.bloque], p = pf(x.fecha), tit = x.vision ? 'Visión 2027' : titulo(x);
  const el = $('prox');
- el.href = '#' + x.id; el.style.background = b.noche ? '#F2EDE4' : b.color; el.style.color = '#1B2145';
- el.innerHTML = '<div class="w"><div class="dia">' + dos(p.d) + '<small>' + MESL[p.m-1].toUpperCase() + '</small></div>' +
-  '<div><span class="pill">' + (est(x) === 'hoy' ? 'Nuevo hoy' : 'Último mensaje') + '</span><h2>' + esc(titulo(x)) + '</h2>' + (x.nota ? '<p>' + esc(x.nota) + '</p>' : '') + (est(x) === 'fut' ? '<p>Blog, infografía y La Mesa: desde el 1 de enero.</p>' : '') +
-  (sig && sig !== x ? '<p style="font-weight:600;margin-top:14px">Próximo: ' + esc(larga(sig.fecha)) + ' · ' + esc(numero(sig)) + '</p>' : '') + '</div>' +
-  '<div class="flecha" aria-hidden="true">→</div></div>';
+ el.href = '#' + x.id; el.style.background = b.noche ? '#E6B24C' : b.color; el.style.color = '#1B2145';
+ el.innerHTML = '<div class="w"><p class="ult">' + (est(x) === 'hoy' ? 'Nuevo hoy' : 'Último mensaje') + '</p>' +
+  '<h2' + (tit.length < 13 ? ' class="corto"' : '') + '>' + esc(tit) + '</h2>' +
+  '<div class="pb"><p>' + (x.vision ? '<b>' + esc(titulo(x)) + '</b>' : '') + p.d + ' de ' + MESL[p.m-1] + '</p>' +
+  (est(x) === 'fut' ? '' : '<span class="bt">Ver el mensaje</span>') + '</div></div>';
 }
 
 /* un mundo de color por tramo; el hilo late más adelante en cada uno */
@@ -472,7 +509,7 @@ addEventListener('resize', lineas);
 function fila(x){
  const st = est(x), on = st !== 'fut';
  return '<li class="msg"><a href="#' + x.id + '">' +
-  '<span class="num">' + (x.bloque === 'MITAD' ? '' : dos(B[x.bloque].serie ? x.n : JUAN.filter(y => y.bloque === x.bloque).indexOf(x) + 1)) + '</span>' +
+  '<span class="num">' + (x.bloque === 'MITAD' ? '' : dos(B[x.bloque].serie ? x.n : MSJ.filter(y => y.bloque === x.bloque).indexOf(x) + 1)) + '</span>' +
   '<h3 class="' + (x.titulo ? '' : 'pend') + '">' + esc(titulo(x)) + '</h3>' +
   '<span class="fec">' + esc(corta(x.fecha) + (x.fecha < '2027' ? ' 2026' : '')) + '<small>' + (x.vision ? (st === 'fut' ? 'Visión · sale el 1 ene' : 'Visión') : st === 'pub' ? 'Publicado' : st === 'hoy' ? 'Hoy' : 'Domingo') + '</small></span>' +
   '<span class="meta">' + REC.map(([k,t]) => '<span class="r' + (on && enc(x, k) ? '' : ' off') + '">' + ICON[k] + t + '</span>').join('') + '</span>' +
@@ -480,10 +517,8 @@ function fila(x){
 }
 function mundos(){
  $('mensajes').innerHTML = ORD.map((b,i) => {
-  const mios = JUAN.filter(x => casa(x.bloque) === b.id);
-  const otros = D.domingos.filter(x => x.tipo === 'O' && casa(x.tras) === b.id);
-  const filas = [...mios, ...otros].sort((a,c) => a.fecha < c.fecha ? -1 : 1).map(x => x.tipo === 'J' ? fila(x) :
-   '<li class="otro"><i></i><b>' + esc(corta(x.fecha)) + '</b><span>' + esc(x.quien || '[Quién predica, por definir]') + '</span></li>').join('');
+  const mios = MSJ.filter(x => casa(x.bloque) === b.id);
+  const filas = mios.map(fila).join('');
   const rango = b.fechas.length > 1 ? corta(b.fechas[0]) + ' – ' + corta(b.fechas[b.fechas.length-1]) : larga(b.fechas[0]);
   return '<section class="mundo' + (b.noche ? ' noche' : '') + '" id="b-' + b.id + '" data-bg="' + b.color + '" data-ink="' + tinta(b) + '" data-logo="' + (b.noche ? 'oscuro' : b.id) + '">' +
    '<div class="agua" aria-hidden="true">' + esc(b.serie ? dos(b.num) : b.agua) + '</div>' +
@@ -498,14 +533,13 @@ function mundos(){
 
 /* ficha de un mensaje: la dirección es el id del cronograma */
 function ficha(id){
- const f = $('ficha'), i = JUAN.findIndex(x => x.id === id);
+ const f = $('ficha'), i = MSJ.findIndex(x => x.id === id);
  if (i < 0){ if (f.classList.contains('on')){ f.classList.remove('on'); document.body.classList.remove('lock'); } return; }
- const x = JUAN[i], b = B[x.bloque], st = est(x), on = st !== 'fut', p = pf(x.fecha);
- const ant = JUAN[i-1], sig = JUAN[i+1];
- const mismos = x.bloque === 'MITAD' ? [] : D.domingos.filter(y => y.tipo === 'O' && casa(y.tras) === b.id);
+ const x = MSJ[i], b = B[x.bloque], st = est(x), on = st !== 'fut', p = pf(x.fecha);
+ const ant = MSJ[i-1], sig = MSJ[i+1];
  f.className = 'ficha on' + (b.noche ? ' noche' : '');
  f.style.background = b.color; f.style.color = tinta(b); if (!b.noche) f.classList.add('tinta'); f.style.setProperty('--sombra', tinta(b));
- f.innerHTML = '<div class="bar"><div class="w"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg>' +
+ f.innerHTML = '<div class="bar"><div class="w"><a href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;min-height:44px"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg></a>' +
   '<div class="nav">' + (ant ? '<a href="#' + ant.id + '" aria-label="Mensaje anterior">← ' + esc(corta(ant.fecha)) + '</a>' : '') +
   (sig ? '<a href="#' + sig.id + '" aria-label="Mensaje siguiente">' + esc(corta(sig.fecha)) + ' →</a>' : '') +
   '<a href="#b-' + casa(b.id) + '" aria-label="Cerrar">✕</a></div></div></div>' +
@@ -515,7 +549,7 @@ function ficha(id){
    '<p class="nota">' + esc(x.nota ? x.nota + ' ' : '') + (x.vision ? 'Se predicó el ' + esc(larga(x.fecha)) + '.' : on ? 'Se predicó el ' + esc(larga(x.fecha)) + '.' : 'Se predica el ' + esc(larga(x.fecha)) + '.') + '</p></div></div>' +
    recursos(x, b, on) +
    '<div class="pie"><button class="copiar" type="button" data-id="' + x.id + '">Copiar enlace del mensaje</button>' +
-   (mismos.length ? '<span>También en este tramo, con otros predicadores: ' + mismos.map(y => esc(corta(y.fecha))).join(' · ') + '</span>' : '') + '</div>' +
+   '</div>' +
   '</div></div>';
  document.body.classList.add('lock'); f.scrollTop = 0;
 }
@@ -528,7 +562,10 @@ function mundoActivo(){
   if (!e.isIntersecting) return;
   const t = e.target;
   document.body.style.backgroundColor = t.dataset.bg; document.body.style.color = t.dataset.ink; document.body.style.setProperty('--fondo', t.dataset.bg);
-  $('top').style.color = t.dataset.ink; document.body.classList.toggle('tinta', !/^(oscuro|crema)$/.test(t.dataset.logo || '')); $('top').style.backgroundColor = t.dataset.bg;
+  /* el año no toma el azul de la portada: entra en crema; al llegar Visión cambia con ella */
+  const a = $('ano'), h = t.classList.contains('hero');
+  a.style.backgroundColor = h ? '' : t.dataset.bg; a.style.color = h ? '' : t.dataset.ink; a.style.setProperty('--fondo', h ? '#F2EDE4' : t.dataset.bg);
+  document.body.classList.toggle('tinta', !/^(oscuro|crema)$/.test(t.dataset.logo || ''));
  }), {rootMargin:'-45% 0px -54% 0px'});
  document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
 }
@@ -548,7 +585,7 @@ document.querySelector('.fl.izq').onclick = () => $('ecg').scrollBy({left: -$('e
 document.querySelector('.fl.der').onclick = () => $('ecg').scrollBy({left: $('ecg').clientWidth * .7});
 function pintar(){ ecg(); flechas(); prox(); mundos(); lineas(); mundoActivo(); aparecer(); ficha(location.hash.slice(1)); }
 addEventListener('hashchange', () => ficha(location.hash.slice(1)));
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('ficha').classList.contains('on')){ const x = JUAN.find(y => y.id === location.hash.slice(1)); location.hash = x ? 'b-' + x.bloque : 'mensajes'; } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('ficha').classList.contains('on')){ const x = MSJ.find(y => y.id === location.hash.slice(1)); location.hash = x ? 'b-' + x.bloque : 'mensajes'; } });
 document.addEventListener('click', e => {
  const c = e.target.closest('.copiar'); if (!c) return;
  const url = location.origin + location.pathname + '#' + c.dataset.id, t = $('toast');
