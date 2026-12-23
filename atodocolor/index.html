@@ -22,7 +22,7 @@
 :root{color-scheme:light;--n:#1B2145;--c:#F2EDE4;--lav:#97A4E6;--tur:#6CC0C4;--ver:#A3CC72;--oro:#E6B24C;--cor:#FF7F57;
 --big:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--txt:'Outfit',system-ui,sans-serif;--ink:var(--c)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:0}
 body{margin:0;background:var(--n);color:var(--ink);font:17px/1.55 var(--txt);overflow-x:clip;transition:background-color .8s ease,color .8s ease}
 body.lock{overflow:hidden}
 a{color:inherit}
@@ -37,6 +37,26 @@ h1,h2,h3,h4{font-family:var(--big);font-weight:800;margin:0;line-height:.95;lett
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
+/* encabezado de la web LHSCOL, igual al de Quiénes somos y Sunday (en crema, como en la portada) */
+.cab{position:relative;z-index:20;background:var(--n);color:var(--c)}
+.cab .in{max-width:1312px;margin:0 auto;padding:0 20px}
+.cab a{text-decoration:none}
+.cab .hn{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px;position:relative}
+.cab .casa{width:48px;height:48px}
+.cab .hl{display:none;gap:28px}
+.cab .hl a{font-size:15px;min-height:48px;display:inline-flex;align-items:center}
+.cab .hl a.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.cab .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.cab .bco{background:var(--cor);color:var(--n)}
+.cab .bline{box-shadow:inset 0 0 0 2px var(--c)}
+.cab .mn{margin-left:auto}
+.cab summary{list-style:none;cursor:pointer}.cab summary::-webkit-details-marker{display:none}
+.cab .ml{display:none;position:absolute;left:0;right:0;top:80px;flex-direction:column;background:var(--c);color:var(--n);border-radius:16px;padding:8px}
+.cab .mn[open] .ml{display:flex}
+.cab .ml a{min-height:56px;padding:0 16px;display:flex;align-items:center;font-size:18px;border-bottom:1px solid var(--n)}
+.cab .ml a:last-child{border-bottom:0}
+@media(min-width:768px){.cab .mn{margin-left:0}.cab .in{padding:0 64px}.cab .hn{height:96px}.cab .btn{padding:0 20px;font-size:16px}.cab .ml{top:96px}}
+@media(min-width:1024px){.cab .hl{display:flex}.cab .mn{display:none}}
 /* barra */
 .top{position:sticky;top:0;z-index:20;background:var(--n);transition:color .8s,background-color .8s}
 .top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
@@ -276,10 +296,7 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
 <body>
 
 
-<header class="top" id="top"><div class="w">
- <a href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;gap:4px;min-height:44px;color:inherit"><svg class="vu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;width:18px;height:18px;margin:0"><path d="M15 6l-6 6 6 6"/></svg><svg id="logoTop" class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg></a>
- <nav aria-label="Secciones"><a href="#mensajes">Mensajes</a><a href="#ano">El año</a><a class="mas" href="#temporada">La temporada</a></nav>
-</div></header>
+<header class="cab"><div class="in"><nav class="hn" aria-label="Menú de la web"><a class="lg" href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#F2EDE4"><svg class="vu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;width:18px;height:18px;margin:0"><path d="M15 6l-6 6 6 6"/></svg><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><defs><linearGradient id="lhsg" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="426" y2="0"><stop offset="0" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#FF7F57"/><stop offset="1" stop-color="#FF7F57"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#F2EDE4" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><path d="M96 300H225L240 268L262 340L286 252L299 300H416" stroke="url(#lhsg)" stroke-width="20"/></g></svg></a><span class="hl"><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/mesa">Comunidad</a><a href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL" target="_blank" rel="noopener noreferrer">Contacto</a></span><details class="mn mnt"><summary class="btn bline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</summary><span class="ml"><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/mesa">Comunidad</a><a href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL" target="_blank" rel="noopener noreferrer">Contacto</a></span></details><a class="btn bco" href="/generosidad"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#1B2145"/></svg>Generosidad</a></nav></div></header>
 
 <main id="inicio">
  <section class="hero" data-bg="#1B2145" data-ink="#F2EDE4" data-logo="oscuro">
@@ -529,7 +546,7 @@ function mundoActivo(){
   if (!e.isIntersecting) return;
   const t = e.target;
   document.body.style.backgroundColor = t.dataset.bg; document.body.style.color = t.dataset.ink; document.body.style.setProperty('--fondo', t.dataset.bg);
-  $('top').style.color = t.dataset.ink; document.body.classList.toggle('tinta', !/^(oscuro|crema)$/.test(t.dataset.logo || '')); $('top').style.backgroundColor = t.dataset.bg;
+  document.body.classList.toggle('tinta', !/^(oscuro|crema)$/.test(t.dataset.logo || ''));
  }), {rootMargin:'-45% 0px -54% 0px'});
  document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
 }
