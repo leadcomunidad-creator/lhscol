@@ -429,7 +429,7 @@ function recursos(x, b, dia){
 const tinta = b => b.noche ? '#F2EDE4' : '#1B2145';
 const lhsDe = b => D.lhs[b.noche ? 'oscuro' : b.id];
 const numero = x => { const b = B[x.bloque]; return x.vision ? 'Visión 2027' : x.bloque === 'MITAD' ? larga(x.fecha) : b.serie ? 'Serie ' + dos(b.num) + ' · mensaje ' + x.n + ' de ' + b.fechas.length : b.nombre; };
-const titulo = x => x.titulo || (B[x.bloque].serie ? '[Mensaje ' + x.n + ']' : '[Título por definir]');
+const titulo = x => x.titulo || larga(x.fecha).replace(/^domingo /i, ''); // sin título todavía: solo la fecha
 
 /* la fecha de hoy; para revisar cómo se ve otro día: /atodocolor?fecha=2027-01-24 */
 const sim = { value: (/^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(location.search).get('fecha') || '') ? new URLSearchParams(location.search).get('fecha') : hoy) };
@@ -510,9 +510,9 @@ function fila(x){
  const st = est(x), on = st !== 'fut';
  return '<li class="msg"><a href="#' + x.id + '">' +
   '<span class="num">' + (x.bloque === 'MITAD' ? '' : dos(B[x.bloque].serie ? x.n : MSJ.filter(y => y.bloque === x.bloque).indexOf(x) + 1)) + '</span>' +
-  '<h3 class="' + (x.titulo ? '' : 'pend') + '">' + esc(titulo(x)) + '</h3>' +
-  '<span class="fec">' + esc(corta(x.fecha) + (x.fecha < '2027' ? ' 2026' : '')) + '<small>' + (x.vision ? (st === 'fut' ? 'Visión · sale el 1 ene' : 'Visión') : st === 'pub' ? 'Publicado' : st === 'hoy' ? 'Hoy' : 'Domingo') + '</small></span>' +
-  '<span class="meta">' + REC.map(([k,t]) => '<span class="r' + (on && enc(x, k) ? '' : ' off') + '">' + ICON[k] + t + '</span>').join('') + '</span>' +
+  '<h3>' + esc(titulo(x)) + '</h3>' +
+  (x.titulo ? '<span class="fec">' + esc(corta(x.fecha) + (x.fecha < '2027' ? ' 2026' : '')) + '<small>' + (x.vision ? (st === 'fut' ? 'Visión · sale el 1 ene' : 'Visión') : st === 'pub' ? 'Publicado' : st === 'hoy' ? 'Hoy' : 'Domingo') + '</small></span>' +
+  '<span class="meta">' + REC.map(([k,t]) => '<span class="r' + (on && enc(x, k) ? '' : ' off') + '">' + ICON[k] + t + '</span>').join('') + '</span>' : '') +
  '</a></li>';
 }
 function mundos(){
@@ -523,8 +523,8 @@ function mundos(){
   return '<section class="mundo' + (b.noche ? ' noche' : '') + '" id="b-' + b.id + '" data-bg="' + b.color + '" data-ink="' + tinta(b) + '" data-logo="' + (b.noche ? 'oscuro' : b.id) + '">' +
    '<div class="agua" aria-hidden="true">' + esc(b.serie ? dos(b.num) : b.agua) + '</div>' +
    '<div class="w g' + (b.foto ? '' : ' sinfoto') + '"><div class="cab rv">' +
-    '<span class="pill">' + esc(b.serie ? 'Serie ' + dos(b.num) : b.corto) + '</span>' +
-    '<h2>' + esc(b.serie ? (b.tema || '[Título de la serie]') : b.nombre) + '</h2>' +
+    (b.serie && !b.tema ? '' : '<span class="pill">' + esc(b.serie ? 'Serie ' + dos(b.num) : b.corto) + '</span>') +
+    '<h2>' + esc(b.serie ? (b.tema || 'Serie ' + (+b.num)) : b.nombre) + '</h2>' +
     '<p class="rango">' + esc(rango) + (b.serie ? ' <span>· 3 mensajes</span>' : '') + '</p>' +
    '</div>' + (b.foto ? '<div class="foto rv"><img src="' + b.foto + '" alt="LHSCOL en una experiencia" loading="lazy"></div>' : '') +
    '<ol class="lista rv">' + filas + '</ol></div>' + hilo(i, b) + '</section>';
