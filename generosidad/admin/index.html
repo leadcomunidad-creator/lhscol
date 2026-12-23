@@ -44,7 +44,7 @@ form,#app{display:flex;flex-direction:column;gap:12px}
       <label>Mes<input type="month" id="mes"></label>
       <label>Ver<select id="ver"><option value="">Todos</option><option value="nuevo">Por revisar</option><option value="revisado">Revisados</option><option value="anulado">Anulados</option></select></label>
     </div>
-    <label>Para qué<select id="para"><option value="">Todo</option></select></label>
+    <label>Concepto<select id="para"><option value="">Todo</option></select></label>
     <div class="total"><span id="resumen"></span><b id="total"></b></div>
     <div class="item" id="porpara"></div>
     <div class="dos"><button class="sec" id="recargar" type="button">Actualizar</button><button class="sec" id="csv" type="button">Descargar lista</button></div>
@@ -60,7 +60,10 @@ form,#app{display:flex;flex-direction:column;gap:12px}
   var cop = function(n){ return '$' + n.toLocaleString('es-CO'); };
   var local = function(at){ return new Date(at).toLocaleString('sv-SE', {timeZone:'America/Bogota'}); };
   var names = {nuevo:'Por revisar', revisado:'Revisado', anulado:'Anulado'};
-  var PARA = ['Ofrenda', 'Diezmo', 'Donación', 'STARS', 'THE WAY', 'El College'], SIN = 'Sin especificar';
+  var PARA = ['Donación', 'El Coffee', 'Evento'], COFFEE = ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'], SIN = 'Sin especificar';
+  var LISTA = ['Donación'].concat(COFFEE.map(function(c){ return 'El Coffee · ' + c; }), 'Evento');
+  var concepto = function(i){ return i.para ? i.para + (i.detalle ? ' · ' + i.detalle : '') : SIN; };
+  var opcion = function(i){ return i.para === 'Evento' ? 'Evento' : concepto(i); };
   PARA.concat(SIN).forEach(function(p){ $('para').add(new Option(p, p)); });
   function error(t){ $('msg').textContent = t || ''; $('msg').hidden = !t; }
   function call(path, opts){
@@ -103,17 +106,20 @@ form,#app{display:flex;flex-direction:column;gap:12px}
   function card(i){
     var name = el('input', {value:i.name, maxLength:80});
     var amount = el('input', {value:i.amount, inputMode:'numeric'});
-    var para = el('select', {}, (i.para ? PARA : [SIN].concat(PARA)).map(function(p){ return new Option(p, p === SIN ? '' : p, false, p === (i.para || SIN)); }));
+    var para = el('select', {}, (i.para ? LISTA : [SIN].concat(LISTA)).map(function(p){ return new Option(p, p === SIN ? '' : p, false, p === opcion(i)); }));
+    var cual = el('input', {value:i.para === 'Evento' ? i.detalle : '', maxLength:60});
+    var lcual = el('label', {hidden:i.para !== 'Evento'}, ['Cuál evento', cual]);
+    para.addEventListener('change', function(){ lcual.hidden = para.value !== 'Evento'; });
     var ver = el('button', {type:'button', textContent:'Ver comprobante', onclick:function(){ view(i.id); }});
     var ok = el('button', {type:'button', className:'sec', textContent:i.status === 'revisado' ? 'Volver a por revisar' : 'Marcar revisado', onclick:function(){ save(i.id, {status:i.status === 'revisado' ? 'nuevo' : 'revisado'}); }});
-    var guardar = el('button', {type:'button', className:'sec', textContent:'Guardar cambios', onclick:function(){ var d = {name:name.value, amount:amount.value}; if (para.value) d.para = para.value; save(i.id, d); }});
+    var guardar = el('button', {type:'button', className:'sec', textContent:'Guardar cambios', onclick:function(){ var d = {name:name.value, amount:amount.value}; if (para.value) { var c = para.value.split(' · '); d.para = c[0]; d.detalle = c[0] === 'Evento' ? cual.value : c[1] || ''; } save(i.id, d); }});
     var anular = el('button', {type:'button', className:'sec', textContent:i.status === 'anulado' ? 'Recuperar' : 'Anular', onclick:function(){ save(i.id, {status:i.status === 'anulado' ? 'nuevo' : 'anulado'}); }});
     return el('article', {className:'item'}, [
       el('header', {}, [el('b', {textContent:cop(i.amount)}), el('span', {className:'chip ' + i.status, textContent:names[i.status]})]),
-      el('div', {textContent:(i.para || SIN) + ' · ' + (i.name || 'Sin nombre') + ' · ' + local(i.at).slice(0,16)}),
+      el('div', {textContent:concepto(i) + ' · ' + (i.name || 'Sin nombre') + ' · ' + local(i.at).slice(0,16)}),
       el('div', {className:'dos'}, [ver, ok]),
       el('div', {className:'dos'}, [el('label', {}, ['Nombre', name]), el('label', {}, ['Valor', amount])]),
-      el('label', {}, ['Para qué', para]),
+      el('label', {}, ['Concepto', para]), lcual,
       el('div', {className:'dos'}, [guardar, anular])
     ]);
   }
@@ -121,7 +127,8 @@ form,#app{display:flex;flex-direction:column;gap:12px}
     var list = shown(), good = list.filter(function(i){ return i.status !== 'anulado'; });
     $('resumen').textContent = good.length + (good.length === 1 ? ' aporte' : ' aportes');
     $('total').textContent = cop(good.reduce(function(s,i){ return s + i.amount; }, 0));
-    var filas = PARA.concat(SIN).map(function(p){ return [p, good.filter(function(i){ return (i.para || SIN) === p; }).reduce(function(s,i){ return s + i.amount; }, 0)]; }).filter(function(f){ return f[1]; });
+    var ev = good.filter(function(i){ return i.para === 'Evento'; }).map(concepto).filter(function(c, n, a){ return a.indexOf(c) === n; });
+    var filas = LISTA.slice(0, -1).concat(ev, SIN).map(function(p){ return [p, good.filter(function(i){ return concepto(i) === p; }).reduce(function(s,i){ return s + i.amount; }, 0)]; }).filter(function(f){ return f[1]; });
     $('porpara').hidden = !filas.length;
     $('porpara').replaceChildren.apply($('porpara'), filas.map(function(f){ return el('header', {}, [el('span', {textContent:f[0]}), el('span', {textContent:cop(f[1])})]); }));
     $('lista').replaceChildren.apply($('lista'), list.length ? list.map(card) : [el('p', {textContent:'No hay comprobantes para mostrar.'})]);
@@ -134,7 +141,7 @@ form,#app{display:flex;flex-direction:column;gap:12px}
   $('salir').addEventListener('click', function(){ try { sessionStorage.removeItem('genKey'); } catch(e){} location.reload(); });
   $('csv').addEventListener('click', function(){
     var q = function(v){ v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-    var rows = [['Fecha','Para qué','Nombre','Valor','Estado']].concat(shown().map(function(i){ return [local(i.at).slice(0,16), i.para || SIN, i.name, i.amount, names[i.status]]; }));
+    var rows = [['Fecha','Concepto','Nombre','Valor','Estado']].concat(shown().map(function(i){ return [local(i.at).slice(0,16), concepto(i), i.name, i.amount, names[i.status]]; }));
     var a = el('a', {href:URL.createObjectURL(new Blob(['﻿' + rows.map(function(r){ return r.map(q).join(';'); }).join('\n')], {type:'text/csv'})), download:'generosidad.csv'});
     document.body.append(a); a.click(); a.remove();
   });

@@ -1,6 +1,6 @@
 // GENEROSIDAD: recibe el comprobante y lo muestra en el panel privado.
 //
-//   POST /api/generosidad                    Enviar (formulario: para, valor, nombre, archivo)
+//   POST /api/generosidad                    Enviar (formulario: para, detalle, valor, nombre, archivo)
 // Administración (cabecera x-admin-key: la misma del panel de Visión (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY)):
 //   GET  /api/generosidad/admin              Lista de aportes
 //   GET  /api/generosidad/admin/file/:id     Ver el comprobante
@@ -13,8 +13,9 @@ export const config = { path: ['/api/generosidad', '/api/generosidad/*'] };
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const STATES = ['nuevo', 'revisado', 'anulado'];
-// Para qué se da. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
-const PARA = ['Ofrenda', 'Diezmo', 'Donación', 'STARS', 'THE WAY', 'El College'];
+// Concepto. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
+const PARA = ['Donación', 'El Coffee', 'Evento'];
+const COFFEE = ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'];
 const store = () => globalThis.__generosidadTestStore || getStore({ name: 'generosidad-lhscol', consistency: 'strong' });
 
 const json = (data, status = 200) =>
@@ -25,6 +26,15 @@ const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' 
 function amountOf(v) {
   const n = Number(String(v ?? '').replace(/[$.\s]/g, ''));
   return Number.isInteger(n) && n >= 1000 && n <= 1000000000 ? n : null;
+}
+
+// Devuelve { para, detalle } o el mensaje de lo que falta.
+function conceptOf(p, d) {
+  const para = String(p ?? ''), detalle = clean(d, 60);
+  if (!PARA.includes(para)) return 'Elige el concepto. Si no ves la opción, actualiza la página.';
+  if (para === 'El Coffee' && !COFFEE.includes(detalle)) return 'Elige qué es de El Coffee.';
+  if (para === 'Evento' && !detalle) return 'Escribe cuál evento.';
+  return { para, detalle: para === 'Donación' ? '' : detalle };
 }
 
 function sniff(buf) {
@@ -40,8 +50,8 @@ async function submit(req) {
   let form;
   try { form = await req.formData(); } catch { return fail(400, 'No pudimos leer el envío. Intenta de nuevo.'); }
   if (form.get('web')) return json({ ok: true }); // campo trampa para robots
-  const para = String(form.get('para') ?? '');
-  if (!PARA.includes(para)) return fail(400, 'Escoge para qué vas a dar. Si no ves la opción, actualiza la página.');
+  const concept = conceptOf(form.get('para'), form.get('detalle'));
+  if (typeof concept === 'string') return fail(400, concept);
   const amount = amountOf(form.get('valor'));
   if (!amount) return fail(400, 'Escribe el valor que enviaste.');
   const file = form.get('archivo');
@@ -52,7 +62,7 @@ async function submit(req) {
   if (!type) return fail(400, 'Solo se aceptan archivos JPG, PNG o PDF.');
   const id = Date.now().toString(36) + '-' + randomUUID().slice(0, 8);
   await store().set('f/' + id, buf, { metadata: { type } });
-  await store().setJSON('d/' + id, { id, at: new Date().toISOString(), para, amount, name: clean(form.get('nombre'), 80), status: 'nuevo' });
+  await store().setJSON('d/' + id, { id, at: new Date().toISOString(), ...concept, amount, name: clean(form.get('nombre'), 80), status: 'nuevo' });
   return json({ ok: true });
 }
 
@@ -95,8 +105,9 @@ async function update(req, id) {
     item.amount = amount;
   }
   if (b.para !== undefined) {
-    if (!PARA.includes(b.para)) return fail(400, 'Destino no válido.');
-    item.para = b.para;
+    const concept = conceptOf(b.para, b.detalle);
+    if (typeof concept === 'string') return fail(400, concept);
+    Object.assign(item, concept);
   }
   if (b.name !== undefined) item.name = clean(b.name, 80);
   if (b.status !== undefined) {
