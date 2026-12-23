@@ -14,8 +14,8 @@ export const config = { path: ['/api/generosidad', '/api/generosidad/*'] };
 const MAX_BYTES = 5 * 1024 * 1024;
 const STATES = ['nuevo', 'revisado', 'anulado'];
 // Concepto. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
-const PARA = ['Donación', 'El Coffee', 'Evento'];
-const COFFEE = ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'];
+const PARA = ['Donación', 'El College', 'El Coffee', 'Evento'];
+const PARTES = { 'El College': ['STARS', 'THE WAY'], 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'] };
 const store = () => globalThis.__generosidadTestStore || getStore({ name: 'generosidad-lhscol', consistency: 'strong' });
 
 const json = (data, status = 200) =>
@@ -32,7 +32,7 @@ function amountOf(v) {
 function conceptOf(p, d) {
   const para = String(p ?? ''), detalle = clean(d, 60);
   if (!PARA.includes(para)) return 'Elige el concepto. Si no ves la opción, actualiza la página.';
-  if (para === 'El Coffee' && !COFFEE.includes(detalle)) return 'Elige qué es de El Coffee.';
+  if (PARTES[para] && !PARTES[para].includes(detalle)) return `Elige qué es de ${para}.`;
   if (para === 'Evento' && !detalle) return 'Escribe cuál evento.';
   return { para, detalle: para === 'Donación' ? '' : detalle };
 }

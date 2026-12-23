@@ -60,8 +60,8 @@ form,#app{display:flex;flex-direction:column;gap:12px}
   var cop = function(n){ return '$' + n.toLocaleString('es-CO'); };
   var local = function(at){ return new Date(at).toLocaleString('sv-SE', {timeZone:'America/Bogota'}); };
   var names = {nuevo:'Por revisar', revisado:'Revisado', anulado:'Anulado'};
-  var PARA = ['Donación', 'El Coffee', 'Evento'], COFFEE = ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'], SIN = 'Sin especificar';
-  var LISTA = ['Donación'].concat(COFFEE.map(function(c){ return 'El Coffee · ' + c; }), 'Evento');
+  var PARA = ['Donación', 'El College', 'El Coffee', 'Evento'], SIN = 'Sin especificar';
+  var LISTA = ['Donación', 'El College · STARS', 'El College · THE WAY', 'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch', 'Evento'];
   var concepto = function(i){ return i.para ? i.para + (i.detalle ? ' · ' + i.detalle : '') : SIN; };
   var opcion = function(i){ return i.para === 'Evento' ? 'Evento' : concepto(i); };
   PARA.concat(SIN).forEach(function(p){ $('para').add(new Option(p, p)); });

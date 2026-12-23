@@ -65,10 +65,12 @@ test('siempre exige el concepto y su detalle', async () => {
   assert.equal((await send({ valor: '$50.000' })).status, 400);
   assert.equal((await send({ para: 'Otra cosa', valor: '$50.000' })).status, 400);
   assert.equal((await send({ para: 'El Coffee', valor: '$50.000' })).status, 400);
+  assert.equal((await send({ para: 'El College', detalle: 'Libros', valor: '$50.000' })).status, 400);
   assert.equal((await send({ para: 'Evento', detalle: ' ', valor: '$50.000' })).status, 400);
   assert.equal(data.size, before);
   const { items } = await (await admin('')).json();
   const cambio = (para, detalle) => admin('/' + items[0].id, { method: 'POST', body: JSON.stringify({ para, detalle }) });
   assert.equal((await cambio('inventado')).status, 400);
+  assert.equal((await (await cambio('El College', 'THE WAY')).json()).item.detalle, 'THE WAY');
   assert.equal((await (await cambio('Evento', 'Oxígeno')).json()).item.detalle, 'Oxígeno');
 });
