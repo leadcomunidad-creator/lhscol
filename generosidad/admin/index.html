@@ -76,8 +76,10 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   var names = {nuevo:'Por confirmar', revisado:'Confirmado', sinid:'Sin identificar', anulado:'Anulado', cruzado:'Ya identificado'};
   var color = {nuevo:'var(--mostaza)', revisado:'var(--verde)', sinid:'var(--naranja)', anulado:'var(--lila)', cruzado:'var(--lila)'};
   var SIN = 'Sin concepto', PARA = ['Donación', 'El College', 'El Coffee', 'Evento'];
-  var LISTA = ['Donación', 'El College · STARS', 'El College · THE WAY · Protocolo Metanoia', 'El College · THE WAY · Uniendo Caminos', 'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch', 'Evento'];
+  var LISTA = ['Donación', 'El College · STARS', 'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch', 'Evento'];
   var concepto = function(i){ return i.para ? i.para + (i.detalle ? ' · ' + i.detalle : '') : SIN; };
+  var CURSOS = []; // los de THE WAY, para poder corregir
+  var opciones = function(){ return LISTA.slice(0, 2).concat(CURSOS.map(function(c){ return 'El College · THE WAY · ' + c.nombre; }), LISTA.slice(2)); };
   PARA.concat(SIN).forEach(function(p){ $('para').add(new Option(p, p)); });
   function error(t){ $('msg').textContent = t || ''; $('msg').hidden = !t; if (t) $('msg').scrollIntoView({block:'nearest'}); }
   function call(path, opts){
@@ -91,6 +93,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
       items = r.items;
       try { sessionStorage.setItem('genKey', key); } catch(e){}
       $('login').hidden = true; $('app').hidden = false; paint();
+      if (!CURSOS.length) fetch('/api/generosidad/cursos').then(function(r){ return r.json(); }).then(function(r){ if (r.ok) { CURSOS = r.cursos; paint(); } }).catch(function(){});
     }).catch(function(){ error('Sin conexión. Intenta de nuevo.'); });
   }
   function post(path, data, listo){
@@ -124,12 +127,14 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   function editar(i){
     var name = el('input', {value:i.name, maxLength:80}), wa = el('input', {value:i.whatsapp || '', inputMode:'tel'}), amount = el('input', {value:i.amount, inputMode:'numeric'});
     var act = i.para === 'Evento' ? 'Evento' : concepto(i);
-    var para = el('select', {}, (i.para ? LISTA : [SIN].concat(LISTA)).map(function(p){ return new Option(p, p === SIN ? '' : p, false, p === act); }));
+    var ops = opciones(); if (i.para && ops.indexOf(act) < 0) ops.push(act);
+    var para = el('select', {}, (i.para ? ops : [SIN].concat(ops)).map(function(p){ return new Option(p, p === SIN ? '' : p, false, p === act); }));
     var cual = el('input', {value:i.para === 'Evento' ? i.detalle : '', maxLength:60}), lcual = el('label', {hidden:i.para !== 'Evento'}, ['Cuál evento', cual]);
     para.addEventListener('change', function(){ lcual.hidden = para.value !== 'Evento'; });
     var guardar = btn('Guardar', function(){
       var d = {name:name.value, whatsapp:wa.value, amount:amount.value}, k = para.value.indexOf(' · ');
-      if (para.value) { d.para = k < 0 ? para.value : para.value.slice(0, k); d.detalle = para.value === 'Evento' ? cual.value : k < 0 ? '' : para.value.slice(k + 3); }
+      if (para.value && para.value !== act || i.para === 'Evento') { d.para = k < 0 ? para.value : para.value.slice(0, k); d.detalle = para.value === 'Evento' ? cual.value : k < 0 ? '' : para.value.slice(k + 3);
+        var c = CURSOS.filter(function(x){ return d.detalle === 'THE WAY · ' + x.nombre; })[0]; if (c) { d.detalle = 'THE WAY'; d.curso = c.id; d.cursoNombre = c.nombre; } }
       post('/' + i.id, d);
     });
     return el('details', {}, [el('summary', {textContent:i.status === 'sinid' ? 'Ya sé de quién es' : 'Corregir datos'}), el('div', {className:'cuerpo'}, [
@@ -167,7 +172,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
       x.setAttribute('aria-pressed', tab === t); x.style.setProperty('--c', color[t]); return x;
     }));
     $('nuevo').hidden = tab !== 'sinid';
-    var c = list.map(concepto), filas = LISTA.slice(0, -1).concat(c.filter(function(x, n){ return LISTA.indexOf(x) < 0 && x !== SIN && c.indexOf(x) === n; }), SIN)
+    var c = list.map(concepto), filas = opciones().slice(0, -1).concat(c.filter(function(x, n){ return (x.indexOf('Evento') === 0 || opciones().indexOf(x) < 0) && x !== SIN && c.indexOf(x) === n; }), SIN)
       .map(function(p){ return [p, suma(list.filter(function(i){ return concepto(i) === p; }))]; }).filter(function(f){ return f[1]; });
     $('porpara').hidden = tab === 'sinid' || !filas.length;
     $('porpara').replaceChildren.apply($('porpara'), filas.map(function(f){ return el('div', {className:'fila'}, [el('span', {textContent:f[0]}), el('strong', {textContent:cop(f[1])})]); }));

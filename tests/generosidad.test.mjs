@@ -15,6 +15,10 @@ globalThis.__generosidadTestStore = {
 process.env.VISION_ADMIN_KEY = 'clave-de-prueba';
 const { default: handler } = await import('../netlify/functions/generosidad.mjs');
 
+let caido = false;
+const doc = (id, nombre, precio, abierto = true) => ({ name: 'x/catalogo/' + id, fields: { nombre: { stringValue: nombre }, precio: { integerValue: String(precio) }, abierto: { booleanValue: abierto } } });
+globalThis.__cursosTestFetch = async () => { if (caido) throw new Error('sin red'); return Response.json({ documents: [doc('metanoia', 'Protocolo Metanoia', 100000), doc('cerrado', 'Cerrado', 50000, false)] }); };
+
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
 const send = (campos, bytes = png) => {
   const fields = { nombre: 'Prueba Uno', whatsapp: '300 123 4567', ...campos };
@@ -77,15 +81,23 @@ test('siempre exige el concepto y su detalle', async () => {
 });
 
 test('exige nombre, WhatsApp y el precio exacto del curso', async () => {
-  const c = { para: 'El College', detalle: 'THE WAY · Protocolo Metanoia', valor: '$100.000' };
+  const c = { para: 'El College', detalle: 'THE WAY', curso: 'metanoia', valor: '$100.000' };
+  caido = true;
+  assert.equal((await send(c)).status, 200); // si THE WAY no responde, el pago no se pierde
+  caido = false;
+  const lista = await (await handler(new Request('http://x/api/generosidad/cursos'))).json();
+  assert.deepEqual(lista.cursos.map((x) => x.id), ['metanoia']); // solo los abiertos
+  assert.equal((await send({ ...c, curso: '' })).status, 400);
+  assert.equal((await send({ ...c, curso: 'cerrado', valor: '$50.000' })).status, 400);
   assert.equal((await send({ ...c, nombre: '' })).status, 400);
   assert.equal((await send({ ...c, whatsapp: '123' })).status, 400);
   assert.equal((await send({ ...c, valor: '$50.000' })).status, 400);
   assert.equal((await send(c)).status, 200);
   const { items } = await (await admin('')).json();
-  const p = items.find((i) => i.detalle === c.detalle);
+  const p = items.find((i) => i.detalle === 'THE WAY · Protocolo Metanoia');
+  assert.equal(p.curso, 'metanoia');
   assert.equal(p.whatsapp, '573001234567');
-  assert.equal(items.filter((i) => i.huella === p.huella).length, 2); // el mismo comprobante, dos veces
+  assert.equal(items.filter((i) => i.huella === p.huella).length, 3); // el mismo comprobante, repetido
 });
 
 test('la plata sin identificar se une a su pago y se puede deshacer', async () => {
