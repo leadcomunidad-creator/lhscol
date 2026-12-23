@@ -294,10 +294,9 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  <section class="ano" id="ano" data-bg="#F2EDE4" data-ink="#1B2145" data-logo="crema">
   <div class="w">
    <h2 class="rv">El año,<br>latido a latido</h2>
-   <p class="sub rv" id="anoSub"></p>
-   <div class="ecgw"><button class="fl izq" type="button" aria-label="Ver antes"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ecg rv" id="ecg"></div><button class="fl der" type="button" aria-label="Ver después"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div class="ecgw" style="margin-top:clamp(28px,4vw,56px)"><button class="fl izq" type="button" aria-label="Ver antes"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ecg rv" id="ecg"></div><button class="fl der" type="button" aria-label="Ver después"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <div class="leyenda">
-    <span><i style="width:22px;height:14px;background:linear-gradient(90deg,var(--lav),var(--tur),var(--ver),var(--oro),var(--cor))"></i>Cada latido es un mensaje de Juan, en el color de su serie</span>
+    <span><i style="width:22px;height:14px;background:linear-gradient(90deg,var(--lav) 20%,var(--tur) 20% 40%,var(--ver) 40% 60%,var(--oro) 60% 80%,var(--cor) 80%)"></i>Cada latido es un mensaje de Juan, en el color de su serie</span>
     <span><i style="width:12px;height:12px;border-radius:50%;border:2px solid currentColor"></i>Otro predicador</span>
    </div>
    <div class="tramos" id="tramos"></div>
@@ -362,7 +361,8 @@ const ORD0 = [...D.bloques].sort((a,b) => a.desde < b.desde ? -1 : 1);
 /* Juan 21-12: el domingo de mitad de año no tiene tramo propio en lo público; va dentro de la serie anterior */
 const ORD = ORD0.filter(b => b.id !== 'MITAD');
 const casa = id => { if (id !== 'MITAD') return id; const m = B.MITAD; return [...ORD].reverse().find(b => b.desde <= m.desde).id; };
-const JUAN = D.domingos.filter(x => x.tipo === 'J');
+/* Juan 22-12: el domingo de mitad de año (fuera de las series) no va en esta página */
+const JUAN = D.domingos.filter(x => x.tipo === 'J' && x.bloque !== 'MITAD');
 const hoy = (() => { const t = new Date(); return t.getFullYear() + '-' + dos(t.getMonth()+1) + '-' + dos(t.getDate()); })();
 const ICON = {
  blog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
@@ -415,7 +415,7 @@ function ecg(){
  const W = 1200, H = 250, y0 = 150, x0 = 24, x1 = W - 24;
  const dia = f => { const p = pf(f); return (Date.UTC(p.y,p.m-1,p.d) - Date.UTC(2026,11,12)) / 864e5; };
  const X = f => x0 + dia(f) / 384 * (x1 - x0);
- let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Los mensajes del año en una línea de vida">';
+ let s = '<svg viewBox="0 -12 ' + W + ' ' + (H+12) + '" role="img" aria-label="Los mensajes del año en una línea de vida">';
  s += '<path d="M' + x0 + ' ' + y0 + 'H' + x1 + '" stroke="currentColor" stroke-opacity=".3" stroke-width="3" fill="none"/>';
  MES.forEach((m,i) => { s += '<text class="mes" x="' + X('2027-' + dos(i+1) + '-15') + '" y="' + (H-8) + '">' + m.toUpperCase() + '</text>'; });
  D.domingos.forEach(x => { if (x.tipo === 'O') s += '<circle cx="' + X(x.fecha) + '" cy="' + y0 + '" r="5" fill="none" stroke="currentColor" stroke-width="2"/>'; });
@@ -427,8 +427,6 @@ function ecg(){
    '<text x="' + cx + '" y="' + (alto - 10) + '">' + (x.vision ? 'Visión' : i % 2 ? corta(x.fecha) : '') + '</text></a>';
  });
  $('ecg').innerHTML = s + '</svg>';
- const t = D.totales;
- $('anoSub').innerHTML = '<b>' + t.de_juan + ' mensajes de Juan</b>, uno cada 15 días, en 5 series de 3. Entre ellos, ' + t.de_otros + ' domingos con otros predicadores.';
  $('tramos').style.setProperty('--n-tramos', ORD.length);
  $('tramos').innerHTML = ORD.map(b => '<a href="#b-' + b.id + '"' + (b.serie ? ' style="background:' + b.color + ';color:' + tinta(b) + '"' : ' class="suelto"') + '><b' + (b.serie ? '' : ' class="t"') + '>' + esc(b.serie ? dos(b.num) : b.corto) + '</b><span>' + esc(b.fechas.map(corta).join(' · ')) + '</span></a>').join('');
 }
