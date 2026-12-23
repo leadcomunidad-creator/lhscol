@@ -1,10 +1,10 @@
 // GENEROSIDAD: recibe el comprobante y lo muestra en el panel privado.
 //
-//   POST /api/generosidad                    Enviar (formulario: valor, nombre, archivo)
+//   POST /api/generosidad                    Enviar (formulario: para, valor, nombre, archivo)
 // Administración (cabecera x-admin-key: la misma del panel de Visión (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY)):
 //   GET  /api/generosidad/admin              Lista de aportes
 //   GET  /api/generosidad/admin/file/:id     Ver el comprobante
-//   POST /api/generosidad/admin/:id          Corregir valor o nombre, marcar revisado o anulado
+//   POST /api/generosidad/admin/:id          Corregir destino, valor o nombre, marcar revisado o anulado
 
 import { getStore } from '@netlify/blobs';
 import { randomUUID, createHash, timingSafeEqual } from 'node:crypto';
@@ -13,6 +13,8 @@ export const config = { path: ['/api/generosidad', '/api/generosidad/*'] };
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const STATES = ['nuevo', 'revisado', 'anulado'];
+// Para qué se da. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
+const PARA = ['Ofrenda', 'Diezmo', 'Donación', 'STARS', 'THE WAY', 'El College'];
 const store = () => globalThis.__generosidadTestStore || getStore({ name: 'generosidad-lhscol', consistency: 'strong' });
 
 const json = (data, status = 200) =>
@@ -38,6 +40,8 @@ async function submit(req) {
   let form;
   try { form = await req.formData(); } catch { return fail(400, 'No pudimos leer el envío. Intenta de nuevo.'); }
   if (form.get('web')) return json({ ok: true }); // campo trampa para robots
+  const para = String(form.get('para') ?? '');
+  if (!PARA.includes(para)) return fail(400, 'Escoge para qué vas a dar. Si no ves la opción, actualiza la página.');
   const amount = amountOf(form.get('valor'));
   if (!amount) return fail(400, 'Escribe el valor que enviaste.');
   const file = form.get('archivo');
@@ -48,7 +52,7 @@ async function submit(req) {
   if (!type) return fail(400, 'Solo se aceptan archivos JPG, PNG o PDF.');
   const id = Date.now().toString(36) + '-' + randomUUID().slice(0, 8);
   await store().set('f/' + id, buf, { metadata: { type } });
-  await store().setJSON('d/' + id, { id, at: new Date().toISOString(), amount, name: clean(form.get('nombre'), 80), status: 'nuevo' });
+  await store().setJSON('d/' + id, { id, at: new Date().toISOString(), para, amount, name: clean(form.get('nombre'), 80), status: 'nuevo' });
   return json({ ok: true });
 }
 
@@ -89,6 +93,10 @@ async function update(req, id) {
     const amount = amountOf(b.amount);
     if (!amount) return fail(400, 'Valor no válido.');
     item.amount = amount;
+  }
+  if (b.para !== undefined) {
+    if (!PARA.includes(b.para)) return fail(400, 'Destino no válido.');
+    item.para = b.para;
   }
   if (b.name !== undefined) item.name = clean(b.name, 80);
   if (b.status !== undefined) {

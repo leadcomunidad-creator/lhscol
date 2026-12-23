@@ -26,18 +26,19 @@ const admin = (path, init = {}, key = 'clave-de-prueba') =>
   handler(new Request('http://x/api/generosidad/admin' + path, { ...init, headers: { 'x-admin-key': key } }));
 
 test('rechaza envíos incompletos o con archivo no permitido', async () => {
-  assert.equal((await send({ valor: '' })).status, 400);
-  assert.equal((await send({ valor: '$50.000' }, null)).status, 400);
-  assert.equal((await send({ valor: '$50.000' }, new TextEncoder().encode('<html>'))).status, 400);
+  assert.equal((await send({ para: 'Ofrenda', valor: '' })).status, 400);
+  assert.equal((await send({ para: 'Ofrenda', valor: '$50.000' }, null)).status, 400);
+  assert.equal((await send({ para: 'Ofrenda', valor: '$50.000' }, new TextEncoder().encode('<html>'))).status, 400);
   assert.equal(data.size, 0);
 });
 
 test('guarda el comprobante y solo el panel con clave lo ve', async () => {
-  assert.equal((await send({ valor: '$50.000', nombre: 'Prueba <b>' })).status, 200);
+  assert.equal((await send({ para: 'STARS', valor: '$50.000', nombre: 'Prueba <b>' })).status, 200);
   assert.equal((await admin('', {}, 'mala')).status, 401);
   const { items } = await (await admin('')).json();
   assert.equal(items.length, 1);
   assert.equal(items[0].amount, 50000);
+  assert.equal(items[0].para, 'STARS');
   assert.equal(items[0].name, 'Prueba b');
   const file = await admin('/file/' + items[0].id);
   assert.equal(file.headers.get('content-type'), 'image/png');
@@ -57,4 +58,15 @@ test('Carlos revisa los aportes con su clave; el equipo no', async () => {
   process.env.CARLOS_CLAVE = '7070'; process.env.EQUIPO_CLAVE = '8080';
   assert.equal((await admin('', {}, '7070')).status, 200);
   assert.equal((await admin('', {}, '8080')).status, 401);
+});
+
+test('siempre exige para qué se da y solo acepta la lista', async () => {
+  const before = data.size;
+  assert.equal((await send({ valor: '$50.000' })).status, 400);
+  assert.equal((await send({ para: 'Otra cosa', valor: '$50.000' })).status, 400);
+  assert.equal(data.size, before);
+  const { items } = await (await admin('')).json();
+  const cambio = (para) => admin('/' + items[0].id, { method: 'POST', body: JSON.stringify({ para }) });
+  assert.equal((await cambio('inventado')).status, 400);
+  assert.equal((await (await cambio('THE WAY')).json()).item.para, 'THE WAY');
 });
