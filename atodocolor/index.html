@@ -474,7 +474,7 @@ function prox(){
  el.innerHTML = '<div class="w"><p class="ult">' + (est(x) === 'hoy' ? 'Nuevo hoy' : 'Último mensaje') + '</p>' +
   '<h2' + (tit.length < 13 ? ' class="corto"' : '') + '>' + esc(tit) + '</h2>' +
   '<div class="pb"><p>' + (x.vision ? '<b>' + esc(titulo(x)) + '</b>' : '') + p.d + ' de ' + MESL[p.m-1] + '</p>' +
-  (est(x) === 'fut' ? '<p>Blog, infografía y La Mesa,<br>desde el 1 de enero.</p>' : '<span class="bt">Ver el mensaje</span>') + '</div></div>';
+  (est(x) === 'fut' ? '' : '<span class="bt">Ver el mensaje</span>') + '</div></div>';
 }
 
 /* un mundo de color por tramo; el hilo late más adelante en cada uno */
