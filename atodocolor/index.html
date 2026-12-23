@@ -308,12 +308,36 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
 /* menú: Inicio de primero; en pantallas medianas, más junto y sin partir palabras */
 header.cab .hl a{white-space:nowrap}
 @media(min-width:1024px) and (max-width:1279px){header.cab .hl{gap:18px}header.cab .hl a{font-size:14px}}
+
+/* Juan 23-12: una serie a la vez. La fila de colores son pestañas; la escogida se une con su serie */
+.ano{padding-bottom:0}
+.tramos{align-items:end;gap:0;scroll-margin-top:24px}
+.tramos .tr{position:relative;min-height:132px;padding:14px 14px 14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;background:var(--t);color:var(--ti);box-shadow:none;transition:min-height .3s}
+.tramos a.tr:hover{transform:none;min-height:150px}
+.tramos .tr.on,.tramos a.tr.on:hover{min-height:176px}
+.tramos .tr.suelto{background:var(--t);color:var(--ti);box-shadow:none}
+.tramos .cand{position:absolute;right:12px;top:14px;width:20px;height:20px}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pico.cerrado{pointer-events:none}
+.foto::before{display:none}
+.mundo{padding-top:clamp(56px,7vw,104px)}
+.mundo.entra .g{animation:entra .45s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+ .tramos{grid-template-columns:repeat(var(--n-tramos,7),minmax(0,1fr))}
+ .tramos .tr,.tramos .tr.suelto{grid-column:auto;min-height:84px;padding:10px 4px;align-items:center;justify-content:flex-start;gap:10px;text-align:center}
+ .tramos a.tr:hover{min-height:84px}
+ .tramos .tr.on,.tramos a.tr.on:hover{min-height:104px}
+ .tramos b{font-size:26px}.tramos b.t{font-size:clamp(12.5px,3.4vw,20px);line-height:26px;letter-spacing:-.02em}
+ .tramos span{display:none}.tramos .cand{position:static;width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){.mundo.entra .g{animation:none}.tramos .tr{transition:none}}
 </style>
 </head>
 <body>
 
 
-<header class="cab"><div class="in"><nav class="hn" aria-label="Menú de la web"><a class="lg" href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#F2EDE4"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><defs><linearGradient id="lhsg" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="426" y2="0"><stop offset="0" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#FF7F57"/><stop offset="1" stop-color="#FF7F57"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#F2EDE4" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><path d="M96 300H225L240 268L262 340L286 252L299 300H416" stroke="url(#lhsg)" stroke-width="20"/></g></svg></a><span class="hl"><a href="/web">Inicio</a><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/mesa">Comunidad</a></span><details class="mn mnt"><summary class="btn bline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</summary><span class="ml"><a href="/web">Inicio</a><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/mesa">Comunidad</a><a href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL" target="_blank" rel="noopener noreferrer">Contacto</a></span></details><a class="btn bco" href="/generosidad"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#1B2145"/></svg>Generosidad</a></nav></div></header>
+<header class="cab"><div class="in"><nav class="hn" aria-label="Menú de la web"><a class="lg" href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#F2EDE4"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><defs><linearGradient id="lhsg" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="426" y2="0"><stop offset="0" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#97A4E6"/><stop offset="0.4059" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#6CC0C4"/><stop offset="0.4882" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#A3CC72"/><stop offset="0.5912" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#E6B24C"/><stop offset="0.7059" stop-color="#FF7F57"/><stop offset="1" stop-color="#FF7F57"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#F2EDE4" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><path d="M96 300H225L240 268L262 340L286 252L299 300H416" stroke="url(#lhsg)" stroke-width="20"/></g></svg></a><span class="hl"><a href="/web">Inicio</a><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/comunidad">Comunidad</a></span><details class="mn mnt"><summary class="btn bline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</summary><span class="ml"><a href="/web">Inicio</a><a href="/quienes-somos">Quiénes somos</a><a href="/sunday">Sunday</a><a class="on" aria-current="page" href="/atodocolor">Temporada 2027</a><a href="/mensajes">Mensajes</a><a href="/college">El College</a><a href="/comunidad">Comunidad</a><a href="https://wa.me/573043229348?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20LHSCOL" target="_blank" rel="noopener noreferrer">Contacto</a></span></details><a class="btn bco" href="/generosidad"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#1B2145"/></svg>Generosidad</a></nav></div></header>
 
 <main id="inicio">
  <section class="hero" data-bg="#1B2145" data-ink="#F2EDE4" data-logo="oscuro">
@@ -348,7 +372,7 @@ header.cab .hl a{white-space:nowrap}
    <div class="versos">
     <div class="rv"><b style="color:var(--tur)">10:10</b><p>«Yo he venido para que tengan vida, y para que la tengan en abundancia».</p><small>JUAN 10:10</small></div>
     <div class="rv"><b style="color:var(--oro)">5:14</b><p>«Están aquí para ser luz, sacando a relucir los colores de Dios en el mundo».</p><small>MATEO 5:14 · THE MESSAGE</small></div>
-    <div class="rv"><b style="color:var(--lav)">3:4</b><p>«Cristo, nuestra vida». [Texto completo NBLA por aprobar]</p><small>COLOSENSES 3:4</small></div>
+    <div class="rv"><b style="color:var(--lav)">3:4</b><p>«Cristo, nuestra vida».</p><small>COLOSENSES 3:4</small></div>
    </div>
    <div class="trilogia">
     <div class="rv" style="border-color:var(--lav)"><b style="color:var(--lav)">2025</b><span>El Buen Camino</span></div>
@@ -380,7 +404,7 @@ header.cab .hl a{white-space:nowrap}
 
 <script>
 {
-const D = {"fuente": "CRONOGRAMA_2027.json", "borrador": "Borrador 2", "generado": "2026-12-17", "lhs": {"oscuro": "/assets/atodocolor/marca/lhs_oscuro.png", "crema": "/assets/atodocolor/marca/lhs_crema.png", "S1": "/assets/atodocolor/marca/lhs_s1.png", "S2": "/assets/atodocolor/marca/lhs_s2.png", "S3": "/assets/atodocolor/marca/lhs_s3.png", "S4": "/assets/atodocolor/marca/lhs_s4.png", "S5": "/assets/atodocolor/marca/lhs_s5.png"}, "video": {"computador": "/assets/atodocolor/video/latido_computador.mp4", "celular": "/assets/atodocolor/video/latido_celular.mp4"}, "bloques": [{"id": "INTRO", "serie": false, "num": null, "nombre": "Visión 2027", "corto": "Visión", "color": "#1B2145", "noche": true, "fechas": ["2026-12-19", "2027-01-24"], "desde": "2026-12-19", "tema": null, "agua": "vida", "foto": "/assets/atodocolor/fotos/intro.jpg"}, {"id": "S1", "serie": true, "num": "1", "nombre": "Serie 1", "corto": "S1", "color": "#97A4E6", "noche": false, "fechas": ["2027-02-07", "2027-02-21", "2027-03-07"], "desde": "2027-02-07", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s1.jpg"}, {"id": "S2", "serie": true, "num": "2", "nombre": "Serie 2", "corto": "S2", "color": "#6CC0C4", "noche": false, "fechas": ["2027-04-04", "2027-04-18", "2027-05-02"], "desde": "2027-04-04", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s2.jpg"}, {"id": "S3", "serie": true, "num": "3", "nombre": "Serie 3", "corto": "S3", "color": "#A3CC72", "noche": false, "fechas": ["2027-05-23", "2027-06-20", "2027-07-18"], "desde": "2027-05-23", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s3.jpg"}, {"id": "MITAD", "serie": false, "num": null, "nombre": "Mitad de año", "corto": "Mitad", "color": "#1B2145", "noche": true, "fechas": ["2027-08-01"], "desde": "2027-08-01", "tema": null, "agua": "color", "foto": null}, {"id": "S4", "serie": true, "num": "4", "nombre": "Serie 4", "corto": "S4", "color": "#E6B24C", "noche": false, "fechas": ["2027-08-22", "2027-09-05", "2027-09-19"], "desde": "2027-08-22", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s4.jpg"}, {"id": "S5", "serie": true, "num": "5", "nombre": "Serie 5", "corto": "S5", "color": "#FF7F57", "noche": false, "fechas": ["2027-10-03", "2027-10-24", "2027-11-21"], "desde": "2027-10-03", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s5.jpg"}, {"id": "CIERRE", "serie": false, "num": null, "nombre": "Cierre del año", "corto": "Cierre", "color": "#1B2145", "noche": true, "fechas": ["2027-12-05"], "desde": "2027-12-05", "tema": null, "agua": "Reino", "foto": null}], "domingos": [{"id": "vision-2026-12-19", "fecha": "2026-12-19", "tipo": "J", "bloque": "INTRO", "n": 1, "vision": true, "sinFoto": true, "titulo": "Una vida a todo color", "nota": "Visión 2027. Aquí empezó todo: la noche en que se reveló el año.", "publica": "2027-01-01", "links": {}, "videoDe": "dom-2027-01-24"}, {"id": "dom-2027-01-24", "fecha": "2027-01-24", "tipo": "J", "bloque": "INTRO", "n": null, "titulo": "Una vida a todo color", "nota": "El regreso: el mensaje de Visión, ahora para toda la iglesia.", "links": {}}, {"id": "dom-2027-02-07", "fecha": "2027-02-07", "tipo": "J", "bloque": "S1", "n": 1}, {"id": "dom-2027-02-21", "fecha": "2027-02-21", "tipo": "J", "bloque": "S1", "n": 2}, {"id": "dom-2027-03-07", "fecha": "2027-03-07", "tipo": "J", "bloque": "S1", "n": 3}, {"id": "dom-2027-04-04", "fecha": "2027-04-04", "tipo": "J", "bloque": "S2", "n": 1, "nota": "Mensaje de Pascua.", "links": {}}, {"id": "dom-2027-04-18", "fecha": "2027-04-18", "tipo": "J", "bloque": "S2", "n": 2}, {"id": "dom-2027-05-02", "fecha": "2027-05-02", "tipo": "J", "bloque": "S2", "n": 3}, {"id": "dom-2027-05-23", "fecha": "2027-05-23", "tipo": "J", "bloque": "S3", "n": 1}, {"id": "dom-2027-06-20", "fecha": "2027-06-20", "tipo": "J", "bloque": "S3", "n": 2}, {"id": "dom-2027-07-18", "fecha": "2027-07-18", "tipo": "J", "bloque": "S3", "n": 3}, {"id": "dom-2027-08-22", "fecha": "2027-08-22", "tipo": "J", "bloque": "S4", "n": 1}, {"id": "dom-2027-09-05", "fecha": "2027-09-05", "tipo": "J", "bloque": "S4", "n": 2}, {"id": "dom-2027-09-19", "fecha": "2027-09-19", "tipo": "J", "bloque": "S4", "n": 3}, {"id": "dom-2027-10-03", "fecha": "2027-10-03", "tipo": "J", "bloque": "S5", "n": 1}, {"id": "dom-2027-10-24", "fecha": "2027-10-24", "tipo": "J", "bloque": "S5", "n": 2}, {"id": "dom-2027-11-21", "fecha": "2027-11-21", "tipo": "J", "bloque": "S5", "n": 3}, {"id": "dom-2027-12-05", "fecha": "2027-12-05", "tipo": "J", "bloque": "CIERRE", "n": null, "nota": "Resumen y conclusión de todo el año.", "links": {}}]};
+const D = {"fuente": "CRONOGRAMA_2027.json", "borrador": "Borrador 2", "generado": "2026-12-17", "lhs": {"oscuro": "/assets/atodocolor/marca/lhs_oscuro.png", "crema": "/assets/atodocolor/marca/lhs_crema.png", "S1": "/assets/atodocolor/marca/lhs_s1.png", "S2": "/assets/atodocolor/marca/lhs_s2.png", "S3": "/assets/atodocolor/marca/lhs_s3.png", "S4": "/assets/atodocolor/marca/lhs_s4.png", "S5": "/assets/atodocolor/marca/lhs_s5.png"}, "video": {"computador": "/assets/atodocolor/video/latido_computador.mp4", "celular": "/assets/atodocolor/video/latido_celular.mp4"}, "bloques": [{"id": "INTRO", "serie": false, "num": null, "nombre": "Visión 2027", "corto": "Visión", "color": "#1B2145", "noche": true, "fechas": ["2026-12-19", "2027-01-24"], "desde": "2026-12-19", "tema": null, "agua": "vida", "foto": "/assets/atodocolor/fotos/intro_mono.jpg"}, {"id": "S1", "serie": true, "num": "1", "nombre": "Serie 1", "corto": "S1", "color": "#97A4E6", "noche": false, "fechas": ["2027-02-07", "2027-02-21", "2027-03-07"], "desde": "2027-02-07", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s1_mono.jpg"}, {"id": "S2", "serie": true, "num": "2", "nombre": "Serie 2", "corto": "S2", "color": "#6CC0C4", "noche": false, "fechas": ["2027-04-04", "2027-04-18", "2027-05-02"], "desde": "2027-04-04", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s2_mono.jpg"}, {"id": "S3", "serie": true, "num": "3", "nombre": "Serie 3", "corto": "S3", "color": "#A3CC72", "noche": false, "fechas": ["2027-05-23", "2027-06-20", "2027-07-18"], "desde": "2027-05-23", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s3_mono.jpg"}, {"id": "MITAD", "serie": false, "num": null, "nombre": "Mitad de año", "corto": "Mitad", "color": "#1B2145", "noche": true, "fechas": ["2027-08-01"], "desde": "2027-08-01", "tema": null, "agua": "color", "foto": null}, {"id": "S4", "serie": true, "num": "4", "nombre": "Serie 4", "corto": "S4", "color": "#E6B24C", "noche": false, "fechas": ["2027-08-22", "2027-09-05", "2027-09-19"], "desde": "2027-08-22", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s4_mono.jpg"}, {"id": "S5", "serie": true, "num": "5", "nombre": "Serie 5", "corto": "S5", "color": "#FF7F57", "noche": false, "fechas": ["2027-10-03", "2027-10-24", "2027-11-21"], "desde": "2027-10-03", "tema": null, "agua": null, "foto": "/assets/atodocolor/fotos/s5_mono.jpg"}, {"id": "CIERRE", "serie": false, "num": null, "nombre": "Cierre del año", "corto": "Cierre", "color": "#1B2145", "noche": true, "fechas": ["2027-12-05"], "desde": "2027-12-05", "tema": null, "agua": "Reino", "foto": null}], "domingos": [{"id": "vision-2026-12-19", "fecha": "2026-12-19", "tipo": "J", "bloque": "INTRO", "n": 1, "vision": true, "sinFoto": true, "titulo": "Una vida a todo color", "nota": "Visión 2027. Aquí empezó todo: la noche en que se reveló el año.", "publica": "2027-01-01", "links": {}, "videoDe": "dom-2027-01-24"}, {"id": "dom-2027-01-24", "fecha": "2027-01-24", "tipo": "J", "bloque": "INTRO", "n": null, "titulo": "Una vida a todo color", "nota": "El regreso: el mensaje de Visión, ahora para toda la iglesia.", "links": {}}, {"id": "dom-2027-02-07", "fecha": "2027-02-07", "tipo": "J", "bloque": "S1", "n": 1}, {"id": "dom-2027-02-21", "fecha": "2027-02-21", "tipo": "J", "bloque": "S1", "n": 2}, {"id": "dom-2027-03-07", "fecha": "2027-03-07", "tipo": "J", "bloque": "S1", "n": 3}, {"id": "dom-2027-04-04", "fecha": "2027-04-04", "tipo": "J", "bloque": "S2", "n": 1, "nota": "Mensaje de Pascua.", "links": {}}, {"id": "dom-2027-04-18", "fecha": "2027-04-18", "tipo": "J", "bloque": "S2", "n": 2}, {"id": "dom-2027-05-02", "fecha": "2027-05-02", "tipo": "J", "bloque": "S2", "n": 3}, {"id": "dom-2027-05-23", "fecha": "2027-05-23", "tipo": "J", "bloque": "S3", "n": 1}, {"id": "dom-2027-06-20", "fecha": "2027-06-20", "tipo": "J", "bloque": "S3", "n": 2}, {"id": "dom-2027-07-18", "fecha": "2027-07-18", "tipo": "J", "bloque": "S3", "n": 3}, {"id": "dom-2027-08-22", "fecha": "2027-08-22", "tipo": "J", "bloque": "S4", "n": 1}, {"id": "dom-2027-09-05", "fecha": "2027-09-05", "tipo": "J", "bloque": "S4", "n": 2}, {"id": "dom-2027-09-19", "fecha": "2027-09-19", "tipo": "J", "bloque": "S4", "n": 3}, {"id": "dom-2027-10-03", "fecha": "2027-10-03", "tipo": "J", "bloque": "S5", "n": 1}, {"id": "dom-2027-10-24", "fecha": "2027-10-24", "tipo": "J", "bloque": "S5", "n": 2}, {"id": "dom-2027-11-21", "fecha": "2027-11-21", "tipo": "J", "bloque": "S5", "n": 3}, {"id": "dom-2027-12-05", "fecha": "2027-12-05", "tipo": "J", "bloque": "CIERRE", "n": null, "nota": "Resumen y conclusión de todo el año.", "links": {}}]};
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const $ = i => document.getElementById(i);
@@ -419,7 +443,7 @@ const enc = (x, t) => { const u = L(x)[t]; return /^(https:\/\/|\/atodocolor\/)/
 function recursos(x, b, dia){
  const col = PAL.filter(c => c !== b.color), k = +(b.num || 0);
  const faltan = dia && REC.some(([t]) => !enc(x, t));
- const fondoVideo = (b.foto && !x.sinFoto) ? 'url(' + b.foto + ')' : 'linear-gradient(135deg,' + PAL.join(',') + ')';
+ const fondoVideo = (b.foto && !x.sinFoto) ? 'url(' + b.foto + ')' : 'linear-gradient(135deg,' + PAL.map((c,i) => c + ' ' + i*20 + '% ' + (i+1)*20 + '%').join(',') + ')';
  return '<div class="recursos">' + REC.map(([t,n,d], i) => {
   const f = t === 'video' ? fondoVideo : col[(i - 1 + k) % col.length], u = dia ? enc(x, t) : '', on = !!u;
   return '<a class="rec ' + t + (on ? '' : ' off') + '" style="--f:' + f + '"' + (on ? ' href="' + esc(u) + '"' + (/^https/.test(u) ? ' target="_blank" rel="noopener"' : '') : ' aria-disabled="true"') + '>' + DECO[t] +
@@ -429,7 +453,11 @@ function recursos(x, b, dia){
 const tinta = b => b.noche ? '#F2EDE4' : '#1B2145';
 const lhsDe = b => D.lhs[b.noche ? 'oscuro' : b.id];
 const numero = x => { const b = B[x.bloque]; return x.vision ? 'Visión 2027' : x.bloque === 'MITAD' ? larga(x.fecha) : b.serie ? 'Serie ' + dos(b.num) + ' · mensaje ' + x.n + ' de ' + b.fechas.length : b.nombre; };
-const titulo = x => x.titulo || (B[x.bloque].serie ? '[Mensaje ' + x.n + ']' : '[Título por definir]');
+/* Juan 23-12: se ve una serie a la vez. La introducción está abierta; cada serie se abre sola el día de su primer mensaje, o antes si ya tiene tema o títulos */
+const abierto = b => b.id === 'INTRO' || !!b.tema || b.fechas[0] <= sim.value || MSJ.some(x => x.bloque === b.id && x.titulo);
+let sel = '';
+const CANDADO = '<svg class="cand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>';
+const titulo = x => x.titulo || larga(x.fecha).replace(/^domingo /i, ''); // sin título todavía: solo la fecha
 
 /* la fecha de hoy; para revisar cómo se ve otro día: /atodocolor?fecha=2027-01-24 */
 const sim = { value: (/^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(location.search).get('fecha') || '') ? new URLSearchParams(location.search).get('fecha') : hoy) };
@@ -458,15 +486,20 @@ function ecg(){
  MES.forEach((m,i) => { s += '<text class="mes" x="' + X('2027-' + dos(i+1) + '-15') + '" y="' + (H-8) + '">' + m.toUpperCase() + '</text>'; });
  MSJ.forEach((x,i) => {
   const b = B[x.bloque], cx = X(x.fecha), alto = b.noche ? 18 : 40;
-  s += '<a class="pico" href="#' + x.id + '" aria-label="' + esc(larga(x.fecha) + ', ' + numero(x)) + '">' +
+  const ab = abierto(b);
+  s += (ab ? '<a class="pico" href="#' + x.id + '"' : '<g class="pico cerrado" role="img"') + ' aria-label="' + esc(larga(x.fecha) + ', ' + numero(x)) + '">' +
    '<rect x="' + (cx-16) + '" y="0" width="32" height="' + (H-30) + '" fill="transparent"/>' +
    '<path d="M' + (cx-14) + ' ' + y0 + 'L' + (cx-6) + ' ' + alto + 'L' + (cx+4) + ' 205L' + (cx+12) + ' ' + y0 + '" stroke="' + (b.noche ? 'currentColor' : b.color) + '"/>' +
-   '<text x="' + cx + '" y="' + (alto - 10) + '">' + (x.vision ? 'Visión' : i % 2 ? corta(x.fecha) : '') + '</text></a>';
+   '<text x="' + cx + '" y="' + (alto - 10) + '">' + (x.vision ? 'Visión' : i % 2 ? corta(x.fecha) : '') + '</text>' + (ab ? '</a>' : '</g>');
  });
  OXI.forEach(f => { const cx = X(f); s += '<g class="oxi" role="img" aria-label="Oxígeno, ' + esc(larga(f)) + '"><path d="M' + (cx-13) + ' ' + y0 + 'L' + (cx-5) + ' 8L' + (cx+4) + ' 222L' + (cx+11) + ' ' + y0 + '" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><svg x="' + (cx-22) + '" y="-29" width="34" height="25" viewBox="25.8 14 146.5 104.8"><path fill="currentColor" fill-rule="evenodd" d="' + NUBE + '"/></svg><text x="' + cx + '" y="243">' + corta(f) + '</text></g>'; });
  $('ecg').innerHTML = s + '</svg>';
  $('tramos').style.setProperty('--n-tramos', ORD.length);
- $('tramos').innerHTML = ORD.map(b => '<a href="#b-' + b.id + '"' + (b.serie ? ' style="background:' + b.color + ';color:' + tinta(b) + '"' : ' class="suelto"') + '><b' + (b.serie ? '' : ' class="t"') + '>' + esc(b.serie ? dos(b.num) : b.corto) + '</b><span>' + esc(b.fechas.map(corta).join(' · ')) + '</span></a>').join('');
+ $('tramos').innerHTML = ORD.map(b => {
+  const ab = abierto(b), on = b.id === sel;
+  return '<' + (ab ? 'a href="#b-' + b.id + '"' + (on ? ' aria-current="true"' : '') : 'div') + ' class="tr' + (on ? ' on' : '') + (ab ? '' : ' cerrado') + (b.serie ? '' : ' suelto') + '" style="--t:' + b.color + ';--ti:' + tinta(b) + '">' +
+   '<b' + (b.serie ? '' : ' class="t"') + '>' + esc(b.serie ? dos(b.num) : b.corto) + '</b><span>' + esc(b.serie ? 'Desde el ' + corta(b.fechas[0]) : corta(b.fechas[0])) + '</span>' + (ab ? '' : CANDADO + '<i class="so">Todavía cerrada</i>') + '</' + (ab ? 'a' : 'div') + '>';
+ }).join('');
 }
 
 /* banda del próximo mensaje */
@@ -510,33 +543,34 @@ function fila(x){
  const st = est(x), on = st !== 'fut';
  return '<li class="msg"><a href="#' + x.id + '">' +
   '<span class="num">' + (x.bloque === 'MITAD' ? '' : dos(B[x.bloque].serie ? x.n : MSJ.filter(y => y.bloque === x.bloque).indexOf(x) + 1)) + '</span>' +
-  '<h3 class="' + (x.titulo ? '' : 'pend') + '">' + esc(titulo(x)) + '</h3>' +
-  '<span class="fec">' + esc(corta(x.fecha) + (x.fecha < '2027' ? ' 2026' : '')) + '<small>' + (x.vision ? (st === 'fut' ? 'Visión · sale el 1 ene' : 'Visión') : st === 'pub' ? 'Publicado' : st === 'hoy' ? 'Hoy' : 'Domingo') + '</small></span>' +
-  '<span class="meta">' + REC.map(([k,t]) => '<span class="r' + (on && enc(x, k) ? '' : ' off') + '">' + ICON[k] + t + '</span>').join('') + '</span>' +
+  '<h3>' + esc(titulo(x)) + '</h3>' +
+  (x.titulo ? '<span class="fec">' + esc(corta(x.fecha) + (x.fecha < '2027' ? ' 2026' : '')) + '<small>' + (x.vision ? (st === 'fut' ? 'Visión · sale el 1 ene' : 'Visión') : st === 'pub' ? 'Publicado' : st === 'hoy' ? 'Hoy' : 'Domingo') + '</small></span>' +
+  '<span class="meta">' + REC.map(([k,t]) => '<span class="r' + (on && enc(x, k) ? '' : ' off') + '">' + ICON[k] + t + '</span>').join('') + '</span>' : '') +
  '</a></li>';
 }
 function mundos(){
  $('mensajes').innerHTML = ORD.map((b,i) => {
+  if (b.id !== sel) return '';
   const mios = MSJ.filter(x => casa(x.bloque) === b.id);
   const filas = mios.map(fila).join('');
   const rango = b.fechas.length > 1 ? corta(b.fechas[0]) + ' – ' + corta(b.fechas[b.fechas.length-1]) : larga(b.fechas[0]);
   return '<section class="mundo' + (b.noche ? ' noche' : '') + '" id="b-' + b.id + '" data-bg="' + b.color + '" data-ink="' + tinta(b) + '" data-logo="' + (b.noche ? 'oscuro' : b.id) + '">' +
    '<div class="agua" aria-hidden="true">' + esc(b.serie ? dos(b.num) : b.agua) + '</div>' +
    '<div class="w g' + (b.foto ? '' : ' sinfoto') + '"><div class="cab rv">' +
-    '<span class="pill">' + esc(b.serie ? 'Serie ' + dos(b.num) : b.corto) + '</span>' +
-    '<h2>' + esc(b.serie ? (b.tema || '[Título de la serie]') : b.nombre) + '</h2>' +
+    (b.serie && !b.tema ? '' : '<span class="pill">' + esc(b.serie ? 'Serie ' + dos(b.num) : b.corto) + '</span>') +
+    '<h2>' + esc(b.serie ? (b.tema || 'Serie ' + (+b.num)) : b.nombre) + '</h2>' +
     '<p class="rango">' + esc(rango) + (b.serie ? ' <span>· 3 mensajes</span>' : '') + '</p>' +
-   '</div>' + (b.foto ? '<div class="foto rv"><img src="' + b.foto + '" alt="LHSCOL en una experiencia" loading="lazy"></div>' : '') +
+   '</div>' + (b.foto ? '<div class="foto rv"><img src="' + b.foto + '" alt="LHSCOL en una experiencia"></div>' : '') +
    '<ol class="lista rv">' + filas + '</ol></div>' + hilo(i, b) + '</section>';
  }).join('');
 }
 
 /* ficha de un mensaje: la dirección es el id del cronograma */
 function ficha(id){
- const f = $('ficha'), i = MSJ.findIndex(x => x.id === id);
+ const f = $('ficha'), i = MSJ.findIndex(x => x.id === id && abierto(B[x.bloque]));
  if (i < 0){ if (f.classList.contains('on')){ f.classList.remove('on'); document.body.classList.remove('lock'); } return; }
  const x = MSJ[i], b = B[x.bloque], st = est(x), on = st !== 'fut', p = pf(x.fecha);
- const ant = MSJ[i-1], sig = MSJ[i+1];
+ const lib = y => y && abierto(B[y.bloque]) ? y : null, ant = lib(MSJ[i-1]), sig = lib(MSJ[i+1]);
  f.className = 'ficha on' + (b.noche ? ' noche' : '');
  f.style.background = b.color; f.style.color = tinta(b); if (!b.noche) f.classList.add('tinta'); f.style.setProperty('--sombra', tinta(b));
  f.innerHTML = '<div class="bar"><div class="w"><a href="/" aria-label="Volver a Un solo link" title="Un solo link" style="display:inline-flex;align-items:center;min-height:44px"><svg class="casa" viewBox="66 30 380 380" role="img" aria-label="LHSCOL"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="30"><path d="M120 236L256 128L392 236"/><path d="M150 218V352H362V218" stroke-linecap="butt"/><path d="M336 192V150"/></g><g class="col" stroke-width="12"><path d="M324 118c-9-10 9-18 0-28s9-18 0-28" stroke="#97A4E6"/><path d="M348 118c-9-10 9-18 0-28s9-18 0-28" stroke="#A3CC72"/></g><g class="col" stroke-width="20" stroke-linejoin="round"><path d="M96 300H224" stroke="#97A4E6"/><path d="M224 300H225L240 268L252 307.3" stroke="#6CC0C4"/><path d="M252 307.3L262 340L286 252L287 255.7" stroke="#A3CC72"/><path d="M287 255.7L299 300H326" stroke="#E6B24C"/><path d="M326 300H416" stroke="#FF7F57"/></g></g></svg></a>' +
@@ -562,9 +596,6 @@ function mundoActivo(){
   if (!e.isIntersecting) return;
   const t = e.target;
   document.body.style.backgroundColor = t.dataset.bg; document.body.style.color = t.dataset.ink; document.body.style.setProperty('--fondo', t.dataset.bg);
-  /* el año no toma el azul de la portada: entra en crema; al llegar Visión cambia con ella */
-  const a = $('ano'), h = t.classList.contains('hero');
-  a.style.backgroundColor = h ? '' : t.dataset.bg; a.style.color = h ? '' : t.dataset.ink; a.style.setProperty('--fondo', h ? '#F2EDE4' : t.dataset.bg);
   document.body.classList.toggle('tinta', !/^(oscuro|crema)$/.test(t.dataset.logo || ''));
  }), {rootMargin:'-45% 0px -54% 0px'});
  document.querySelectorAll('[data-bg]').forEach(s => io.observe(s));
@@ -583,8 +614,21 @@ function flechas(){
 $('ecg').addEventListener('scroll', flechas, {passive:true}); addEventListener('resize', flechas);
 document.querySelector('.fl.izq').onclick = () => $('ecg').scrollBy({left: -$('ecg').clientWidth * .7});
 document.querySelector('.fl.der').onclick = () => $('ecg').scrollBy({left: $('ecg').clientWidth * .7});
-function pintar(){ ecg(); flechas(); prox(); mundos(); lineas(); mundoActivo(); aparecer(); ficha(location.hash.slice(1)); }
-addEventListener('hashchange', () => ficha(location.hash.slice(1)));
+/* abre una serie: sale la que estaba y entra la escogida */
+function elegir(id, mover){
+ const b = B[id]; if (!b || !abierto(b)) return;
+ if (id !== sel){ sel = id; ecg(); mundos(); lineas(); mundoActivo(); document.querySelectorAll('#mensajes .rv,#mensajes .dib').forEach(e => e.classList.add('in')); $('mensajes').firstElementChild.classList.add('entra'); }
+ if (mover) $('tramos').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+function direccion(){
+ const h = location.hash.slice(1), x = MSJ.find(y => y.id === h);
+ if (h.startsWith('b-')) elegir(h.slice(2), true); else if (x) elegir(x.bloque);
+ ficha(h);
+}
+function pintar(){ sel = [...ORD].reverse().find(abierto).id; ecg(); flechas(); prox(); mundos(); lineas(); mundoActivo(); aparecer(); ficha(location.hash.slice(1)); }
+addEventListener('hashchange', direccion);
+/* volver a tocar la pestaña que ya está escogida también lleva a ella */
+$('tramos').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash === location.hash){ e.preventDefault(); elegir(a.hash.slice(3), true); } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('ficha').classList.contains('on')){ const x = MSJ.find(y => y.id === location.hash.slice(1)); location.hash = x ? 'b-' + x.bloque : 'mensajes'; } });
 document.addEventListener('click', e => {
  const c = e.target.closest('.copiar'); if (!c) return;
@@ -594,7 +638,7 @@ document.addEventListener('click', e => {
 });
 $('anio').textContent = new Date().getFullYear();
 pintar();
-if (location.hash && location.hash.startsWith('#b-')) $(location.hash.slice(1))?.scrollIntoView();
+if (location.hash) direccion();
 }
 </script>
 </body>

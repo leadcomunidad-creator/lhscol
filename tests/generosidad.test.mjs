@@ -16,7 +16,8 @@ process.env.VISION_ADMIN_KEY = 'clave-de-prueba';
 const { default: handler } = await import('../netlify/functions/generosidad.mjs');
 
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
-const send = (fields, bytes = png) => {
+const send = (campos, bytes = png) => {
+  const fields = { nombre: 'Prueba Uno', whatsapp: '300 123 4567', ...campos };
   const f = new FormData();
   for (const [k, v] of Object.entries(fields)) f.set(k, v);
   if (bytes) f.set('archivo', new Blob([bytes]), 'comprobante.png');
@@ -26,18 +27,19 @@ const admin = (path, init = {}, key = 'clave-de-prueba') =>
   handler(new Request('http://x/api/generosidad/admin' + path, { ...init, headers: { 'x-admin-key': key } }));
 
 test('rechaza envíos incompletos o con archivo no permitido', async () => {
-  assert.equal((await send({ valor: '' })).status, 400);
-  assert.equal((await send({ valor: '$50.000' }, null)).status, 400);
-  assert.equal((await send({ valor: '$50.000' }, new TextEncoder().encode('<html>'))).status, 400);
+  assert.equal((await send({ para: 'Donación', valor: '' })).status, 400);
+  assert.equal((await send({ para: 'Donación', valor: '$50.000' }, null)).status, 400);
+  assert.equal((await send({ para: 'Donación', valor: '$50.000' }, new TextEncoder().encode('<html>'))).status, 400);
   assert.equal(data.size, 0);
 });
 
 test('guarda el comprobante y solo el panel con clave lo ve', async () => {
-  assert.equal((await send({ valor: '$50.000', nombre: 'Prueba <b>' })).status, 200);
+  assert.equal((await send({ para: 'El Coffee', detalle: 'Libros', valor: '$50.000', nombre: 'Prueba <b>' })).status, 200);
   assert.equal((await admin('', {}, 'mala')).status, 401);
   const { items } = await (await admin('')).json();
   assert.equal(items.length, 1);
   assert.equal(items[0].amount, 50000);
+  assert.equal(items[0].detalle, 'Libros');
   assert.equal(items[0].name, 'Prueba b');
   const file = await admin('/file/' + items[0].id);
   assert.equal(file.headers.get('content-type'), 'image/png');
@@ -57,4 +59,83 @@ test('Carlos revisa los aportes con su clave; el equipo no', async () => {
   process.env.CARLOS_CLAVE = '7070'; process.env.EQUIPO_CLAVE = '8080';
   assert.equal((await admin('', {}, '7070')).status, 200);
   assert.equal((await admin('', {}, '8080')).status, 401);
+});
+
+test('siempre exige el concepto y su detalle', async () => {
+  const before = data.size;
+  assert.equal((await send({ valor: '$50.000' })).status, 400);
+  assert.equal((await send({ para: 'Otra cosa', valor: '$50.000' })).status, 400);
+  assert.equal((await send({ para: 'El Coffee', valor: '$50.000' })).status, 400);
+  assert.equal((await send({ para: 'El College', detalle: 'Libros', valor: '$50.000' })).status, 400);
+  assert.equal((await send({ para: 'Evento', detalle: ' ', valor: '$50.000' })).status, 400);
+  assert.equal(data.size, before);
+  const { items } = await (await admin('')).json();
+  const cambio = (para, detalle) => admin('/' + items[0].id, { method: 'POST', body: JSON.stringify({ para, detalle }) });
+  assert.equal((await cambio('inventado')).status, 400);
+  assert.equal((await cambio('El College', 'STARS')).status, 400);
+  assert.equal((await (await cambio('El Coffee', 'Merch')).json()).item.detalle, 'Merch');
+});
+
+test('exige nombre y WhatsApp, y reconoce un comprobante repetido', async () => {
+  const c = { para: 'Donación', valor: '$90.000' };
+  assert.equal((await send({ ...c, nombre: '' })).status, 400);
+  assert.equal((await send({ ...c, whatsapp: '123' })).status, 400);
+  await send(c); await send(c);
+  const p = (await (await admin('')).json()).items.filter((i) => i.amount === 90000);
+  assert.equal(p[0].whatsapp, '573001234567');
+  assert.equal(p[0].huella, p[1].huella);
+});
+
+test('«Evento» solo existe cuando Juan o Carlos lo abren', async () => {
+  const abiertos = async () => (await (await handler(new Request('http://x/api/generosidad/eventos'))).json()).eventos;
+  const mover = async (nombre, abierto, key) => (await admin('/eventos', { method: 'POST', body: JSON.stringify({ nombre, abierto }) }, key)).status;
+  const pago = { para: 'Evento', detalle: 'Visión 2028', valor: '$40.000' };
+  assert.deepEqual(await abiertos(), []);
+  assert.equal((await send(pago)).status, 400);
+  assert.equal(await mover('Visión 2028', true, '8080'), 401); // el equipo no
+  assert.equal(await mover('Visión 2028', true, '7070'), 200); // Carlos sí
+  assert.deepEqual(await abiertos(), ['Visión 2028']);
+  assert.equal((await send(pago)).status, 200);
+  assert.equal(await mover('visión 2028', false), 200);
+  assert.deepEqual(await abiertos(), []);
+  assert.equal((await send(pago)).status, 200); // quien ya había transferido termina de enviar
+  assert.equal(await mover('No existe', false), 404);
+});
+
+test('la plata sin identificar se une a su pago y se puede deshacer', async () => {
+  const post = async (path, body, key) => { const r = await admin(path, { method: 'POST', body: JSON.stringify(body) }, key); return { status: r.status, ...(await r.json()) }; };
+  assert.equal((await post('/nuevo', { amount: '70000', at: '2026-12-23T10:42:00-05:00' }, 'mala')).status, 401);
+  assert.equal((await post('/nuevo', { amount: '70000' })).status, 400);
+  const plata = (await post('/nuevo', { amount: '$70.000', at: '2026-12-23T10:42:00-05:00', nota: 'QR' })).item;
+  assert.equal((await post('/' + plata.id, { status: 'revisado' })).status, 400); // sin dueño no se confirma
+  await send({ para: 'Donación', valor: '70000' }); await send({ para: 'Donación', valor: '71000' });
+  const ver = async () => (await (await admin('')).json()).items;
+  const pago = (await ver()).find((i) => i.amount === 70000 && !i.manual), otro = (await ver()).find((i) => i.amount === 71000);
+  assert.equal((await post('/' + otro.id + '/cruzar', { con: plata.id })).status, 400);
+  assert.equal((await post('/' + pago.id + '/cruzar', { con: plata.id })).status, 200);
+  assert.equal((await post('/' + pago.id + '/cruzar', { con: plata.id })).status, 400);
+  const estado = async (id) => (await ver()).find((i) => i.id === id).status;
+  assert.deepEqual([await estado(pago.id), await estado(plata.id)], ['revisado', 'cruzado']);
+  await post('/' + pago.id, { status: 'nuevo' });
+  assert.deepEqual([await estado(pago.id), await estado(plata.id)], ['nuevo', 'sinid']);
+  assert.equal((await post('/' + plata.id, { name: 'Ana', para: 'Donación', status: 'revisado' })).status, 200);
+});
+
+test('primero queda registrada la persona y después llega el comprobante', async () => {
+  const inicio = async (b) => { const r = await handler(new Request('http://x/api/generosidad/inicio', { method: 'POST', body: JSON.stringify(b) })); return { status: r.status, ...(await r.json()) }; };
+  const uno = async (id) => (await (await admin('')).json()).items.find((i) => i.id === id);
+  const poner = (id, b) => admin('/' + id, { method: 'POST', body: JSON.stringify(b) });
+  const d = { para: 'Donación', valor: '$33.000', nombre: 'Marta Prueba', whatsapp: '3001234567' };
+  for (const k of ['para', 'valor', 'nombre', 'whatsapp']) assert.equal((await inicio({ ...d, [k]: '' })).status, 400);
+  const { id } = await inicio(d);
+  assert.deepEqual([(await uno(id)).status, (await uno(id)).name], ['iniciado', 'Marta Prueba']); // aunque nunca envíe el comprobante
+  assert.equal((await inicio({ ...d, valor: '$34.000', id })).id, id); // «Cambiar» no crea otro
+  assert.equal((await uno(id)).amount, 34000);
+  assert.equal((await send({ ...d, valor: '$34.000', id })).status, 200);
+  assert.deepEqual([(await uno(id)).status, (await uno(id)).sinComp], ['nuevo', undefined]);
+  assert.notEqual((await inicio({ ...d, id })).id, id); // uno ya enviado no se puede pisar
+  const otro = (await inicio(d)).id;
+  await poner(otro, { status: 'revisado', amount: '35000' }); await send({ ...d, id: otro });
+  const o = await uno(otro);
+  assert.deepEqual([o.status, o.amount, !!o.huella], ['revisado', 35000, true]); // confirmado sin comprobante: solo se agrega el archivo
 });

@@ -1,10 +1,15 @@
 // GENEROSIDAD: recibe el comprobante y lo muestra en el panel privado.
 //
-//   POST /api/generosidad                    Enviar (formulario: valor, nombre, archivo)
+//   POST /api/generosidad/inicio             Registrar quién va a pagar, antes de mostrarle la cuenta (JSON: para, detalle, valor, nombre, whatsapp)
+//   POST /api/generosidad                    Enviar el comprobante (formulario: id, para, detalle, valor, nombre, whatsapp, archivo)
+//   GET  /api/generosidad/eventos            Eventos abiertos (si no hay, la página no muestra «Evento»)
 // Administración (cabecera x-admin-key: la misma del panel de Visión (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY)):
 //   GET  /api/generosidad/admin              Lista de aportes
 //   GET  /api/generosidad/admin/file/:id     Ver el comprobante
-//   POST /api/generosidad/admin/:id          Corregir valor o nombre, marcar revisado o anulado
+//   POST /api/generosidad/admin/nuevo        Anotar plata que entró a la cuenta y no se sabe de quién es
+//   POST /api/generosidad/admin/eventos      Abrir o cerrar un evento
+//   POST /api/generosidad/admin/:id/cruzar   Unir un pago registrado con una plata sin identificar
+//   POST /api/generosidad/admin/:id          Corregir destino, valor o nombre, marcar revisado o anulado
 
 import { getStore } from '@netlify/blobs';
 import { randomUUID, createHash, timingSafeEqual } from 'node:crypto';
@@ -12,7 +17,11 @@ import { randomUUID, createHash, timingSafeEqual } from 'node:crypto';
 export const config = { path: ['/api/generosidad', '/api/generosidad/*'] };
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const STATES = ['nuevo', 'revisado', 'anulado'];
+// iniciado: dejó sus datos y no ha enviado comprobante · nuevo: por confirmar · revisado: confirmado en la cuenta · sinid: entró plata y no se sabe de quién es · cruzado: era una «sinid» y ya se unió a su pago
+const STATES = ['iniciado', 'nuevo', 'revisado', 'anulado', 'sinid'];
+// Concepto. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
+const PARA = ['Donación', 'El Coffee', 'Evento'];
+const PARTES = { 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'] };
 const store = () => globalThis.__generosidadTestStore || getStore({ name: 'generosidad-lhscol', consistency: 'strong' });
 
 const json = (data, status = 200) =>
@@ -20,9 +29,28 @@ const json = (data, status = 200) =>
 const fail = (status, message) => json({ ok: false, message }, status);
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
+// Eventos: [{ nombre, abierto }]. Los cerrados se guardan para que sus pagos conserven el nombre.
+const events = async () => (await store().getWithMetadata('eventos', { type: 'json' }))?.data || [];
+
+function phoneOf(v) {
+  const n = String(v ?? '').replace(/\D/g, '');
+  if (n.length < 10 || n.length > 15) return null;
+  return n.length === 10 && n[0] === '3' ? '57' + n : n;
+}
+
 function amountOf(v) {
   const n = Number(String(v ?? '').replace(/[$.\s]/g, ''));
   return Number.isInteger(n) && n >= 1000 && n <= 1000000000 ? n : null;
+}
+
+// Devuelve { para, detalle } o el mensaje de lo que falta.
+async function conceptOf(p, d) {
+  const para = String(p ?? ''), detalle = clean(d, 60);
+  if (!PARA.includes(para)) return 'Elige el concepto. Si no ves la opción, actualiza la página.';
+  if (PARTES[para] && !PARTES[para].includes(detalle)) return `Elige qué es de ${para}.`;
+  // Vale también uno recién cerrado: quien ya transfirió puede terminar de enviar su comprobante.
+  if (para === 'Evento' && !(await events()).some((e) => e.nombre === detalle)) return 'Elige cuál evento.';
+  return { para, detalle: para === 'Donación' ? '' : detalle };
 }
 
 function sniff(buf) {
@@ -33,22 +61,59 @@ function sniff(buf) {
   return null;
 }
 
+// Concepto, valor, nombre y WhatsApp: lo mismo al empezar y al enviar. Devuelve los datos o el mensaje de lo que falta.
+async function dataOf(get) {
+  const concept = await conceptOf(get('para'), get('detalle'));
+  if (typeof concept === 'string') return concept;
+  const name = clean(get('nombre'), 80);
+  if (name.length < 3) return 'Escribe tu nombre y apellido.';
+  const whatsapp = phoneOf(get('whatsapp'));
+  if (!whatsapp) return 'Escribe tu WhatsApp, con los 10 números.';
+  const amount = amountOf(get('valor'));
+  if (!amount) return 'Escribe el valor.';
+  return { ...concept, amount, name, whatsapp };
+}
+
+const newId = () => Date.now().toString(36) + '-' + randomUUID().slice(0, 8);
+// El registro que la misma persona empezó y que todavía no tiene comprobante.
+const started = async (id) => {
+  const item = /^[a-z0-9]+-[a-f0-9]{8}$/.test(String(id ?? '')) && (await store().getWithMetadata('d/' + id, { type: 'json' }))?.data;
+  return item && item.sinComp ? item : null;
+};
+
+async function start(req) {
+  const b = await req.json().catch(() => ({}));
+  if (b.web) return json({ ok: true, id: newId() }); // campo trampa para robots
+  const datos = await dataOf((k) => b[k]);
+  if (typeof datos === 'string') return fail(400, datos);
+  const antes = await started(b.id);
+  const sigue = antes && antes.status === 'iniciado'; // «Cambiar» corrige el mismo registro
+  const id = sigue ? antes.id : newId();
+  await store().setJSON('d/' + id, { id, at: sigue ? antes.at : new Date().toISOString(), ...datos, status: 'iniciado', sinComp: true });
+  return json({ ok: true, id });
+}
+
 async function submit(req) {
   if (Number(req.headers.get('content-length') || 0) > MAX_BYTES + 20000) return fail(413, 'El archivo supera los 5 MB. Prueba con una captura.');
   let form;
   try { form = await req.formData(); } catch { return fail(400, 'No pudimos leer el envío. Intenta de nuevo.'); }
   if (form.get('web')) return json({ ok: true }); // campo trampa para robots
-  const amount = amountOf(form.get('valor'));
-  if (!amount) return fail(400, 'Escribe el valor que enviaste.');
+  const datos = await dataOf((k) => form.get(k));
+  if (typeof datos === 'string') return fail(400, datos);
   const file = form.get('archivo');
   if (!file || typeof file === 'string' || !file.size) return fail(400, 'Adjunta la foto o el PDF del comprobante.');
   if (file.size > MAX_BYTES) return fail(413, 'El archivo supera los 5 MB. Prueba con una captura.');
   const buf = await file.arrayBuffer();
   const type = sniff(buf);
   if (!type) return fail(400, 'Solo se aceptan archivos JPG, PNG o PDF.');
-  const id = Date.now().toString(36) + '-' + randomUUID().slice(0, 8);
+  const antes = await started(form.get('id'));
+  const id = antes ? antes.id : newId();
   await store().set('f/' + id, buf, { metadata: { type } });
-  await store().setJSON('d/' + id, { id, at: new Date().toISOString(), amount, name: clean(form.get('nombre'), 80), status: 'nuevo' });
+  // La huella del archivo avisa en el panel si el mismo comprobante se envió dos veces.
+  const huella = createHash('sha256').update(Buffer.from(buf)).digest('hex').slice(0, 20);
+  // Si ya lo habían confirmado sin comprobante, se queda confirmado, con lo que corrigió el panel, y solo se le agrega el archivo.
+  const { sinComp, ...previo } = antes || {};
+  await store().setJSON('d/' + id, previo.status === 'revisado' ? { ...previo, huella } : { id, at: new Date().toISOString(), ...datos, huella, status: 'nuevo' });
   return json({ ok: true });
 }
 
@@ -71,7 +136,7 @@ async function checkKey(req) {
 async function list() {
   const { blobs } = await store().list({ prefix: 'd/' });
   const items = await Promise.all(blobs.map(async (b) => (await store().getWithMetadata(b.key, { type: 'json' }))?.data));
-  return json({ ok: true, items: items.filter(Boolean).sort((a, b) => b.at.localeCompare(a.at)) });
+  return json({ ok: true, eventos: await events(), items: items.filter(Boolean).sort((a, b) => b.at.localeCompare(a.at)) });
 }
 
 async function getFile(id) {
@@ -80,19 +145,75 @@ async function getFile(id) {
   return new Response(r.data, { headers: { 'content-type': r.metadata.type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 }
 
+async function addUnknown(req) {
+  const b = await req.json().catch(() => ({}));
+  const amount = amountOf(b.amount);
+  if (!amount) return fail(400, 'Escribe el valor que entró.');
+  const at = new Date(b.at || NaN);
+  if (Number.isNaN(at.getTime())) return fail(400, 'Escribe la fecha y la hora en que entró.');
+  const id = newId();
+  const item = { id, at: at.toISOString(), amount, name: '', nota: clean(b.nota, 120), status: 'sinid', manual: true };
+  await store().setJSON('d/' + id, item);
+  return json({ ok: true, item });
+}
+
+async function setEvent(req) {
+  const b = await req.json().catch(() => ({}));
+  const nombre = clean(b.nombre, 60);
+  if (nombre.length < 3) return fail(400, 'Escribe el nombre del evento.');
+  const eventos = await events();
+  const e = eventos.find((x) => x.nombre.toLowerCase() === nombre.toLowerCase());
+  if (e) e.abierto = b.abierto === true;
+  else if (b.abierto === true) eventos.push({ nombre, abierto: true });
+  else return fail(404, 'Evento no encontrado.');
+  await store().setJSON('eventos', eventos);
+  return json({ ok: true, eventos });
+}
+
+async function cross(req, id) {
+  const b = await req.json().catch(() => ({}));
+  const pago = (await store().getWithMetadata('d/' + id, { type: 'json' }))?.data;
+  const plata = (await store().getWithMetadata('d/' + String(b.con), { type: 'json' }))?.data;
+  if (!pago || !plata) return fail(404, 'Aporte no encontrado.');
+  if (!['nuevo', 'iniciado'].includes(pago.status) || plata.status !== 'sinid') return fail(400, 'Uno de los dos ya estaba resuelto. Actualiza el panel.');
+  if (pago.amount !== plata.amount) return fail(400, 'Los valores no son iguales.');
+  plata.status = 'cruzado'; plata.con = pago.id;
+  pago.status = 'revisado'; pago.con = plata.id; pago.entro = plata.at;
+  await store().setJSON('d/' + plata.id, plata);
+  await store().setJSON('d/' + pago.id, pago);
+  return json({ ok: true, items: [pago, plata] });
+}
+
 async function update(req, id) {
   const r = await store().getWithMetadata('d/' + id, { type: 'json' });
   if (!r) return fail(404, 'Aporte no encontrado.');
   const b = await req.json().catch(() => ({}));
   const item = r.data;
+  if (item.status === 'cruzado') return fail(400, 'Esta plata ya quedó unida a un pago.');
   if (b.amount !== undefined) {
     const amount = amountOf(b.amount);
     if (!amount) return fail(400, 'Valor no válido.');
     item.amount = amount;
   }
+  if (b.para !== undefined) {
+    const concept = await conceptOf(b.para, b.detalle);
+    if (typeof concept === 'string') return fail(400, concept);
+    Object.assign(item, concept);
+  }
   if (b.name !== undefined) item.name = clean(b.name, 80);
+  if (b.whatsapp !== undefined) {
+    const whatsapp = String(b.whatsapp).trim() ? phoneOf(b.whatsapp) : '';
+    if (whatsapp === null) return fail(400, 'WhatsApp no válido.');
+    item.whatsapp = whatsapp;
+  }
   if (b.status !== undefined) {
     if (!STATES.includes(b.status)) return fail(400, 'Estado no válido.');
+    if (b.status === 'revisado' && item.manual && (!item.para || !item.name)) return fail(400, 'Antes de confirmar, escribe de quién es y el concepto.');
+    if (item.con && b.status !== 'revisado') { // si se deshace un cruce, la plata vuelve a «sin identificar»
+      const plata = (await store().getWithMetadata('d/' + item.con, { type: 'json' }))?.data;
+      if (plata) { plata.status = 'sinid'; delete plata.con; await store().setJSON('d/' + plata.id, plata); }
+      delete item.con; delete item.entro;
+    }
     item.status = b.status;
   }
   await store().setJSON('d/' + id, item);
@@ -104,11 +225,16 @@ export default async (req) => {
   const m = req.method;
   try {
     if (!parts.length && m === 'POST') return await submit(req);
+    if (parts[0] === 'inicio' && parts.length === 1 && m === 'POST') return await start(req);
+    if (parts[0] === 'eventos' && parts.length === 1 && m === 'GET') return json({ ok: true, eventos: (await events()).filter((e) => e.abierto).map((e) => e.nombre) });
     if (parts[0] === 'admin') {
       const denied = await checkKey(req);
       if (denied) return denied;
       if (parts.length === 1 && m === 'GET') return await list();
       if (parts[1] === 'file' && parts[2] && m === 'GET') return await getFile(parts[2]);
+      if (parts.length === 2 && parts[1] === 'nuevo' && m === 'POST') return await addUnknown(req);
+      if (parts.length === 2 && parts[1] === 'eventos' && m === 'POST') return await setEvent(req);
+      if (parts.length === 3 && parts[2] === 'cruzar' && m === 'POST') return await cross(req, parts[1]);
       if (parts.length === 2 && m === 'POST') return await update(req, parts[1]);
     }
     return fail(404, 'No existe.');

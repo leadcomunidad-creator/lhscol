@@ -18,6 +18,7 @@
 /suverdad    /suverdad/index.html   200!
 /suverdad/*  https://mayorquemirealidad.netlify.app/:splat   302!
 /college     /college/index.html   200!
+/college/    /college/index.html   200!
 /college/*   https://collegelhscol.netlify.app/:splat   302!
 
 # El enlace del equipo responde directo, sin saltar a /equipo/ (para que WhatsApp arme la tarjeta).
