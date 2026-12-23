@@ -38,25 +38,25 @@ h1,h2,h3,h4{font-family:var(--big);font-weight:800;margin:0;line-height:.95;lett
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* encabezado de la web LHSCOL, igual al de Quiénes somos y Sunday (en crema, como en la portada) */
-.cab{position:relative;z-index:20;background:var(--n);color:var(--c)}
-.cab .in{max-width:1312px;margin:0 auto;padding:0 20px}
-.cab a{text-decoration:none}
-.cab .hn{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px;position:relative}
-.cab .casa{width:48px;height:48px}
-.cab .hl{display:none;gap:28px}
-.cab .hl a{font-size:15px;min-height:48px;display:inline-flex;align-items:center}
-.cab .hl a.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-.cab .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
-.cab .bco{background:var(--cor);color:var(--n)}
-.cab .bline{box-shadow:inset 0 0 0 2px var(--c)}
-.cab .mn{margin-left:auto}
-.cab summary{list-style:none;cursor:pointer}.cab summary::-webkit-details-marker{display:none}
-.cab .ml{display:none;position:absolute;left:0;right:0;top:80px;flex-direction:column;background:var(--c);color:var(--n);border-radius:16px;padding:8px}
-.cab .mn[open] .ml{display:flex}
-.cab .ml a{min-height:56px;padding:0 16px;display:flex;align-items:center;font-size:18px;border-bottom:1px solid var(--n)}
-.cab .ml a:last-child{border-bottom:0}
-@media(min-width:768px){.cab .mn{margin-left:0}.cab .in{padding:0 64px}.cab .hn{height:96px}.cab .btn{padding:0 20px;font-size:16px}.cab .ml{top:96px}}
-@media(min-width:1024px){.cab .hl{display:flex}.cab .mn{display:none}}
+header.cab{position:relative;z-index:20;background:var(--n);color:var(--c)}
+header.cab .in{max-width:1312px;margin:0 auto;padding:0 20px}
+header.cab a{text-decoration:none}
+header.cab .hn{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px;position:relative}
+header.cab .casa{width:48px;height:48px}
+header.cab .hl{display:none;gap:28px}
+header.cab .hl a{font-size:15px;min-height:48px;display:inline-flex;align-items:center}
+header.cab .hl a.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+header.cab .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+header.cab .bco{background:var(--cor);color:var(--n)}
+header.cab .bline{box-shadow:inset 0 0 0 2px var(--c)}
+header.cab .mn{margin-left:auto}
+header.cab summary{list-style:none;cursor:pointer}header.cab summary::-webkit-details-marker{display:none}
+header.cab .ml{display:none;position:absolute;left:0;right:0;top:80px;flex-direction:column;background:var(--c);color:var(--n);border-radius:16px;padding:8px}
+header.cab .mn[open] .ml{display:flex}
+header.cab .ml a{min-height:56px;padding:0 16px;display:flex;align-items:center;font-size:18px;border-bottom:1px solid var(--n)}
+header.cab .ml a:last-child{border-bottom:0}
+@media(min-width:768px){header.cab .mn{margin-left:0}header.cab .in{padding:0 64px}header.cab .hn{height:96px}header.cab .btn{padding:0 20px;font-size:16px}header.cab .ml{top:96px}}
+@media(min-width:1024px){header.cab .hl{display:flex}header.cab .mn{display:none}}
 /* barra */
 .top{position:sticky;top:0;z-index:20;background:var(--n);transition:color .8s,background-color .8s}
 .top .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
@@ -116,6 +116,9 @@ body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
 .prox .bt{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--n);color:var(--c);font-weight:600;font-size:17px;white-space:nowrap}
 
 /* el año */
+/* Juan 22-12: el año siempre en crema y Visión siempre en azul, de lado a lado; las series siguen cambiando al bajar */
+.ano{background:#F2EDE4;color:#1B2145;--fondo:#F2EDE4}
+#b-INTRO{background:#1B2145;color:#F2EDE4;--fondo:#1B2145}
 .ano{padding:clamp(70px,10vw,140px) 0 clamp(50px,7vw,90px)}
 .ano h2{font-size:clamp(48px,8vw,120px)}
 .ano .sub{font-size:clamp(18px,1.8vw,22px);max-width:46ch;margin:20px 0 40px;font-weight:300}
