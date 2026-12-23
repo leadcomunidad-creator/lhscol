@@ -73,6 +73,19 @@ body.tinta .casa .col path,.ficha.tinta .casa .col path{stroke:currentColor}
 
 /* portada */
 .hero{position:relative;min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,40px) 0 0;overflow:hidden;background:var(--n);color:var(--c)}
+/* marca de agua «Juan 10:10»: color plano, detrás de la frase y sin tocar el logo; el video se funde para no taparla */
+.hero .w{position:relative;isolation:isolate}
+.hero .vid{mix-blend-mode:lighten}
+.frasew{position:relative}
+.frasew .frase{position:relative}
+.marca{z-index:-1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 min(26vw,42svh)/.8 var(--big);letter-spacing:-.055em;color:#293161;white-space:nowrap;pointer-events:none;user-select:none}
+/* celular y tableta de pie: en dos renglones, en el espacio de arriba del logo */
+@media(max-width:900px) and (orientation:portrait){
+ .frasew{position:static}
+ .marca{top:min(23cqi,118px);transform:translate(-50%,-100%);font-size:min(36vw,15.5svh);line-height:.8;white-space:normal;width:min-content;text-align:center}
+}
+@media(max-width:900px) and (orientation:portrait) and (max-height:760px){.marca{width:auto;white-space:nowrap;font-size:25vw}}
+@media(orientation:landscape) and (max-height:520px){.marca{font-size:9.6vw}}
 .hero .w{width:100%;container-type:inline-size}
 /* el video oficial de la línea de vida que termina en el logo, tal cual; se recorta arriba y abajo, que solo tienen fondo */
 .vid{width:min(1100px,100%,calc((100svh - 440px) * 2.4));margin:0 auto;aspect-ratio:2.4/1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
@@ -302,7 +315,7 @@ footer .cierre{display:grid;place-items:center;padding:clamp(70px,9vw,120px) 0 c
  <section class="hero" data-bg="#1B2145" data-ink="#F2EDE4" data-logo="oscuro">
   <div class="w">
    <div class="vid"><video id="vidHero" muted playsinline autoplay preload="auto" aria-label="Una línea de vida late a color y se convierte en el logo Una vida a todo color"></video></div>
-   <p class="frase rv"><span class="gris">La vida en el Reino no es gris,</span><span class="cre">porque la presencia de Jesús</span><span class="arco1">ilumina, restaura y llena de vida</span><span class="arco2">todo lo que toca.</span></p>
+   <div class="frasew"><div class="marca" aria-hidden="true">Juan 10:10</div><p class="frase rv"><span class="gris">La vida en el Reino no es gris,</span><span class="cre">porque la presencia de Jesús</span><span class="arco1">ilumina, restaura y llena de vida</span><span class="arco2">todo lo que toca.</span></p></div>
   </div>
   <svg class="ldv latido dib" data-frac=".5" data-fondo="#1B2145" aria-hidden="true"></svg>
  </section>
