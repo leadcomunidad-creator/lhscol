@@ -1,9 +1,11 @@
 // GENEROSIDAD: recibe el comprobante y lo muestra en el panel privado.
 //
-//   POST /api/generosidad                    Enviar (formulario: para, detalle, valor, nombre, archivo)
+//   POST /api/generosidad                    Enviar (formulario: para, detalle, valor, nombre, whatsapp, archivo)
 // Administración (cabecera x-admin-key: la misma del panel de Visión (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY)):
 //   GET  /api/generosidad/admin              Lista de aportes
 //   GET  /api/generosidad/admin/file/:id     Ver el comprobante
+//   POST /api/generosidad/admin/nuevo        Anotar plata que entró a la cuenta y no se sabe de quién es
+//   POST /api/generosidad/admin/:id/cruzar   Unir un pago registrado con una plata sin identificar
 //   POST /api/generosidad/admin/:id          Corregir destino, valor o nombre, marcar revisado o anulado
 
 import { getStore } from '@netlify/blobs';
@@ -12,16 +14,26 @@ import { randomUUID, createHash, timingSafeEqual } from 'node:crypto';
 export const config = { path: ['/api/generosidad', '/api/generosidad/*'] };
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const STATES = ['nuevo', 'revisado', 'anulado'];
+// nuevo: por confirmar · revisado: confirmado en la cuenta · sinid: entró plata y no se sabe de quién es · cruzado: era una «sinid» y ya se unió a su pago
+const STATES = ['nuevo', 'revisado', 'anulado', 'sinid'];
 // Concepto. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
 const PARA = ['Donación', 'El College', 'El Coffee', 'Evento'];
-const PARTES = { 'El College': ['STARS', 'THE WAY'], 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'] };
+const PARTES = { 'El College': ['STARS', 'THE WAY · Protocolo Metanoia', 'THE WAY · Uniendo Caminos'], 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'] };
 const store = () => globalThis.__generosidadTestStore || getStore({ name: 'generosidad-lhscol', consistency: 'strong' });
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (status, message) => json({ ok: false, message }, status);
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+
+// Precio de los cursos: el mismo de «Cursos y pagos» en THE WAY y de generosidad/index.html.
+const PRECIO = { 'THE WAY · Protocolo Metanoia': 100000, 'THE WAY · Uniendo Caminos': 300000 };
+
+function phoneOf(v) {
+  const n = String(v ?? '').replace(/\D/g, '');
+  if (n.length < 10 || n.length > 15) return null;
+  return n.length === 10 && n[0] === '3' ? '57' + n : n;
+}
 
 function amountOf(v) {
   const n = Number(String(v ?? '').replace(/[$.\s]/g, ''));
@@ -54,6 +66,11 @@ async function submit(req) {
   if (typeof concept === 'string') return fail(400, concept);
   const amount = amountOf(form.get('valor'));
   if (!amount) return fail(400, 'Escribe el valor que enviaste.');
+  if (PRECIO[concept.detalle] && amount !== PRECIO[concept.detalle]) return fail(400, 'El valor no es el del curso. Actualiza la página.');
+  const name = clean(form.get('nombre'), 80);
+  if (name.length < 3) return fail(400, 'Escribe tu nombre y apellido.');
+  const whatsapp = phoneOf(form.get('whatsapp'));
+  if (!whatsapp) return fail(400, 'Escribe tu WhatsApp, con los 10 números.');
   const file = form.get('archivo');
   if (!file || typeof file === 'string' || !file.size) return fail(400, 'Adjunta la foto o el PDF del comprobante.');
   if (file.size > MAX_BYTES) return fail(413, 'El archivo supera los 5 MB. Prueba con una captura.');
@@ -62,7 +79,9 @@ async function submit(req) {
   if (!type) return fail(400, 'Solo se aceptan archivos JPG, PNG o PDF.');
   const id = Date.now().toString(36) + '-' + randomUUID().slice(0, 8);
   await store().set('f/' + id, buf, { metadata: { type } });
-  await store().setJSON('d/' + id, { id, at: new Date().toISOString(), ...concept, amount, name: clean(form.get('nombre'), 80), status: 'nuevo' });
+  // La huella del archivo avisa en el panel si el mismo comprobante se envió dos veces.
+  const huella = createHash('sha256').update(Buffer.from(buf)).digest('hex').slice(0, 20);
+  await store().setJSON('d/' + id, { id, at: new Date().toISOString(), ...concept, amount, name, whatsapp, huella, status: 'nuevo' });
   return json({ ok: true });
 }
 
@@ -94,11 +113,38 @@ async function getFile(id) {
   return new Response(r.data, { headers: { 'content-type': r.metadata.type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 }
 
+async function addUnknown(req) {
+  const b = await req.json().catch(() => ({}));
+  const amount = amountOf(b.amount);
+  if (!amount) return fail(400, 'Escribe el valor que entró.');
+  const at = new Date(b.at || NaN);
+  if (Number.isNaN(at.getTime())) return fail(400, 'Escribe la fecha y la hora en que entró.');
+  const id = Date.now().toString(36) + '-' + randomUUID().slice(0, 8);
+  const item = { id, at: at.toISOString(), amount, name: '', nota: clean(b.nota, 120), status: 'sinid', manual: true };
+  await store().setJSON('d/' + id, item);
+  return json({ ok: true, item });
+}
+
+async function cross(req, id) {
+  const b = await req.json().catch(() => ({}));
+  const pago = (await store().getWithMetadata('d/' + id, { type: 'json' }))?.data;
+  const plata = (await store().getWithMetadata('d/' + String(b.con), { type: 'json' }))?.data;
+  if (!pago || !plata) return fail(404, 'Aporte no encontrado.');
+  if (pago.status !== 'nuevo' || plata.status !== 'sinid') return fail(400, 'Uno de los dos ya estaba resuelto. Actualiza el panel.');
+  if (pago.amount !== plata.amount) return fail(400, 'Los valores no son iguales.');
+  plata.status = 'cruzado'; plata.con = pago.id;
+  pago.status = 'revisado'; pago.con = plata.id; pago.entro = plata.at;
+  await store().setJSON('d/' + plata.id, plata);
+  await store().setJSON('d/' + pago.id, pago);
+  return json({ ok: true, items: [pago, plata] });
+}
+
 async function update(req, id) {
   const r = await store().getWithMetadata('d/' + id, { type: 'json' });
   if (!r) return fail(404, 'Aporte no encontrado.');
   const b = await req.json().catch(() => ({}));
   const item = r.data;
+  if (item.status === 'cruzado') return fail(400, 'Esta plata ya quedó unida a un pago.');
   if (b.amount !== undefined) {
     const amount = amountOf(b.amount);
     if (!amount) return fail(400, 'Valor no válido.');
@@ -110,8 +156,19 @@ async function update(req, id) {
     Object.assign(item, concept);
   }
   if (b.name !== undefined) item.name = clean(b.name, 80);
+  if (b.whatsapp !== undefined) {
+    const whatsapp = String(b.whatsapp).trim() ? phoneOf(b.whatsapp) : '';
+    if (whatsapp === null) return fail(400, 'WhatsApp no válido.');
+    item.whatsapp = whatsapp;
+  }
   if (b.status !== undefined) {
     if (!STATES.includes(b.status)) return fail(400, 'Estado no válido.');
+    if (b.status === 'revisado' && item.manual && (!item.para || !item.name)) return fail(400, 'Antes de confirmar, escribe de quién es y el concepto.');
+    if (item.con && b.status !== 'revisado') { // si se deshace un cruce, la plata vuelve a «sin identificar»
+      const plata = (await store().getWithMetadata('d/' + item.con, { type: 'json' }))?.data;
+      if (plata) { plata.status = 'sinid'; delete plata.con; await store().setJSON('d/' + plata.id, plata); }
+      delete item.con; delete item.entro;
+    }
     item.status = b.status;
   }
   await store().setJSON('d/' + id, item);
@@ -128,6 +185,8 @@ export default async (req) => {
       if (denied) return denied;
       if (parts.length === 1 && m === 'GET') return await list();
       if (parts[1] === 'file' && parts[2] && m === 'GET') return await getFile(parts[2]);
+      if (parts.length === 2 && parts[1] === 'nuevo' && m === 'POST') return await addUnknown(req);
+      if (parts.length === 3 && parts[2] === 'cruzar' && m === 'POST') return await cross(req, parts[1]);
       if (parts.length === 2 && m === 'POST') return await update(req, parts[1]);
     }
     return fail(404, 'No existe.');

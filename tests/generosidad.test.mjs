@@ -16,7 +16,8 @@ process.env.VISION_ADMIN_KEY = 'clave-de-prueba';
 const { default: handler } = await import('../netlify/functions/generosidad.mjs');
 
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
-const send = (fields, bytes = png) => {
+const send = (campos, bytes = png) => {
+  const fields = { nombre: 'Prueba Uno', whatsapp: '300 123 4567', ...campos };
   const f = new FormData();
   for (const [k, v] of Object.entries(fields)) f.set(k, v);
   if (bytes) f.set('archivo', new Blob([bytes]), 'comprobante.png');
@@ -71,6 +72,37 @@ test('siempre exige el concepto y su detalle', async () => {
   const { items } = await (await admin('')).json();
   const cambio = (para, detalle) => admin('/' + items[0].id, { method: 'POST', body: JSON.stringify({ para, detalle }) });
   assert.equal((await cambio('inventado')).status, 400);
-  assert.equal((await (await cambio('El College', 'THE WAY')).json()).item.detalle, 'THE WAY');
+  assert.equal((await (await cambio('El College', 'STARS')).json()).item.detalle, 'STARS');
   assert.equal((await (await cambio('Evento', 'Oxígeno')).json()).item.detalle, 'Oxígeno');
+});
+
+test('exige nombre, WhatsApp y el precio exacto del curso', async () => {
+  const c = { para: 'El College', detalle: 'THE WAY · Protocolo Metanoia', valor: '$100.000' };
+  assert.equal((await send({ ...c, nombre: '' })).status, 400);
+  assert.equal((await send({ ...c, whatsapp: '123' })).status, 400);
+  assert.equal((await send({ ...c, valor: '$50.000' })).status, 400);
+  assert.equal((await send(c)).status, 200);
+  const { items } = await (await admin('')).json();
+  const p = items.find((i) => i.detalle === c.detalle);
+  assert.equal(p.whatsapp, '573001234567');
+  assert.equal(items.filter((i) => i.huella === p.huella).length, 2); // el mismo comprobante, dos veces
+});
+
+test('la plata sin identificar se une a su pago y se puede deshacer', async () => {
+  const post = async (path, body, key) => { const r = await admin(path, { method: 'POST', body: JSON.stringify(body) }, key); return { status: r.status, ...(await r.json()) }; };
+  assert.equal((await post('/nuevo', { amount: '70000', at: '2026-12-23T10:42:00-05:00' }, 'mala')).status, 401);
+  assert.equal((await post('/nuevo', { amount: '70000' })).status, 400);
+  const plata = (await post('/nuevo', { amount: '$70.000', at: '2026-12-23T10:42:00-05:00', nota: 'QR' })).item;
+  assert.equal((await post('/' + plata.id, { status: 'revisado' })).status, 400); // sin dueño no se confirma
+  await send({ para: 'Donación', valor: '70000' }); await send({ para: 'Donación', valor: '71000' });
+  const ver = async () => (await (await admin('')).json()).items;
+  const pago = (await ver()).find((i) => i.amount === 70000 && !i.manual), otro = (await ver()).find((i) => i.amount === 71000);
+  assert.equal((await post('/' + otro.id + '/cruzar', { con: plata.id })).status, 400);
+  assert.equal((await post('/' + pago.id + '/cruzar', { con: plata.id })).status, 200);
+  assert.equal((await post('/' + pago.id + '/cruzar', { con: plata.id })).status, 400);
+  const estado = async (id) => (await ver()).find((i) => i.id === id).status;
+  assert.deepEqual([await estado(pago.id), await estado(plata.id)], ['revisado', 'cruzado']);
+  await post('/' + pago.id, { status: 'nuevo' });
+  assert.deepEqual([await estado(pago.id), await estado(plata.id)], ['nuevo', 'sinid']);
+  assert.equal((await post('/' + plata.id, { name: 'Ana', para: 'Donación', status: 'revisado' })).status, 200);
 });
