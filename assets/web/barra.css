@@ -1,0 +1,12 @@
+/* Barra superior siempre visible y sin barras de desplazamiento a la vista (Juan, 23-12-2026). Color de cada página en --barra. */
+html{scrollbar-width:none;-ms-overflow-style:none;scroll-padding-top:96px}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body nav.hn.hn.hn{position:fixed;top:0;left:0;right:0;z-index:40;box-sizing:border-box;padding:0 20px;background:var(--barra,#1B2145)}
+body nav.hn.hn.hn .ml{left:20px;right:20px;top:100%;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.barra-hueco{height:80px}
+@media(min-width:768px){body nav.hn.hn.hn{padding:0 max(64px,calc((100vw - 1184px)/2))}body nav.hn.hn.hn .ml{left:max(64px,calc((100vw - 1184px)/2));right:max(64px,calc((100vw - 1184px)/2))}.barra-hueco{height:96px}}
+body.foto nav.hn.hn.hn{background:transparent;transition:background-color .2s}
+body.foto.baja nav.hn.hn.hn,body.foto nav.hn.hn.hn:has(details[open]){background:#1B2145}
+/* Temporada: la ficha del mensaje se abre debajo de la barra, no encima */
+.ficha.ficha{top:80px}
+@media(min-width:768px){.ficha.ficha{top:96px}}
