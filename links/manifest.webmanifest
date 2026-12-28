@@ -11,8 +11,8 @@
   "theme_color": "#F2EDE4",
   "orientation": "any",
   "icons": [
-    { "src": "/assets/unlink/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/assets/unlink/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/assets/unlink/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/assets/iconos/un-solo-link-2027-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/iconos/un-solo-link-2027-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/iconos/un-solo-link-2027-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
