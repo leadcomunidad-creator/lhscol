@@ -9,9 +9,10 @@
 /quienes-somos   /quienes-somos/index.html   200!
 /sunday   /sunday/index.html   200!
 /mensajes   /mensajes/index.html   200!
-/comunidad   /comunidad/index.html   200!
+/las-mesas   /comunidad/index.html   200!
 /voluntarios   /voluntarios/index.html   200!
-/las-mesas   /comunidad   302!
+# La dirección vieja sigue llegando.
+/comunidad   /las-mesas   302!
 /index.html  /web                301!
 # Staff se mudó de /admin a /staff: lo viejo sigue llegando.
 /admin       /staff/             301!
