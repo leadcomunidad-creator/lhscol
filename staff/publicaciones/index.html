@@ -378,9 +378,11 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
         '<span class="etq-falta">Falta</span><b>' + esc(p.titulo) + '</b>' + (p.falta ? '<p>' + esc(p.falta) + '</p>' : '') + '</div></div></article>';
     }
     var im = imgs(p), ok = !!hechos[p.id];
-    var stk = p.sticker ? '<div class="sticker"><b>Sticker de enlace</b><code>' + UNLINK + '</code><br>' + esc(p.sticker_nota || 'Póngalo debajo de «Inscríbete aquí»') + '</div>' : '';
+    // Cada publicación puede traer su propio enlace. Sin el campo va Un solo link; vacío ("") es un sticker de mención, sin enlace.
+    var enl = typeof p.enlace === 'string' ? p.enlace : UNLINK;
+    var stk = p.sticker ? '<div class="sticker"><b>' + (enl ? 'Sticker de enlace</b><code>' + esc(enl) + '</code>' : 'Sticker de mención</b>') + '<br>' + esc(p.sticker_nota || 'Póngalo debajo de «Inscríbete aquí»') + '</div>' : '';
     var info = cab + '<h3>' + esc(p.titulo) + '</h3>' + (p.nota ? '<p class="m">' + esc(p.nota) + '</p>' : '') + (p.falta ? '<p class="rojo">' + esc(p.falta) + '</p>' : '') + stk;
-    var copiarLink = p.sticker ? '<button type="button" class="btn b-sec" data-copiar="' + UNLINK + '" data-que="Enlace copiado">' + ICO.cp + 'Copiar enlace</button>' : '';
+    var copiarLink = p.sticker && enl ? '<button type="button" class="btn b-sec" data-copiar="' + esc(enl) + '" data-que="Enlace copiado">' + ICO.cp + 'Copiar enlace</button>' : '';
     var bajar = '<button type="button" class="btn b-oro" data-bajar="' + esc(p.id) + '">' + ICO.dl + (im.length > 1 ? 'Descargar ' + im.length : 'Descargar') + '</button>';
     var textoH = p.texto ? '<div class="texto ' + d + '"><span class="tt">Texto para copiar</span>' + esc(p.texto) + '</div><div class="acciones"><button type="button" class="btn b-oro" data-copiar="' + esc(p.texto) + '" data-que="Texto copiado">' + ICO.cp + 'Copiar texto</button></div>' : '';
     var h;
@@ -522,7 +524,8 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
     return todas.filter(function(p){ return p.id === id; })[0];
   }
 
-  // Descargar: en el celular abre «Guardar imagen» (compartir); en el computador baja el archivo.
+  // Descargar: baja el archivo directo, una o varias (computador y Android). Solo en iPhone y iPad se abre «Guardar imagen», porque ahí no hay otra forma de llevarlas a Fotos.
+  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   function bajar(btn, p){
     var im = imgs(p); if (!im.length) return;
     btn.disabled = true;
@@ -531,8 +534,7 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
       return (LOCAL ? fetch(u) : api('/orig/' + encodeURIComponent(x.k))).then(function(r){ if (!r.ok) throw 0; return r.blob(); })
         .then(function(b){ return new File([b], x.nombre || (x.k + '.jpg'), {type: b.type || 'image/jpeg'}); });
     })).then(function(files){
-      var tactil = window.matchMedia && matchMedia('(pointer:coarse)').matches;
-      if (tactil && navigator.canShare && navigator.canShare({files: files})) {
+      if (iOS && navigator.canShare && navigator.canShare({files: files})) {
         return navigator.share({files: files}).catch(function(e){ if (e && e.name !== 'AbortError') guardar(files); });
       }
       guardar(files);
@@ -544,10 +546,10 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
       setTimeout(function(){
         var a = document.createElement('a'), u = URL.createObjectURL(f);
         a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
       }, i * 350);
     });
-    aviso(files.length > 1 ? 'Descargando ' + files.length + ' imágenes' : 'Descargando');
+    aviso(files.length > 1 ? 'Descargando ' + files.length + ' imágenes. Si el celular pregunta, toca «Permitir».' : 'Descargando');
   }
 
   function marcar(id, v){
