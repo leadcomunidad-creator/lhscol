@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1B2145">
-<title>Staff · LHSCOL</title>
+<title>LHSCOL · Staff</title>
 <meta name="description" content="Entra con tu clave de 4 dígitos.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LHSCOL">
@@ -866,13 +866,13 @@ button.rec{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px}
     var sx = secciones().filter(function(x){ return x.k === r.s; })[0];
     menu(r.s);
     document.body.style.setProperty('--k', COLOR[r.s] || '#E6B24C');
-    document.title = (sx ? sx.n : 'Hoy') + ' · Staff';
+    document.title = 'LHSCOL · Staff';
     $('contenido').classList.toggle('marco', !!(veo || (sx && sx.marco)));
     $('contenido').classList.toggle('conv', !!veo);
     if (veo) { // Plan del equipo, inscripciones, ingresos y demás páginas propias: se ven dentro de La Casita
       var ev = de.split('/')[0] === 'eventos' && casa ? casa.eventos.filter(function(e){ return e.id === de.split('/')[1]; })[0] : null;
       $('vista').innerHTML = '<a class="volverM" href="#' + esc(de) + '">‹ ' + esc(ev ? ev.n : sx ? sx.n : 'Inicio') + '</a><iframe id="marco" data-k="ver" title="Página de Staff" allow="camera; clipboard-write" src="' + esc(veo) + '"></iframe>';
-      document.title = 'Staff'; window.scrollTo(0, 0);
+      document.title = 'LHSCOL · Staff'; window.scrollTo(0, 0);
       return;
     }
     if (sx && sx.marco) { // Año y Publicaciones son páginas aparte: se ven dentro de La Casita, con el mismo menú
