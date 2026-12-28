@@ -10,3 +10,6 @@ body.foto.baja nav.hn.hn.hn,body.foto nav.hn.hn.hn:has(details[open]){background
 /* Temporada: la ficha del mensaje se abre debajo de la barra, no encima */
 .ficha.ficha{top:80px}
 @media(min-width:768px){.ficha.ficha{top:96px}}
+
+/* celulares muy angostos: Menú y Generosidad entran completos */
+@media(max-width:345px){body nav.hn .btn,body .cab .btn,body nav.hn summary,body .cab summary{padding-left:10px!important;padding-right:10px!important;font-size:14px!important;gap:5px!important}body nav.hn.hn.hn{padding-left:14px;padding-right:14px}}
