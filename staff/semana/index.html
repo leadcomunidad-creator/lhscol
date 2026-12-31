@@ -226,7 +226,7 @@ html,body{overflow-x:hidden}
         <p>Lo que está en marcha, en orden de urgencia, y quién tiene el siguiente paso.</p>
         <div class="cuenta">
           <div><b id="nTotal">0</b><small>en marcha</small></div>
-          <div class="j"><b id="nJuan">0</b><small>esperan por ti</small></div>
+          <div class="j"><b id="nJuan">0</b><small>esperan por usted</small></div>
           <div class="c"><b id="nClaude">0</b><small>los tiene Claude</small></div>
         </div>
       </div>
@@ -296,7 +296,7 @@ html,body{overflow-x:hidden}
       $('login').hidden = true; $('app').hidden = false;
       pintar();
       if (location.hash === '#p') vista('proy');
-    }).catch(function(){ document.documentElement.classList.remove('con-clave'); error('Sin conexión. Intenta de nuevo.'); });
+    }).catch(function(){ document.documentElement.classList.remove('con-clave'); error('Sin conexión. Intente de nuevo.'); });
   }
 
   function marcar(id, valor){
@@ -304,8 +304,8 @@ html,body{overflow-x:hidden}
     pintar();
     if (LOCAL) { localStorage.setItem('semanaHechos-' + datos.semana, JSON.stringify(hechos)); return; }
     pedir('/hecho', {method:'POST', body:JSON.stringify({id:id, hecho:valor})}).then(function(r){
-      if (!r.ok) { aviso('No se guardó. Revisa la conexión.'); }
-    }).catch(function(){ aviso('No se guardó. Revisa la conexión.'); });
+      if (!r.ok) { aviso('No se guardó. Revise la conexión.'); }
+    }).catch(function(){ aviso('No se guardó. Revise la conexión.'); });
   }
 
   function suyos(d){ return d.items.filter(function(i){ return i.quien === 'juan'; }); }

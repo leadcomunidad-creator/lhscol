@@ -99,7 +99,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
       items = r.items; EVENTOS = r.eventos;
       try { sessionStorage.setItem('genKey', key); } catch(e){}
       $('login').hidden = true; $('app').hidden = false; paint();
-    }).catch(function(){ error('Sin conexión. Intenta de nuevo.'); });
+    }).catch(function(){ error('Sin conexión. Intente de nuevo.'); });
   }
   function post(path, data, listo){
     error('');
@@ -193,7 +193,7 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   $('nvalor').addEventListener('input', function(){ var n = this.value.replace(/\D/g, '').slice(0, 10); this.value = n ? '$' + Number(n).toLocaleString('es-CO') : ''; });
   $('nuevo').addEventListener('submit', function(e){
     e.preventDefault();
-    if (!$('nat').value) return error('Escribe la fecha y la hora en que entró.');
+    if (!$('nat').value) return error('Escriba la fecha y la hora en que entró.');
     post('/nuevo', {amount:$('nvalor').value, at:$('nat').value + ':00-05:00', nota:$('nnota').value}, function(){ $('nuevo').reset(); });
   });
   $('fevento').addEventListener('submit', function(e){ e.preventDefault(); post('/eventos', {nombre:$('nevento').value, abierto:true}, function(){ $('nevento').value = ''; }); });

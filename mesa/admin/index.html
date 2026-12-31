@@ -14,7 +14,7 @@
 body{background:var(--negro);color:var(--crema);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:80px}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--g2)}
+header{position:sticky;top:0;z-index:5;background:#0a0a0a;border-bottom:1px solid var(--g2)}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 .hbar h1{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:var(--blanco)}
 .hbar h1 em{font-style:italic;font-weight:400;color:var(--rojo)}
@@ -128,6 +128,7 @@ textarea.mesas{width:100%;min-height:220px;background:var(--negro);border:1px so
 }
 /* Carlos: las sesiones, las Mesas y el equipo los cambia Juan */
 .carlos [data-tab=ses]{display:none!important}
+@media (max-width:600px){.hbar{flex-wrap:wrap;gap:10px}.hbar h1{white-space:nowrap}.hbar>div:first-child{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -135,7 +136,7 @@ textarea.mesas{width:100%;min-height:220px;background:var(--negro);border:1px so
 <div class="login" id="login">
   <img src="/assets/mesa/logo-todos-a-la-mesa.svg" alt="" width="84" height="53" style="width:84px;height:auto;margin-bottom:16px">
   <h1>Todos a la <em>Mesa</em></h1>
-  <p>Panel del equipo. Escribe la contraseña del panel.</p>
+  <p>Panel del equipo. Escriba la contraseña del panel.</p>
   <form id="loginForm">
     <input type="password" id="pw" autocomplete="current-password" placeholder="Contraseña" required>
     <button type="submit">Entrar</button>
@@ -190,7 +191,7 @@ textarea.mesas{width:100%;min-height:220px;background:var(--negro);border:1px so
   <section class="panel hidden door" id="t-door">
     <div class="card" id="horaCard" style="margin-bottom:14px">
       <h2>Hora real de inicio</h2>
-      <p class="note">Programado: 7:30 p. m. (bienvenida). Si se corre, escribe la hora real y la página del equipo (/mesa/equipo) recalcula todo el orden del día. Se ve en todos los celulares en menos de un minuto.</p>
+      <p class="note">Programado: 7:30 p. m. (bienvenida). Si se corre, escriba la hora real y la página del equipo (/mesa/equipo) recalcula todo el orden del día. Se ve en todos los celulares en menos de un minuto.</p>
       <div class="row-btns" style="align-items:center"><input type="time" id="horaReal" value="19:30" style="font-size:18px;padding:10px;border-radius:9px;border:1px solid var(--g3);background:var(--negro);color:var(--blanco);color-scheme:dark">
         <button class="b pri" type="button" id="horaAplicar">Aplicar</button><button class="b" type="button" id="horaReset">Volver al horario</button></div>
       <div class="msg" id="horaMsg"></div>
@@ -814,7 +815,7 @@ textarea.mesas{width:100%;min-height:220px;background:var(--negro);border:1px so
     $('sesTitle').textContent = 'Nueva sesión';
     $('sSave').textContent = 'Crear y abrir inscripciones';
     $('sesMsg').className = 'msg show good';
-    $('sesMsg').textContent = 'Revisa la fecha propuesta y guarda. Al crearla, el formulario público mostrará esta nueva sesión.';
+    $('sesMsg').textContent = 'Revise la fecha propuesta y guarde. Al crearla, el formulario público mostrará esta nueva sesión.';
   });
   $('sesForm').addEventListener('submit', function(e){
     e.preventDefault();

@@ -241,7 +241,9 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
 @keyframes giro{0%,100%{stroke:var(--v1)}20%{stroke:var(--v2)}40%{stroke:var(--v3)}60%{stroke:var(--v4)}80%{stroke:var(--v5)}}
 .banda .vida svg path:nth-child(1),.banda .vida svg path:nth-child(2){animation-name:traza,giro}
 @media (max-width:700px){
+ .banda .fx{display:none}
  .banda .der{top:20px;right:16px}
+ .banda p.sub{padding-right:86px}
  .banda .anillo{width:76px!important;height:76px!important}
  .banda .anillo span{width:58px!important;height:58px!important;font-size:19px!important}
  .banda .anillo span small{font-size:8px!important}
@@ -349,7 +351,7 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
   function fd(s){ var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
 
   // Sin la clave de Juan no hay nada que ver: se entra por La Casita.
-  if (!clave && !LOCAL) { $('dias').innerHTML = '<div class="vacio">Entra primero a <a href="/staff/">Staff</a> con tu clave.</div>'; return; }
+  if (!clave && !LOCAL) { $('dias').innerHTML = '<div class="vacio">Entre primero a <a href="/staff/">Staff</a> con su clave.</div>'; return; }
 
   function api(path, init){
     init = init || {}; init.headers = Object.assign({'x-admin-key': clave}, init.headers || {});
@@ -360,10 +362,10 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
       ? fetch('_muestra/publicaciones.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){ var x = {}; try { x = JSON.parse(localStorage.getItem('pubHechos') || '{}'); } catch(e){} return {ok:true, pub:d, hechos:x}; })
       : api('', {cache:'no-store'}).then(function(r){ return r.json().then(function(d){ d.status = r.status; return d; }); });
     p.then(function(d){
-      if (d.status === 401) { try { sessionStorage.removeItem('casaClave'); } catch(e){} $('dias').innerHTML = '<div class="vacio">La clave ya no sirve. Entra de nuevo por <a href="/staff/">Staff</a>.</div>'; return; }
+      if (d.status === 401) { try { sessionStorage.removeItem('casaClave'); } catch(e){} $('dias').innerHTML = '<div class="vacio">La clave ya no sirve. Entre de nuevo por <a href="/staff/">Staff</a>.</div>'; return; }
       if (!d.ok) { $('dias').innerHTML = '<div class="vacio">' + esc(d.message || 'No se pudieron cargar las publicaciones.') + '</div>'; return; }
       pub = d.pub; hechos = d.hechos || {}; pintar();
-    }).catch(function(){ $('dias').innerHTML = '<div class="vacio">No se pudieron cargar las publicaciones. Revisa la conexión e intenta de nuevo.</div>'; });
+    }).catch(function(){ $('dias').innerHTML = '<div class="vacio">No se pudieron cargar las publicaciones. Revise la conexión e intente de nuevo.</div>'; });
   }
 
   // Cada imagen: {k, nombre} (subida) o una ruta (archivo de la carpeta, solo en la vista local).
@@ -538,7 +540,7 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
         return navigator.share({files: files}).catch(function(e){ if (e && e.name !== 'AbortError') guardar(files); });
       }
       guardar(files);
-    }).catch(function(){ aviso('No se pudo descargar. Intenta de nuevo.'); })
+    }).catch(function(){ aviso('No se pudo descargar. Intente de nuevo.'); })
       .then(function(){ btn.disabled = false; });
   }
   function guardar(files){
@@ -564,7 +566,7 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
     api('/hecho', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({id:id, hecho:v})})
       .then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(d){ if (d.hechos) hechos = d.hechos; })
-      .catch(function(){ aviso('No se guardó. Revisa la conexión.'); if (v) delete hechos[id]; else hechos[id] = new Date().toISOString(); pintar(); });
+      .catch(function(){ aviso('No se guardó. Revise la conexión.'); if (v) delete hechos[id]; else hechos[id] = new Date().toISOString(); pintar(); });
   }
 
   document.addEventListener('click', function(e){
