@@ -81,8 +81,8 @@ details .cuerpo{display:flex;flex-direction:column;gap:12px;padding-top:10px}
   var bonita = function(at){ return new Date(at).toLocaleString('es-CO', {timeZone:'America/Bogota', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}); };
   var names = {iniciado:'Sin comprobante', nuevo:'Por confirmar', revisado:'Confirmado', sinid:'Sin identificar', anulado:'Anulado', cruzado:'Ya identificado'};
   var color = {iniciado:'var(--lila)', nuevo:'var(--mostaza)', revisado:'var(--verde)', sinid:'var(--naranja)', anulado:'var(--lila)', cruzado:'var(--lila)'};
-  var SIN = 'Sin concepto', PARA = ['Donación', 'El Coffee', 'Evento'];
-  var LISTA = ['Donación',  'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch'];
+  var SIN = 'Sin concepto', PARA = ['Donación', 'El Coffee', 'Evento', 'STARS'];
+  var LISTA = ['Donación',  'El Coffee · Cafetería', 'El Coffee · Café en bolsa', 'El Coffee · Libros', 'El Coffee · Merch', 'STARS · Cada mes', 'STARS · Una vez'];
   var concepto = function(i){ return i.para ? i.para + (i.detalle ? ' · ' + i.detalle : '') : SIN; };
   var EVENTOS = [];
   var opciones = function(){ return LISTA.concat(EVENTOS.map(function(e){ return 'Evento · ' + e.nombre; })); };
