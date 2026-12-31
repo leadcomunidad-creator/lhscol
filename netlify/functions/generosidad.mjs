@@ -3,6 +3,7 @@
 //   POST /api/generosidad/inicio             Registrar quién va a pagar, antes de mostrarle la cuenta (JSON: para, detalle, valor, nombre, whatsapp)
 //   POST /api/generosidad                    Enviar el comprobante (formulario: id, para, detalle, valor, nombre, whatsapp, archivo)
 //   GET  /api/generosidad/eventos            Eventos abiertos (si no hay, la página no muestra «Evento»)
+//   GET  /api/generosidad/stars/:cuenta      Cómo va la donación de una cuenta de la app STARS (La Constelación): { estado, hasta }, sin datos personales
 // Administración (cabecera x-admin-key: la misma del panel de Visión (VISION_ADMIN_KEY; si no existe, MESA_ADMIN_KEY)):
 //   GET  /api/generosidad/admin              Lista de aportes
 //   GET  /api/generosidad/admin/file/:id     Ver el comprobante
@@ -20,8 +21,9 @@ const MAX_BYTES = 5 * 1024 * 1024;
 // iniciado: dejó sus datos y no ha enviado comprobante · nuevo: por confirmar · revisado: confirmado en la cuenta · sinid: entró plata y no se sabe de quién es · cruzado: era una «sinid» y ya se unió a su pago
 const STATES = ['iniciado', 'nuevo', 'revisado', 'anulado', 'sinid'];
 // Concepto. La misma lista está en generosidad/index.html y en generosidad/admin/index.html.
-const PARA = ['Donación', 'El Coffee', 'Evento'];
-const PARTES = { 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'] };
+// «STARS» (La Constelación) solo llega desde la app, por eso no sale en generosidad/index.html.
+const PARA = ['Donación', 'El Coffee', 'Evento', 'STARS'];
+const PARTES = { 'El Coffee': ['Cafetería', 'Café en bolsa', 'Libros', 'Merch'], STARS: ['Cada mes', 'Una vez'] };
 const store = () => globalThis.__generosidadTestStore || getStore({ name: 'generosidad-lhscol', consistency: 'strong' });
 
 const json = (data, status = 200) =>
@@ -71,7 +73,44 @@ async function dataOf(get) {
   if (!whatsapp) return 'Escribe tu WhatsApp, con los 10 números.';
   const amount = amountOf(get('valor'));
   if (!amount) return 'Escribe el valor.';
-  return { ...concept, amount, name, whatsapp };
+  const cuenta = concept.para === 'STARS' ? cuentaOf(get('cuenta')) : null;
+  if (concept.para === 'STARS' && !cuenta) return 'Entra a STARS para donar.';
+  return { ...concept, amount, name, whatsapp, ...(cuenta && { cuenta }) };
+}
+
+// La Constelación de STARS: al confirmar una donación, la zona queda abierta un mes. Si ya estaba abierta, el mes se suma al final.
+// «cuenta» es la huella de la cuenta de STARS (la app nunca envía el identificador real). s/<cuenta> = lista de sus donaciones.
+const cuentaOf = (v) => (/^[a-f0-9]{64}$/.test(String(v ?? '')) ? String(v) : null);
+// La app STARS vive en otra dirección: estas respuestas se pueden leer desde ella.
+const abierto = (r) => { r.headers.set('access-control-allow-origin', '*'); return r; };
+const leer = async (k) => (await store().getWithMetadata(k, { type: 'json' }))?.data;
+const deCuenta = async (cuenta) => (await Promise.all(((await leer('s/' + cuenta)) || []).map((id) => leer('d/' + id)))).filter((i) => i && i.para === 'STARS' && i.cuenta === cuenta);
+async function anotarCuenta(item) {
+  if (item.para !== 'STARS' || !item.cuenta) return;
+  const ids = (await leer('s/' + item.cuenta)) || [];
+  if (!ids.includes(item.id)) await store().setJSON('s/' + item.cuenta, [...ids, item.id].slice(-60));
+}
+function unMes(desde) {
+  const d = new Date(desde), dia = d.getUTCDate();
+  d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1);
+  d.setUTCDate(Math.min(dia, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+  return d.toISOString();
+}
+// Se llama cada vez que cambia el estado de una donación.
+async function vigencia(item) {
+  if (item.para !== 'STARS' || !item.cuenta || item.status !== 'revisado') { delete item.hasta; return; }
+  if (item.hasta) return;
+  const ahora = new Date().toISOString();
+  const otras = (await deCuenta(item.cuenta)).filter((i) => i.id !== item.id && i.status === 'revisado' && i.hasta).map((i) => i.hasta);
+  item.hasta = unMes([ahora, ...otras].sort().pop());
+}
+async function estadoStars(v) {
+  const cuenta = cuentaOf(v);
+  if (!cuenta) return fail(400, 'Cuenta no válida.');
+  const items = await deCuenta(cuenta);
+  const hasta = items.filter((i) => i.status === 'revisado' && i.hasta).map((i) => i.hasta).sort().pop() || '';
+  const ultima = items.sort((a, b) => b.at.localeCompare(a.at))[0];
+  return json({ ok: true, activa: hasta > new Date().toISOString(), hasta, pendiente: items.some((i) => i.status === 'nuevo'), cada: ultima ? ultima.detalle : '', valor: ultima ? ultima.amount : 0 });
 }
 
 const newId = () => Date.now().toString(36) + '-' + randomUUID().slice(0, 8);
@@ -89,7 +128,9 @@ async function start(req) {
   const antes = await started(b.id);
   const sigue = antes && antes.status === 'iniciado'; // «Cambiar» corrige el mismo registro
   const id = sigue ? antes.id : newId();
-  await store().setJSON('d/' + id, { id, at: sigue ? antes.at : new Date().toISOString(), ...datos, status: 'iniciado', sinComp: true });
+  const item = { id, at: sigue ? antes.at : new Date().toISOString(), ...datos, status: 'iniciado', sinComp: true };
+  await store().setJSON('d/' + id, item);
+  await anotarCuenta(item);
   return json({ ok: true, id });
 }
 
@@ -113,7 +154,9 @@ async function submit(req) {
   const huella = createHash('sha256').update(Buffer.from(buf)).digest('hex').slice(0, 20);
   // Si ya lo habían confirmado sin comprobante, se queda confirmado, con lo que corrigió el panel, y solo se le agrega el archivo.
   const { sinComp, ...previo } = antes || {};
-  await store().setJSON('d/' + id, previo.status === 'revisado' ? { ...previo, huella } : { id, at: new Date().toISOString(), ...datos, huella, status: 'nuevo' });
+  const item = previo.status === 'revisado' ? { ...previo, huella } : { id, at: new Date().toISOString(), ...datos, huella, status: 'nuevo' };
+  await store().setJSON('d/' + id, item);
+  await anotarCuenta(item);
   return json({ ok: true });
 }
 
@@ -179,6 +222,7 @@ async function cross(req, id) {
   if (pago.amount !== plata.amount) return fail(400, 'Los valores no son iguales.');
   plata.status = 'cruzado'; plata.con = pago.id;
   pago.status = 'revisado'; pago.con = plata.id; pago.entro = plata.at;
+  await vigencia(pago);
   await store().setJSON('d/' + plata.id, plata);
   await store().setJSON('d/' + pago.id, pago);
   return json({ ok: true, items: [pago, plata] });
@@ -216,6 +260,7 @@ async function update(req, id) {
     }
     item.status = b.status;
   }
+  await vigencia(item);
   await store().setJSON('d/' + id, item);
   return json({ ok: true, item });
 }
@@ -224,9 +269,10 @@ export default async (req) => {
   const parts = new URL(req.url).pathname.replace(/^\/api\/generosidad\/?/, '').split('/').filter(Boolean);
   const m = req.method;
   try {
-    if (!parts.length && m === 'POST') return await submit(req);
-    if (parts[0] === 'inicio' && parts.length === 1 && m === 'POST') return await start(req);
+    if (!parts.length && m === 'POST') return abierto(await submit(req));
+    if (parts[0] === 'inicio' && parts.length === 1 && m === 'POST') return abierto(await start(req));
     if (parts[0] === 'eventos' && parts.length === 1 && m === 'GET') return json({ ok: true, eventos: (await events()).filter((e) => e.abierto).map((e) => e.nombre) });
+    if (parts[0] === 'stars' && parts.length === 2 && m === 'GET') return abierto(await estadoStars(parts[1]));
     if (parts[0] === 'admin') {
       const denied = await checkKey(req);
       if (denied) return denied;
@@ -240,6 +286,6 @@ export default async (req) => {
     return fail(404, 'No existe.');
   } catch (e) {
     console.error('generosidad', e);
-    return fail(500, 'Algo falló. Intenta de nuevo.');
+    return abierto(fail(500, 'Algo falló. Intenta de nuevo.'));
   }
 };

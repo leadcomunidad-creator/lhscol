@@ -139,3 +139,42 @@ test('primero queda registrada la persona y después llega el comprobante', asyn
   const o = await uno(otro);
   assert.deepEqual([o.status, o.amount, !!o.huella], ['revisado', 35000, true]); // confirmado sin comprobante: solo se agrega el archivo
 });
+
+test('STARS: la zona se abre al confirmar, suma un mes y se cierra al deshacer', async () => {
+  const cuenta = 'a'.repeat(64);
+  const estado = async (c = cuenta) => (await handler(new Request('http://x/api/generosidad/stars/' + c))).json();
+  const poner = (id, b) => admin('/' + id, { method: 'POST', body: JSON.stringify(b) });
+  assert.equal((await send({ para: 'STARS', detalle: 'Cada mes', valor: '$50.000' })).status, 400);
+  assert.equal((await send({ para: 'STARS', detalle: 'Anual', valor: '$50.000', cuenta })).status, 400);
+  assert.equal((await handler(new Request('http://x/api/generosidad/stars/abc'))).status, 400);
+  assert.deepEqual([(await estado()).activa, (await estado()).pendiente], [false, false]);
+  const ini = await handler(new Request('http://x/api/generosidad/inicio', { method: 'POST', body: JSON.stringify({ para: 'STARS', detalle: 'Cada mes', valor: '50000', nombre: 'Estrella Uno', whatsapp: '3001234567', cuenta }) }));
+  assert.equal(ini.headers.get('access-control-allow-origin'), '*');
+  const { id } = await ini.json();
+  assert.equal((await estado()).pendiente, false);
+  assert.equal((await send({ id, para: 'STARS', detalle: 'Cada mes', valor: '$50.000', cuenta })).status, 200);
+  let e = await estado();
+  assert.deepEqual([e.activa, e.pendiente, e.cada, e.valor], [false, true, 'Cada mes', 50000]);
+  assert.equal(JSON.stringify(e).includes('Estrella'), false);
+  await poner(id, { status: 'revisado' });
+  e = await estado(); const uno = e.hasta;
+  assert.equal(e.activa, true);
+  const dias = (new Date(uno) - Date.now()) / 864e5;
+  assert.ok(dias > 27.9 && dias < 31.1);
+  await poner(id, { name: 'Estrella Dos' }); // corregir un dato no regala días
+  assert.equal((await estado()).hasta, uno);
+  await send({ para: 'STARS', detalle: 'Una vez', valor: '$20.000', cuenta }, new Uint8Array([...png, 77]));
+  const { items } = await (await admin('')).json();
+  const dos = items.find((i) => i.cuenta === cuenta && i.status === 'nuevo');
+  await poner(dos.id, { status: 'revisado' });
+  assert.ok((new Date((await estado()).hasta) - new Date(uno)) / 864e5 > 27.9);
+  await poner(dos.id, { status: 'nuevo' });
+  assert.equal((await estado()).hasta, uno);
+  await poner(id, { status: 'nuevo' });
+  assert.equal((await estado()).activa, false);
+  assert.equal((await estado('b'.repeat(64))).activa, false);
+  // Cruzar con plata sin identificar también abre la zona
+  const { item } = await (await admin('/nuevo', { method: 'POST', body: JSON.stringify({ amount: '50000', at: new Date().toISOString() }) })).json();
+  assert.equal((await admin('/' + id + '/cruzar', { method: 'POST', body: JSON.stringify({ con: item.id }) })).status, 200);
+  assert.equal((await estado()).activa, true);
+});
