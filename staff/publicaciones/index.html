@@ -385,7 +385,8 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
     var stk = p.sticker ? '<div class="sticker"><b>' + (enl ? 'Sticker de enlace</b><code>' + esc(enl) + '</code>' : 'Sticker de mención</b>') + '<br>' + esc(p.sticker_nota || 'Póngalo debajo de «Inscríbete aquí»') + '</div>' : '';
     var info = cab + '<h3>' + esc(p.titulo) + '</h3>' + (p.nota ? '<p class="m">' + esc(p.nota) + '</p>' : '') + (p.falta ? '<p class="rojo">' + esc(p.falta) + '</p>' : '') + stk;
     var copiarLink = p.sticker && enl ? '<button type="button" class="btn b-sec" data-copiar="' + esc(enl) + '" data-que="Enlace copiado">' + ICO.cp + 'Copiar enlace</button>' : '';
-    var bajar = '<button type="button" class="btn b-oro" data-bajar="' + esc(p.id) + '">' + ICO.dl + (im.length > 1 ? 'Descargar ' + im.length : 'Descargar') + '</button>';
+    var bajar = '<button type="button" class="btn b-oro" data-bajar="' + esc(p.id) + '">' + ICO.dl + (p.video ? 'Descargar portada' : im.length > 1 ? 'Descargar ' + im.length : 'Descargar') + '</button>' +
+      (p.video ? '<button type="button" class="btn b-oro" data-video="' + esc(p.id) + '">' + ICO.dl + '<span>Descargar video</span></button>' : '');
     var textoH = p.texto ? '<div class="texto ' + d + '"><span class="tt">Texto para copiar</span>' + esc(p.texto) + '</div><div class="acciones"><button type="button" class="btn b-oro" data-copiar="' + esc(p.texto) + '" data-que="Texto copiado">' + ICO.cp + 'Copiar texto</button></div>' : '';
     var h;
     if (im.length > 1) {
@@ -543,6 +544,24 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
     }).catch(function(){ aviso('No se pudo descargar. Intente de nuevo.'); })
       .then(function(){ btn.disabled = false; });
   }
+  // El video de un reel va en partes (p.video = {k, nombre, partes}), porque el servidor no entrega archivos tan pesados de una vez. Aquí se juntan.
+  function bajarVideo(btn, p){
+    var v = p.video, t = btn.querySelector('span'), partes = [], i = 0;
+    btn.disabled = true;
+    function sigue(){
+      t.textContent = 'Descargando ' + Math.round(i * 100 / v.partes) + ' %';
+      if (i >= v.partes) return;
+      var k = v.k + '-' + i;
+      return (LOCAL ? fetch(src('orig', k)) : api('/orig/' + encodeURIComponent(k))).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(function(b){ partes.push(b); i++; return sigue(); });
+    }
+    Promise.resolve().then(sigue).then(function(){
+      var b = new Blob(partes, {type: 'video/mp4'});
+      if (v.bytes && b.size !== v.bytes) throw 0;
+      guardar([new File([b], v.nombre, {type: 'video/mp4'})]);
+    }).catch(function(){ aviso('No se pudo descargar. Intente de nuevo.'); })
+      .then(function(){ btn.disabled = false; t.textContent = 'Descargar video'; });
+  }
   function guardar(files){
     files.forEach(function(f, i){
       setTimeout(function(){
@@ -574,6 +593,8 @@ details.dia .cuerpo,details.hoy .cuerpo{padding:0 0 18px;background:none}
     if (c) { copiar(c.getAttribute('data-copiar')).then(function(){ aviso(c.getAttribute('data-que') || 'Copiado'); }, function(){ aviso('No se pudo copiar'); }); return; }
     var b = e.target.closest('[data-bajar]');
     if (b) { var p = buscar(b.getAttribute('data-bajar')); if (p) bajar(b, p); return; }
+    var vd = e.target.closest('[data-video]');
+    if (vd) { var pv = buscar(vd.getAttribute('data-video')); if (pv && pv.video) bajarVideo(vd, pv); return; }
     var o = e.target.closest('[data-ok]');
     if (o) { var id = o.getAttribute('data-ok'); marcar(id, !hechos[id]); }
   });
